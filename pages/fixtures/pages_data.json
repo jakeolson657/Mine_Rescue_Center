@@ -6527,6 +6527,171 @@
  }
 },
 {
+ "model": "pages.calendarevent",
+ "pk": 536,
+ "fields": {
+  "title": "Ohio State Mine Rescue Contest",
+  "start_date": "2016-09-14",
+  "end_date": "2016-09-14",
+  "location": "Cadiz, Ohio",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-03T17:00:00Z",
+  "updated_at": "2026-12-03T17:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 537,
+ "fields": {
+  "title": "Southern Regional Mine Rescue Contest",
+  "start_date": "2016-05-02",
+  "end_date": "2016-05-05",
+  "location": "New Iberia, Louisiana",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-03T17:00:00Z",
+  "updated_at": "2026-12-03T17:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 538,
+ "fields": {
+  "title": "Tennessee Regional Mine Rescue Contest",
+  "start_date": "2016-05-05",
+  "end_date": "2016-05-05",
+  "location": "Caryville, Tennessee",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-03T17:00:00Z",
+  "updated_at": "2026-12-03T17:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 539,
+ "fields": {
+  "title": "NMRA Post 11 Contest",
+  "start_date": "2017-05-04",
+  "end_date": "2017-05-04",
+  "location": "Madisonville, Kentucky",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-03T17:00:00Z",
+  "updated_at": "2026-12-03T17:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 540,
+ "fields": {
+  "title": "Ohio State Mine Rescue Contest",
+  "start_date": "2017-06-27",
+  "end_date": "2017-06-29",
+  "location": "Cadiz, Ohio",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-03T17:00:00Z",
+  "updated_at": "2026-12-03T17:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 541,
+ "fields": {
+  "title": "NMRA Post 11 Contest",
+  "start_date": "2018-05-03",
+  "end_date": "2018-05-03",
+  "location": "Madisonville, Kentucky",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-03T17:00:00Z",
+  "updated_at": "2026-12-03T17:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 542,
+ "fields": {
+  "title": "Energy Expo Mine Rescue Contest",
+  "start_date": "2018-10-04",
+  "end_date": "2018-10-04",
+  "location": "Ridgeview School, Clintwood, Virginia",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-03T17:00:00Z",
+  "updated_at": "2026-12-03T17:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 543,
+ "fields": {
+  "title": "NMRA Post 11 Contest",
+  "start_date": "2019-05-02",
+  "end_date": "2019-05-02",
+  "location": "Madisonville, Kentucky",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-03T17:00:00Z",
+  "updated_at": "2026-12-03T17:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 544,
+ "fields": {
+  "title": "Virginia Governor's Cup Mine Rescue Contest",
+  "start_date": "2022-06-02",
+  "end_date": "2022-06-02",
+  "location": "Wise, Virginia",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-03T17:00:00Z",
+  "updated_at": "2026-12-03T17:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 545,
+ "fields": {
+  "title": "67th Southern West Virginia Mine Rescue Contest",
+  "start_date": "2022-06-30",
+  "end_date": "2022-06-30",
+  "location": "West Virginia Training and Conference Center, Julian, West Virginia",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-03T17:00:00Z",
+  "updated_at": "2026-12-03T17:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 546,
+ "fields": {
+  "title": "NMRA Post 5 Mine Rescue Contest",
+  "start_date": "2024-07-23",
+  "end_date": "2024-07-25",
+  "location": "Morgantown, West Virginia",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-03T17:00:00Z",
+  "updated_at": "2026-12-03T17:00:00Z"
+ }
+},
+{
  "model": "pages.competition",
  "pk": 1,
  "fields": {
@@ -6675,7 +6840,7 @@
  "fields": {
   "name": "Southern West Virginia Mine Rescue Contest",
   "year": 2021,
-  "calendar_event": 260,
+  "calendar_event": null,
   "description": "National Mine Academy, Beaver, West Virginia, August 2021",
   "sort_date": null,
   "created_at": "2026-06-12T02:26:03.744Z",
@@ -6714,7 +6879,7 @@
  "fields": {
   "name": "Virginia Governor's Cup Mine Rescue Contest",
   "year": 2022,
-  "calendar_event": 239,
+  "calendar_event": 544,
   "description": "Wise, Virginia, June 2, 2022",
   "sort_date": null,
   "created_at": "2026-06-12T02:29:20.554Z",
@@ -6727,7 +6892,7 @@
  "fields": {
   "name": "67th Southern West Virginia Mine Rescue Contest",
   "year": 2022,
-  "calendar_event": 239,
+  "calendar_event": 545,
   "description": "West Virginia Training and Conference Center, Julian, West Virginia, June 30, 2022",
   "sort_date": null,
   "created_at": "2026-06-12T02:29:49.337Z",
@@ -7208,7 +7373,7 @@
  "fields": {
   "name": "NMRA Post 5 Mine Rescue Contest",
   "year": 2024,
-  "calendar_event": 54,
+  "calendar_event": 546,
   "description": "Morgantown, West Virginia, July 23-25, 2024",
   "sort_date": null,
   "created_at": "2026-06-12T04:43:14.472Z",
@@ -7507,7 +7672,7 @@
  "fields": {
   "name": "NMRA Post No. 11",
   "year": 2012,
-  "calendar_event": 281,
+  "calendar_event": null,
   "description": "May 4, 2012",
   "sort_date": null,
   "created_at": "2026-06-12T21:18:05.466Z",
@@ -7637,7 +7802,7 @@
  "fields": {
   "name": "Alliance Coal Mine Rescue Contest",
   "year": 2012,
-  "calendar_event": 277,
+  "calendar_event": null,
   "description": "November 2, 2012",
   "sort_date": null,
   "created_at": "2026-06-12T21:27:30.318Z",
@@ -9613,7 +9778,7 @@
  "fields": {
   "name": "Ohio State Mine Rescue Contest",
   "year": 2016,
-  "calendar_event": 99,
+  "calendar_event": 536,
   "description": "Cadiz, Ohio, September 14, 2016",
   "sort_date": null,
   "created_at": "2026-06-13T03:21:04.330Z",
@@ -9652,7 +9817,7 @@
  "fields": {
   "name": "Southern Regional Mine Rescue Contest",
   "year": 2016,
-  "calendar_event": 111,
+  "calendar_event": 537,
   "description": "New Iberia, Louisiana, May 2-5, 2016",
   "sort_date": null,
   "created_at": "2026-06-13T03:25:34.827Z",
@@ -9691,7 +9856,7 @@
  "fields": {
   "name": "Tennessee Regional Mine Rescue Contest",
   "year": 2016,
-  "calendar_event": 101,
+  "calendar_event": 538,
   "description": "Caryville, Tennessee, May 5, 2016",
   "sort_date": null,
   "created_at": "2026-06-13T03:28:11.558Z",
@@ -9821,7 +9986,7 @@
  "fields": {
   "name": "NMRA Post 11 Contest",
   "year": 2017,
-  "calendar_event": 118,
+  "calendar_event": 539,
   "description": "Madisonville, Kentucky, May 4, 2017",
   "sort_date": null,
   "created_at": "2026-06-13T03:40:10.190Z",
@@ -10016,7 +10181,7 @@
  "fields": {
   "name": "Ohio State Mine Rescue Contest",
   "year": 2017,
-  "calendar_event": 126,
+  "calendar_event": 540,
   "description": "Cadiz, Ohio, June 27-29, 2017",
   "sort_date": null,
   "created_at": "2026-06-13T03:55:24.076Z",
@@ -10211,7 +10376,7 @@
  "fields": {
   "name": "NMRA Post 11 Contest",
   "year": 2018,
-  "calendar_event": 150,
+  "calendar_event": 541,
   "description": "Madisonville, Kentucky, May 3, 2018",
   "sort_date": null,
   "created_at": "2026-06-13T04:08:28.090Z",
@@ -10302,8 +10467,8 @@
  "fields": {
   "name": "Energy Expo Mine Rescue Contest",
   "year": 2018,
-  "calendar_event": 175,
-  "description": "Riverview School, Clintwood, Virginia, October 4, 2018",
+  "calendar_event": 542,
+  "description": "Ridgeview School, Clintwood, Virginia, October 4, 2018",
   "sort_date": null,
   "created_at": "2026-06-13T04:16:39.356Z",
   "updated_at": "2026-06-13T04:16:39.356Z"
@@ -10354,7 +10519,7 @@
  "fields": {
   "name": "Kentucky DMS Mine Rescue Contest",
   "year": 2018,
-  "calendar_event": 159,
+  "calendar_event": null,
   "description": "April 25, 2018",
   "sort_date": null,
   "created_at": "2026-06-13T04:19:41.663Z",
@@ -10640,7 +10805,7 @@
  "fields": {
   "name": "Kentucky Division of Mine Safety Mine Rescue Contest",
   "year": 2019,
-  "calendar_event": 198,
+  "calendar_event": null,
   "description": "April 2018",
   "sort_date": null,
   "created_at": "2026-06-13T04:40:19.955Z",
@@ -10692,7 +10857,7 @@
  "fields": {
   "name": "NMRA Post 11 Contest",
   "year": 2019,
-  "calendar_event": 181,
+  "calendar_event": 543,
   "description": "Madisonville, Kentucky, May 2, 2019",
   "sort_date": null,
   "created_at": "2026-06-13T04:46:26.205Z",
