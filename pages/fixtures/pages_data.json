@@ -35435,7 +35435,7 @@
  "pk": 1399,
  "fields": {
   "problem": 810,
-  "title": "Technician Written Test",
+  "title": "Technician BG4 Written Test",
   "file": "problems/2016_northern_Technician_Team_2016_Northern_MRC_Written_Exam_Tech_Team.pdf",
   "answer_key": "",
   "sort_order": 40,
@@ -44519,7 +44519,7 @@
  "pk": 5344,
  "fields": {
   "problem": 810,
-  "title": "Technician Written Test",
+  "title": "Technician BG4 Written Test",
   "source_document": 1399,
   "sort_order": 3,
   "created_at": "2026-07-16T09:46:54.793Z"
