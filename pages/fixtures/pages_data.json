@@ -101148,7 +101148,7 @@
  "pk": 259450,
  "fields": {
   "quiz": 5469,
-  "text": "or a sound-powered communication system",
+  "text": "A mine rescue station needs to be provided with:",
   "image": "",
   "sort_order": 16
  }
@@ -288239,7 +288239,7 @@
  "fields": {
   "question": 259434,
   "text": "the average concentration of a gas a worker is allowed to be exposed to over an 8-hour working period",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 2
  }
 },
@@ -288248,8 +288248,8 @@
  "pk": 833723,
  "fields": {
   "question": 259434,
-  "text": "the average concentration of a gas a worker is allowed to be exposed to over his normal work shift. answer :  c) source – MSHA 3027 Mine Rescue Team Training",
-  "is_correct": true,
+  "text": "the average concentration of a gas a worker is allowed to be exposed to over his normal work shift.",
+  "is_correct": false,
   "sort_order": 3
  }
 },
@@ -288269,7 +288269,7 @@
  "fields": {
   "question": 259435,
   "text": "is explosive and flammable",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 1
  }
 },
@@ -288288,8 +288288,8 @@
  "pk": 833727,
  "fields": {
   "question": 259435,
-  "text": "is a product of complete combustion. answer :  b) source – MSHA 3027 Mine Rescue Team Training",
-  "is_correct": true,
+  "text": "is a product of complete combustion.",
+  "is_correct": false,
   "sort_order": 3
  }
 },
@@ -288319,7 +288319,7 @@
  "fields": {
   "question": 259436,
   "text": "it is toxic",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 2
  }
 },
@@ -288328,8 +288328,8 @@
  "pk": 833731,
  "fields": {
   "question": 259436,
-  "text": "lighter than air. answer: c) source – MSHA 3027 Mine Rescue Team Training",
-  "is_correct": true,
+  "text": "lighter than air.",
+  "is_correct": false,
   "sort_order": 3
  }
 },
@@ -288368,7 +288368,7 @@
  "pk": 833735,
  "fields": {
   "question": 259437,
-  "text": "A decrease in pressure will make a gas more concentrated. answer: )  d Source:  MSHA 3027 Mine Rescue Team Training",
+  "text": "A decrease in pressure will make a gas more concentrated.",
   "is_correct": true,
   "sort_order": 3
  }
@@ -288379,7 +288379,7 @@
  "fields": {
   "question": 259438,
   "text": "True",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 0
  }
 },
@@ -288388,8 +288388,8 @@
  "pk": 833737,
  "fields": {
   "question": 259438,
-  "text": "False answer:  a)   True source – MSHA 3027 Mine Rescue Team Training",
-  "is_correct": true,
+  "text": "False",
+  "is_correct": false,
   "sort_order": 1
  }
 },
@@ -288399,7 +288399,7 @@
  "fields": {
   "question": 259439,
   "text": "True",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 0
  }
 },
@@ -288408,8 +288408,8 @@
  "pk": 833739,
  "fields": {
   "question": 259439,
-  "text": "False answer:  a)  True source - MSHA 3027 Mine Rescue Team Training",
-  "is_correct": true,
+  "text": "False",
+  "is_correct": false,
   "sort_order": 1
  }
 },
@@ -288419,7 +288419,7 @@
  "fields": {
   "question": 259440,
   "text": "Increasing barometric pressure",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 0
  }
 },
@@ -288448,8 +288448,8 @@
  "pk": 833743,
  "fields": {
   "question": 259440,
-  "text": "All of the above. answer:  a) source – MSHA 3027 Mine Rescue Team Training",
-  "is_correct": true,
+  "text": "All of the above.",
+  "is_correct": false,
   "sort_order": 3
  }
 },
@@ -288468,7 +288468,7 @@
  "pk": 833745,
  "fields": {
   "question": 259441,
-  "text": "False answer:  b)  False source – MSHA 3027 Mine Rescue Team Training",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -288479,7 +288479,7 @@
  "fields": {
   "question": 259442,
   "text": "True",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 0
  }
 },
@@ -288488,8 +288488,8 @@
  "pk": 833747,
  "fields": {
   "question": 259442,
-  "text": "False answer:  a)    True source – MSHA 3027 Mine Rescue Team Training",
-  "is_correct": true,
+  "text": "False",
+  "is_correct": false,
   "sort_order": 1
  }
 },
@@ -288519,7 +288519,7 @@
  "fields": {
   "question": 259443,
   "text": "has an acid taste at high concentrations",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 2
  }
 },
@@ -288528,8 +288528,8 @@
  "pk": 833751,
  "fields": {
   "question": 259443,
-  "text": "all of the above. answer:  c) source - MSHA 3027 Mine Rescue Team Training",
-  "is_correct": true,
+  "text": "all of the above.",
+  "is_correct": false,
   "sort_order": 3
  }
 },
@@ -288548,7 +288548,7 @@
  "pk": 833753,
  "fields": {
   "question": 259444,
-  "text": "False answer:  b)  False source:  MSHA 3027 Mine Rescue Team Training",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -288559,7 +288559,7 @@
  "fields": {
   "question": 259445,
   "text": "A, B, and C fires",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 0
  }
 },
@@ -288588,8 +288588,8 @@
  "pk": 833757,
  "fields": {
   "question": 259445,
-  "text": "none of the above. answer:  a) source - MSHA 3027 Mine Rescue Team Training",
-  "is_correct": true,
+  "text": "none of the above.",
+  "is_correct": false,
   "sort_order": 3
  }
 },
@@ -288619,7 +288619,7 @@
  "fields": {
   "question": 259446,
   "text": "18-25 seconds",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 2
  }
 },
@@ -288628,8 +288628,8 @@
  "pk": 833761,
  "fields": {
   "question": 259446,
-  "text": "25-32 seconds. answer:  c) source - MSHA 3027 Mine Rescue Team Training",
-  "is_correct": true,
+  "text": "25-32 seconds.",
+  "is_correct": false,
   "sort_order": 3
  }
 },
@@ -288659,7 +288659,7 @@
  "fields": {
   "question": 259447,
   "text": "Determine the direction and velocity of airflow, if the airflow is less than 120 feet per minute",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 2
  }
 },
@@ -288668,8 +288668,8 @@
  "pk": 833765,
  "fields": {
   "question": 259447,
-  "text": "Determine the direction and velocity of airflow, if the airflow is less than 200 feet per minute. answer:  c) source - MSHA 3027 Mine Rescue Team Training",
-  "is_correct": true,
+  "text": "Determine the direction and velocity of airflow, if the airflow is less than 200 feet per minute.",
+  "is_correct": false,
   "sort_order": 3
  }
 },
@@ -288708,7 +288708,7 @@
  "pk": 833769,
  "fields": {
   "question": 259448,
-  "text": "Line brattice. answer:  d) source - MSHA 3027 Mine Rescue Team Training",
+  "text": "Line brattice.",
   "is_correct": true,
   "sort_order": 3
  }
@@ -288748,7 +288748,7 @@
  "pk": 833773,
  "fields": {
   "question": 259449,
-  "text": "None of the above. answer:  d) source - MSHA 3027 Mine Rescue Team Training",
+  "text": "None of the above.",
   "is_correct": true,
   "sort_order": 3
  }
@@ -288760,7 +288760,7 @@
   "question": 259450,
   "text": "Four gas detectors appropriate for each type of gas encountered at the mine.  The gas detectors must measure LEL (0 to 100%), oxygen (0 to 20%), and carbon monoxide (0 to 9,999 ppm)",
   "is_correct": false,
-  "sort_order": 0
+  "sort_order": 2
  }
 },
 {
@@ -288770,7 +288770,7 @@
   "question": 259450,
   "text": "Necessary spare parts and tools for repairing the breathing apparatus, gas detectors, and communication system",
   "is_correct": false,
-  "sort_order": 1
+  "sort_order": 3
  }
 },
 {
@@ -288778,9 +288778,9 @@
  "pk": 833776,
  "fields": {
   "question": 259450,
-  "text": "All of the above answer:  a) source - MSHA 3027 Mine Rescue Team Training",
-  "is_correct": true,
-  "sort_order": 2
+  "text": "All of the above",
+  "is_correct": false,
+  "sort_order": 4
  }
 },
 {
@@ -288789,7 +288789,7 @@
  "fields": {
   "question": 259451,
   "text": "True",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 0
  }
 },
@@ -288798,8 +288798,8 @@
  "pk": 833778,
  "fields": {
   "question": 259451,
-  "text": "False answer:  a)  True source – MSHA 3027 Mine Rescue Team Training",
-  "is_correct": true,
+  "text": "False",
+  "is_correct": false,
   "sort_order": 1
  }
 },
@@ -288829,7 +288829,7 @@
  "fields": {
   "question": 259452,
   "text": "removing heat from the fire",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 2
  }
 },
@@ -288838,8 +288838,8 @@
  "pk": 833782,
  "fields": {
   "question": 259452,
-  "text": "all of the above. answer:  c) source - MSHA 3027 Mine Rescue Team Training",
-  "is_correct": true,
+  "text": "all of the above.",
+  "is_correct": false,
   "sort_order": 3
  }
 },
@@ -288879,7 +288879,7 @@
  "fields": {
   "question": 259453,
   "text": "15,500 cfm",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 3
  }
 },
@@ -288888,8 +288888,8 @@
  "pk": 833787,
  "fields": {
   "question": 259453,
-  "text": "The correct airflow cannot be determined using this anemometer. answer:  d) source - MSHA 3027 Mine Rescue Team Training",
-  "is_correct": true,
+  "text": "The correct airflow cannot be determined using this anemometer.",
+  "is_correct": false,
   "sort_order": 4
  }
 },
@@ -288928,7 +288928,7 @@
  "pk": 833791,
  "fields": {
   "question": 259454,
-  "text": "none of the above. answer:  d) source – MSHA 3027 Mine Rescue Team Training",
+  "text": "none of the above.",
   "is_correct": true,
   "sort_order": 3
  }
@@ -288949,7 +288949,7 @@
  "fields": {
   "question": 259455,
   "text": "command center",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 1
  }
 },
@@ -288968,8 +288968,8 @@
  "pk": 833795,
  "fields": {
   "question": 259455,
-  "text": "none of the above. answer:  b) source – MSHA 3027 Mine Rescue Team Training",
-  "is_correct": true,
+  "text": "none of the above.",
+  "is_correct": false,
   "sort_order": 3
  }
 },
@@ -288999,7 +288999,7 @@
  "fields": {
   "question": 259456,
   "text": "operated continuously",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 2
  }
 },
@@ -289008,8 +289008,8 @@
  "pk": 833799,
  "fields": {
   "question": 259456,
-  "text": "shut down, locked out, checked for damage, and repaired if necessary so it will be ready to start up when needed. answer:  c) source - 3027 Mine Rescue Team Training",
-  "is_correct": true,
+  "text": "shut down, locked out, checked for damage, and repaired if necessary so it will be ready to start up when needed.",
+  "is_correct": false,
   "sort_order": 3
  }
 },
@@ -289019,7 +289019,7 @@
  "fields": {
   "question": 259457,
   "text": "True",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 0
  }
 },
@@ -289028,8 +289028,8 @@
  "pk": 833801,
  "fields": {
   "question": 259457,
-  "text": "False answer:  a)    True source – MSHA 3027 Mine Rescue Team Training",
-  "is_correct": true,
+  "text": "False",
+  "is_correct": false,
   "sort_order": 1
  }
 },
@@ -289048,7 +289048,7 @@
  "pk": 833803,
  "fields": {
   "question": 259458,
-  "text": "False answer:  b)  False source – MSHA 3027 Mine Rescue Team Training",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -289079,7 +289079,7 @@
  "fields": {
   "question": 259459,
   "text": "is the same as a stopping",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 2
  }
 },
@@ -289088,8 +289088,8 @@
  "pk": 833807,
  "fields": {
   "question": 259459,
-  "text": "both a and b. answer:  c) source – MSHA 3027 Mine Rescue Team Training",
-  "is_correct": true,
+  "text": "both a and b.",
+  "is_correct": false,
   "sort_order": 3
  }
 },
@@ -289108,7 +289108,7 @@
  "pk": 833809,
  "fields": {
   "question": 259460,
-  "text": "False answer:  b)  False source:  MSHA 3027 Mine Rescue Team Training",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -289119,7 +289119,7 @@
  "fields": {
   "question": 259461,
   "text": "True",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 0
  }
 },
@@ -289128,8 +289128,8 @@
  "pk": 833811,
  "fields": {
   "question": 259461,
-  "text": "False answer:  a)    True source – MSHA 3027 Mine Rescue Team Training",
-  "is_correct": true,
+  "text": "False",
+  "is_correct": false,
   "sort_order": 1
  }
 },
@@ -289148,7 +289148,7 @@
  "pk": 833813,
  "fields": {
   "question": 259462,
-  "text": "False answer:  b)  False source – MSHA 3027 Mine Rescue Team Training",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -289169,7 +289169,7 @@
  "fields": {
   "question": 259463,
   "text": "Indirect firefighting",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 1
  }
 },
@@ -289188,8 +289188,8 @@
  "pk": 833817,
  "fields": {
   "question": 259463,
-  "text": "None of the above. answer:  b) source – MSHA 3027 Mine Rescue Team Training",
-  "is_correct": true,
+  "text": "None of the above.",
+  "is_correct": false,
   "sort_order": 3
  }
 },
@@ -327311,6 +327311,26 @@
   "text": "All of the above",
   "is_correct": false,
   "sort_order": 3
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 857849,
+ "fields": {
+  "question": 259450,
+  "text": "Twelve self-contained breathing apparatus, each with a minimum of 4 hours capacity (approved by MSHA or NIOSH under 42 CFR Part 84, Subpart H)",
+  "is_correct": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 857850,
+ "fields": {
+  "question": 259450,
+  "text": "One portable mine rescue communication system (approved under Part 24) or a sound-powered communication system",
+  "is_correct": false,
+  "sort_order": 1
  }
 },
 {
