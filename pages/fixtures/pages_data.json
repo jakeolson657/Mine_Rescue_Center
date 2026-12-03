@@ -228898,7 +228898,7 @@
  "pk": 827595,
  "fields": {
   "question": 257555,
-  "text": "False 2014 NCD Mine Rescue Competition – Tech – Biopak 240R 2 BioPak 240R Closed-Circuit Breathing Apparatus",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -229098,7 +229098,7 @@
  "pk": 827615,
  "fields": {
   "question": 257561,
-  "text": "All of the above 2014 NCD Mine Rescue Competition – Tech – Biopak 240R 3 BioPak 240R Closed-Circuit Breathing Apparatus User Instructions – Revision G, March 2013 Benchman Manual – Revision M, March 2013 How to Successfully Wash, Disinfect, and Dry Your BioPak 240 Revolution MSDS – Germicidal Detergent No. 201N, 202N, 204N, 205N, 264N BioPak 240R Overview",
+  "text": "All of the above",
   "is_correct": false,
   "sort_order": 3
  }
@@ -229288,7 +229288,7 @@
  "pk": 827634,
  "fields": {
   "question": 257566,
-  "text": "Date and initial maintenance tag under “Ice Placed in Freezer”. 2014 NCD Mine Rescue Competition – Tech – Biopak 240R 4 BioPak 240R Closed-Circuit Breathing Apparatus",
+  "text": "Date and initial maintenance tag under “Ice Placed in Freezer”.",
   "is_correct": false,
   "sort_order": 3
  }
@@ -229448,7 +229448,7 @@
  "pk": 827650,
  "fields": {
   "question": 257571,
-  "text": "False 2014 NCD Mine Rescue Competition – Tech – Biopak 240R 5 BioPak 240R Closed-Circuit Breathing Apparatus",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -229668,7 +229668,7 @@
  "pk": 827672,
  "fields": {
   "question": 257576,
-  "text": "All of the above. 2014 NCD Mine Rescue Competition – Tech – Biopak 240R 6 BioPak 240R Closed-Circuit Breathing Apparatus",
+  "text": "All of the above.",
   "is_correct": true,
   "sort_order": 4
  }
@@ -229948,7 +229948,7 @@
  "pk": 827700,
  "fields": {
   "question": 257584,
-  "text": "False 2014 NCD Mine Rescue Competition – Tech – Biopak 240S 2 BioPak 240S Closed-Circuit Breathing Apparatus",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -230148,7 +230148,7 @@
  "pk": 827720,
  "fields": {
   "question": 257590,
-  "text": "All of the above 2014 NCD Mine Rescue Competition – Tech – Biopak 240S 3 BioPak 240S Closed-Circuit Breathing Apparatus User Instruction Manual – Revision F Benchman Instruction Manual – Revision L MSDS – Germicidal Detergent No. 201N, 202N, 204N, 205N, 264N",
+  "text": "All of the above",
   "is_correct": false,
   "sort_order": 3
  }
@@ -230338,7 +230338,7 @@
  "pk": 827739,
  "fields": {
   "question": 257595,
-  "text": "False 2014 NCD Mine Rescue Competition – Tech – Biopak 240S 4 BioPak 240S Closed-Circuit Breathing Apparatus",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -230528,7 +230528,7 @@
  "pk": 827758,
  "fields": {
   "question": 257600,
-  "text": "False 2014 NCD Mine Rescue Competition – Tech – Biopak 240S 5 BioPak 240S Closed-Circuit Breathing Apparatus",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -230738,7 +230738,7 @@
  "pk": 827779,
  "fields": {
   "question": 257605,
-  "text": "All of the above. 2014 NCD Mine Rescue Competition – Tech – Biopak 240S 6 BioPak 240S Closed-Circuit Breathing Apparatus",
+  "text": "All of the above.",
   "is_correct": true,
   "sort_order": 3
  }
@@ -231078,7 +231078,7 @@
  "pk": 827813,
  "fields": {
   "question": 257614,
-  "text": "False 2014 NCD Mine Rescue Competition – Tech – BG4 2 BG4 Closed-Circuit Breathing Apparatus",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -231278,7 +231278,7 @@
  "pk": 827833,
  "fields": {
   "question": 257620,
-  "text": "All of the above 2014 NCD Mine Rescue Competition – Tech – BG4 3 BG4 Closed-Circuit Breathing Apparatus BG 4 AP/CP Closed-Circuit Breathing Apparatus Instruction Manual Third Edition November 2006",
+  "text": "All of the above",
   "is_correct": false,
   "sort_order": 3
  }
@@ -231468,7 +231468,7 @@
  "pk": 827852,
  "fields": {
   "question": 257625,
-  "text": "None of the above. 2014 NCD Mine Rescue Competition – Tech – BG4 4 BG4 Closed-Circuit Breathing Apparatus",
+  "text": "None of the above.",
   "is_correct": true,
   "sort_order": 3
  }
@@ -231668,7 +231668,7 @@
  "pk": 827872,
  "fields": {
   "question": 257631,
-  "text": "A and B are correct. 2014 NCD Mine Rescue Competition – Tech – BG4 5 BG4 Closed-Circuit Breathing Apparatus",
+  "text": "A and B are correct.",
   "is_correct": true,
   "sort_order": 3
  }
@@ -231848,7 +231848,7 @@
  "pk": 827890,
  "fields": {
   "question": 257636,
-  "text": "None of the above. 2014 NCD Mine Rescue Competition – Tech – BG4 6 BG4 Closed-Circuit Breathing Apparatus",
+  "text": "None of the above.",
   "is_correct": false,
   "sort_order": 3
  }
@@ -232088,7 +232088,7 @@
  "pk": 827914,
  "fields": {
   "question": 257644,
-  "text": "False 2014 NCD Mine Rescue Competition – Tech – BG4 PSS+ 2 BG4 Closed-Circuit Breathing Apparatus",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -232288,7 +232288,7 @@
  "pk": 827934,
  "fields": {
   "question": 257650,
-  "text": "All of the above 2014 NCD Mine Rescue Competition – Tech – BG4 PSS+ 3 BG4 PSS+ Closed-Circuit Breathing Apparatus BG 4 PSS+ Closed-Circuit Breathing Apparatus Instruction Manual Third Edition November 2009",
+  "text": "All of the above",
   "is_correct": false,
   "sort_order": 3
  }
@@ -232478,7 +232478,7 @@
  "pk": 827953,
  "fields": {
   "question": 257655,
-  "text": "None of the above. 2014 NCD Mine Rescue Competition – Tech – BG4 PSS+ 4 BG4 PSS+ Closed-Circuit Breathing Apparatus",
+  "text": "None of the above.",
   "is_correct": true,
   "sort_order": 3
  }
@@ -232678,7 +232678,7 @@
  "pk": 827973,
  "fields": {
   "question": 257661,
-  "text": "A and B are correct. 2014 NCD Mine Rescue Competition – Tech – BG4 PSS+ 5 BG4 PSS+ Closed-Circuit Breathing Apparatus",
+  "text": "A and B are correct.",
   "is_correct": true,
   "sort_order": 3
  }
@@ -232858,7 +232858,7 @@
  "pk": 827991,
  "fields": {
   "question": 257666,
-  "text": "None of the above. 2014 NCD Mine Rescue Competition – Tech – BG4 PSS+ 6 BG4 PSS+ Closed-Circuit Breathing Apparatus",
+  "text": "None of the above.",
   "is_correct": false,
   "sort_order": 3
  }
@@ -268658,7 +268658,7 @@
  "pk": 831764,
  "fields": {
   "question": 258830,
-  "text": "False 2013 NCD Mine Rescue Competition – Tech – Biopak R 2",
+  "text": "False",
   "is_correct": false,
   "sort_order": 1
  }
@@ -268848,7 +268848,7 @@
  "pk": 831783,
  "fields": {
   "question": 258835,
-  "text": "False 2013 NCD Mine Rescue Competition – Tech – Biopak R 3",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -269038,7 +269038,7 @@
  "pk": 831802,
  "fields": {
   "question": 258839,
-  "text": "None of the above. 2013 NCD Mine Rescue Competition – Tech – Biopak R 4",
+  "text": "None of the above.",
   "is_correct": false,
   "sort_order": 3
  }
@@ -269248,7 +269248,7 @@
  "pk": 831823,
  "fields": {
   "question": 258844,
-  "text": "None of the above 2013 NCD Mine Rescue Competition – Tech – Biopak R 5",
+  "text": "None of the above",
   "is_correct": false,
   "sort_order": 4
  }
@@ -269518,7 +269518,7 @@
  "pk": 831850,
  "fields": {
   "question": 258850,
-  "text": "False 2013 NCD Mine Rescue Competition – Tech - Biopak S 2",
+  "text": "False",
   "is_correct": false,
   "sort_order": 1
  }
@@ -269708,7 +269708,7 @@
  "pk": 831869,
  "fields": {
   "question": 258855,
-  "text": "False 2013 NCD Mine Rescue Competition – Tech - Biopak S 3",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -269898,7 +269898,7 @@
  "pk": 831888,
  "fields": {
   "question": 258859,
-  "text": "None of the above. 2013 NCD Mine Rescue Competition – Tech - Biopak S 4",
+  "text": "None of the above.",
   "is_correct": false,
   "sort_order": 3
  }
@@ -270108,7 +270108,7 @@
  "pk": 831909,
  "fields": {
   "question": 258864,
-  "text": "None of the above 2013 NCD Mine Rescue Competition – Tech - Biopak S 5",
+  "text": "None of the above",
   "is_correct": false,
   "sort_order": 4
  }
@@ -270378,7 +270378,7 @@
  "pk": 831936,
  "fields": {
   "question": 258870,
-  "text": "False 2013 NCD Mine Rescue Competition – Tech – PSS BG 4 2",
+  "text": "False",
   "is_correct": false,
   "sort_order": 1
  }
@@ -270568,7 +270568,7 @@
  "pk": 831955,
  "fields": {
   "question": 258875,
-  "text": "False 2013 NCD Mine Rescue Competition – Tech – PSS BG 4 3",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -270818,7 +270818,7 @@
  "pk": 831980,
  "fields": {
   "question": 258880,
-  "text": "None of the above. 2013 NCD Mine Rescue Competition – Tech – PSS BG 4 4 From Drager Instructions for Use Manual for Model PSS BG 4",
+  "text": "None of the above.",
   "is_correct": false,
   "sort_order": 4
  }
@@ -271038,7 +271038,7 @@
  "pk": 832002,
  "fields": {
   "question": 258885,
-  "text": "None of the above 2013 NCD Mine Rescue Competition – Tech – PSS BG 4 5",
+  "text": "None of the above",
   "is_correct": false,
   "sort_order": 4
  }
@@ -291718,7 +291718,7 @@
  "pk": 834070,
  "fields": {
   "question": 259535,
-  "text": "20 ppm          2012 MNM contest rule book p. 25",
+  "text": "20 ppm",
   "is_correct": true,
   "sort_order": 2
  }
@@ -291748,7 +291748,7 @@
  "pk": 834073,
  "fields": {
   "question": 259536,
-  "text": "0.2% by volume of the actual value present.     2012 contest rule book p. 29",
+  "text": "0.2% by volume of the actual value present.",
   "is_correct": true,
   "sort_order": 0
  }
@@ -291798,7 +291798,7 @@
  "pk": 834078,
  "fields": {
   "question": 259537,
-  "text": "Location of fire       2012 MNM contest rule book p. 112",
+  "text": "Location of fire",
   "is_correct": true,
   "sort_order": 1
  }
@@ -291828,7 +291828,7 @@
  "pk": 834081,
  "fields": {
   "question": 259538,
-  "text": "yes.          2012 MNM contest rule book p. 57",
+  "text": "yes.",
   "is_correct": true,
   "sort_order": 0
  }
@@ -291858,7 +291858,7 @@
  "pk": 834084,
  "fields": {
   "question": 259539,
-  "text": "False        2012 MNM contest rule book p. 54",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -291878,7 +291878,7 @@
  "pk": 834086,
  "fields": {
   "question": 259540,
-  "text": "120 seconds          2012 MNM contest rule book p. 94",
+  "text": "120 seconds",
   "is_correct": true,
   "sort_order": 1
  }
