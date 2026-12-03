@@ -11612,7 +11612,7 @@
  "pk": 26,
  "fields": {
   "competition": 31,
-  "title": "Practice Written Exams",
+  "title": "Practice Written Tests",
   "description": "",
   "sort_order": 90,
   "created_at": "2026-06-12T02:23:48.436Z",
@@ -11972,7 +11972,7 @@
  "pk": 58,
  "fields": {
   "competition": 53,
-  "title": "Tech Team",
+  "title": "Team Technician",
   "description": "",
   "sort_order": 40,
   "created_at": "2026-06-12T03:18:47.513Z",
@@ -12092,7 +12092,7 @@
  "pk": 70,
  "fields": {
   "competition": 57,
-  "title": "Tech Team",
+  "title": "Team Technician",
   "description": "",
   "sort_order": 50,
   "created_at": "2026-06-12T03:34:36.836Z",
@@ -12224,7 +12224,7 @@
  "pk": 84,
  "fields": {
   "competition": 65,
-  "title": "Tech Team",
+  "title": "Team Technician",
   "description": "",
   "sort_order": 40,
   "created_at": "2026-06-12T04:00:28.591Z",
@@ -12320,7 +12320,7 @@
  "pk": 95,
  "fields": {
   "competition": 69,
-  "title": "Tech Team",
+  "title": "Team Technician",
   "description": "",
   "sort_order": 40,
   "created_at": "2026-06-12T04:16:21.191Z",
@@ -12332,7 +12332,7 @@
  "pk": 99,
  "fields": {
   "competition": 70,
-  "title": "Tech Team",
+  "title": "Team Technician",
   "description": "",
   "sort_order": 10,
   "created_at": "2026-06-12T04:20:13.541Z",
@@ -12368,7 +12368,7 @@
  "pk": 102,
  "fields": {
   "competition": 71,
-  "title": "Tech Team",
+  "title": "Team Technician",
   "description": "",
   "sort_order": 40,
   "created_at": "2026-06-12T04:22:45.346Z",
@@ -12512,7 +12512,7 @@
  "pk": 115,
  "fields": {
   "competition": 77,
-  "title": "Tech Team",
+  "title": "Team Technician",
   "description": "",
   "sort_order": 50,
   "created_at": "2026-06-12T04:48:14.801Z",
@@ -13892,7 +13892,7 @@
  "pk": 248,
  "fields": {
   "competition": 150,
-  "title": "Technician Team",
+  "title": "Team Technician",
   "description": "",
   "sort_order": 30,
   "created_at": "2026-06-13T00:43:34.768Z",
@@ -13952,7 +13952,7 @@
  "pk": 255,
  "fields": {
   "competition": 152,
-  "title": "Technician Team",
+  "title": "Team Technician",
   "description": "",
   "sort_order": 30,
   "created_at": "2026-06-13T00:49:19.290Z",
@@ -14012,7 +14012,7 @@
  "pk": 269,
  "fields": {
   "competition": 156,
-  "title": "Technician Team",
+  "title": "Team Technician",
   "description": "",
   "sort_order": 30,
   "created_at": "2026-06-13T01:04:07Z",
@@ -14684,7 +14684,7 @@
  "pk": 338,
  "fields": {
   "competition": 195,
-  "title": "Technician Team",
+  "title": "Team Technician",
   "description": "",
   "sort_order": 30,
   "created_at": "2026-06-13T02:15:13.274Z",
@@ -18428,7 +18428,7 @@
  "pk": 710,
  "fields": {
   "competition": 36,
-  "title": "Tech Team",
+  "title": "Team Technician",
   "description": "",
   "sort_order": 40,
   "created_at": "2026-06-30T17:31:54.543Z",
@@ -22064,7 +22064,7 @@
  "pk": 67,
  "fields": {
   "problem": 5,
-  "title": "BIO Checklist",
+  "title": "BioPak 240R Judges' Checklist",
   "file": "problems/2024_Loveland_Bench_2024_Colorado_BIO_checklist.pdf",
   "answer_key": "",
   "sort_order": 20,
@@ -22184,7 +22184,7 @@
  "pk": 79,
  "fields": {
   "problem": 7,
-  "title": "Contestant Map (Blank)",
+  "title": "Contestants' Map (Blank)",
   "file": "problems/2024_Loveland_Preshift_CMRA_Preshift_2024_Contestant_Map_blank.pdf",
   "answer_key": "",
   "sort_order": 90,
@@ -22244,7 +22244,7 @@
  "pk": 84,
  "fields": {
   "problem": 7,
-  "title": "Judge Measurements",
+  "title": "Judges' Measurements",
   "file": "problems/2024_Loveland_Preshift_Judge_Measurements_LOC_RMMRA_Preshift_2024.pdf",
   "answer_key": "",
   "sort_order": 140,
@@ -22364,7 +22364,7 @@
  "pk": 96,
  "fields": {
   "problem": 716,
-  "title": "Tech Team Written Test",
+  "title": "Team Technician Written Test",
   "file": "problems/2021_Craig_Tech_Team_Craig_CO_Tech_Test.pdf",
   "answer_key": "problems/2021_Craig_Tech_Team_Craig_CO_Tech_Test_Key.pdf",
   "sort_order": 50,
@@ -22736,7 +22736,7 @@
  "pk": 130,
  "fields": {
   "problem": 26,
-  "title": "Practice Exam No. 1",
+  "title": "Practice Test No. 1",
   "file": "problems/2021_practice_Practice_Written_Exams_2021_Practice_Test_1.pdf",
   "answer_key": "",
   "sort_order": 10,
@@ -22748,7 +22748,7 @@
  "pk": 131,
  "fields": {
   "problem": 26,
-  "title": "Practice Exam No. 2",
+  "title": "Practice Test No. 2",
   "file": "problems/2021_practice_Practice_Written_Exams_2021_Practice_Test_2.pdf",
   "answer_key": "",
   "sort_order": 20,
@@ -22760,7 +22760,7 @@
  "pk": 132,
  "fields": {
   "problem": 26,
-  "title": "Practice Exam No. 3",
+  "title": "Practice Test No. 3",
   "file": "problems/2021_practice_Practice_Written_Exams_2021_Practice_Test_3.pdf",
   "answer_key": "",
   "sort_order": 30,
@@ -22844,7 +22844,7 @@
  "pk": 143,
  "fields": {
   "problem": 26,
-  "title": "DC Practice Exam No. 1",
+  "title": "DC Practice Test No. 1",
   "file": "problems/2021_practice_Practice_Written_Exams_DC_SOF_Test_1.pdf",
   "answer_key": "",
   "sort_order": 150,
@@ -23084,7 +23084,7 @@
  "pk": 170,
  "fields": {
   "problem": 32,
-  "title": "Tech Team Written Test",
+  "title": "Team Technician Written Test",
   "file": "problems/2022_southeast_Written_Exams_2022_Dandridge_Tech_Problem.pdf",
   "answer_key": "",
   "sort_order": 110,
@@ -24188,7 +24188,7 @@
  "pk": 272,
  "fields": {
   "problem": 59,
-  "title": "Judges' Ventilation Map",
+  "title": "Judges' Vent Map",
   "file": "problems/2023_craig_Day_1_2023_Craig_day_1_judges_vent_map.pdf",
   "answer_key": "",
   "sort_order": 50,
@@ -24248,7 +24248,7 @@
  "pk": 277,
  "fields": {
   "problem": 60,
-  "title": "Judges' Ventilation Map",
+  "title": "Judges' Vent Map",
   "file": "problems/2023_craig_Day_2_2023_Craig_day_2_judges_vent_map.pdf",
   "answer_key": "",
   "sort_order": 50,
@@ -24296,7 +24296,7 @@
  "pk": 281,
  "fields": {
   "problem": 62,
-  "title": "Bio Contest Problem",
+  "title": "BioPak 240R Contest Problem",
   "file": "problems/2023_harlan_Bench_Bio_Bench_Problem.pdf",
   "answer_key": "",
   "sort_order": 10,
@@ -24308,7 +24308,7 @@
  "pk": 282,
  "fields": {
   "problem": 672,
-  "title": "Bench Written Test",
+  "title": "BioPak 240R Written Test",
   "file": "problems/2023_harlan_Bench_Bio_Bench_Test.pdf",
   "answer_key": "",
   "sort_order": 20,
@@ -24368,7 +24368,7 @@
  "pk": 289,
  "fields": {
   "problem": 64,
-  "title": "Tech Team Written Test",
+  "title": "Team Technician Written Test",
   "file": "problems/2023_loveland_co_Tech_Team_LOVELAND_TEAM_TECH_2023_QUESTIONS.pdf",
   "answer_key": "problems/2023_loveland_co_Tech_Team_LOVELAND_TEAM_TECH_2023_ANSWERS.pdf",
   "sort_order": 60,
@@ -24656,7 +24656,7 @@
  "pk": 325,
  "fields": {
   "problem": 674,
-  "title": "Bio 240R Written Test",
+  "title": "BioPak 240R Written Test",
   "file": "problems/2023_kansas_Bench_2023_Kansas_Bio_240R_Written_Test.pdf",
   "answer_key": "problems/2023_kansas_Bench_2023_Kansas_Bio_240R_Written_Test_Answers.pdf",
   "sort_order": 50,
@@ -24680,7 +24680,7 @@
  "pk": 330,
  "fields": {
   "problem": 674,
-  "title": "Tech Team Written Test",
+  "title": "Team Technician Written Test",
   "file": "problems/2023_kansas_Tech_Team_2023_Kansas_Technician_Team_Test.pdf",
   "answer_key": "problems/2023_kansas_Tech_Team_2023_Kansas_Technician_Team_Test_Answers.pdf",
   "sort_order": 90,
@@ -24908,7 +24908,7 @@
  "pk": 355,
  "fields": {
   "problem": 671,
-  "title": "Bench Written Test",
+  "title": "BG4 Written Test",
   "file": "problems/2023_fallen_heroes_Bench_2023_Fallen_Heroes_Bench_Test.pdf",
   "answer_key": "",
   "sort_order": 30,
@@ -24932,7 +24932,7 @@
  "pk": 357,
  "fields": {
   "problem": 89,
-  "title": "Kennedy Judge Instructions",
+  "title": "Kennedy Judges' Instructions",
   "file": "problems/2023_missouri_Mine_Rescue_2023_Rolla_Kennedy_Judge_Day_1.pdf",
   "answer_key": "",
   "sort_order": 10,
@@ -24944,7 +24944,7 @@
  "pk": 358,
  "fields": {
   "problem": 676,
-  "title": "Kennedy Judge Instructions",
+  "title": "Kennedy Judges' Instructions",
   "file": "problems/2023_missouri_Mine_Rescue_2023_Rolla_Kennedy_Judge_Day_2.pdf",
   "answer_key": "",
   "sort_order": 10,
@@ -24956,7 +24956,7 @@
  "pk": 359,
  "fields": {
   "problem": 89,
-  "title": "Wheeler Judge Instructions",
+  "title": "Wheeler Judges' Instructions",
   "file": "problems/2023_missouri_Mine_Rescue_2023_Rolla_Wheeler_Judge_Day_1.pdf",
   "answer_key": "",
   "sort_order": 20,
@@ -24968,7 +24968,7 @@
  "pk": 361,
  "fields": {
   "problem": 676,
-  "title": "Wheeler Judge Instructions",
+  "title": "Wheeler Judges' Instructions",
   "file": "problems/2023_missouri_Mine_Rescue_2023_Rolla_Wheeler_Judge_Day_2.pdf",
   "answer_key": "",
   "sort_order": 20,
@@ -25052,7 +25052,7 @@
  "pk": 375,
  "fields": {
   "problem": 677,
-  "title": "Tech Team Written Test",
+  "title": "Team Technician Written Test",
   "file": "problems/2023_missouri_Tech_Team_2023_Rolla_Tech_Team_Written_Exam.pdf",
   "answer_key": "problems/2023_missouri_Tech_Team_2023_Rolla_Tech_Team_Answer_Key.pdf",
   "sort_order": 90,
@@ -25112,7 +25112,7 @@
  "pk": 382,
  "fields": {
   "problem": 95,
-  "title": "Nationals 24 Tech Problem",
+  "title": "Problem",
   "file": "problems/2024_national_Tech_Team_Nationals_24_Tech_Problem.pdf",
   "answer_key": "",
   "sort_order": 10,
@@ -25364,7 +25364,7 @@
  "pk": 411,
  "fields": {
   "problem": 105,
-  "title": "Lg Transparent BO Map Key",
+  "title": "Large Transparent BO Map Key",
   "file": "problems/2024_Craig_MR_Contest_Day_1_2024_Craig_day_1_LG_TRANSPARENT_BO_MAP_KEY.pdf",
   "answer_key": "",
   "sort_order": 70,
@@ -25376,7 +25376,7 @@
  "pk": 412,
  "fields": {
   "problem": 105,
-  "title": "Lg Transparent Team Map Key",
+  "title": "Large Transparent Team Map Key",
   "file": "problems/2024_Craig_MR_Contest_Day_1_2024_Craig_day_1_LG_TRANSPARENT_TEAM_MAP_KEY.pdf",
   "answer_key": "",
   "sort_order": 80,
@@ -25412,7 +25412,7 @@
  "pk": 417,
  "fields": {
   "problem": 105,
-  "title": "Stops-gt-di-rr",
+  "title": "Stops/GT/DI/RR Map",
   "file": "problems/2024_Craig_MR_Contest_Day_1_2024_Craig_day_1_stops_gt_di_rr.pdf",
   "answer_key": "",
   "sort_order": 110,
@@ -25568,7 +25568,7 @@
  "pk": 433,
  "fields": {
   "problem": 106,
-  "title": "Lg Transparent BO Map Key",
+  "title": "Large Transparent BO Map Key",
   "file": "problems/2024_Craig_MR_Contest_Day_2_2024_Craig_day_2_LG_TRANSPARENT_BO_MAP_KEY.pdf",
   "answer_key": "",
   "sort_order": 70,
@@ -25580,7 +25580,7 @@
  "pk": 434,
  "fields": {
   "problem": 106,
-  "title": "Lg Transparent Team Map Key",
+  "title": "Large Transparent Team Map Key",
   "file": "problems/2024_Craig_MR_Contest_Day_2_2024_Craig_day_2_LG_TRANSPARENT_TEAM_MAP_KEY.pdf",
   "answer_key": "",
   "sort_order": 80,
@@ -25616,7 +25616,7 @@
  "pk": 437,
  "fields": {
   "problem": 106,
-  "title": "Stops-gt-di-rr",
+  "title": "Stops/GT/DI/RR Map",
   "file": "problems/2024_Craig_MR_Contest_Day_2_2024_Craig_day_2_stops_gt_di_rr.pdf",
   "answer_key": "",
   "sort_order": 110,
@@ -25700,7 +25700,7 @@
  "pk": 445,
  "fields": {
   "problem": 107,
-  "title": "2024 Craig First Aid Problem",
+  "title": "Problem",
   "file": "problems/2024_Craig_First_Aid_Contest_2024_craig_first_aid_problem.pdf",
   "answer_key": "",
   "sort_order": 10,
@@ -25712,7 +25712,7 @@
  "pk": 447,
  "fields": {
   "problem": 107,
-  "title": "Craig 2024 First Aid Pages",
+  "title": "First Aid Pages",
   "file": "problems/2024_Craig_First_Aid_Contest_Craig_2024_first_aid_pages.pdf",
   "answer_key": "",
   "sort_order": 20,
@@ -25724,7 +25724,7 @@
  "pk": 449,
  "fields": {
   "problem": 107,
-  "title": "Craig Colorado 2024 First Aid Problem Statement",
+  "title": "Problem Statement",
   "file": "problems/2024_Craig_First_Aid_Contest_CRAIG_COLORADO_2024_FIRST_AID_PROBLEM_STATEMENT.pdf",
   "answer_key": "",
   "sort_order": 30,
@@ -25760,7 +25760,7 @@
  "pk": 456,
  "fields": {
   "problem": 108,
-  "title": "1 Mine Rescue Written Test",
+  "title": "Mine Rescue Day 1 Written Test",
   "file": "problems/2024_Craig_Written_Exams_2024_Craig_Day_1_mine_rescue_written_test.pdf",
   "answer_key": "problems/2024_Craig_Written_Exams_2024_Craig_Day_1_mine_rescue_written_test_KEY.pdf",
   "sort_order": 10,
@@ -25772,7 +25772,7 @@
  "pk": 460,
  "fields": {
   "problem": 108,
-  "title": "2 Mine Rescue Written Test",
+  "title": "Mine Rescue Day 2 Written Test",
   "file": "problems/2024_Craig_Written_Exams_2024_Craig_Day_2_mine_rescue_written_test.pdf",
   "answer_key": "problems/2024_Craig_Written_Exams_2024_Craig_Day_2_mine_rescue_written_test_KEY.pdf",
   "sort_order": 30,
@@ -25880,7 +25880,7 @@
  "pk": 473,
  "fields": {
   "problem": 115,
-  "title": "Tech",
+  "title": "Problem",
   "file": "problems/2024_gov_cup_Tech_Team_Tech.pdf",
   "answer_key": "",
   "sort_order": 10,
@@ -25904,7 +25904,7 @@
  "pk": 475,
  "fields": {
   "problem": 116,
-  "title": "Day 1 Written Exam",
+  "title": "Day 1 Written Test",
   "file": "problems/2024_gov_cup_Written_Exams_NCPA_Post_7_2024_Day_1_Written_Exam.pdf",
   "answer_key": "",
   "sort_order": 20,
@@ -25916,7 +25916,7 @@
  "pk": 476,
  "fields": {
   "problem": 116,
-  "title": "Day 2 Written Exam",
+  "title": "Day 2 Written Test",
   "file": "problems/2024_gov_cup_Written_Exams_NCPA_Post_7_2024_Day_2_Written_Exam.pdf",
   "answer_key": "",
   "sort_order": 30,
@@ -26444,7 +26444,7 @@
  "pk": 535,
  "fields": {
   "problem": 138,
-  "title": "Date and Initials Map",
+  "title": "Date & Initials Map",
   "file": "problems/2012_delta_Mine_Rescue_DTI_map.pdf",
   "answer_key": "",
   "sort_order": 30,
@@ -27116,7 +27116,7 @@
  "pk": 595,
  "fields": {
   "problem": 159,
-  "title": "Statements & Instructions",
+  "title": "Statements and Instructions",
   "file": "problems/2012_vmi_Mine_Rescue_Statements_Instructions.pdf",
   "answer_key": "",
   "sort_order": 20,
@@ -27884,7 +27884,7 @@
  "pk": 673,
  "fields": {
   "problem": 191,
-  "title": "Gas level corrections",
+  "title": "Gas Level Corrections",
   "file": "problems/2013_practice_Practice_Problem_No_3_gas_level_corrections.pdf",
   "answer_key": "",
   "sort_order": 20,
@@ -28184,7 +28184,7 @@
  "pk": 700,
  "fields": {
   "problem": 205,
-  "title": "Judges' Exam Record",
+  "title": "Judges' Examination Record",
   "file": "problems/2013_farmington_Preshift_2013_Farmington_Judges_Examination_record_preshift.pdf",
   "answer_key": "",
   "sort_order": 60,
@@ -30416,7 +30416,7 @@
  "pk": 913,
  "fields": {
   "problem": 839,
-  "title": "Bench Written Test",
+  "title": "BioPak 240R Written Test",
   "file": "problems/2014_nmra6_Bench_2014_Bio240R_written_test_Post6.pdf",
   "answer_key": "",
   "sort_order": 20,
@@ -30620,7 +30620,7 @@
  "pk": 930,
  "fields": {
   "problem": 293,
-  "title": "Date & Initial Map",
+  "title": "Date & Initials Map",
   "file": "problems/2014_price_Preshift_Price_DTI_map2014.pdf",
   "answer_key": "",
   "sort_order": 20,
@@ -30632,7 +30632,7 @@
  "pk": 931,
  "fields": {
   "problem": 293,
-  "title": "Contestant's Map",
+  "title": "Contestants' Map",
   "file": "problems/2014_price_Preshift_Price_Map_blank_Contestant.pdf",
   "answer_key": "",
   "sort_order": 30,
@@ -30656,7 +30656,7 @@
  "pk": 933,
  "fields": {
   "problem": 293,
-  "title": "Judges' Exam Record",
+  "title": "Judges' Examination Record",
   "file": "problems/2014_price_Preshift_Price_Judges_Examination_record_2014.pdf",
   "answer_key": "",
   "sort_order": 50,
@@ -30728,7 +30728,7 @@
  "pk": 939,
  "fields": {
   "problem": 296,
-  "title": "Skills Station Problem",
+  "title": "Skill Station Problem",
   "file": "problems/2014_harlan_First_Aid_Harlan_County_Safety_Days_Skills_Station_Problem_2014.pdf",
   "answer_key": "",
   "sort_order": 20,
@@ -30848,7 +30848,7 @@
  "pk": 949,
  "fields": {
   "problem": 299,
-  "title": "Skills Station Problem",
+  "title": "Skill Station Problem",
   "file": "problems/2014_hatfield_First_Aid_Hatfield_and_McCoy_Skill_Problem_2014.pdf",
   "answer_key": "",
   "sort_order": 20,
@@ -32624,7 +32624,7 @@
  "pk": 1142,
  "fields": {
   "problem": 367,
-  "title": "Draeger BG4 Contest Problem",
+  "title": "Drager BG4 Contest Problem",
   "file": "problems/2015_Post_6_Bench_2015_BG4_Post_6_Contest.pdf",
   "answer_key": "",
   "sort_order": 10,
@@ -33584,7 +33584,7 @@
  "pk": 1223,
  "fields": {
   "problem": 830,
-  "title": "Technician 240R Written Test",
+  "title": "Technician BioPak 240R Written Test",
   "file": "problems/2015_nevada_Technician_Team_2015_NvMRA_Technician_Team_Bio_240R_wAnswers.pdf",
   "answer_key": "",
   "sort_order": 30,
@@ -33812,7 +33812,7 @@
  "pk": 1244,
  "fields": {
   "problem": 833,
-  "title": "Technician 240R Written Test",
+  "title": "Technician BioPak 240R Written Test",
   "file": "problems/2015_northern_Technician_Team_2015_Northern_MRC_Written_Exam_TechTeam_240R.pdf",
   "answer_key": "",
   "sort_order": 40,
@@ -34256,7 +34256,7 @@
  "pk": 1283,
  "fields": {
   "problem": 788,
-  "title": "Bench Written Test",
+  "title": "BioPak 240R Written Test",
   "file": "problems/2016_Post_6_Bench_2016_BIOPAK_240R_Written_Test.pdf",
   "answer_key": "",
   "sort_order": 20,
@@ -36860,7 +36860,7 @@
  "pk": 1508,
  "fields": {
   "problem": 782,
-  "title": "Technician Team Written Test",
+  "title": "Team Technician Written Test",
   "file": "problems/2017_northern_Tecnician_Team_2017_Northern_Written_Exam_Tech_Team.pdf",
   "answer_key": "",
   "sort_order": 40,
@@ -38324,7 +38324,7 @@
  "pk": 1633,
  "fields": {
   "problem": 612,
-  "title": "240R Judges' Checklist",
+  "title": "BioPak 240R Judges' Checklist",
   "file": "problems/2019_gov_cup_Bench_Govenors_Cup_2019_BioPak_240R_Judges_Checklist.pdf",
   "answer_key": "",
   "sort_order": 20,
@@ -38336,7 +38336,7 @@
  "pk": 1634,
  "fields": {
   "problem": 743,
-  "title": "240R Written Test",
+  "title": "BioPak 240R Written Test",
   "file": "problems/2019_gov_cup_Bench_2019_Written_Exam_240R.pdf",
   "answer_key": "",
   "sort_order": 40,
@@ -38564,7 +38564,7 @@
  "pk": 1653,
  "fields": {
   "problem": 616,
-  "title": "BioPak 240R Checklist",
+  "title": "BioPak 240R Judges' Checklist",
   "file": "problems/2019_Post_6_Bench_2019_Ohio_Post_6_BioPak_240R_Judges_Checklist.pdf",
   "answer_key": "",
   "sort_order": 10,
@@ -38804,7 +38804,7 @@
  "pk": 1673,
  "fields": {
   "problem": 734,
-  "title": "Technician Team Written Test",
+  "title": "Team Technician Written Test",
   "file": "problems/2019_nevada_Technician_Team_2019_Nevada_Drager_Tech_Team_Exam.pdf",
   "answer_key": "",
   "sort_order": 30,
@@ -38912,7 +38912,7 @@
  "pk": 1682,
  "fields": {
   "problem": 641,
-  "title": "1. Team Stops Day 1",
+  "title": "Team Stops (Day 1)",
   "file": "problems/2020_swva_Day_1_1_TEAM_STOPS_Day_1.pdf",
   "answer_key": "",
   "sort_order": 10,
@@ -38936,7 +38936,7 @@
  "pk": 1684,
  "fields": {
   "problem": 641,
-  "title": "Day 1 Field Layout",
+  "title": "Field Layout",
   "file": "problems/2020_swva_Day_1_Day_1_field_Layout.pdf",
   "answer_key": "",
   "sort_order": 30,
@@ -38948,7 +38948,7 @@
  "pk": 1685,
  "fields": {
   "problem": 641,
-  "title": "Problem 1 Barricade Statement",
+  "title": "Barricade Statement",
   "file": "problems/2020_swva_Day_1_Problem_1_Barricade_Statement.pdf",
   "answer_key": "",
   "sort_order": 40,
@@ -38960,7 +38960,7 @@
  "pk": 1686,
  "fields": {
   "problem": 641,
-  "title": "Problem 1 Team Instructions",
+  "title": "Team Instructions",
   "file": "problems/2020_swva_Day_1_Problem_1_Team_Instructions.pdf",
   "answer_key": "",
   "sort_order": 50,
@@ -38972,7 +38972,7 @@
  "pk": 1687,
  "fields": {
   "problem": 641,
-  "title": "Swva 2020 Day 1 Statement",
+  "title": "Statement",
   "file": "problems/2020_swva_Day_1_SWVA_2020_Day_1_Statement.pdf",
   "answer_key": "",
   "sort_order": 60,
@@ -38984,7 +38984,7 @@
  "pk": 1688,
  "fields": {
   "problem": 641,
-  "title": "Swva Problem 1 Vent 1",
+  "title": "Vent 1",
   "file": "problems/2020_swva_Day_1_SWVA_Problem_1_Vent_1.pdf",
   "answer_key": "",
   "sort_order": 70,
@@ -38996,7 +38996,7 @@
  "pk": 1689,
  "fields": {
   "problem": 641,
-  "title": "Swva Problem 1 Vent 3",
+  "title": "Vent 3",
   "file": "problems/2020_swva_Day_1_SWVA_Problem_1_Vent_3.pdf",
   "answer_key": "",
   "sort_order": 90,
@@ -39008,7 +39008,7 @@
  "pk": 1690,
  "fields": {
   "problem": 641,
-  "title": "Swva Problem 1 Vent 4",
+  "title": "Vent 4",
   "file": "problems/2020_swva_Day_1_SWVA_Problem_1_Vent_4.pdf",
   "answer_key": "",
   "sort_order": 100,
@@ -39020,10 +39020,10 @@
  "pk": 1691,
  "fields": {
   "problem": 641,
-  "title": "Swva Problem 1 Vent 5 ALT",
+  "title": "Vent 5 (Alternate)",
   "file": "problems/2020_swva_Day_1_SWVA_Problem_1_Vent_5_ALT.pdf",
   "answer_key": "",
-  "sort_order": 110,
+  "sort_order": 120,
   "uploaded_at": "2026-06-13T04:57:19.441Z"
  }
 },
@@ -39032,10 +39032,10 @@
  "pk": 1692,
  "fields": {
   "problem": 641,
-  "title": "Swva Problem 1 Vent 5",
+  "title": "Vent 5",
   "file": "problems/2020_swva_Day_1_SWVA_Problem_1_Vent_5.pdf",
   "answer_key": "",
-  "sort_order": 120,
+  "sort_order": 110,
   "uploaded_at": "2026-06-13T04:57:21.599Z"
  }
 },
@@ -39044,7 +39044,7 @@
  "pk": 1693,
  "fields": {
   "problem": 641,
-  "title": "Swva Problem Extent Of Gases",
+  "title": "Gas Extents",
   "file": "problems/2020_swva_Day_1_SWVA_Problem_Extent_of_Gases.pdf",
   "answer_key": "",
   "sort_order": 130,
@@ -39056,7 +39056,7 @@
  "pk": 1694,
  "fields": {
   "problem": 641,
-  "title": "Swva Problem Team Stops",
+  "title": "Team Stops",
   "file": "problems/2020_swva_Day_1_SWVA_Problem_Team_Stops.pdf",
   "answer_key": "",
   "sort_order": 140,
@@ -39068,10 +39068,10 @@
  "pk": 1695,
  "fields": {
   "problem": 642,
-  "title": "10. Problem 2 Vent 2",
+  "title": "Vent 2",
   "file": "problems/2020_swva_Day_2_10_Problem_2_Vent_2.pdf",
   "answer_key": "",
-  "sort_order": 20,
+  "sort_order": 100,
   "uploaded_at": "2026-06-13T04:58:22.273Z"
  }
 },
@@ -39080,10 +39080,10 @@
  "pk": 1696,
  "fields": {
   "problem": 642,
-  "title": "11. Problem 2 Vent 3",
+  "title": "Vent 3",
   "file": "problems/2020_swva_Day_2_11_Problem_2_Vent_3.pdf",
   "answer_key": "",
-  "sort_order": 30,
+  "sort_order": 110,
   "uploaded_at": "2026-06-13T04:58:24.044Z"
  }
 },
@@ -39092,10 +39092,10 @@
  "pk": 1697,
  "fields": {
   "problem": 642,
-  "title": "12.problem 2 Vent 4",
+  "title": "Vent 4",
   "file": "problems/2020_swva_Day_2_12_Problem_2_Vent_4.pdf",
   "answer_key": "",
-  "sort_order": 40,
+  "sort_order": 120,
   "uploaded_at": "2026-06-13T04:58:26.276Z"
  }
 },
@@ -39104,10 +39104,10 @@
  "pk": 1698,
  "fields": {
   "problem": 642,
-  "title": "13. Problem 2 Final Vent Map",
+  "title": "Final Vent Map",
   "file": "problems/2020_swva_Day_2_13_Problem_2_Final_Vent_Map.pdf",
   "answer_key": "",
-  "sort_order": 50,
+  "sort_order": 130,
   "uploaded_at": "2026-06-13T04:58:28.205Z"
  }
 },
@@ -39116,10 +39116,10 @@
  "pk": 1699,
  "fields": {
   "problem": 642,
-  "title": "2. Swva 2020 Day 2 Statement",
+  "title": "Statement",
   "file": "problems/2020_swva_Day_2_2_SWVA_2020_Day_2_Statement.pdf",
   "answer_key": "",
-  "sort_order": 60,
+  "sort_order": 20,
   "uploaded_at": "2026-06-13T04:58:32.153Z"
  }
 },
@@ -39140,10 +39140,10 @@
  "pk": 1701,
  "fields": {
   "problem": 642,
-  "title": "3. Problem 2 Team Instructions",
+  "title": "Team Instructions",
   "file": "problems/2020_swva_Day_2_3_Problem_2_Team_Instructions.pdf",
   "answer_key": "",
-  "sort_order": 80,
+  "sort_order": 30,
   "uploaded_at": "2026-06-13T04:58:37.638Z"
  }
 },
@@ -39152,10 +39152,10 @@
  "pk": 1702,
  "fields": {
   "problem": 642,
-  "title": "4. Patient Statement Problem 2",
+  "title": "Patient Statement",
   "file": "problems/2020_swva_Day_2_4_Patient_Statement_Problem_2.pdf",
   "answer_key": "",
-  "sort_order": 90,
+  "sort_order": 40,
   "uploaded_at": "2026-06-13T04:58:45.318Z"
  }
 },
@@ -39164,10 +39164,10 @@
  "pk": 1703,
  "fields": {
   "problem": 642,
-  "title": "5. Problem 2 Lay Out Map",
+  "title": "Field Layout",
   "file": "problems/2020_swva_Day_2_5_Problem_2_Lay_Out_Map.pdf",
   "answer_key": "",
-  "sort_order": 100,
+  "sort_order": 50,
   "uploaded_at": "2026-06-13T04:58:48.115Z"
  }
 },
@@ -39176,10 +39176,10 @@
  "pk": 1704,
  "fields": {
   "problem": 642,
-  "title": "7. Problem 2 Written Team Stops",
+  "title": "Written Team Stops",
   "file": "problems/2020_swva_Day_2_7_Problem_2_Written_Team_Stops.pdf",
   "answer_key": "",
-  "sort_order": 120,
+  "sort_order": 70,
   "uploaded_at": "2026-06-13T04:59:29.935Z"
  }
 },
@@ -39188,10 +39188,10 @@
  "pk": 1705,
  "fields": {
   "problem": 642,
-  "title": "8. Problem 2 Extent Of Gases",
+  "title": "Gas Extents",
   "file": "problems/2020_swva_Day_2_8_Problem_2_Extent_of_Gases.pdf",
   "answer_key": "",
-  "sort_order": 130,
+  "sort_order": 80,
   "uploaded_at": "2026-06-13T04:59:32.739Z"
  }
 },
@@ -39200,10 +39200,10 @@
  "pk": 1706,
  "fields": {
   "problem": 642,
-  "title": "9. Problem 2 Vent 1",
+  "title": "Vent 1",
   "file": "problems/2020_swva_Day_2_9_Problem_2_Vent_1.pdf",
   "answer_key": "",
-  "sort_order": 140,
+  "sort_order": 90,
   "uploaded_at": "2026-06-13T04:59:36.204Z"
  }
 },
@@ -39536,7 +39536,7 @@
  "pk": 1739,
  "fields": {
   "problem": 641,
-  "title": "Swva Problem 1 Vent 2",
+  "title": "Vent 2",
   "file": "problems/2020_swva_Day_1_SWVA_Problem_1_Vent_2.pdf",
   "answer_key": "",
   "sort_order": 80,
@@ -39776,7 +39776,7 @@
  "pk": 1760,
  "fields": {
   "problem": 642,
-  "title": "1. Swva Problem 2 Coverpage",
+  "title": "Cover Page",
   "file": "problems/2020_swva_Day_2_1_SWVA_Problem_2_Coverpage.pdf",
   "answer_key": "",
   "sort_order": 10,
@@ -39788,10 +39788,10 @@
  "pk": 1761,
  "fields": {
   "problem": 642,
-  "title": "6. Problem 2 Team Stops",
+  "title": "Team Stops",
   "file": "problems/2020_swva_Day_2_6_Problem_2_Team_Stops.pdf",
   "answer_key": "",
-  "sort_order": 110,
+  "sort_order": 60,
   "uploaded_at": "2026-06-13T16:16:55.642Z"
  }
 },
@@ -40880,7 +40880,7 @@
  "pk": 1878,
  "fields": {
   "problem": 916,
-  "title": "Contestant Map",
+  "title": "Contestants' Map",
   "file": "problems/2026_Loveland_Preshift_Contestant_map_2016.pdf",
   "answer_key": "",
   "sort_order": 90,
@@ -41384,7 +41384,7 @@
  "pk": 2018,
  "fields": {
   "problem": 1004,
-  "title": "BioPak 240R Judge Check Sheet",
+  "title": "BioPak 240R Judges' Checklist",
   "file": "problems/2026_WKMI_Bench_BioPak240R_Judges_Check_Sheet.pdf",
   "answer_key": "",
   "sort_order": 10,
@@ -41444,7 +41444,7 @@
  "pk": 2024,
  "fields": {
   "problem": 1006,
-  "title": "Preshift Written Exam",
+  "title": "Preshift Written Test",
   "file": "problems/2026_WKMI_Written_Tests_Written_Exam.pdf",
   "answer_key": "",
   "sort_order": 50,
@@ -41480,7 +41480,7 @@
  "pk": 2027,
  "fields": {
   "problem": 1009,
-  "title": "Mine Rescue Written Test - Day 1",
+  "title": "Mine Rescue Day 1 Written Test",
   "file": "problems/2026_Alabama_Written_Tests_Mine_Rescue_Written_Test_Day_1.pdf",
   "answer_key": "",
   "sort_order": 10,
@@ -41492,7 +41492,7 @@
  "pk": 2028,
  "fields": {
   "problem": 1009,
-  "title": "Mine Rescue Written Test - Day 2",
+  "title": "Mine Rescue Day 2 Written Test",
   "file": "problems/2026_Alabama_Written_Tests_Mine_Rescue_Written_Test_Day_2.pdf",
   "answer_key": "",
   "sort_order": 20,
@@ -41660,7 +41660,7 @@
  "pk": 2046,
  "fields": {
   "problem": 1016,
-  "title": "Team Trainer Test",
+  "title": "Team Trainer Written Test",
   "file": "problems/2025_Florida_Surface_Written_Tests_2025_Florida_Surface_Team_Trainer_Test.pdf",
   "answer_key": "problems/2025_Florida_Surface_Written_Tests_2025_Florida_Surface_Team_Trainer_Test_Key.pdf",
   "sort_order": 30,
@@ -43469,7 +43469,7 @@
  "pk": 5239,
  "fields": {
   "problem": 108,
-  "title": "1 Mine Rescue Written Test",
+  "title": "Mine Rescue Day 1 Written Test",
   "source_document": 456,
   "sort_order": 0,
   "created_at": "2026-07-16T09:46:02.747Z"
@@ -43480,7 +43480,7 @@
  "pk": 5240,
  "fields": {
   "problem": 108,
-  "title": "2 Mine Rescue Written Test",
+  "title": "Mine Rescue Day 2 Written Test",
   "source_document": 460,
   "sort_order": 1,
   "created_at": "2026-07-16T09:46:03.219Z"
@@ -43513,7 +43513,7 @@
  "pk": 5243,
  "fields": {
   "problem": 116,
-  "title": "Day 1 Written Exam",
+  "title": "Day 1 Written Test",
   "source_document": 475,
   "sort_order": 1,
   "created_at": "2026-07-16T09:46:04.316Z"
@@ -43524,7 +43524,7 @@
  "pk": 5244,
  "fields": {
   "problem": 116,
-  "title": "Day 2 Written Exam",
+  "title": "Day 2 Written Test",
   "source_document": 476,
   "sort_order": 2,
   "created_at": "2026-07-16T09:46:04.606Z"
@@ -43579,7 +43579,7 @@
  "pk": 5249,
  "fields": {
   "problem": 64,
-  "title": "Tech Team Written Test",
+  "title": "Team Technician Written Test",
   "source_document": 289,
   "sort_order": 3,
   "created_at": "2026-07-16T09:46:09.042Z"
@@ -43612,7 +43612,7 @@
  "pk": 5252,
  "fields": {
   "problem": 674,
-  "title": "Bio 240R Written Test",
+  "title": "BioPak 240R Written Test",
   "source_document": 325,
   "sort_order": 2,
   "created_at": "2026-07-16T09:46:12.571Z"
@@ -43634,7 +43634,7 @@
  "pk": 5254,
  "fields": {
   "problem": 674,
-  "title": "Tech Team Written Test",
+  "title": "Team Technician Written Test",
   "source_document": 330,
   "sort_order": 4,
   "created_at": "2026-07-16T09:46:13.264Z"
@@ -43678,7 +43678,7 @@
  "pk": 5258,
  "fields": {
   "problem": 677,
-  "title": "Tech Team Written Test",
+  "title": "Team Technician Written Test",
   "source_document": 375,
   "sort_order": 4,
   "created_at": "2026-07-16T09:46:17.066Z"
@@ -43832,7 +43832,7 @@
  "pk": 5272,
  "fields": {
   "problem": 32,
-  "title": "Tech Team Written Test",
+  "title": "Team Technician Written Test",
   "source_document": 170,
   "sort_order": 5,
   "created_at": "2026-07-16T09:46:25.077Z"
@@ -43887,7 +43887,7 @@
  "pk": 5277,
  "fields": {
   "problem": 716,
-  "title": "Tech Team Written Test",
+  "title": "Team Technician Written Test",
   "source_document": 96,
   "sort_order": 2,
   "created_at": "2026-07-16T09:46:27.550Z"
@@ -44327,7 +44327,7 @@
  "pk": 5317,
  "fields": {
   "problem": 782,
-  "title": "Technician Team Written Test",
+  "title": "Team Technician Written Test",
   "source_document": 1508,
   "sort_order": 3,
   "created_at": "2026-07-16T09:46:42.306Z"
@@ -44525,7 +44525,7 @@
  "pk": 5335,
  "fields": {
   "problem": 788,
-  "title": "Bench Written Test",
+  "title": "BioPak 240R Written Test",
   "source_document": 1283,
   "sort_order": 1,
   "created_at": "2026-07-16T09:46:49.074Z"
@@ -44921,7 +44921,7 @@
  "pk": 5372,
  "fields": {
   "problem": 830,
-  "title": "Technician 240R Written Test",
+  "title": "Technician BioPak 240R Written Test",
   "source_document": 1223,
   "sort_order": 2,
   "created_at": "2026-07-16T09:47:05.264Z"
@@ -44976,7 +44976,7 @@
  "pk": 5377,
  "fields": {
   "problem": 833,
-  "title": "Technician 240R Written Test",
+  "title": "Technician BioPak 240R Written Test",
   "source_document": 1244,
   "sort_order": 3,
   "created_at": "2026-07-16T09:47:07.397Z"
@@ -46252,7 +46252,7 @@
  "pk": 5494,
  "fields": {
   "problem": 839,
-  "title": "Bench Written Test",
+  "title": "BioPak 240R Written Test",
   "source_document": 913,
   "sort_order": 90,
   "created_at": "2026-07-17T21:17:31.955Z"
@@ -46461,7 +46461,7 @@
  "pk": 5513,
  "fields": {
   "problem": 656,
-  "title": "BG4 Bench Written Test",
+  "title": "BG4 Written Test",
   "source_document": 385,
   "sort_order": 90,
   "created_at": "2026-07-24T01:45:52.131Z"
@@ -46582,7 +46582,7 @@
  "pk": 5524,
  "fields": {
   "problem": 1016,
-  "title": "Team Trainer Test",
+  "title": "Team Trainer Written Test",
   "source_document": 2046,
   "sort_order": 90,
   "created_at": "2026-08-23T22:09:11.966Z"
