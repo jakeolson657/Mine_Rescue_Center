@@ -21292,6 +21292,18 @@
  }
 },
 {
+ "model": "pages.competitionproblem",
+ "pk": 1031,
+ "fields": {
+  "competition": 174,
+  "title": "Practice Written Tests",
+  "description": "",
+  "sort_order": 20,
+  "created_at": "2026-12-03T20:00:00Z",
+  "updated_at": "2026-12-03T20:00:00Z"
+ }
+},
+{
  "model": "pages.problemdocument",
  "pk": 1,
  "fields": {
@@ -41941,6 +41953,66 @@
   "answer_key": "",
   "sort_order": 30,
   "uploaded_at": "2026-10-04T22:56:19.842Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2072,
+ "fields": {
+  "problem": 855,
+  "title": "Technician iBrid MX6 Written Test",
+  "file": "problems/2014_midwest_Technician_Team_Technician_Team_Exam_Industrial_Scientific_MX6_2014_NC.pdf",
+  "answer_key": "",
+  "sort_order": 130,
+  "uploaded_at": "2026-12-03T20:00:00Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2073,
+ "fields": {
+  "problem": 1031,
+  "title": "Mine Rescue Statements of Fact",
+  "file": "problems/2014_SOF_Learning_suggestion_2014_MR_SOF.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-03T20:00:00Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2074,
+ "fields": {
+  "problem": 1031,
+  "title": "Mine Rescue Statements of Fact Practice Test",
+  "file": "problems/2014_SOF_Learning_suggestion_2014_MR_STATEMENTS_OF_FACT.pdf",
+  "answer_key": "",
+  "sort_order": 20,
+  "uploaded_at": "2026-12-03T20:00:00Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2075,
+ "fields": {
+  "problem": 1031,
+  "title": "JA Practice Test",
+  "file": "problems/2014_SOF_Learning_suggestion_JA_practice_test_questions_only.pdf",
+  "answer_key": "",
+  "sort_order": 30,
+  "uploaded_at": "2026-12-03T20:00:00Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2076,
+ "fields": {
+  "problem": 1031,
+  "title": "2013 Preshift Questions and Answers",
+  "file": "problems/2014_SOF_NEW_2013_Preshift_Statements_Q_A_highlighted.pdf",
+  "answer_key": "",
+  "sort_order": 40,
+  "uploaded_at": "2026-12-03T20:00:00Z"
  }
 },
 {
