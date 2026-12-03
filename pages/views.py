@@ -11,7 +11,7 @@ from django.utils import timezone
 from datetime import date, timedelta
 from calendar import Calendar, month_name, monthrange
 from .models import (
-    CalendarEvent, Competition, SiteConfiguration,
+    CalendarEvent, Competition,
     PROBLEM_CATEGORIES, categorize_problem,
     WRITTEN_TEST_SUBJECTS, written_test_subjects,
     InstructionGuide, CompetitionRuleDocument, PastRuleDocument, Scorecard,
@@ -234,8 +234,6 @@ class CalendarView(ListView):
         today = timezone.localdate()
         context['today_year'] = today.year
         context['today_month'] = today.month
-
-        context['msha_calendar_url'] = SiteConfiguration.load().msha_calendar_url
 
         query = self.request.GET.get('q', '').strip()
         context['search_query'] = query

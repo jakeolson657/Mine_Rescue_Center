@@ -1,12 +1,5 @@
 [
 {
- "model": "pages.siteconfiguration",
- "pk": 1,
- "fields": {
-  "msha_calendar_url": ""
- }
-},
-{
  "model": "pages.calendarevent",
  "pk": 2,
  "fields": {
