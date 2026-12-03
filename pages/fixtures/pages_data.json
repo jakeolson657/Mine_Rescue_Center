@@ -73178,7 +73178,7 @@
  "pk": 256555,
  "fields": {
   "quiz": 5358,
-  "text": "",
+  "text": "The range of concentrations within which a gas will explode are known as its “_________ ______”",
   "image": "",
   "sort_order": 0
  }
@@ -73208,7 +73208,7 @@
  "pk": 256558,
  "fields": {
   "quiz": 5358,
-  "text": "",
+  "text": "It is recommended that the first stop for a _______ ______ be just inby the fresh-air base",
   "image": "",
   "sort_order": 3
  }
@@ -73238,7 +73238,7 @@
  "pk": 256561,
  "fields": {
   "quiz": 5358,
-  "text": "",
+  "text": "Gases with specific gravities ______ than 1.0 tend to seek high places",
   "image": "",
   "sort_order": 6
  }
@@ -73278,7 +73278,7 @@
  "pk": 256565,
  "fields": {
   "quiz": 5359,
-  "text": "off a fire area as quickly as possible",
+  "text": "____________ seals are built before permanent seals are ________ in order to seal off a fire area as quickly as possible",
   "image": "",
   "sort_order": 0
  }
@@ -73318,7 +73318,7 @@
  "pk": 256569,
  "fields": {
   "quiz": 5359,
-  "text": "without breaking down",
+  "text": "______ _________ foam is light and resilient and can travel long distances to a fire without breaking down",
   "image": "",
   "sort_order": 4
  }
@@ -73348,7 +73348,7 @@
  "pk": 256572,
  "fields": {
   "quiz": 5359,
-  "text": "",
+  "text": "The roof and ribs should be ________ before extinguishing a fire",
   "image": "",
   "sort_order": 7
  }
@@ -73458,8 +73458,8 @@
  "pk": 256583,
  "fields": {
   "quiz": 5360,
-  "text": "is the usual map symbol for:",
-  "image": "",
+  "text": "This is the usual map symbol for:",
+  "image": "quiz_images/2015_colorado_written_test_q9.png",
   "sort_order": 8
  }
 },
@@ -73468,7 +73468,7 @@
  "pk": 256584,
  "fields": {
   "quiz": 5360,
-  "text": "Ris the usual map symbol for:",
+  "text": "R is the usual map symbol for:",
   "image": "",
   "sort_order": 9
  }
@@ -73508,7 +73508,7 @@
  "pk": 256588,
  "fields": {
   "quiz": 5360,
-  "text": "",
+  "text": "Handling communications with the team and the command center, mapping the team’s progress and findings and coordinating and overseeing the activities of all personnel at the fresh air base are the duties of the:",
   "image": "",
   "sort_order": 13
  }
@@ -73568,7 +73568,7 @@
  "pk": 256594,
  "fields": {
   "quiz": 5360,
-  "text": "",
+  "text": "These gasses can be detected by color, odor, or taste",
   "image": "",
   "sort_order": 19
  }
@@ -73878,7 +73878,7 @@
  "pk": 256625,
  "fields": {
   "quiz": 5363,
-  "text": "",
+  "text": "Gas layering is like smoke rollback with Methane and Hydrogen the likely gases to _________ layers during a fire",
   "image": "",
   "sort_order": 0
  }
@@ -73908,7 +73908,7 @@
  "pk": 256628,
  "fields": {
   "quiz": 5363,
-  "text": "5 percent in normal air",
+  "text": "Hydrogen sulfide is flammable and explosive in ____________ from 4.3 to 45.5 percent in normal air",
   "image": "",
   "sort_order": 3
  }
@@ -86688,7 +86688,7 @@
  "pk": 257969,
  "fields": {
   "quiz": 5413,
-  "text": "",
+  "text": "One source for a Class B Fire is titanium",
   "image": "",
   "sort_order": 16
  }
@@ -86730,7 +86730,7 @@
   "quiz": 5413,
   "text": "The first symptom of carbon monoxide poisoning is:",
   "image": "",
-  "sort_order": 20
+  "sort_order": 21
  }
 },
 {
@@ -86740,7 +86740,7 @@
   "quiz": 5413,
   "text": "One cause of carbon monoxide is",
   "image": "",
-  "sort_order": 21
+  "sort_order": 22
  }
 },
 {
@@ -86750,7 +86750,7 @@
   "quiz": 5413,
   "text": "Air locks are not required prior to opening a refuge chamber, barricade, or door in irrespirable atmospheres behind which survivors may be located",
   "image": "",
-  "sort_order": 22
+  "sort_order": 23
  }
 },
 {
@@ -86760,7 +86760,7 @@
   "quiz": 5413,
   "text": "Before going underground, the team should make sure that the main fan is running, that a guard is monitoring the operation of the fan, and ___________________________________________________",
   "image": "",
-  "sort_order": 23
+  "sort_order": 24
  }
 },
 {
@@ -86770,7 +86770,7 @@
   "quiz": 5413,
   "text": "Elevated readings of _______ could indicate that there is inadequate ventilation around battery charging stations",
   "image": "",
-  "sort_order": 24
+  "sort_order": 25
  }
 },
 {
@@ -86780,7 +86780,7 @@
   "quiz": 5413,
   "text": "You may recognize ________by its distinctive “rotten egg” odor",
   "image": "",
-  "sort_order": 25
+  "sort_order": 26
  }
 },
 {
@@ -86790,7 +86790,7 @@
   "quiz": 5413,
   "text": "In direct firefighting,the brattice should cover about one-half to two-thirds of the area from the floor to the back",
   "image": "",
-  "sort_order": 26
+  "sort_order": 27
  }
 },
 {
@@ -86800,7 +86800,7 @@
   "quiz": 5413,
   "text": "The extremely toxic gas, Nitrogen Dioxide, is produced by all fires because of the incomplete combustion of carbon materials during the burning process",
   "image": "",
-  "sort_order": 27
+  "sort_order": 28
  }
 },
 {
@@ -86810,7 +86810,7 @@
   "quiz": 5413,
   "text": "____________ is a toxic gas and exposure to .01 to .015 percent (100 to 150 ppm) can be dangerous for even short exposures",
   "image": "",
-  "sort_order": 28
+  "sort_order": 29
  }
 },
 {
@@ -86818,9 +86818,9 @@
  "pk": 257982,
  "fields": {
   "quiz": 5413,
-  "text": "2 percent when there is at least 5 percent oxygen present",
+  "text": "The explosive range for ____________is 4.0 to 74.2 percent when there is at least 5 percent oxygen present",
   "image": "",
-  "sort_order": 29
+  "sort_order": 30
  }
 },
 {
@@ -92920,7 +92920,7 @@
   "quiz": 5437,
   "text": "While in the normal operational mode the screen on your instrument shows the battery at the _____ of the screen",
   "image": "",
-  "sort_order": 7
+  "sort_order": 8
  }
 },
 {
@@ -92928,9 +92928,9 @@
  "pk": 258628,
  "fields": {
   "quiz": 5437,
-  "text": "0 ppm Nitrogen Dioxide, it will _____",
+  "text": "When the gas instrument is in non-latching mode, alarms set according to the Technician Team Competition in the MNM National Mine Rescue Contest Rule book exposed to 20.4% Oxygen, 1.2% Methane, 40.0 ppm Carbon Monoxide, and 2.0 ppm Nitrogen Dioxide, it will _____",
   "image": "",
-  "sort_order": 8
+  "sort_order": 9
  }
 },
 {
@@ -92940,7 +92940,7 @@
   "quiz": 5437,
   "text": "During exploration of a mine and the mine rescue team loses communication with the command center the captain has the authority to change the ventilation during an emergency",
   "image": "",
-  "sort_order": 9
+  "sort_order": 10
  }
 },
 {
@@ -92950,7 +92950,7 @@
   "quiz": 5437,
   "text": "The basic principle underlying mine ventilation is the air always moves from low pressure regions to high pressure regions.  Therefore, in order to get the air to flow from the intake to the exhaust, the exhaust air must be at a higher pressure than the intake",
   "image": "",
-  "sort_order": 10
+  "sort_order": 11
  }
 },
 {
@@ -92960,7 +92960,7 @@
   "quiz": 5437,
   "text": "An anemometer is a small sort of windmill with a mechanical counter for recording the number of revolutions caused by the moving air current.  A regular anemometer for is measuring velocities from _____ to _____ feet per minute",
   "image": "",
-  "sort_order": 11
+  "sort_order": 12
  }
 },
 {
@@ -92970,7 +92970,7 @@
   "quiz": 5437,
   "text": "Carbon monoxide is explosive and flammable.  It is highly toxic even in very low concentrations.  It doesn’t take much CO to interfere with your blood’s oxygen- carrying capacity because the gas combines with hemoglobin _____ to _____ times more than oxygen",
   "image": "",
-  "sort_order": 12
+  "sort_order": 13
  }
 },
 {
@@ -92980,7 +92980,7 @@
   "quiz": 5437,
   "text": "Hydrogen at high concentrations can replace oxygen in the air and act as an asphyxiant.  Also hydrogen is highly explosive.  The explosive range is _____ to _____ in air with as little as 5 % oxygen",
   "image": "",
-  "sort_order": 13
+  "sort_order": 14
  }
 },
 {
@@ -92990,7 +92990,7 @@
   "quiz": 5437,
   "text": "Under 30 CFR §49.6(a)(6), MSHA requires mine rescue stations serving underground metal and nonmetal mines to have ______ gas detectors appropriate for each gas which may be encountered at the mines served",
   "image": "",
-  "sort_order": 14
+  "sort_order": 15
  }
 },
 {
@@ -93000,7 +93000,7 @@
   "quiz": 5437,
   "text": "Carbon Dioxide is a normal component of air and is a product of incomplete combustion; it also a by-product of respiration process.  In some mines, it liberated from the rock strata",
   "image": "",
-  "sort_order": 15
+  "sort_order": 16
  }
 },
 {
@@ -93010,7 +93010,7 @@
   "quiz": 5437,
   "text": "Sulfur Dioxide is very toxic, irritating gas that is dangerous even in small concentrations; as little as _____ % to _____ % is dangerous to life",
   "image": "",
-  "sort_order": 16
+  "sort_order": 17
  }
 },
 {
@@ -93020,7 +93020,7 @@
   "quiz": 5437,
   "text": "Nitrogen Dioxide is very toxic even small amounts will irritate your throat.  It mixes with moisture in your lungs to form acids that corrode the respiratory passages and causes them to swell.  Exposure to .015% can be fatal",
   "image": "",
-  "sort_order": 17
+  "sort_order": 18
  }
 },
 {
@@ -93030,7 +93030,7 @@
   "quiz": 5437,
   "text": "Specific gravity is not the only factor that determines how quickly a gas will diffuse; temperature and pressure also affect it.  A decrease in temperature makes a gas diffuse more rapidly; an increase in pressure also speeds up the rate of diffusion",
   "image": "",
-  "sort_order": 18
+  "sort_order": 19
  }
 },
 {
@@ -93040,7 +93040,7 @@
   "quiz": 5437,
   "text": "When checking the drain valve; set the RZ tester on positive pressure pumping. The drain valve should open at 10 mbar",
   "image": "",
-  "sort_order": 19
+  "sort_order": 20
  }
 },
 {
@@ -93050,7 +93050,7 @@
   "quiz": 5437,
   "text": "Checking the Exhalation Valve; set RZ tester on negative pressure pumping. Tightly pinch inhalation hose with your hand.  Pump once until 10 mbar is indicated on the pressure gauge.  If the system does not reach 10 mbar replace exhalation valve",
   "image": "",
-  "sort_order": 20
+  "sort_order": 21
  }
 },
 {
@@ -93060,7 +93060,7 @@
   "quiz": 5437,
   "text": "Checking the relief valve; set the RZ tester on positive pressure pumping and continue pumping until the relief valve opens; the opening pressure on the gauge should lie between _____ and _____ mbar",
   "image": "",
-  "sort_order": 21
+  "sort_order": 22
  }
 },
 {
@@ -93070,7 +93070,7 @@
   "quiz": 5437,
   "text": "High pressure leak test; when the cylinder pressure is over 2600 psi/180 bar: Icon “close cylinder appears on the backlight display; the alarm beeps _____ times close the cylinder valve",
   "image": "",
-  "sort_order": 22
+  "sort_order": 23
  }
 },
 {
@@ -93080,7 +93080,7 @@
   "quiz": 5437,
   "text": "Checking the minimum valve; set the RZ tested on “negative pressure pumping” the minimum valve in the breathing bag is heard to open at a value between _____ and _____ mbar",
   "image": "",
-  "sort_order": 23
+  "sort_order": 24
  }
 },
 {
@@ -93090,7 +93090,7 @@
   "quiz": 5437,
   "text": "The BG4 Panorama Nova Mask is made of EPDM or silicone material with a polycarbonate or Plexiglas lenses and has a peripheral vision of _____ %",
   "image": "",
-  "sort_order": 24
+  "sort_order": 25
  }
 },
 {
@@ -93100,7 +93100,7 @@
   "quiz": 5437,
   "text": "Dräger recommends under moderate service conditions: for temperatures of up to 104º F (40º C) the period of use is up to ____ hours with ice in the cooler",
   "image": "",
-  "sort_order": 25
+  "sort_order": 26
  }
 },
 {
@@ -93110,7 +93110,7 @@
   "quiz": 5437,
   "text": "Checking the Battery capacity for the Sentinel; if symbol “battery warning 2” is displayed the red LEDs will flash constantly and on power up 4 short beeps will sound",
   "image": "",
-  "sort_order": 26
+  "sort_order": 27
  }
 },
 {
@@ -93120,7 +93120,7 @@
   "quiz": 5437,
   "text": "When checking the constant dosage valve; set RZ tester on positive pressure pumping set dosage 0.5 – 2 L/min.  The Constant metering quantity should lie between 1.5 and 1.9 L/min when the cylinder pressure is at 2400 to 3000 psi",
   "image": "",
-  "sort_order": 27
+  "sort_order": 28
  }
 },
 {
@@ -93130,7 +93130,7 @@
   "quiz": 5437,
   "text": "The BG4 minimum valve activates between 1 and 2.5 mbar and provides approximately 80 l/min flow",
   "image": "",
-  "sort_order": 28
+  "sort_order": 29
  }
 },
 {
@@ -100298,7 +100298,7 @@
  "pk": 259365,
  "fields": {
   "quiz": 5466,
-  "text": "",
+  "text": "A portable communication system must be approved under 30 CFR part 23",
   "image": "",
   "sort_order": 12
  }
@@ -112961,6 +112961,26 @@
   "text": "The technician team competition may include which of the following test components:",
   "image": "",
   "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 266895,
+ "fields": {
+  "quiz": 5437,
+  "text": "Marginal calibration if the span reserve is between _____ to _____ of the applied (calibration) gas value/concentration",
+  "image": "",
+  "sort_order": 7
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 266896,
+ "fields": {
+  "quiz": 5413,
+  "text": "For Carbon Dioxide testing in an underground mine, should you hold your portable detector high, or low?",
+  "image": "",
+  "sort_order": 20
  }
 },
 {
@@ -220799,7 +220819,7 @@
  "fields": {
   "question": 257298,
   "text": "permitting",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 1
  }
 },
@@ -220808,8 +220828,8 @@
  "pk": 826786,
  "fields": {
   "question": 257298,
-  "text": "letting   B",
-  "is_correct": true,
+  "text": "letting",
+  "is_correct": false,
   "sort_order": 2
  }
 },
@@ -220838,7 +220858,7 @@
  "pk": 826789,
  "fields": {
   "question": 257299,
-  "text": "provisions   C",
+  "text": "provisions",
   "is_correct": true,
   "sort_order": 2
  }
@@ -220868,7 +220888,7 @@
  "pk": 826792,
  "fields": {
   "question": 257300,
-  "text": "identify    C",
+  "text": "identify",
   "is_correct": true,
   "sort_order": 2
  }
@@ -220889,7 +220909,7 @@
  "fields": {
   "question": 257301,
   "text": "similar",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 1
  }
 },
@@ -220898,8 +220918,8 @@
  "pk": 826795,
  "fields": {
   "question": 257301,
-  "text": "resembling     B",
-  "is_correct": true,
+  "text": "resembling",
+  "is_correct": false,
   "sort_order": 2
  }
 },
@@ -220909,7 +220929,7 @@
  "fields": {
   "question": 257302,
   "text": "20",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 0
  }
 },
@@ -220928,8 +220948,8 @@
  "pk": 826798,
  "fields": {
   "question": 257302,
-  "text": "50   A",
-  "is_correct": true,
+  "text": "50",
+  "is_correct": false,
   "sort_order": 2
  }
 },
@@ -220949,7 +220969,7 @@
  "fields": {
   "question": 257303,
   "text": "afterdamp",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 1
  }
 },
@@ -220958,8 +220978,8 @@
  "pk": 826801,
  "fields": {
   "question": 257303,
-  "text": "whitedamp     B",
-  "is_correct": true,
+  "text": "whitedamp",
+  "is_correct": false,
   "sort_order": 2
  }
 },
@@ -220969,7 +220989,7 @@
  "fields": {
   "question": 257304,
   "text": "test",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 0
  }
 },
@@ -220988,8 +221008,8 @@
  "pk": 826804,
  "fields": {
   "question": 257304,
-  "text": "detect       A",
-  "is_correct": true,
+  "text": "detect",
+  "is_correct": false,
   "sort_order": 2
  }
 },
@@ -221009,7 +221029,7 @@
  "fields": {
   "question": 257305,
   "text": "first",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 1
  }
 },
@@ -221018,8 +221038,8 @@
  "pk": 826807,
  "fields": {
   "question": 257305,
-  "text": "eventually      B",
-  "is_correct": true,
+  "text": "eventually",
+  "is_correct": false,
   "sort_order": 2
  }
 },
@@ -221029,7 +221049,7 @@
  "fields": {
   "question": 257306,
   "text": "artery",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 0
  }
 },
@@ -221048,8 +221068,8 @@
  "pk": 826810,
  "fields": {
   "question": 257306,
-  "text": "capillary    A",
-  "is_correct": true,
+  "text": "capillary",
+  "is_correct": false,
   "sort_order": 2
  }
 },
@@ -221078,7 +221098,7 @@
  "pk": 826813,
  "fields": {
   "question": 257307,
-  "text": "Monitoring    C",
+  "text": "Monitoring",
   "is_correct": true,
   "sort_order": 2
  }
@@ -241755,32 +241775,12 @@
 },
 {
  "model": "pages.quizchoice",
- "pk": 828951,
- "fields": {
-  "question": 257969,
-  "text": "Class",
-  "is_correct": false,
-  "sort_order": 0
- }
-},
-{
- "model": "pages.quizchoice",
- "pk": 828952,
- "fields": {
-  "question": 257969,
-  "text": "Fire is titanium",
-  "is_correct": false,
-  "sort_order": 1
- }
-},
-{
- "model": "pages.quizchoice",
  "pk": 828953,
  "fields": {
   "question": 257969,
   "text": "True",
   "is_correct": false,
-  "sort_order": 2
+  "sort_order": 0
  }
 },
 {
@@ -241790,7 +241790,7 @@
   "question": 257969,
   "text": "False",
   "is_correct": true,
-  "sort_order": 3
+  "sort_order": 1
  }
 },
 {
@@ -262508,7 +262508,7 @@
  "pk": 831149,
  "fields": {
   "question": 258625,
-  "text": "False 1",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -262599,7 +262599,7 @@
  "fields": {
   "question": 258628,
   "text": "display “40” for Carbon Monoxide reading",
-  "is_correct": true,
+  "is_correct": false,
   "sort_order": 1
  }
 },
@@ -262628,8 +262628,8 @@
  "pk": 831161,
  "fields": {
   "question": 258628,
-  "text": "Only B. and C. F. None of the above",
-  "is_correct": false,
+  "text": "Only B. and C.",
+  "is_correct": true,
   "sort_order": 4
  }
 },
@@ -262648,7 +262648,7 @@
  "pk": 831163,
  "fields": {
   "question": 258629,
-  "text": "False 2",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -262828,7 +262828,7 @@
  "pk": 831181,
  "fields": {
   "question": 258635,
-  "text": "False 3",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -262988,7 +262988,7 @@
  "pk": 831197,
  "fields": {
   "question": 258641,
-  "text": "None of the above 4",
+  "text": "None of the above",
   "is_correct": false,
   "sort_order": 3
  }
@@ -263188,7 +263188,7 @@
  "pk": 831217,
  "fields": {
   "question": 258647,
-  "text": "False 5",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -263208,7 +263208,7 @@
  "pk": 831219,
  "fields": {
   "question": 258648,
-  "text": "False 6",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -327329,6 +327329,76 @@
  "fields": {
   "question": 259450,
   "text": "One portable mine rescue communication system (approved under Part 24) or a sound-powered communication system",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 857851,
+ "fields": {
+  "question": 258628,
+  "text": "None of the above",
+  "is_correct": false,
+  "sort_order": 5
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 857852,
+ "fields": {
+  "question": 266895,
+  "text": "20 % to 60 %",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 857853,
+ "fields": {
+  "question": 266895,
+  "text": "40 % to 60 %",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 857854,
+ "fields": {
+  "question": 266895,
+  "text": "60 % to 80 %",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 857855,
+ "fields": {
+  "question": 266895,
+  "text": "None of the above",
+  "is_correct": true,
+  "sort_order": 3
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 857856,
+ "fields": {
+  "question": 266896,
+  "text": "Low",
+  "is_correct": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 857857,
+ "fields": {
+  "question": 266896,
+  "text": "High",
   "is_correct": false,
   "sort_order": 1
  }
