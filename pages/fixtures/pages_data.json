@@ -3,7 +3,7 @@
  "model": "pages.siteconfiguration",
  "pk": 1,
  "fields": {
-  "msha_calendar_url": "https://www.msha.gov/training/training/mine-rescue-training/mine-rescue-contests/2026-enforcement-mine-rescue-contest"
+  "msha_calendar_url": ""
  }
 },
 {
@@ -4449,7 +4449,7 @@
    }
   ],
   "created_at": "2026-07-14T18:29:27.691Z",
-  "updated_at": "2026-07-14T18:30:19.326Z"
+  "updated_at": "2026-12-03T15:40:21.494Z"
  }
 },
 {
@@ -41928,8 +41928,10 @@
  "fields": {
   "title": "Rules Questions & Answers",
   "file": "training/rules/2026-rules-questions-and-answers.pdf",
+  "companion_file": "",
+  "companion_label": "",
   "sort_order": 11,
-  "updated_at": "2026-07-12T04:32:03.522Z"
+  "updated_at": "2026-10-10T04:49:16.292Z"
  }
 },
 {
@@ -41938,6 +41940,8 @@
  "fields": {
   "title": "Section I: Coal Mine Rescue Rules",
   "file": "training/rules/section-1-coal-mine-rescue-rules.pdf",
+  "companion_file": "",
+  "companion_label": "",
   "sort_order": 2,
   "updated_at": "2026-07-12T04:32:03.527Z"
  }
@@ -41948,6 +41952,8 @@
  "fields": {
   "title": "Section II: Metal and Nonmetal Mine Rescue Rules",
   "file": "training/rules/section-2-mnm-mine-rescue-rules.pdf",
+  "companion_file": "",
+  "companion_label": "",
   "sort_order": 3,
   "updated_at": "2026-07-12T04:32:03.531Z"
  }
@@ -41958,6 +41964,8 @@
  "fields": {
   "title": "Section III: First Aid Rules",
   "file": "training/rules/section-3-first-aid-rules.pdf",
+  "companion_file": "",
+  "companion_label": "",
   "sort_order": 4,
   "updated_at": "2026-07-12T04:32:03.537Z"
  }
@@ -41968,6 +41976,8 @@
  "fields": {
   "title": "Section IV: Bio 240-R Bench Rules",
   "file": "training/rules/section-4-bio-240r-bench-rules.pdf",
+  "companion_file": "",
+  "companion_label": "",
   "sort_order": 5,
   "updated_at": "2026-07-12T04:32:03.542Z"
  }
@@ -41978,6 +41988,8 @@
  "fields": {
   "title": "Section V: BG-4 Bench Rules",
   "file": "training/rules/section-5-bg-4-bench-rules.pdf",
+  "companion_file": "",
+  "companion_label": "",
   "sort_order": 6,
   "updated_at": "2026-07-12T04:32:03.546Z"
  }
@@ -41988,6 +42000,8 @@
  "fields": {
   "title": "Section VI: BG ProAir Oxygen Dosage Bench Rules",
   "file": "training/rules/section-6-bg-proair-oxygen-dosage-bench-rules.pdf",
+  "companion_file": "",
+  "companion_label": "",
   "sort_order": 7,
   "updated_at": "2026-07-12T04:32:03.552Z"
  }
@@ -42001,7 +42015,7 @@
   "companion_file": "training/rules/preshift-record-report-blank.pdf",
   "companion_label": "Blank Report",
   "sort_order": 8,
-  "updated_at": "2026-07-12T04:32:03.558Z"
+  "updated_at": "2026-10-10T05:17:20.784Z"
  }
 },
 {
@@ -42010,6 +42024,8 @@
  "fields": {
   "title": "Section VIII: Technician Team Rules",
   "file": "training/rules/section-8-technician-team-rules.pdf",
+  "companion_file": "",
+  "companion_label": "",
   "sort_order": 10,
   "updated_at": "2026-07-12T04:32:03.567Z"
  }
@@ -42110,7 +42126,7 @@
   "title": "Rules Questions & Answers",
   "file": "training/rules/past/2025-rules-questions-and-answers.pdf",
   "sort_order": 90,
-  "updated_at": "2026-10-10T04:43:09.699Z"
+  "updated_at": "2026-10-10T04:49:16.246Z"
  }
 },
 {
@@ -42264,7 +42280,7 @@
   "title": "Technician Team Questions & Answers",
   "file": "training/rules/past/2023-technician-team-questions-and-answers.pdf",
   "sort_order": 90,
-  "updated_at": "2026-10-10T04:43:09.764Z"
+  "updated_at": "2026-10-10T04:49:16.259Z"
  }
 },
 {
@@ -42341,7 +42357,7 @@
   "title": "Bench Questions & Answers",
   "file": "training/rules/past/2022-bench-questions-and-answers.pdf",
   "sort_order": 90,
-  "updated_at": "2026-10-10T04:43:09.800Z"
+  "updated_at": "2026-10-10T04:49:16.264Z"
  }
 },
 {
@@ -42352,7 +42368,7 @@
   "title": "First Aid Questions & Answers",
   "file": "training/rules/past/2022-first-aid-questions-and-answers.pdf",
   "sort_order": 91,
-  "updated_at": "2026-10-10T04:43:09.805Z"
+  "updated_at": "2026-10-10T04:49:16.267Z"
  }
 },
 {
@@ -42363,7 +42379,7 @@
   "title": "Technician Team Questions & Answers",
   "file": "training/rules/past/2022-technician-team-questions-and-answers.pdf",
   "sort_order": 92,
-  "updated_at": "2026-10-10T04:43:09.808Z"
+  "updated_at": "2026-10-10T04:49:16.270Z"
  }
 },
 {
@@ -42440,7 +42456,7 @@
   "title": "Rules Questions & Answers",
   "file": "training/rules/past/2021-rules-questions-and-answers.pdf",
   "sort_order": 90,
-  "updated_at": "2026-10-10T04:43:09.846Z"
+  "updated_at": "2026-10-10T04:49:16.272Z"
  }
 },
 {
@@ -42517,7 +42533,7 @@
   "title": "Rules Questions & Answers (with drawings)",
   "file": "training/rules/past/2020-rules-questions-and-answers.pdf",
   "sort_order": 90,
-  "updated_at": "2026-10-10T04:43:09.881Z"
+  "updated_at": "2026-10-10T04:49:16.275Z"
  }
 },
 {
@@ -42605,7 +42621,7 @@
   "title": "Rules Questions & Answers",
   "file": "training/rules/past/2019-rules-questions-and-answers.pdf",
   "sort_order": 90,
-  "updated_at": "2026-10-10T04:43:09.921Z"
+  "updated_at": "2026-10-10T04:49:16.276Z"
  }
 },
 {
@@ -42671,7 +42687,7 @@
   "title": "Rules Questions & Answers (with drawings)",
   "file": "training/rules/past/2018-rules-questions-and-answers.pdf",
   "sort_order": 90,
-  "updated_at": "2026-10-10T04:43:09.951Z"
+  "updated_at": "2026-10-10T04:49:16.279Z"
  }
 },
 {
@@ -42748,7 +42764,7 @@
   "title": "Mine Rescue Questions & Answers",
   "file": "training/rules/past/2017-rules-questions-and-answers.pdf",
   "sort_order": 90,
-  "updated_at": "2026-10-10T04:43:09.984Z"
+  "updated_at": "2026-10-10T04:49:16.281Z"
  }
 },
 {
@@ -42825,7 +42841,7 @@
   "title": "Mine Rescue Questions & Answers",
   "file": "training/rules/past/2016-rules-questions-and-answers.pdf",
   "sort_order": 90,
-  "updated_at": "2026-10-10T04:43:10.020Z"
+  "updated_at": "2026-10-10T04:49:16.284Z"
  }
 },
 {
@@ -42836,7 +42852,7 @@
   "title": "Mine Rescue Questions & Answers – Drawings",
   "file": "training/rules/past/2016-rules-questions-and-answers-drawings.pdf",
   "sort_order": 91,
-  "updated_at": "2026-10-10T04:43:10.023Z"
+  "updated_at": "2026-10-10T04:49:16.286Z"
  }
 },
 {
@@ -42847,7 +42863,7 @@
   "title": "Skills Questions & Answers",
   "file": "training/rules/past/2016-skills-questions-and-answers.pdf",
   "sort_order": 92,
-  "updated_at": "2026-10-10T04:43:10.027Z"
+  "updated_at": "2026-10-10T04:49:16.288Z"
  }
 },
 {
@@ -46493,7 +46509,7 @@
   "title": "First Aid Written Test",
   "source_document": 381,
   "sort_order": 90,
-  "created_at": "2026-09-23T15:09:26.217Z"
+  "created_at": "2026-09-23T16:30:17.964Z"
  }
 },
 {
@@ -46504,7 +46520,7 @@
   "title": "First Aid Written Test",
   "source_document": 393,
   "sort_order": 90,
-  "created_at": "2026-10-08T17:05:55.853Z"
+  "created_at": "2026-10-08T17:07:04.022Z"
  }
 },
 {
@@ -327001,90 +327017,90 @@
  "model": "pages.geocodedlocation",
  "pk": 1,
  "fields": {
-  "query": "Ina, IL",
-  "latitude": 38.1511606,
-  "longitude": -88.9039554,
-  "created_at": "2026-10-08T15:40:26.195Z"
+  "query": "Clintwood, VA",
+  "latitude": 37.1501067,
+  "longitude": -82.4559846,
+  "created_at": "2026-10-08T15:42:58.554Z"
  }
 },
 {
  "model": "pages.geocodedlocation",
  "pk": 2,
  "fields": {
-  "query": "Idaho Springs, CO",
-  "latitude": 39.7425969,
-  "longitude": -105.5136365,
-  "created_at": "2026-10-08T15:40:27.744Z"
+  "query": "Columbus, OH",
+  "latitude": 39.9622601,
+  "longitude": -83.0007065,
+  "created_at": "2026-10-08T15:43:05.856Z"
  }
 },
 {
  "model": "pages.geocodedlocation",
  "pk": 3,
  "fields": {
-  "query": "Prosperity, PA",
-  "latitude": 40.0470171,
-  "longitude": -80.2947855,
-  "created_at": "2026-10-08T15:40:29.342Z"
+  "query": "Dalton, GA",
+  "latitude": 34.7691867,
+  "longitude": -84.9702475,
+  "created_at": "2026-10-08T15:43:13.599Z"
  }
 },
 {
  "model": "pages.geocodedlocation",
  "pk": 4,
  "fields": {
-  "query": "Columbus, OH",
-  "latitude": 39.9622601,
-  "longitude": -83.0007065,
-  "created_at": "2026-10-08T15:40:31.113Z"
+  "query": "Idaho Springs, CO",
+  "latitude": 39.7425969,
+  "longitude": -105.5136365,
+  "created_at": "2026-10-08T15:43:20.802Z"
  }
 },
 {
  "model": "pages.geocodedlocation",
  "pk": 5,
  "fields": {
-  "query": "Reno, NV",
-  "latitude": 39.5261788,
-  "longitude": -119.812658,
-  "created_at": "2026-10-08T15:40:32.741Z"
+  "query": "Prosperity, PA",
+  "latitude": 40.0470171,
+  "longitude": -80.2947855,
+  "created_at": "2026-10-08T15:43:44.136Z"
  }
 },
 {
  "model": "pages.geocodedlocation",
  "pk": 6,
  "fields": {
-  "query": "Taos, NM",
-  "latitude": 36.4072377,
-  "longitude": -105.573284,
-  "created_at": "2026-10-08T15:40:34.139Z"
+  "query": "Ina, IL",
+  "latitude": 38.1511606,
+  "longitude": -88.9039554,
+  "created_at": "2026-10-08T15:43:51.896Z"
  }
 },
 {
  "model": "pages.geocodedlocation",
  "pk": 7,
  "fields": {
-  "query": "Richlands, VA",
-  "latitude": 37.0944752,
-  "longitude": -81.7997182,
-  "created_at": "2026-10-08T15:40:35.740Z"
+  "query": "Reno, NV",
+  "latitude": 39.5261788,
+  "longitude": -119.812658,
+  "created_at": "2026-10-08T15:43:59.370Z"
  }
 },
 {
  "model": "pages.geocodedlocation",
  "pk": 8,
  "fields": {
-  "query": "Dalton, GA",
-  "latitude": 34.7691867,
-  "longitude": -84.9702475,
-  "created_at": "2026-10-08T15:40:37.347Z"
+  "query": "Richlands, VA",
+  "latitude": 37.0944752,
+  "longitude": -81.7997182,
+  "created_at": "2026-10-08T15:44:07.110Z"
  }
 },
 {
  "model": "pages.geocodedlocation",
  "pk": 9,
  "fields": {
-  "query": "Clintwood, VA",
-  "latitude": 37.1501067,
-  "longitude": -82.4559846,
-  "created_at": "2026-10-08T15:40:42.250Z"
+  "query": "Taos, NM",
+  "latitude": 36.4072377,
+  "longitude": -105.573284,
+  "created_at": "2026-10-08T15:44:14.859Z"
  }
 }
 ]
