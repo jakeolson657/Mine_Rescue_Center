@@ -158448,7 +158448,7 @@
  "pk": 820442,
  "fields": {
   "question": 255243,
-  "text": "None of the above 10 Questions from MSHA Publication 3027",
+  "text": "None of the above",
   "is_correct": false,
   "sort_order": 3
  }
@@ -159348,7 +159348,7 @@
  "pk": 820532,
  "fields": {
   "question": 255273,
-  "text": "None of the above 10 Questions from MSHA Publication 3027",
+  "text": "None of the above",
   "is_correct": false,
   "sort_order": 3
  }
@@ -160208,7 +160208,7 @@
  "pk": 820618,
  "fields": {
   "question": 255301,
-  "text": "None of the above 10 Questions from MSHA Publication 3027",
+  "text": "None of the above",
   "is_correct": false,
   "sort_order": 3
  }
@@ -167328,7 +167328,7 @@
  "pk": 821330,
  "fields": {
   "question": 255524,
-  "text": "80 Please do not write on this test.  Use the answer sheet provided. 2",
+  "text": "80",
   "is_correct": true,
   "sort_order": 3
  }
@@ -167528,7 +167528,7 @@
  "pk": 821350,
  "fields": {
   "question": 255529,
-  "text": "wedding Please do not write on this test.  Use the answer sheet provided. 3 10 Questions from MX6 iBrid Operation Guide – Rev 14:",
+  "text": "wedding",
   "is_correct": false,
   "sort_order": 3
  }
@@ -167748,7 +167748,7 @@
  "pk": 821372,
  "fields": {
   "question": 255535,
-  "text": "None of the above Please do not write on this test.  Use the answer sheet provided. 4",
+  "text": "None of the above",
   "is_correct": false,
   "sort_order": 3
  }
@@ -167868,7 +167868,7 @@
  "pk": 821384,
  "fields": {
   "question": 255539,
-  "text": "False 10 Questions from MSHA Publication 3027",
+  "text": "False",
   "is_correct": false,
   "sort_order": 1
  }
@@ -167948,7 +167948,7 @@
  "pk": 821392,
  "fields": {
   "question": 255541,
-  "text": "None of the above. Please do not write on this test.  Use the answer sheet provided. 5",
+  "text": "None of the above.",
   "is_correct": true,
   "sort_order": 3
  }
@@ -168168,7 +168168,7 @@
  "pk": 821414,
  "fields": {
   "question": 255548,
-  "text": "None of the above Please do not write on this test.  Use the answer sheet provided. 6",
+  "text": "None of the above",
   "is_correct": false,
   "sort_order": 3
  }
@@ -181458,7 +181458,7 @@
  "pk": 822743,
  "fields": {
   "question": 255989,
-  "text": "False Please do not write on this test.  Use the answer sheet provided. 2",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -181638,7 +181638,7 @@
  "pk": 822761,
  "fields": {
   "question": 255997,
-  "text": "Programmable Instrumental Detector Please do not write on this test.  Use the answer sheet provided. 3",
+  "text": "Programmable Instrumental Detector",
   "is_correct": false,
   "sort_order": 3
  }
@@ -181798,7 +181798,7 @@
  "pk": 822777,
  "fields": {
   "question": 256001,
-  "text": "5 10 Questions from MSHA Publication 3027",
+  "text": "5",
   "is_correct": false,
   "sort_order": 3
  }
@@ -181858,7 +181858,7 @@
  "pk": 822783,
  "fields": {
   "question": 256003,
-  "text": "False Please do not write on this test.  Use the answer sheet provided. 4",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -181958,7 +181958,7 @@
  "pk": 822793,
  "fields": {
   "question": 256008,
-  "text": "False Please do not write on this test.  Use the answer sheet provided. 5",
+  "text": "False",
   "is_correct": false,
   "sort_order": 1
  }
@@ -182238,7 +182238,7 @@
  "pk": 822821,
  "fields": {
   "question": 256015,
-  "text": "Turn the oxygen cylinder on and off and listen for the whistle or horn. Please do not write on this test.  Use the answer sheet provided. 2",
+  "text": "Turn the oxygen cylinder on and off and listen for the whistle or horn.",
   "is_correct": false,
   "sort_order": 3
  }
@@ -182458,7 +182458,7 @@
  "pk": 822843,
  "fields": {
   "question": 256021,
-  "text": "False Please do not write on this test.  Use the answer sheet provided. 3",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -182638,7 +182638,7 @@
  "pk": 822861,
  "fields": {
   "question": 256027,
-  "text": "3 minutes plus 3 seconds Please do not write on this test.  Use the answer sheet provided. 4",
+  "text": "3 minutes plus 3 seconds",
   "is_correct": false,
   "sort_order": 3
  }
@@ -182718,7 +182718,7 @@
  "pk": 822869,
  "fields": {
   "question": 256029,
-  "text": "5 10 Questions from MSHA Publication 3027",
+  "text": "5",
   "is_correct": false,
   "sort_order": 3
  }
@@ -182818,7 +182818,7 @@
  "pk": 822879,
  "fields": {
   "question": 256033,
-  "text": "False Please do not write on this test.  Use the answer sheet provided. 5",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -197598,7 +197598,7 @@
  "pk": 824357,
  "fields": {
   "question": 256499,
-  "text": "All of the above (p.1-3) p. 1-3… mine emergency “command group.” This group is generally comprised of mine management personnel, federal and state officials, and union representatives",
+  "text": "All of the above",
   "is_correct": true,
   "sort_order": 3
  }
@@ -197618,7 +197618,7 @@
  "pk": 824359,
  "fields": {
   "question": 256500,
-  "text": "False (p.1-14) Notification plan – Plan for notifying necessary personnel when there is an emergency at the mine",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -197658,7 +197658,7 @@
  "pk": 824363,
  "fields": {
   "question": 256501,
-  "text": "diffusion  (p. 2-5) The rate of diffusion is how quickly the gas will mix or blend with one or more other gases and how quickly it can be dispersed",
+  "text": "diffusion",
   "is_correct": true,
   "sort_order": 3
  }
@@ -197678,7 +197678,7 @@
  "pk": 824365,
  "fields": {
   "question": 256502,
-  "text": "False (p.2-7) The explosive range of hydrogen, for example, is 4.0 to 74.2 percent in the presence of normal air. 2016 TN Mine Rescue Contest Caryville, TN Written Test Answers– Mine Rescue Field Competition",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -197698,7 +197698,7 @@
  "pk": 824367,
  "fields": {
   "question": 256503,
-  "text": "False Specific gravity is not the only factor that determines how quickly a gas will diffuse or disperse",
+  "text": "False",
   "is_correct": false,
   "sort_order": 1
  }
@@ -197718,7 +197718,7 @@
  "pk": 824369,
  "fields": {
   "question": 256504,
-  "text": "False (p.2-7) Light gases, such as hydrogen, diffuse rapidly and are fairly easy to disperse. Heavier gases such as sulfur dioxide and carbon dioxide do not diffuse rapidly, so they’re more difficult to disperse",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -197758,7 +197758,7 @@
  "pk": 824373,
  "fields": {
   "question": 256505,
-  "text": "0.005% (p.2-9) For example, the TLV for carbon monoxide (CO) is relatively low—50 PPM (or .005 percent)",
+  "text": "0.005%",
   "is_correct": true,
   "sort_order": 3
  }
@@ -197778,7 +197778,7 @@
  "pk": 824375,
  "fields": {
   "question": 256506,
-  "text": "False The explosive range of a gas is the concentrations within which a flammable gas can explode when there is a specific amount of oxygen present",
+  "text": "False",
   "is_correct": false,
   "sort_order": 1
  }
@@ -197818,7 +197818,7 @@
  "pk": 824379,
  "fields": {
   "question": 256507,
-  "text": "1.1030 2016 TN Mine Rescue Contest Caryville, TN Written Test Answers– Mine Rescue Field Competition",
+  "text": "1.1030",
   "is_correct": false,
   "sort_order": 3
  }
@@ -197898,7 +197898,7 @@
  "pk": 824387,
  "fields": {
   "question": 256510,
-  "text": "False( p.2-15) An elevated nitrogen content indicates an oxygen-deficient atmosphere",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -197918,7 +197918,7 @@
  "pk": 824389,
  "fields": {
   "question": 256511,
-  "text": "False Carbon dioxide is colorless and odorless. High concentrations may produce an acid taste",
+  "text": "False",
   "is_correct": false,
   "sort_order": 1
  }
@@ -197938,7 +197938,7 @@
  "pk": 824391,
  "fields": {
   "question": 256512,
-  "text": "False  (p.2-17) The presence of CO above normal ambient levels for a continued period of time definitely indicates there is a fire somewhere in the mine. 2016 TN Mine Rescue Contest Caryville, TN Written Test Answers– Mine Rescue Field Competition",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -197958,7 +197958,7 @@
  "pk": 824393,
  "fields": {
   "question": 256513,
-  "text": "False (p.2-19) The most hazardous aspect of hydrogen, however, is the fact that it is highly explosive",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -197998,7 +197998,7 @@
  "pk": 824397,
  "fields": {
   "question": 256514,
-  "text": "hydrogen sulfide (p.2-20) Hydrogen sulfide is often liberated when acid mine water corrodes metallic sulfides",
+  "text": "hydrogen sulfide",
   "is_correct": true,
   "sort_order": 3
  }
@@ -198018,7 +198018,7 @@
  "pk": 824399,
  "fields": {
   "question": 256515,
-  "text": "False (p.2-21) Because of its high specific gravity, sulfur dioxide is hard to disperse by ventilation",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -198038,7 +198038,7 @@
  "pk": 824401,
  "fields": {
   "question": 256516,
-  "text": "False (p.3-8) Bulkheads are used to direct air to where it is needed and to keep intake air from shortcircuiting to the exhaust before it reaches the working area. 2016 TN Mine Rescue Contest Caryville, TN Written Test Answers– Mine Rescue Field Competition",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -198058,7 +198058,7 @@
  "pk": 824403,
  "fields": {
   "question": 256517,
-  "text": "False (p.3-9) A check curtain (or run-through check) is basically a brattice cloth, canvas, or plastic curtain that is hung across a passageway and opens to allow miners and equipment to pass through",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -198178,7 +198178,7 @@
  "pk": 824415,
  "fields": {
   "question": 256520,
-  "text": "None of the above. If any explosive concentrations of gas are detected in the exhaust air of the fire, all teams and any other underground personnel should leave the mine immediately. 2016 TN Mine Rescue Contest Caryville, TN Written Test Answers– Mine Rescue Field Competition",
+  "text": "None of the above.",
   "is_correct": false,
   "sort_order": 3
  }
@@ -198198,7 +198198,7 @@
  "pk": 824417,
  "fields": {
   "question": 256521,
-  "text": "False When sealing a mine fire, the only way to keep the air flowing over the fire area is to leave one intake airway and one exhaust airway unsealed while other airways are being sealed",
+  "text": "False",
   "is_correct": false,
   "sort_order": 1
  }
@@ -198218,7 +198218,7 @@
  "pk": 824419,
  "fields": {
   "question": 256522,
-  "text": "False (p. 5-50) Class D fires – Fires that involve combustible metals",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -198238,7 +198238,7 @@
  "pk": 824421,
  "fields": {
   "question": 256523,
-  "text": "progressive ventilation When this method of recovery is being used, be sure that all unnecessary personnel are out of the mine before air is actually directed into the sealed area",
+  "text": "progressive ventilation",
   "is_correct": false,
   "sort_order": 1
  }
@@ -198258,7 +198258,7 @@
  "pk": 824423,
  "fields": {
   "question": 256524,
-  "text": "False (p.2-3) …methane from 0.0 percent to 100 percent of volume, oxygen from 0.0 percent to at least 20 percent of volume, and carbon monoxide from 0.0 parts per million to at least 9,999 parts per million. 2016 TN Mine Rescue Contest Caryville, TN Written Test Answers– Mine Rescue Field Competition",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -219728,7 +219728,7 @@
  "pk": 826678,
  "fields": {
   "question": 257263,
-  "text": "False (p.4-21) 5",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -241408,7 +241408,7 @@
  "pk": 828916,
  "fields": {
   "question": 257957,
-  "text": "False [MSHA 3027 (IG6) 2008",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -241568,7 +241568,7 @@
  "pk": 828932,
  "fields": {
   "question": 257962,
-  "text": "Hydrogen [MSHA 3027 (IG6) 2008",
+  "text": "Hydrogen",
   "is_correct": true,
   "sort_order": 3
  }
@@ -241788,7 +241788,7 @@
  "pk": 828954,
  "fields": {
   "question": 257969,
-  "text": "False [MSHA 3027 (IG6) 2008",
+  "text": "False",
   "is_correct": true,
   "sort_order": 3
  }
@@ -241968,7 +241968,7 @@
  "pk": 828972,
  "fields": {
   "question": 257975,
-  "text": "False [MSHA 3027 (IG6) 2008",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -242128,7 +242128,7 @@
  "pk": 828988,
  "fields": {
   "question": 257980,
-  "text": "False [MSHA 3027 (IG6) 2008",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -245378,7 +245378,7 @@
  "pk": 829313,
  "fields": {
   "question": 258076,
-  "text": "25[MSHA 3027 (IG6) 2008",
+  "text": "25",
   "is_correct": true,
   "sort_order": 3
  }
@@ -245528,7 +245528,7 @@
  "pk": 829328,
  "fields": {
   "question": 258080,
-  "text": "High pressure regions to low pressure regions [MSHA 3027 (IG6) 2008",
+  "text": "High pressure regions to low pressure regions",
   "is_correct": true,
   "sort_order": 2
  }
@@ -245558,7 +245558,7 @@
  "pk": 829331,
  "fields": {
   "question": 258081,
-  "text": "False [MSHA 3027 (IG6) 2008",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -245698,7 +245698,7 @@
  "pk": 829345,
  "fields": {
   "question": 258087,
-  "text": "False [MX6 iBrid Operations Guide Rev.3",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -245848,7 +245848,7 @@
  "pk": 829360,
  "fields": {
   "question": 258093,
-  "text": "False Test Answers MX6 2014 Dalton GA",
+  "text": "False",
   "is_correct": false,
   "sort_order": 1
  }
@@ -245978,7 +245978,7 @@
  "pk": 829373,
  "fields": {
   "question": 258099,
-  "text": "False [MX6 iBrid Operations Guide Rev.3",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -246228,7 +246228,7 @@
  "pk": 829398,
  "fields": {
   "question": 258107,
-  "text": "Medial Trainer Test Answers Dalton, GA 2014",
+  "text": "Medial",
   "is_correct": false,
   "sort_order": 3
  }
@@ -246508,7 +246508,7 @@
  "pk": 829426,
  "fields": {
   "question": 258116,
-  "text": "False Trainer Test Answers Dalton, GA 2014",
+  "text": "False",
   "is_correct": false,
   "sort_order": 1
  }
@@ -246618,7 +246618,7 @@
  "pk": 829437,
  "fields": {
   "question": 258121,
-  "text": "True - 30 CFR 49.8(d)",
+  "text": "True",
   "is_correct": true,
   "sort_order": 0
  }
@@ -246648,7 +246648,7 @@
  "pk": 829440,
  "fields": {
   "question": 258122,
-  "text": "False Trainer Test Answers Dalton, GA 2014",
+  "text": "False",
   "is_correct": false,
   "sort_order": 1
  }
@@ -246808,7 +246808,7 @@
  "pk": 829456,
  "fields": {
   "question": 258127,
-  "text": "Shut off and remove your apparatus since you are in fresh air and will no longer need it. Trainer Test Answers Dalton, GA 2014",
+  "text": "Shut off and remove your apparatus since you are in fresh air and will no longer need it.",
   "is_correct": false,
   "sort_order": 3
  }
@@ -273798,7 +273798,7 @@
  "pk": 832278,
  "fields": {
   "question": 258959,
-  "text": "None of the above 3 Multi-gas Instrument (iTX or MX6) Questions:",
+  "text": "None of the above",
   "is_correct": false,
   "sort_order": 4
  }
@@ -274068,7 +274068,7 @@
  "pk": 832305,
  "fields": {
   "question": 258969,
-  "text": "2.5 Lpm MSHA Publication 3027",
+  "text": "2.5 Lpm",
   "is_correct": false,
   "sort_order": 3
  }
@@ -278098,7 +278098,7 @@
  "pk": 832708,
  "fields": {
   "question": 259097,
-  "text": "False answer on",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -278118,7 +278118,7 @@
  "pk": 832710,
  "fields": {
   "question": 259098,
-  "text": "Falseanswer on",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -278178,7 +278178,7 @@
  "pk": 832716,
  "fields": {
   "question": 259101,
-  "text": "Falseanswer",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -278198,7 +278198,7 @@
  "pk": 832718,
  "fields": {
   "question": 259102,
-  "text": "FalseiTX on",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -278228,7 +278228,7 @@
  "pk": 832721,
  "fields": {
   "question": 259103,
-  "text": "50% – 70% iTX on",
+  "text": "50% – 70%",
   "is_correct": true,
   "sort_order": 2
  }
@@ -278298,7 +278298,7 @@
  "pk": 832728,
  "fields": {
   "question": 259104,
-  "text": "None of the aboveiTX",
+  "text": "None of the above",
   "is_correct": true,
   "sort_order": 4
  }
@@ -278368,7 +278368,7 @@
  "pk": 832735,
  "fields": {
   "question": 259106,
-  "text": "-20°C (-4°F )    On-line",
+  "text": "-20°C (-4°F )",
   "is_correct": true,
   "sort_order": 2
  }
@@ -278378,7 +278378,7 @@
  "pk": 832736,
  "fields": {
   "question": 259106,
-  "text": "-25°C (-13°F) 13 questions and answers from MSHA Publication3027",
+  "text": "-25°C (-13°F)",
   "is_correct": false,
   "sort_order": 3
  }
@@ -289228,7 +289228,7 @@
  "pk": 833821,
  "fields": {
   "question": 259464,
-  "text": "both a and c MSHA 3027  p. 2-6, 2-18",
+  "text": "both a and c",
   "is_correct": true,
   "sort_order": 3
  }
@@ -289268,7 +289268,7 @@
  "pk": 833825,
  "fields": {
   "question": 259465,
-  "text": "Insert an unopened Dräger-Tube and squeeze the pump completely.  After releasing, the position of the pump body should not change within one minute.  Squeeze the pump completely.  After releasing, the pump must open instantly. Dräger Tubes and CMS Handbook, 15th edition, p. 29",
+  "text": "Insert an unopened Dräger-Tube and squeeze the pump completely.  After releasing, the position of the pump body should not change within one minute.  Squeeze the pump completely.  After releasing, the pump must open instantly.",
   "is_correct": true,
   "sort_order": 3
  }
@@ -289288,7 +289288,7 @@
  "pk": 833827,
  "fields": {
   "question": 259466,
-  "text": "False MSHA 3027  p. 2-47",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -289328,7 +289328,7 @@
  "pk": 833831,
  "fields": {
   "question": 259467,
-  "text": "pitot tube velocity = 36,00= 12,000 fpm   MSHA 3027 p. 3-160/3",
+  "text": "pitot tube",
   "is_correct": true,
   "sort_order": 3
  }
@@ -289368,7 +289368,7 @@
  "pk": 833835,
  "fields": {
   "question": 259468,
-  "text": "linear feet of travel    MSHA 3027 p. 3-16",
+  "text": "linear feet of travel",
   "is_correct": true,
   "sort_order": 2
  }
@@ -289398,7 +289398,7 @@
  "pk": 833838,
  "fields": {
   "question": 259469,
-  "text": "no     MSHA 3027 p. 2-21",
+  "text": "no",
   "is_correct": true,
   "sort_order": 1
  }
@@ -289418,7 +289418,7 @@
  "pk": 833840,
  "fields": {
   "question": 259470,
-  "text": "False MSHA 3027 p. 2-23",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -289448,7 +289448,7 @@
  "pk": 833843,
  "fields": {
   "question": 259471,
-  "text": "afterdamp and firedamp MSHA 3027 p. 2-26 & 2-27",
+  "text": "afterdamp and firedamp",
   "is_correct": true,
   "sort_order": 2
  }
@@ -289508,7 +289508,7 @@
  "pk": 833849,
  "fields": {
   "question": 259472,
-  "text": "methane, hydrogen, acetylene, carbon monoxide     MSHA 3027 p. 2-47",
+  "text": "methane, hydrogen, acetylene, carbon monoxide",
   "is_correct": true,
   "sort_order": 3
  }
@@ -289528,7 +289528,7 @@
  "pk": 833851,
  "fields": {
   "question": 259473,
-  "text": "oxygen, carbon monoxide, acetylene, ethane    MSHA 3027 p. 2-47",
+  "text": "oxygen, carbon monoxide, acetylene, ethane",
   "is_correct": true,
   "sort_order": 0
  }
@@ -289588,7 +289588,7 @@
  "pk": 833857,
  "fields": {
   "question": 259474,
-  "text": "False iTX",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -289608,7 +289608,7 @@
  "pk": 833859,
  "fields": {
   "question": 259475,
-  "text": "False (answer on",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -289628,7 +289628,7 @@
  "pk": 833861,
  "fields": {
   "question": 259476,
-  "text": "False After moving to safe, fresh-air environment, reset the alarm by turning OFF the instrument and turning it ON again. Solaris Manual (rev 2)",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -289638,7 +289638,7 @@
  "pk": 833862,
  "fields": {
   "question": 259477,
-  "text": "True Solaris manual rev 2",
+  "text": "True",
   "is_correct": true,
   "sort_order": 0
  }
@@ -289688,7 +289688,7 @@
  "pk": 833867,
  "fields": {
   "question": 259478,
-  "text": "Both A and B on",
+  "text": "Both A and B",
   "is_correct": true,
   "sort_order": 3
  }
@@ -289718,7 +289718,7 @@
  "pk": 833870,
  "fields": {
   "question": 259479,
-  "text": "0.1 ppm          Solaris manual rev 2",
+  "text": "0.1 ppm",
   "is_correct": true,
   "sort_order": 1
  }
@@ -289798,7 +289798,7 @@
  "pk": 833878,
  "fields": {
   "question": 259480,
-  "text": "only A and B Solaris manual rev 2",
+  "text": "only A and B",
   "is_correct": true,
   "sort_order": 4
  }
@@ -289828,7 +289828,7 @@
  "pk": 833881,
  "fields": {
   "question": 259481,
-  "text": "Silicone (answer on",
+  "text": "Silicone",
   "is_correct": true,
   "sort_order": 2
  }
@@ -289878,7 +289878,7 @@
  "pk": 833886,
  "fields": {
   "question": 259482,
-  "text": "30 seconds     iTX manual rev 6",
+  "text": "30 seconds",
   "is_correct": true,
   "sort_order": 2
  }
@@ -289968,7 +289968,7 @@
  "pk": 833895,
  "fields": {
   "question": 259484,
-  "text": "monthly 240R p. 13    240S p. 19",
+  "text": "monthly",
   "is_correct": true,
   "sort_order": 2
  }
@@ -290008,7 +290008,7 @@
  "pk": 833899,
  "fields": {
   "question": 259485,
-  "text": "3000 psi (207 bar)   240R p. 6   240S p. 10",
+  "text": "3000 psi (207 bar)",
   "is_correct": true,
   "sort_order": 2
  }
@@ -290058,7 +290058,7 @@
  "pk": 833904,
  "fields": {
   "question": 259486,
-  "text": "1.8 liters per minute       240R p. 6    240S p. 10",
+  "text": "1.8 liters per minute",
   "is_correct": true,
   "sort_order": 3
  }
@@ -290078,7 +290078,7 @@
  "pk": 833906,
  "fields": {
   "question": 259487,
-  "text": "True     240R p. 15   240S p. 15",
+  "text": "True",
   "is_correct": true,
   "sort_order": 0
  }
@@ -290098,7 +290098,7 @@
  "pk": 833908,
  "fields": {
   "question": 259488,
-  "text": "True    240R  p. 15    240S  p. 23",
+  "text": "True",
   "is_correct": true,
   "sort_order": 0
  }
@@ -290128,7 +290128,7 @@
  "pk": 833911,
  "fields": {
   "question": 259489,
-  "text": "False    240R p. 15   240S p. 23",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -290148,7 +290148,7 @@
  "pk": 833913,
  "fields": {
   "question": 259490,
-  "text": "False       240R  p. 3   240S p. 6",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -290158,7 +290158,7 @@
  "pk": 833914,
  "fields": {
   "question": 259491,
-  "text": "Yes         240R  p. 40    240S  p. 41",
+  "text": "Yes",
   "is_correct": true,
   "sort_order": 0
  }
@@ -290208,7 +290208,7 @@
  "pk": 833919,
  "fields": {
   "question": 259492,
-  "text": "1 minute    240R  p. 13    240S  p. 19",
+  "text": "1 minute",
   "is_correct": true,
   "sort_order": 3
  }
@@ -290238,7 +290238,7 @@
  "pk": 833922,
  "fields": {
   "question": 259493,
-  "text": "False    240R Benchman’s quiz (question 8) and Training Guide (quiz answers)",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -290278,7 +290278,7 @@
  "pk": 833926,
  "fields": {
   "question": 259494,
-  "text": "both a and c MSHA 3027  p. 2-6, 2-18",
+  "text": "both a and c",
   "is_correct": true,
   "sort_order": 3
  }
@@ -290318,7 +290318,7 @@
  "pk": 833930,
  "fields": {
   "question": 259495,
-  "text": "Insert an unopened Dräger-Tube and squeeze the pump completely.  After releasing, the position of the pump body should not change within one minute.  Squeeze the pump completely.  After releasing, the pump must open instantly. Dräger Tubes and CMS Handbook, 15th edition, p. 29",
+  "text": "Insert an unopened Dräger-Tube and squeeze the pump completely.  After releasing, the position of the pump body should not change within one minute.  Squeeze the pump completely.  After releasing, the pump must open instantly.",
   "is_correct": true,
   "sort_order": 3
  }
@@ -290338,7 +290338,7 @@
  "pk": 833932,
  "fields": {
   "question": 259496,
-  "text": "False        MSHA 3027, p. 2-47",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -290378,7 +290378,7 @@
  "pk": 833936,
  "fields": {
   "question": 259497,
-  "text": "pitot tube velocity = 36,000/3 = 12,000 fpm   MSHA 3027 p. 3-16",
+  "text": "pitot tube",
   "is_correct": true,
   "sort_order": 3
  }
@@ -290418,7 +290418,7 @@
  "pk": 833940,
  "fields": {
   "question": 259498,
-  "text": "linear feet of travel    MSHA 3027 p. 3-16",
+  "text": "linear feet of travel",
   "is_correct": true,
   "sort_order": 2
  }
@@ -290448,7 +290448,7 @@
  "pk": 833943,
  "fields": {
   "question": 259499,
-  "text": "no     MSHA 3027 p. 2-21",
+  "text": "no",
   "is_correct": true,
   "sort_order": 1
  }
@@ -290468,7 +290468,7 @@
  "pk": 833945,
  "fields": {
   "question": 259500,
-  "text": "False MSHA 3027 p. 2-23",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -290498,7 +290498,7 @@
  "pk": 833948,
  "fields": {
   "question": 259501,
-  "text": "afterdamp and firedamp MSHA 3027 p. 2-26 & 2-27",
+  "text": "afterdamp and firedamp",
   "is_correct": true,
   "sort_order": 2
  }
@@ -290558,7 +290558,7 @@
  "pk": 833954,
  "fields": {
   "question": 259502,
-  "text": "methane, hydrogen, acetylene, carbon monoxide     MSHA 3027 p. 2-47",
+  "text": "methane, hydrogen, acetylene, carbon monoxide",
   "is_correct": true,
   "sort_order": 3
  }
@@ -290578,7 +290578,7 @@
  "pk": 833956,
  "fields": {
   "question": 259503,
-  "text": "oxygen, carbon monoxide, acetylene, ethane    MSHA 3027 p. 2-47",
+  "text": "oxygen, carbon monoxide, acetylene, ethane",
   "is_correct": true,
   "sort_order": 0
  }
@@ -290638,7 +290638,7 @@
  "pk": 833962,
  "fields": {
   "question": 259504,
-  "text": "False iTX",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -290658,7 +290658,7 @@
  "pk": 833964,
  "fields": {
   "question": 259505,
-  "text": "False (answer on",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -290678,7 +290678,7 @@
  "pk": 833966,
  "fields": {
   "question": 259506,
-  "text": "False After moving to safe, fresh-air environment, reset the alarm by turning OFF the instrument and turning it ON again. Solaris Manual (rev 2)",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -290688,7 +290688,7 @@
  "pk": 833967,
  "fields": {
   "question": 259507,
-  "text": "True Solaris manual rev 2",
+  "text": "True",
   "is_correct": true,
   "sort_order": 0
  }
@@ -290738,7 +290738,7 @@
  "pk": 833972,
  "fields": {
   "question": 259508,
-  "text": "Both A and B on",
+  "text": "Both A and B",
   "is_correct": true,
   "sort_order": 3
  }
@@ -290768,7 +290768,7 @@
  "pk": 833975,
  "fields": {
   "question": 259509,
-  "text": "0.1 ppm          Solaris manual rev 2",
+  "text": "0.1 ppm",
   "is_correct": true,
   "sort_order": 1
  }
@@ -290848,7 +290848,7 @@
  "pk": 833983,
  "fields": {
   "question": 259510,
-  "text": "only A and B Solaris manual rev 2",
+  "text": "only A and B",
   "is_correct": true,
   "sort_order": 4
  }
@@ -290878,7 +290878,7 @@
  "pk": 833986,
  "fields": {
   "question": 259511,
-  "text": "Silicone (answer on",
+  "text": "Silicone",
   "is_correct": true,
   "sort_order": 2
  }
@@ -290928,7 +290928,7 @@
  "pk": 833991,
  "fields": {
   "question": 259512,
-  "text": "30 seconds     iTX manual rev 6",
+  "text": "30 seconds",
   "is_correct": true,
   "sort_order": 2
  }
@@ -291038,7 +291038,7 @@
  "pk": 834002,
  "fields": {
   "question": 259514,
-  "text": "none of the above Drager manual p. 60",
+  "text": "none of the above",
   "is_correct": true,
   "sort_order": 4
  }
@@ -291068,7 +291068,7 @@
  "pk": 834005,
  "fields": {
   "question": 259515,
-  "text": "3135 psi 3000 psi Drager manual p. 61",
+  "text": "3135 psi 3000 psi",
   "is_correct": true,
   "sort_order": 2
  }
@@ -291098,7 +291098,7 @@
  "pk": 834008,
  "fields": {
   "question": 259516,
-  "text": "1.5 to 1.9  liters per minute Drager manual p. 61",
+  "text": "1.5 to 1.9  liters per minute",
   "is_correct": true,
   "sort_order": 1
  }
@@ -291138,7 +291138,7 @@
  "pk": 834012,
  "fields": {
   "question": 259517,
-  "text": "1.4 mbar    Drager manual p. 49",
+  "text": "1.4 mbar",
   "is_correct": true,
   "sort_order": 0
  }
@@ -291198,7 +291198,7 @@
  "pk": 834018,
  "fields": {
   "question": 259518,
-  "text": "2600 psi Drager manual p. 53",
+  "text": "2600 psi",
   "is_correct": true,
   "sort_order": 1
  }
@@ -291238,7 +291238,7 @@
  "pk": 834022,
  "fields": {
   "question": 259519,
-  "text": "False Drager manual p. 45 (and a few other places)",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -291268,7 +291268,7 @@
  "pk": 834025,
  "fields": {
   "question": 259520,
-  "text": "700 psi 75 percent 145 psi 95 percent Drager manual p. 31",
+  "text": "700 psi 75 percent 145 psi 95 percent",
   "is_correct": true,
   "sort_order": 2
  }
@@ -291298,7 +291298,7 @@
  "pk": 834028,
  "fields": {
   "question": 259521,
-  "text": "Yes         Drager manual p. 7",
+  "text": "Yes",
   "is_correct": true,
   "sort_order": 0
  }
@@ -291328,7 +291328,7 @@
  "pk": 834031,
  "fields": {
   "question": 259522,
-  "text": "No Drager manual p. 61",
+  "text": "No",
   "is_correct": true,
   "sort_order": 1
  }
@@ -291358,7 +291358,7 @@
  "pk": 834034,
  "fields": {
   "question": 259523,
-  "text": "False Drager manual p. 40 NOTE:  Where MSHA 3027 is referenced, it is referring to the 2008 edition NOTE:  Unless indicated otherwise, the reference for the answers to the Dräger BG 4 questions is Dräger PSS BG 4 AP/CP Closed Circuit Breathing Apparatus Instructions for Use (Publication 90 21 584 – GA 1114.114 enUS, 2nd edition, July 2004)",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -291398,7 +291398,7 @@
  "pk": 834038,
  "fields": {
   "question": 259524,
-  "text": "both a and c.            MSHA 3027 p. 2-47  (2008 edition)",
+  "text": "both a and c.",
   "is_correct": true,
   "sort_order": 3
  }
@@ -291418,7 +291418,7 @@
  "pk": 834040,
  "fields": {
   "question": 259525,
-  "text": "False  30CFR49.2 (1) and (2)     [… at all times when miners are underground",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -291458,7 +291458,7 @@
  "pk": 834044,
  "fields": {
   "question": 259526,
-  "text": "None of the above   30CFR49.6(a)(6)",
+  "text": "None of the above",
   "is_correct": true,
   "sort_order": 3
  }
@@ -291468,7 +291468,7 @@
  "pk": 834045,
  "fields": {
   "question": 259527,
-  "text": "True   30CFR49.8(f)",
+  "text": "True",
   "is_correct": true,
   "sort_order": 0
  }
@@ -291488,7 +291488,7 @@
  "pk": 834047,
  "fields": {
   "question": 259528,
-  "text": "True   30CFR49.7(b)",
+  "text": "True",
   "is_correct": true,
   "sort_order": 0
  }
@@ -291608,7 +291608,7 @@
  "pk": 834059,
  "fields": {
   "question": 259531,
-  "text": "none of the above     30CFR49.6(a)(9)",
+  "text": "none of the above",
   "is_correct": true,
   "sort_order": 4
  }
@@ -291628,7 +291628,7 @@
  "pk": 834061,
  "fields": {
   "question": 259532,
-  "text": "False     30CFR49.6(a)(6)",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -291658,7 +291658,7 @@
  "pk": 834064,
  "fields": {
   "question": 259533,
-  "text": "linear feet of travel        MSHA 3027 p. 3-16 (2008 edition)",
+  "text": "linear feet of travel",
   "is_correct": true,
   "sort_order": 2
  }
@@ -291688,7 +291688,7 @@
  "pk": 834067,
  "fields": {
   "question": 259534,
-  "text": "no          MSHA 3027 p. 2-47  (2008 edition)",
+  "text": "no",
   "is_correct": true,
   "sort_order": 1
  }
@@ -291918,7 +291918,7 @@
  "pk": 834090,
  "fields": {
   "question": 259541,
-  "text": "Fresh air travelway for people and supplies (if underground).    3027 p. 4-7",
+  "text": "Fresh air travelway for people and supplies (if underground).",
   "is_correct": true,
   "sort_order": 0
  }
@@ -291928,7 +291928,7 @@
  "pk": 834091,
  "fields": {
   "question": 259541,
-  "text": "No combustible materials or sources of ignition. (2008 edition)",
+  "text": "No combustible materials or sources of ignition.",
   "is_correct": false,
   "sort_order": 1
  }
@@ -291978,7 +291978,7 @@
  "pk": 834096,
  "fields": {
   "question": 259542,
-  "text": "18 to 25 seconds.            MSHA 3027 p. 5-7  (2008 edition)",
+  "text": "18 to 25 seconds.",
   "is_correct": true,
   "sort_order": 2
  }
@@ -292038,7 +292038,7 @@
  "pk": 834102,
  "fields": {
   "question": 259543,
-  "text": "none of the above.           MSHA 3027 p. 5-10       (2008 edition)",
+  "text": "none of the above.",
   "is_correct": true,
   "sort_order": 4
  }
@@ -292058,7 +292058,7 @@
  "pk": 834104,
  "fields": {
   "question": 259544,
-  "text": "False MSHA 3027 p. 2-23",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -292078,7 +292078,7 @@
  "pk": 834106,
  "fields": {
   "question": 259545,
-  "text": "False        MSHA 3027 p. 3-15   (2008 edition)",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -292098,7 +292098,7 @@
  "pk": 834108,
  "fields": {
   "question": 259546,
-  "text": "False         MSHA 3027 p. 5-23   (2008 edition)",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -292118,7 +292118,7 @@
  "pk": 834110,
  "fields": {
   "question": 259547,
-  "text": "False         MSHA 3027 p. 5-23   (2008 edition)",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -292198,7 +292198,7 @@
  "pk": 834118,
  "fields": {
   "question": 259549,
-  "text": "Arsine             MSHA 3027 p. 5-43   (2008 edition)",
+  "text": "Arsine",
   "is_correct": true,
   "sort_order": 3
  }
@@ -292208,7 +292208,7 @@
  "pk": 834119,
  "fields": {
   "question": 259550,
-  "text": "Spinal injuries.         MSHA 3027   p. 6-5 and 6-6     (2008 edition)",
+  "text": "Spinal injuries.",
   "is_correct": true,
   "sort_order": 0
  }
@@ -292258,7 +292258,7 @@
  "pk": 834124,
  "fields": {
   "question": 259551,
-  "text": "True         MSHA 3027 p. 7-3       (2008 edition)",
+  "text": "True",
   "is_correct": true,
   "sort_order": 0
  }
@@ -298148,7 +298148,7 @@
  "pk": 834713,
  "fields": {
   "question": 259727,
-  "text": "false CONTEST RULES 2012",
+  "text": "false",
   "is_correct": false,
   "sort_order": 1
  }
@@ -298318,7 +298318,7 @@
  "pk": 834730,
  "fields": {
   "question": 259732,
-  "text": "false 30 CFR PART 49",
+  "text": "false",
   "is_correct": false,
   "sort_order": 1
  }
@@ -298538,7 +298538,7 @@
  "pk": 834752,
  "fields": {
   "question": 259741,
-  "text": "false IG 6 2008 MODULES",
+  "text": "false",
   "is_correct": false,
   "sort_order": 1
  }
