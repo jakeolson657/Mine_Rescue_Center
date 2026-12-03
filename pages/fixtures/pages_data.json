@@ -17117,30 +17117,6 @@
 },
 {
  "model": "pages.competitionproblem",
- "pk": 588,
- "fields": {
-  "competition": 330,
-  "title": "First Aid",
-  "description": "",
-  "sort_order": 30,
-  "created_at": "2026-06-13T04:28:17.365Z",
-  "updated_at": "2026-06-13T04:28:17.365Z"
- }
-},
-{
- "model": "pages.competitionproblem",
- "pk": 589,
- "fields": {
-  "competition": 330,
-  "title": "Preshift",
-  "description": "",
-  "sort_order": 40,
-  "created_at": "2026-06-13T04:28:33.030Z",
-  "updated_at": "2026-06-13T04:28:33.030Z"
- }
-},
-{
- "model": "pages.competitionproblem",
  "pk": 590,
  "fields": {
   "competition": 331,
@@ -21881,18 +21857,6 @@
 },
 {
  "model": "pages.problemdocument",
- "pk": 49,
- "fields": {
-  "problem": 3,
-  "title": "Key Map",
-  "file": "problems/2024_Loveland_MNM1_Sams_Day_2_KEY_MAP.pdf",
-  "answer_key": "",
-  "sort_order": 110,
-  "uploaded_at": "2026-06-11T22:12:51.645Z"
- }
-},
-{
- "model": "pages.problemdocument",
  "pk": 50,
  "fields": {
   "problem": 3,
@@ -23455,7 +23419,7 @@
  "model": "pages.problemdocument",
  "pk": 201,
  "fields": {
-  "problem": 697,
+  "problem": 698,
   "title": "Field",
   "file": "problems/2022_kmi_Mine_Rescue_KMI_2022_DAY_2_MNM_1.pdf",
   "answer_key": "",
@@ -23467,7 +23431,7 @@
  "model": "pages.problemdocument",
  "pk": 202,
  "fields": {
-  "problem": 698,
+  "problem": 697,
   "title": "Field",
   "file": "problems/2022_kmi_Mine_Rescue_KMI_2022_DAY_2_MNM_2.pdf",
   "answer_key": "",
@@ -37897,30 +37861,6 @@
   "answer_key": "",
   "sort_order": 10,
   "uploaded_at": "2026-06-13T04:28:17.362Z"
- }
-},
-{
- "model": "pages.problemdocument",
- "pk": 1592,
- "fields": {
-  "problem": 588,
-  "title": "Problem",
-  "file": "problems/2019_national_First_Aid_Alabama_First_Aid_Problem.pdf",
-  "answer_key": "",
-  "sort_order": 10,
-  "uploaded_at": "2026-06-13T04:28:33.026Z"
- }
-},
-{
- "model": "pages.problemdocument",
- "pk": 1593,
- "fields": {
-  "problem": 589,
-  "title": "Problem",
-  "file": "problems/2019_national_Preshift_2019_Alabama_preshift_contest.pdf",
-  "answer_key": "",
-  "sort_order": 10,
-  "uploaded_at": "2026-06-13T04:28:43.335Z"
  }
 },
 {
