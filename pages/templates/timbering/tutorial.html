@@ -4,34 +4,39 @@
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'pages/timbering/timbering.css' %}">
 <style>
-    .tu-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 26px; align-items: start; }
-    .tu-fig .tb-svg { margin: 0 auto; }
-    .tu-pair { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 12px; align-items: flex-end; }
-    .tu-pair figure { flex: 1; min-width: 220px; text-align: center; }
-    .tu-pair figcaption { font-size: 14px; line-height: 1.45; margin-top: 6px; }
-    .tu-pair .tb-svg { margin: 0 auto; }
-    .tu-post { max-width: 760px; margin: 0 auto; padding: 36px 24px 70px; }
-    .tu-post h2 { font-family: var(--font-display); font-weight: 600; font-size: 26px; letter-spacing: .01em; margin: 44px 0 10px; }
-    .tu-post p, .tu-post li { font-size: 17px; line-height: 1.7; }
+    .tu-page { background: #fff; }
+    .tu-head .tm-head-inner { max-width: 860px; padding-left: 24px; padding-right: 24px; text-align: center; }
+    .tu-head .tm-head-inner p { margin-left: auto; margin-right: auto; }
+    .tu-post { max-width: 860px; margin: 0 auto; padding: 44px 24px 80px; color: #1a1d22; }
+    .tu-post > p, .tu-post > ul, .tu-post > ol { max-width: 680px; margin-left: auto; margin-right: auto; }
+    .tu-post h2 { font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1.2; text-align: center; margin: 60px 0 16px; }
     .tu-post > h2:first-child { margin-top: 0; }
-    .tu-post p + p { margin-top: 14px; }
-    .tu-post ul, .tu-post ol { padding-left: 24px; margin: 12px 0; }
-    .tu-post li + li { margin-top: 5px; }
-    .tu-post .tm-legend { margin: 16px 0; }
-    .tu-post .tu-pair, .tu-post .tu-row { margin: 24px 0; }
-    .tu-head .tm-head-inner { max-width: 760px; padding-left: 24px; padding-right: 24px; }
-    @media (max-width: 760px) {
-        .tu-post { padding: 24px 16px 50px; }
-        .tu-post h2 { font-size: 23px; margin-top: 34px; }
-        .tu-post p, .tu-post li { font-size: 16px; }
-        .tu-head .tm-head-inner { padding-left: 16px; padding-right: 16px; }
-        .tu-pair { gap: 12px; align-items: flex-start; }
-        .tu-pair figure { min-width: 0; flex: 1 1 28%; }
-        .tu-pair figcaption { font-size: 13px; }
-        .tu-fig .tb-svg { max-height: 340px; width: auto !important; }
+    .tu-post p, .tu-post li { font-size: 19px; line-height: 1.7; }
+    .tu-post p + p { margin-top: 18px; }
+    .tu-post ul, .tu-post ol { padding-left: 28px; margin-top: 16px; margin-bottom: 16px; }
+    .tu-post li + li { margin-top: 10px; }
+    .tu-post .tm-legend { justify-content: center; gap: 10px 24px; margin: 22px 0; font-size: 16px; color: #1a1d22; }
+    .tu-post .tm-btns { justify-content: center; }
+    .tu-post .tm-btn { font-size: 16px; padding: 12px 20px; }
+    .tu-row, .tu-pair { margin: 32px 0; }
+    .tu-pair { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 32px; }
+    .tu-pair figure { flex: 1 1 0; min-width: 0; margin: 0; text-align: center; }
+    .tu-pair figcaption { font-size: 17px; line-height: 1.45; margin: 12px auto 0; max-width: 340px; min-height: 50px; }
+    .tu-post .tb-svg { margin: 0 auto; }
+    .tu-post .tb-dimtext { font-size: 1.6px; }
+    .tu-post .tb-post text { font-size: 1.1px; }
+    .tu-row { text-align: center; }
+    .tu-row .tu-step { font-weight: 600; min-height: 66px; max-width: 620px; margin: 0 auto 10px; }
+    .tu-fig { margin-top: 20px; }
+    @media (max-width: 680px) {
+        .tu-head .tm-head-inner, .tu-post { padding-left: 18px; padding-right: 18px; }
+        .tu-post { padding-top: 30px; padding-bottom: 50px; }
+        .tu-post h2 { font-size: 26px; margin-top: 44px; }
+        .tu-post p, .tu-post li { font-size: 18px; line-height: 1.6; }
+        .tu-pair { flex-direction: column; align-items: center; gap: 30px; }
+        .tu-pair figure { flex: none; width: 100%; }
+        .tu-pair figcaption { min-height: 0; }
     }
-    .tu-step { font-weight: 600; min-height: 54px; margin: 12px 0 8px; }
-    @media (max-width: 760px) { .tu-row { grid-template-columns: minmax(0, 1fr); } }
 </style>
 {% endblock %}
 {% block content %}
@@ -40,7 +45,7 @@
     <h1>Why and How We Timber</h1>
     <p>Based on pages 26 to 32 of the 2026 Metal and Nonmetal (MNM) Mine Rescue Rules.</p>
 </div></section>
-<article class="tu-post">
+<div class="tu-page"><article class="tu-post">
     <h2>Why we timber</h2>
     <p>Unsafe roof can fall without warning. No one goes under it until it is held up. A team hurt by a roof fall cannot help anyone, and now it needs a rescue of its own.</p>
     <p>That is why we set timbers. A timber is a post set between the floor and the roof. With enough of them in the right spots, a team can travel through an unsafe area, reach a patient under bad roof and bring them out, or explore an unsafe intersection so air can be moved through it safely.</p>
@@ -112,7 +117,7 @@
     <h2>Now try it</h2>
     <p>The worksheet has 20 problems and checks your answers. You can also practice on maps from past contests.</p>
     <div class="tm-btns" style="margin-top:16px"><a class="tm-btn primary" href="{% url 'timbering_worksheet' %}">Start the worksheet</a><a class="tm-btn" href="{% url 'timbering_repository' %}">Past contests</a></div>
-</article>
+</article></div>
 {% endblock %}
 {% block scripts %}
 <script src="{% static 'pages/timbering/engine.js' %}"></script>
@@ -147,7 +152,7 @@
     };
     [].forEach.call(document.querySelectorAll('[data-fig]'), function (n) {
         var f = figs[n.dataset.fig];
-        TimberBoard.still(n, f[0], f[1], Object.assign({ pxPerFt: 11 }, f[2]));
+        TimberBoard.still(n, f[0], f[1], Object.assign({ pxPerFt: 17 }, f[2]));
     });
 
     var demo = drift(10, 30, [[0, 9], [10, 9], [10, 20], [0, 20]], [], { dims: [[0, 31.8, 10, 31.8], [11.5, 9, 11.5, 20]] });
@@ -160,7 +165,7 @@
     function show() {
         var host = document.getElementById('step-fig');
         host.textContent = '';
-        TimberBoard.still(host, demo, set.slice(0, n), { pxPerFt: 13, cells: n > 1 });
+        TimberBoard.still(host, demo, set.slice(0, n), { pxPerFt: 15, cells: n > 1 });
         document.getElementById('step-text').textContent = words[n];
         document.getElementById('step-next').disabled = n >= set.length;
     }
