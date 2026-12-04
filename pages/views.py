@@ -224,12 +224,14 @@ def timbering_repository(request):
 def timbering_map(request, pk):
     problem = get_object_or_404(_timbering_archive(), pk=pk)
     docs = {d.pk: d for d in problem.documents.all() if d.file}
+    pages = [page for page in repository_pages()[pk] if page['doc'] in docs]
+    titles = [docs[page['doc']].title for page in pages]
     maps = [
         {
             'url': f"{settings.MEDIA_URL}training/timbering/maps/{page['doc']}-{page['page']}.webp",
-            'label': f"{docs[page['doc']].title}, page {page['page']}",
+            'label': title if titles.count(title) == 1 else f"{title}, page {page['page']}",
         }
-        for page in repository_pages()[pk] if page['doc'] in docs
+        for page, title in zip(pages, titles)
     ]
     if not maps:
         raise Http404('The map for this problem is no longer available')

@@ -103,7 +103,7 @@
 (function () {
     function $(id) { return document.getElementById(id); }
     var data = JSON.parse($('map-data').textContent), others = JSON.parse($('others').textContent);
-    var NS = 'http://www.w3.org/2000/svg', KEY = 'timber-map-' + data.id;
+    var NS = 'http://www.w3.org/2000/svg', KEY = 'timber-map-' + data.maps.map(function (m) { return m.url; }).join();
     var store = {}, page = 0, zoom = 1, svg, layer, W, H, sel = null, drag = null, pinch = null, pan = null, crop, state;
     var LIFT = 44;   // with a finger, hold things this many pixels above the fingertip
     if (!matchMedia('(min-width: 861px) and (min-height: 600px)').matches) $('how').open = false;

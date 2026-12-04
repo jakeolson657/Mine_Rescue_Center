@@ -1,7 +1,8 @@
 """Render the map pages used by Timbering > Repository Practice.
 
 pages/timbering_repository.json lists, for every archive problem that calls for
-timbers, which pages of which documents to work on (doc = ProblemDocument pk,
+timbers, the main problem map to work on (one page; more only when
+the listing holds several separate problems or mines) (doc = ProblemDocument pk,
 page = 1-based PDF page). Run from the project root after editing it:
 
     venv/Scripts/python timber_pipeline/render_maps.py
