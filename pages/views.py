@@ -228,7 +228,7 @@ def timbering_map(request, pk):
     titles = [docs[page['doc']].title for page in pages]
     maps = [
         {
-            'url': f"{settings.MEDIA_URL}training/timbering/maps/{page['doc']}-{page['page']}.webp",
+            'url': f"{settings.MEDIA_URL}training/timbering/maps-hd/{page['doc']}-{page['page']}.webp",
             'label': title if titles.count(title) == 1 else f"{title}, page {page['page']}",
         }
         for page, title in zip(pages, titles)

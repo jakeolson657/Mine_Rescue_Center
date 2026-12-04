@@ -46,6 +46,7 @@
     @media (min-width: 861px) and (min-height: 600px) {
         .mp-how { max-height: none; font-size: 15px; padding: 6px 16px 10px; }
         .mp-slide, .mp-tabs { flex-wrap: wrap; overflow: visible; }
+        .mp-tabs { flex: 0 1 auto; min-width: 0; }
         .mp-slide { padding: 0 16px 8px; }
         .mp-slide .tm-btn, .mp-slide > button { padding: 8px 12px; white-space: normal; flex: 0 1 auto; text-align: left; }
         .tm-app-page .tm-app { overflow-y: auto; }
@@ -198,7 +199,7 @@
             g.fillStyle = '#fff';
             g.fillRect(0, 0, w, h);
             g.drawImage(img, 0, 0, w, h);
-            var d = g.getImageData(0, 0, w, h).data, seen = new Uint8Array(w * h), box = null;
+            var d = g.getImageData(0, 0, w, h).data, seen = new Uint8Array(w * h), kept = [], box, main;
             var ink = function (n) { return d[n * 4] + d[n * 4 + 1] + d[n * 4 + 2] < 690; };
             for (var n = 0; n < w * h; n++) {
                 if (seen[n] || !ink(n)) continue;
@@ -218,12 +219,38 @@
                 if (b.n < 8 && bw < 5 && bh < 5 || rim && b.n < 14 && bw < 9 && bh < 9) continue;   // a speck
                 if (b.r < 5 || b.l > w - 6 || b.b < 5 || b.t > h - 6) continue;   // on the very edge of the page
                 if (rim && (bw < 4 && bh > h * 0.15 || bh < 4 && bw > w * 0.6) && (b.l < w * 0.12 || b.r > w * 0.88 || b.t < h * 0.04 || b.b > h * 0.96)) continue;   // the scanner's page edge
-                box = box ? { l: Math.min(box.l, b.l), t: Math.min(box.t, b.t), r: Math.max(box.r, b.r), b: Math.max(box.b, b.b) } : b;
+                kept.push(b);
             }
-            if (!box) return all;
+            if (!kept.length) return all;
+            dropTitle(kept, h, true);
+            dropTitle(kept, h, false);
+            kept.forEach(function (b) {
+                box = box ? { l: Math.min(box.l, b.l), t: Math.min(box.t, b.t), r: Math.max(box.r, b.r), b: Math.max(box.b, b.b) } : b;
+                if (!main || (b.r - b.l) * (b.b - b.t) > (main.r - main.l) * (main.b - main.t)) main = b;
+            });
             var pad = 6, l = Math.max(0, box.l - pad), t = Math.max(0, box.t - pad);
-            return { x: l * k, y: t * k, w: Math.min(W, (box.r + pad) * k) - l * k, h: Math.min(H, (box.b + pad) * k) - t * k };
+            var out = { x: l * k, y: t * k, w: Math.min(W, (box.r + pad) * k) - l * k, h: Math.min(H, (box.b + pad) * k) - t * k };
+            // Put the mine itself in the middle when there is room beside it.
+            var s = $('scroll'), room = out.h * s.offsetWidth / s.offsetHeight - out.w;
+            if (room > 0 && (main.b - main.t) > (box.b - box.t) * 0.4) {
+                var shift = (main.l + main.r) * k - (out.x * 2 + out.w), grow = Math.min(room, Math.abs(shift));
+                out.w += grow;
+                if (shift < 0) out.x -= grow;
+            }
+            return out;
         } catch (e) { return all; }
+    }
+    // Leave out a small title or footer that sits well away from the map.
+    function dropTitle(list, h, top) {
+        list.sort(function (a, b) { return top ? a.t - b.t : b.b - a.b; });
+        var total = list.reduce(function (s, b) { return s + b.n; }, 0), n = 0, end = top ? list[0].t : list[0].b, start = end;
+        for (var i = 0; i < list.length - 1; i++) {
+            n += list[i].n;
+            end = top ? Math.max(end, list[i].b) : Math.min(end, list[i].t);
+            if (n > total * 0.03 || Math.abs(end - start) > h * 0.06) return;
+            var gap = top ? list[i + 1].t - end : end - list[i + 1].b;
+            if (gap > h * 0.025) { list.splice(0, i + 1); return; }
+        }
     }
     function focusSel() { var n = layer.querySelector('[data-i="' + sel + '"]'); if (n) n.focus({ preventScroll: true }); }
     function remove() {

@@ -7,7 +7,7 @@ page = 1-based PDF page). Run from the project root after editing it:
 
     venv/Scripts/python timber_pipeline/render_maps.py
 
-Images go to media/training/timbering/maps/{doc}-{page}.webp (media is not in
+Images go to media/training/timbering/maps-hd/{doc}-{page}.webp (media is not in
 git, so copy that folder to the server). Existing images are kept.
 """
 import io
@@ -18,11 +18,37 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import fitz
-from PIL import Image
+from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'media' / 'training' / 'timbering' / 'maps'
-LONG_SIDE = 1700
+OUT = ROOT / 'media' / 'training' / 'timbering' / 'maps-hd'
+LONG_SIDE = 3000
+VERY_FAINT = {(2065, 4)}   # scans too pale for the usual contrast fix
+
+
+
+def sharpen(image):
+    """Darken faint scans and thicken hairlines so labels can be read on screen."""
+    hist = image.convert('L').histogram()
+    total = sum(hist)
+    white = max(range(160, 256), key=lambda v: hist[v])
+    run, black = 0, 0
+    for black, count in enumerate(hist):
+        run += count
+        if run > total * 0.01:
+            break
+    if black > 60 and white - black > 12:
+        # The darkest 1% becomes black and the paper becomes white.
+        top = white - max(4, (white - black) * 0.15)
+        black = min(black, top - 10)
+        image = image.point(lambda v: int(max(0, min(255, (v - black) * 255 / (top - black)))))
+    gray = image.convert('L')
+    ink = gray.point(lambda v: 255 if v > 150 else 0)
+    dark = ink.histogram()[0]
+    core = ink.filter(ImageFilter.MaxFilter(3)).histogram()[0]
+    if dark and core / dark < 0.35:
+        image = Image.blend(image, image.filter(ImageFilter.MinFilter(3)), 0.7)
+    return image
 
 
 def render(job):
@@ -34,7 +60,12 @@ def render(job):
     zoom = LONG_SIDE / max(pg.rect.width, pg.rect.height)
     pix = pg.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
     image = Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
-    image.save(target, 'WEBP', quality=60, method=5)
+    if (doc, page) in VERY_FAINT:
+        gray = image.convert('L').filter(ImageFilter.GaussianBlur(0.8))
+        image = gray.point(lambda v: 255 - min(255, max(0, (253 - v) * 8)))
+    else:
+        image = sharpen(image)
+    image.save(target, 'WEBP', quality=55, method=5)
     return target.name
 
 
