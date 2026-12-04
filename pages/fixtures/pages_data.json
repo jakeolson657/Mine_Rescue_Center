@@ -101036,7 +101036,7 @@
  "pk": 259491,
  "fields": {
   "quiz": 5470,
-  "text": "Can a Biopak breathing apparatus be used at an ambient temperature of 25F (-4C)?",
+  "text": "Can a Biopak breathing apparatus be used at an ambient temperature of 25°F (-4°C)?",
   "image": "",
   "sort_order": 27
  }
@@ -101336,7 +101336,7 @@
  "pk": 259521,
  "fields": {
   "quiz": 5471,
-  "text": "Can a Dräger BG 4 breathing apparatus be used at an ambient temperature of 25F (-4C)?",
+  "text": "Can a Dräger BG 4 breathing apparatus be used at an ambient temperature of 25°F (-4°C)?",
   "image": "",
   "sort_order": 27
  }
@@ -101346,7 +101346,7 @@
  "pk": 259522,
  "fields": {
   "quiz": 5471,
-  "text": "A mine rescue team member wears a Dräger BG 4 under moderate service conditions for underground fire fighting operations at an ambient temperature of 100F for 3-1/2 hours. Has this person exceeded Dräger’s recommendtions for period of use under these conditions?",
+  "text": "A mine rescue team member wears a Dräger BG 4 under moderate service conditions for underground fire fighting operations at an ambient temperature of 100°F for 3-1/2 hours. Has this person exceeded Dräger’s recommendtions for period of use under these conditions?",
   "image": "",
   "sort_order": 28
  }
@@ -277596,7 +277596,7 @@
  "pk": 832750,
  "fields": {
   "question": 259112,
-  "text": "Falseon",
+  "text": "False",
   "is_correct": true,
   "sort_order": 1
  }
@@ -293846,7 +293846,7 @@
  "pk": 834375,
  "fields": {
   "question": 259624,
-  "text": "a. and b",
+  "text": "a. and b.",
   "is_correct": false,
   "sort_order": 2
  }
@@ -295726,7 +295726,7 @@
  "pk": 834563,
  "fields": {
   "question": 259683,
-  "text": "a. and b",
+  "text": "a. and b.",
   "is_correct": false,
   "sort_order": 2
  }
