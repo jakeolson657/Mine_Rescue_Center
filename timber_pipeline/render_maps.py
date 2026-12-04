@@ -23,7 +23,7 @@ from PIL import Image, ImageFilter
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'media' / 'training' / 'timbering' / 'maps-hd'
 LONG_SIDE = 3000
-VERY_FAINT = {(2065, 4)}   # scans too pale for the usual contrast fix
+CLEAN = ROOT / 'timber_pipeline' / 'clean'   # hand-cleaned page images (see merge_scans.py)
 
 
 # Letters used in a page's "scrub" field, and the hues (0-360) they cover.
@@ -34,6 +34,7 @@ HUES = {'r': [(345, 360), (0, 12)], 'o': [(12, 40)], 'y': [(40, 70)], 'g': [(70,
 def map_name(entry):
     """File name of a page's image; scrubbed pages get their own name."""
     tail = f"-s{entry['scrub']}" if entry.get('scrub') else ''
+    tail += '-c' if entry.get('clean') else ''
     return f"{entry['doc']}-{entry['page']}{tail}.webp"
 
 
@@ -88,17 +89,18 @@ def render(job):
     target = OUT / map_name(entry)
     if target.exists():
         return None
+    if entry.get('clean'):
+        image = Image.open(CLEAN / f'{doc}-{page}.png').convert('L')
+        image.thumbnail((LONG_SIDE, LONG_SIDE), Image.LANCZOS)
+        image.save(target, 'WEBP', quality=55, method=5)
+        return target.name
     pg = fitz.open(path)[page - 1]
     zoom = LONG_SIDE / max(pg.rect.width, pg.rect.height)
     pix = pg.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
     image = Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
     if entry.get('scrub'):
         image = scrub(image, entry['scrub'])
-    if (doc, page) in VERY_FAINT:
-        gray = image.convert('L').filter(ImageFilter.GaussianBlur(0.8))
-        image = gray.point(lambda v: 255 - min(255, max(0, (253 - v) * 8)))
-    else:
-        image = sharpen(image)
+    image = sharpen(image)
     image.save(target, 'WEBP', quality=55, method=5)
     return target.name
 
