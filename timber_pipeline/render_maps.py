@@ -26,6 +26,37 @@ LONG_SIDE = 3000
 VERY_FAINT = {(2065, 4)}   # scans too pale for the usual contrast fix
 
 
+# Letters used in a page's "scrub" field, and the hues (0-360) they cover.
+HUES = {'r': [(345, 360), (0, 12)], 'o': [(12, 40)], 'y': [(40, 70)], 'g': [(70, 165)],
+        'c': [(165, 195)], 'b': [(195, 255)], 'u': [(255, 290)], 'p': [(290, 345)]}
+
+
+def map_name(entry):
+    """File name of a page's image; scrubbed pages get their own name."""
+    tail = f"-s{entry['scrub']}" if entry.get('scrub') else ''
+    return f"{entry['doc']}-{entry['page']}{tail}.webp"
+
+
+def scrub(image, letters):
+    """Paint over marks in the given colors (vent arrows, team stops, notes), keeping black ink."""
+    hsv = image.convert('HSV')
+    lut = [0] * 256
+    for letter in letters:
+        for lo, hi in HUES[letter]:
+            for h in range(256):
+                if lo <= h * 360 / 256 < hi:
+                    lut[h] = 255
+    h, s, v = hsv.split()
+    hue_ok = h.point(lut)
+    strong = Image.merge('RGB', (hue_ok, s.point(lambda x: 255 if x > 60 else 0), v.point(lambda x: 255 if x > 70 else 0))).convert('L').point(lambda x: 255 if x > 250 else 0)
+    # Also catch the soft edges around a colored stroke, but never dark (black) pixels.
+    near = strong.filter(ImageFilter.MaxFilter(5))
+    soft = Image.merge('RGB', (hue_ok, s.point(lambda x: 255 if x > 28 else 0), v.point(lambda x: 255 if x > 130 else 0))).convert('L').point(lambda x: 255 if x > 250 else 0)
+    from PIL import ImageChops
+    mask = ImageChops.lighter(strong, ImageChops.multiply(near, soft))
+    white = Image.new('RGB', image.size, 'white')
+    return Image.composite(white, image, mask)
+
 
 def sharpen(image):
     """Darken faint scans and thicken hairlines so labels can be read on screen."""
@@ -52,14 +83,17 @@ def sharpen(image):
 
 
 def render(job):
-    path, doc, page = job
-    target = OUT / f'{doc}-{page}.webp'
+    path, entry = job
+    doc, page = entry['doc'], entry['page']
+    target = OUT / map_name(entry)
     if target.exists():
         return None
     pg = fitz.open(path)[page - 1]
     zoom = LONG_SIDE / max(pg.rect.width, pg.rect.height)
     pix = pg.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
     image = Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
+    if entry.get('scrub'):
+        image = scrub(image, entry['scrub'])
     if (doc, page) in VERY_FAINT:
         gray = image.convert('L').filter(ImageFilter.GaussianBlur(0.8))
         image = gray.point(lambda v: 255 - min(255, max(0, (253 - v) * 8)))
@@ -79,9 +113,10 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     listing = json.loads((ROOT / 'pages' / 'timbering_repository.json').read_text(encoding='utf-8'))
     files = {d.pk: d.file.path for d in ProblemDocument.objects.all() if d.file}
-    jobs = {(files[p['doc']], p['doc'], p['page']) for pages in listing.values() for p in pages if p['doc'] in files}
+    jobs = {(files[p['doc']], json.dumps(p, sort_keys=True)) for pages in listing.values() for p in pages if p['doc'] in files}
+    jobs = [(path, json.loads(p)) for path, p in sorted(jobs)]
     with ProcessPoolExecutor() as pool:
-        made = [name for name in pool.map(render, sorted(jobs), chunksize=4) if name]
+        made = [name for name in pool.map(render, jobs, chunksize=4) if name]
     print(f'{len(jobs)} map pages, {len(made)} newly rendered')
 
 
