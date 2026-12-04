@@ -8,7 +8,7 @@
     .mp-bar label { font-size: 14px; }
     .mp-tray { touch-action: none; cursor: grab; display: inline-flex; align-items: center; gap: 8px; border: 1px dashed #8a857a; background: #fff; border-radius: 8px; padding: 8px 14px; font-weight: 600; font-size: 14px; user-select: none; -webkit-user-select: none; }
     .mp-tray i { width: 20px; height: 20px; border-radius: 50%; background: #4a79b8; border: 2px solid #2f568d; }
-    .mp-scroll { overflow: auto; height: calc(100vh - 150px); min-height: 420px; border: 1px solid var(--line-2); border-radius: 10px; background: #fff; }
+    .mp-scroll { overflow: auto; height: calc(100vh - 190px); min-height: 420px; border: 1px solid var(--line-2); border-radius: 10px; background: #fff; }
     .mp-scroll svg { display: block; height: auto; user-select: none; -webkit-user-select: none; }
     .mp-post { cursor: grab; touch-action: none; outline: none; }
     .mp-post .dot { fill: #4a79b8; fill-opacity: .9; stroke: #2f568d; }
@@ -17,41 +17,75 @@
     .mp-ruler { cursor: grab; touch-action: none; }
     .mp-count { font-size: 14px; color: var(--steel); }
     .mp-width { width: 70px; font: inherit; padding: 6px 8px; border: 1px solid #d8d2c8; border-radius: 7px; }
+    .mp-slide, .mp-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mp-slide { margin-bottom: 10px; }
+    .mp-how { margin-bottom: 12px; font-size: 15px; line-height: 1.5; }
+    .mp-how summary { cursor: pointer; font-weight: 600; }
+    .mp-how ol { padding-left: 22px; margin: 6px 0; }
+    .mp-wide { display: none; }
+    @media (min-width: 1001px), (min-width: 861px) and (min-height: 501px) { .tm-app { display: flex; flex-direction: column; } .mp-scroll { order: 1; } .tm-app-page .tm-head-inner { padding-top: 16px; padding-bottom: 16px; } .tm-app-page .tm-wrap { padding-top: 14px; } .mp-how { margin-bottom: 8px; } }
+    @media (max-width: 860px), (max-height: 500px) and (max-width: 1000px) {
+        .mp-how { margin: 0; padding: 0 12px 8px; flex: none; max-height: 45vh; overflow: auto; font-size: 14.5px; }
+        .mp-slide, .mp-tabs { flex-wrap: nowrap; flex: none; }
+        .mp-slide { overflow-x: auto; padding: 0 12px 8px; margin: 0; }
+        .mp-slide button { flex: none; white-space: nowrap; }
+        .mp-slide > button { padding: 8px 12px; }
+        .mp-scroll { flex: 1; min-height: 0; height: auto; border-radius: 0; border-width: 1px 0; overscroll-behavior: contain; touch-action: pan-x pan-y; }
+        .mp-tray { flex: 1; justify-content: center; padding: 0 6px; min-height: 42px; white-space: nowrap; }
+        .mp-bar.tm-dock { gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+        .mp-width { width: 58px; font-size: 16px; }
+        .mp-wide { display: inline; }
+        .mp-count { display: none; }
+    }
     .mp-tabs .on { border-color: var(--red); color: var(--red); }
+    @media (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
+        .tm-app-page .tm-app { grid-template-rows: auto auto auto minmax(0, 1fr); }
+        .tm-app-page .tm-app > .mp-scroll { grid-column: 1; grid-row: 1 / 5; }
+        .mp-how { max-height: 30vh; }
+    }
 </style>
 {% endblock %}
 {% block content %}
 {% include 'partials/icon_symbols.html' %}
+<script>document.body.classList.add('tm-app-page')</script>
 <section class="tm-head"><div class="tm-head-inner">
     <a class="tm-back" href="{% url 'timbering_repository' %}">&larr; Back to all past contests</a>
     <h1>{{ problem.competition.name }}</h1>
     <p>{{ problem.title }}{% if problem.competition.year %}, {{ problem.competition.year }}{% endif %}</p>
 </div></section>
-<div class="tm-wrap">
-    <div class="tm-card">
+<div class="tm-wrap"><div class="tm-app">
+    <div class="tm-app-head"><a href="{% url 'timbering_repository' %}">&larr; Back</a><b>{{ problem.competition.name }}: {{ problem.title }}{% if problem.competition.year %}, {{ problem.competition.year }}{% endif %}</b></div>
+    <details class="mp-how" id="how" open>
+        <summary>How this works</summary>
         <ol>
             <li><b>Set the scale.</b> Drag the ends of the orange line to the two sides of one drift. Then type that drift's width. Many contest drifts are 10 feet wide.</li>
             <li><b>Set your timbers.</b> Drag them onto the map. Lines show how far apart they are: green is 5 feet or less, red is too far.</li>
             <li><b>Check your work.</b> Open the packet to see how many timbers the team finds. If it has a solution, compare yours. These maps are not graded for you.</li>
         </ol>
-        <div class="tm-btns" style="margin-top:12px">
-            {% for d in docs %}{% if d.preview_kind %}<button type="button" class="preview-btn" data-url="{{ d.file.url }}" data-kind="{{ d.preview_kind }}" data-title="{{ d.title }}">Open packet: {{ d.title }}</button>{% endif %}{% endfor %}
-            <button type="button" class="tm-btn" id="random">Random problem</button>
-        </div>
+        <p>On a phone, pinch to zoom. Drag an empty spot to move the map.</p>
+    </details>
+    <div class="mp-slide">
+        <span id="tabs" class="mp-tabs"></span>
+        {% for d in docs %}{% if d.preview_kind %}<button type="button" class="preview-btn" data-url="{{ d.file.url }}" data-kind="{{ d.preview_kind }}" data-title="{{ d.title }}">Open packet: {{ d.title }}</button>{% endif %}{% endfor %}
+        <button type="button" class="tm-btn" id="random">Random problem</button>
     </div>
-    <div class="tm-btns mp-tabs" id="tabs"></div>
-    <div class="mp-bar">
-        <span class="mp-tray" id="tray"><i></i>Drag a timber</span>
-        <button type="button" class="tm-btn" id="add">Add</button>
-        <button type="button" class="tm-btn" id="undo">Remove</button>
+    <div class="mp-scroll" id="scroll"></div>
+    <div class="mp-bar tm-dock">
+        <span class="mp-tray" id="tray" tabindex="0" role="button" aria-label="Add a timber"><i></i>Drag a timber</span>
+        <span class="tm-pad" id="pad" role="group" aria-label="Move the picked timber">
+                    <button type="button" data-d="-1,0" aria-label="Left">&#9664;&#xFE0E;</button>
+                    <button type="button" data-d="0,-1" aria-label="Up">&#9650;&#xFE0E;</button>
+                    <button type="button" data-d="0,1" aria-label="Down">&#9660;&#xFE0E;</button>
+                    <button type="button" data-d="1,0" aria-label="Right">&#9654;&#xFE0E;</button>
+                    <button type="button" id="undo" aria-label="Remove timber">&#10005;</button>
+        </span>
         <button type="button" class="tm-btn" id="clear">Clear</button>
         <button type="button" class="tm-btn" id="zout" aria-label="Zoom out">&minus;</button>
         <button type="button" class="tm-btn" id="zin" aria-label="Zoom in">+</button>
-        <label>Drift width <input class="mp-width" id="width" type="number" min="4" max="60" step="0.5" value="10"> ft</label>
+        <label><span class="tm-desk">Drift width</span> <input class="mp-width" id="width" type="number" inputmode="decimal" aria-label="Drift width in feet" min="4" max="60" step="0.5" value="10"> ft<span class="mp-wide"> drift</span></label>
         <span class="mp-count" id="count" aria-live="polite"></span>
     </div>
-    <div class="mp-scroll" id="scroll"></div>
-</div>
+</div></div>
 {{ map_data|json_script:"map-data" }}
 {{ others|json_script:"others" }}
 {% include 'partials/preview_modal.html' %}
@@ -62,7 +96,9 @@
     function $(id) { return document.getElementById(id); }
     var data = JSON.parse($('map-data').textContent), others = JSON.parse($('others').textContent);
     var NS = 'http://www.w3.org/2000/svg', KEY = 'timber-map-' + data.id;
-    var store = {}, page = 0, zoom = 1, svg, layer, W, H, sel = null, drag = null, state;
+    var store = {}, page = 0, zoom = 1, svg, layer, W, H, sel = null, drag = null, pinch = null, state;
+    var LIFT = 44;   // with a finger, hold things this many pixels above the fingertip
+    if (matchMedia('(max-width: 860px), (max-height: 500px) and (max-width: 1000px)').matches) $('how').open = false;
     try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { /* storage off */ }
 
     function el(n, a, parent, text) {
@@ -75,29 +111,45 @@
     function dist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
     function perFoot() { return Math.max(1, dist(state.ruler[0], state.ruler[1]) / state.width); }
     function at(e) {
-        var q = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+        return raw(e.clientX, e.clientY - lift(e));
+    }
+    function lift(e) { return e.pointerType === 'touch' ? LIFT : 0; }
+    function raw(x, y) {
+        var q = new DOMPoint(x, y).matrixTransform(svg.getScreenCTM().inverse());
         return [q.x, q.y];
     }
+    // The closest timber or ruler end under the pointer.
+    function nearest(x, y, touch) {
+        var q = raw(x, y), px = 1 / svg.getScreenCTM().a, best = null, r;
+        r = touch ? 24 * px : Math.max(12 * px, perFoot() * 0.6);
+        [state.posts, state.ruler].forEach(function (list) {
+            list.forEach(function (p, i) {
+                var d = dist(p, q);
+                if (d <= r) { r = d; best = { list: list, i: i }; }
+            });
+        });
+        return best;
+    }
     function over(e) {
-        var r = $('scroll').getBoundingClientRect(), p = at(e);
-        return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom &&
+        var r = $('scroll').getBoundingClientRect(), p = at(e), y = e.clientY - lift(e);
+        return e.clientX > r.left && e.clientX < r.right && y > r.top && y < r.bottom &&
             p[0] > 0 && p[1] > 0 && p[0] < W && p[1] < H;
     }
     function halo(x, y, text, color, size) {
-        el('text', { x: x, y: y, fill: color, 'font-size': size, 'font-weight': 700, 'text-anchor': 'middle', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke', 'pointer-events': 'none' }, layer, text);
+        el('text', { x: x, y: y, fill: color, 'font-size': size, 'font-weight': 700, 'text-anchor': 'middle', stroke: '#fff', 'stroke-width': 4 / svg.getScreenCTM().a, 'paint-order': 'stroke', 'pointer-events': 'none' }, layer, text);
     }
     function paint() {
-        var f = perFoot(), r = Math.max(5, f * 0.6), unit = Math.max(1, W / 1000 / zoom), a = state.ruler[0], b = state.ruler[1];
+        var f = perFoot(), r = Math.max(5 / svg.getScreenCTM().a, f * 0.6), unit = 1 / svg.getScreenCTM().a, a = state.ruler[0], b = state.ruler[1];
         layer.textContent = '';
         if (sel != null && state.posts[sel]) {
             var p = state.posts[sel];
-            el('circle', { cx: p[0], cy: p[1], r: f * 5, fill: 'none', stroke: '#36609c', 'stroke-dasharray': '5 4', 'stroke-width': 1.5, 'pointer-events': 'none' }, layer);
+            el('circle', { cx: p[0], cy: p[1], r: f * 5, fill: 'none', stroke: '#36609c', 'stroke-dasharray': 5 * unit + ' ' + 4 * unit, 'stroke-width': 1.5 * unit, 'pointer-events': 'none' }, layer);
             state.posts.forEach(function (q, i) {
                 var d = dist(p, q) / f;
                 if (i === sel || d > 8) return;
                 var c = d <= 5.04 ? '#187149' : '#e0241b';   // same rounding as the label
-                el('line', { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: c, 'stroke-width': 2, 'pointer-events': 'none' }, layer);
-                halo((p[0] + q[0]) / 2, (p[1] + q[1]) / 2 - 3, d.toFixed(1) + ' ft', c, 15 * unit);
+                el('line', { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: c, 'stroke-width': 2 * unit, 'pointer-events': 'none' }, layer);
+                halo((p[0] + q[0]) / 2, (p[1] + q[1]) / 2 - 3 * unit, d.toFixed(1) + ' ft', c, 15 * unit);
             });
         }
         el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: '#e07b00', 'stroke-width': 4 * unit, 'pointer-events': 'none' }, layer);
@@ -109,11 +161,11 @@
         });
         state.posts.forEach(function (p, i) {
             var g = el('g', { class: 'mp-post' + (i === sel ? ' sel' : ''), 'data-i': i, tabindex: 0, role: 'button', 'aria-label': 'Timber ' + (i + 1) + '. Arrow keys move it. Delete removes it.', transform: 'translate(' + p[0] + ' ' + p[1] + ')' }, layer);
-            el('circle', { r: Math.max(12 * unit, r), fill: 'transparent' }, g);
-            el('circle', { r: r, class: 'dot', 'stroke-width': 2 }, g);
+            el('circle', { r: r, class: 'dot', 'stroke-width': 2 * unit }, g);
             el('text', { y: r * 0.4, 'font-size': r * 1.2, 'text-anchor': 'middle' }, g, i + 1);
         });
         $('count').textContent = state.posts.length + (state.posts.length === 1 ? ' timber set' : ' timbers set');
+        [].forEach.call($('pad').children, function (n) { n.disabled = sel == null; });
         $('undo').disabled = $('clear').disabled = !state.posts.length;
         try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* storage off */ }
     }
@@ -151,28 +203,49 @@
     function wire() {
         svg.addEventListener('pointerdown', function (e) {
             if (e.button > 0) return;
-            var n = e.target.closest('.mp-post'), r = e.target.closest('.mp-ruler'), q = at(e);
-            if (!n && !r) { if (sel != null) { sel = null; paint(); } return; }
+            if (pinch) return;
+            var n = nearest(e.clientX, e.clientY, e.pointerType === 'touch');
+            if (!n) { if (sel != null) { sel = null; paint(); } return; }
             e.preventDefault();
-            var list = n ? state.posts : state.ruler, i = +(n ? n.dataset.i : r.dataset.r);
-            sel = n ? i : null;
-            drag = { id: e.pointerId, list: list, i: i, off: [list[i][0] - q[0], list[i][1] - q[1]] };
+            sel = n.list === state.posts ? n.i : null;
+            drag = { id: e.pointerId, list: n.list, i: n.i, x: e.clientX, y: e.clientY, moved: false };
             svg.setPointerCapture(e.pointerId);
-            paint();
+            // No repaint yet: removing the element under a finger ends the touch.
         });
         svg.addEventListener('pointermove', function (e) {
             if (!drag || drag.id !== e.pointerId) return;
+            if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return;
+            drag.moved = true;
             var q = at(e);
-            drag.list[drag.i] = [Math.max(0, Math.min(W, q[0] + drag.off[0])), Math.max(0, Math.min(H, q[1] + drag.off[1]))];
+            drag.list[drag.i] = [Math.max(0, Math.min(W, q[0])), Math.max(0, Math.min(H, q[1]))];
             paint();
         });
         svg.addEventListener('pointerup', function (e) {
             if (!drag) return;
-            var isPost = drag.list === state.posts;
+            var isPost = drag.list === state.posts, off = drag.moved && !over(e);
             drag = null;
-            if (isPost) { if (over(e)) focusSel(); else remove(); }
+            if (isPost && off) return remove();
+            paint();
+            if (isPost) focusSel();
         });
         svg.addEventListener('pointercancel', function () { drag = null; });
+        // One finger moves the map or drags a timber; two fingers zoom.
+        svg.addEventListener('touchstart', function (e) {
+            var t = e.touches;
+            if (t.length === 2) {
+                drag = null;
+                pinch = { d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY), zoom: zoom };
+                if (e.cancelable) e.preventDefault();
+            } else if (e.cancelable && nearest(t[0].clientX, t[0].clientY, true)) e.preventDefault();
+        }, { passive: false });
+        svg.addEventListener('touchmove', function (e) {
+            var t = e.touches;
+            if (!pinch || t.length !== 2) return;
+            if (e.cancelable) e.preventDefault();
+            rezoom(pinch.zoom * Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) / pinch.d / zoom);
+        }, { passive: false });
+        svg.addEventListener('touchend', function (e) { if (e.touches.length < 2) pinch = null; });
+        svg.addEventListener('touchcancel', function () { pinch = null; });
         svg.addEventListener('keydown', function (e) {
             var n = e.target.closest('.mp-post');
             if (!n) return;
@@ -192,12 +265,17 @@
     $('tray').addEventListener('pointerdown', function (e) {
         if (!state || e.button > 0) return;
         e.preventDefault();
-        var ghost = document.createElement('div'), idx = null;
+        this.setPointerCapture(e.pointerId);
+        var ghost = document.createElement('div'), idx = null, moved = false;
         ghost.className = 'tb-ghost';
+        ghost.style.display = 'none';
         document.body.appendChild(ghost);
         function track(ev) {
+            if (!moved && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 6) return;
+            moved = true;
+            ghost.style.display = '';
             ghost.style.left = ev.clientX + 'px';
-            ghost.style.top = ev.clientY + 'px';
+            ghost.style.top = (ev.clientY - lift(ev)) + 'px';
             if (over(ev)) {
                 ghost.style.display = 'none';
                 if (idx == null) { state.posts.push(at(ev)); idx = sel = state.posts.length - 1; } else state.posts[idx] = at(ev);
@@ -209,7 +287,8 @@
                 paint();
             }
         }
-        function end() {
+        function end(ev) {
+            if (!moved && ev.type === 'pointerup') addCenter();   // a tap
             ghost.remove();
             window.removeEventListener('pointermove', track);
             window.removeEventListener('pointerup', end);
@@ -218,15 +297,23 @@
         window.addEventListener('pointermove', track);
         window.addEventListener('pointerup', end);
         window.addEventListener('pointercancel', end);
-        track(e);
     });
-    $('add').addEventListener('click', function () {
-        if (!state) return;
+    function addCenter() {
         var r = $('scroll').getBoundingClientRect(), p = at({ clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 });
         state.posts.push([Math.max(0, Math.min(W, p[0])), Math.max(0, Math.min(H, p[1]))]);
         sel = state.posts.length - 1;
         paint();
         focusSel();
+    }
+    $('tray').addEventListener('keydown', function (e) {
+        if (state && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); addCenter(); }
+    });
+    $('pad').addEventListener('click', function (e) {
+        var n = e.target.closest('[data-d]');
+        if (!n || sel == null) return;
+        var d = n.dataset.d.split(','), s = perFoot() / 4;
+        state.posts[sel] = [state.posts[sel][0] + d[0] * s, state.posts[sel][1] + d[1] * s];
+        paint();
     });
     $('undo').addEventListener('click', function () { if (state) remove(); });
     $('clear').addEventListener('click', function () { if (state) { state.posts.length = 0; sel = null; paint(); } });
@@ -237,7 +324,7 @@
     function rezoom(k) {
         if (!svg) return;
         var s = $('scroll'), cx = (s.scrollLeft + s.clientWidth / 2) / s.scrollWidth, cy = (s.scrollTop + s.clientHeight / 2) / s.scrollHeight;
-        zoom = Math.max(0.5, Math.min(4, zoom * k));
+        zoom = Math.max(0.5, Math.min(8, zoom * k));
         size();
         paint();
         s.scrollLeft = cx * s.scrollWidth - s.clientWidth / 2;
@@ -257,6 +344,7 @@
         $('tabs').appendChild(b);
     });
     if (data.maps.length < 2) $('tabs').style.display = 'none';
+    window.addEventListener('resize', function () { if (svg && state) paint(); });
     open(0);
 })();
 </script>

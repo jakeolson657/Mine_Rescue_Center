@@ -55,9 +55,37 @@
 .lg-cell { background: rgba(51, 160, 106, .25); }
 .tm-legend .lg-travel { height: 3px; background: #5b87c4; }
 
+/* Arrow buttons that move the picked timber. */
+.tm-pad { display: inline-flex; gap: 4px; }
+.tm-pad button { width: 42px; height: 42px; border-radius: 8px; border: 1px solid #d8d2c8; background: #fff; color: var(--ink); font-size: 16px; padding: 0; cursor: pointer; touch-action: manipulation; }
+.tm-pad button:disabled { opacity: .4; }
+.tm-app-head { display: none; }
+
+/* Phones: the working pages fill one screen. */
+@media (max-width: 860px), (max-height: 500px) and (max-width: 1000px) {
+    .tm-app-page .tm-head, .tm-app-page .tm-desk { display: none; }
+    .tm-app-page .tm-wrap { padding: 0 0 40px; }
+    .tm-app-page .tm-below { padding: 16px; }
+    .tm-app-head { display: flex; align-items: center; gap: 10px; padding: 6px 12px; flex: none; }
+    .tm-app-head a { font-size: 14px; white-space: nowrap; color: var(--ink); padding: 10px 0; }
+    .tm-app-head b { font-size: 14px; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .tm-app-page .tm-app { display: flex; flex-direction: column; align-items: stretch; height: calc(100vh - 69px); height: calc(100svh - 69px); min-height: 470px; position: relative; }
+    .tm-dock { flex: none; background: var(--surface); border-top: 1px solid var(--line-2); padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); position: relative; }
+    .tm-dock .tm-btn { padding: 11px 10px; touch-action: manipulation; }
+}
+
+/* Phone turned sideways: map on the left, controls on the right. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
+    .tm-app-page .tm-app { display: grid; grid-template-columns: minmax(0, 1fr) 330px; min-height: 0; }
+    .tm-app-page .tm-app > * { grid-column: 2; }
+    .tm-dock { align-self: end; }
+}
+
 @media (max-width: 680px) {
     .tm-head-inner, .tm-wrap { padding-left: 16px; padding-right: 16px; }
-    .tm-head h1 { font-size: 27px; }
+    .tm-head-inner { padding-top: 16px; padding-bottom: 16px; }
+    .tm-wrap { padding-top: 16px; }
+    .tm-head h1 { font-size: 25px; margin-top: 6px; }
     .tm-card { padding: 18px 16px; }
 }
 

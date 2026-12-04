@@ -10,6 +10,17 @@
     .tu-pair figure { flex: 1; min-width: 220px; text-align: center; }
     .tu-pair figcaption { font-size: 14px; line-height: 1.45; margin-top: 6px; }
     .tu-pair .tb-svg { margin: 0 auto; }
+    .tu-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; font-size: 14px; text-align: center; }
+    .tu-nav[hidden], #parts > .tm-card[hidden] { display: none; }
+    @media (max-width: 760px) {
+        #parts { display: flex; flex-direction: column; padding-bottom: 0; }
+        .tu-nav { position: sticky; bottom: 0; order: 9; background: var(--bg); padding: 8px 0; margin: 0; }
+        .tu-pair { gap: 8px; align-items: flex-start; }
+        .tu-pair figure { min-width: 0; flex: 1 1 28%; }
+        .tu-pair figcaption { font-size: 13px; }
+        .tm-head p { display: none; }
+        .tu-fig .tb-svg { max-height: 300px; width: auto !important; }
+    }
     .tu-step { font-weight: 600; min-height: 54px; margin: 12px 0 8px; }
     @media (max-width: 760px) { .tu-row { grid-template-columns: minmax(0, 1fr); } }
 </style>
@@ -20,7 +31,8 @@
     <h1>Why and How We Timber</h1>
     <p>Based on pages 26 to 32 of the 2026 Metal and Nonmetal (MNM) Mine Rescue Rules.</p>
 </div></section>
-<div class="tm-wrap">
+<div class="tm-wrap" id="parts">
+    <div class="tu-nav" id="tu-nav" hidden><button type="button" class="tm-btn" data-go="-1">Back</button><span aria-live="polite"></span><button type="button" class="tm-btn primary" data-go="1">Next</button></div>
     <section class="tm-card">
         <h2>Why we timber</h2>
         <p>Unsafe roof can fall without warning. No one goes under it until it is held up. A team hurt by a roof fall cannot help anyone and needs a rescue of its own.</p>
@@ -58,16 +70,18 @@
                 <p>The team stays between the row of timbers and the safe rib. Each timber is set from a spot that is already safe. Press the button to set the next one.</p>
                 <p class="tu-step" id="step-text" aria-live="polite"></p>
                 <div class="tm-btns"><button type="button" class="tm-btn primary" id="step-next">Set the next timber</button><button type="button" class="tm-btn" id="step-reset">Start over</button></div>
-                <h3>What the team does in a contest</h3>
-                <ul>
-                    <li>The captain warns the team about the loose ground.</li>
-                    <li>Test the roof where the rulebook figures say "roof test".</li>
-                    <li>Act out setting the timber. Then put the placard, or whatever the officials provide, on the floor in the right spot.</li>
-                    <li>A team member gives the warning again on the way out.</li>
-                </ul>
             </div>
             <div class="tu-fig" id="step-fig"></div>
         </div>
+    </section>
+    <section class="tm-card">
+        <h2>What the team does in a contest</h2>
+        <ul>
+            <li>The captain warns the team about the loose ground.</li>
+            <li>Test the roof where the rulebook figures say "roof test".</li>
+            <li>Act out setting the timber. Then put the placard, or whatever the officials provide, on the floor in the right spot.</li>
+            <li>A team member gives the warning again on the way out.</li>
+        </ul>
     </section>
     <section class="tm-card">
         <h2>Short areas</h2>
@@ -168,6 +182,25 @@
     document.getElementById('step-next').addEventListener('click', function () { n++; show(); });
     document.getElementById('step-reset').addEventListener('click', function () { n = 0; show(); });
     show();
+
+    // Show one part at a time, so there is little to scroll.
+    var host = document.getElementById('parts'), cards = [].slice.call(host.querySelectorAll('.tm-card')), part = 0, nav = document.getElementById('tu-nav');
+    function turn(i) {
+        part = i;
+        cards.forEach(function (c, k) { c.hidden = k !== i; });
+        nav.querySelector('span').textContent = (i + 1) + ' of ' + cards.length;
+        nav.querySelector('[data-go="-1"]').disabled = i === 0;
+        nav.querySelector('[data-go="1"]').disabled = i === cards.length - 1;
+    }
+    nav.hidden = false;
+    nav.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        turn(part + +b.dataset.go);
+        var top = host.getBoundingClientRect().top + scrollY - 69;
+        if (scrollY > top) scrollTo(0, top);
+    });
+    turn(0);
 })();
 </script>
 {% endblock %}

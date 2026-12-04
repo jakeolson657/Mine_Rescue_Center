@@ -9,6 +9,8 @@
     .rp-tools input { flex: 1; min-width: 200px; }
     .rp-list { list-style: none; }
     .rp-list a { display: flex; justify-content: space-between; gap: 14px; background: #fff; border: 1px solid var(--line-2); border-radius: 8px; padding: 11px 16px; margin-bottom: 6px; text-decoration: none; }
+    #more[hidden] { display: none; }
+    @media (max-width: 680px) { .rp-list a { flex-direction: column; gap: 2px; padding: 9px 14px; line-height: 1.35; } .rp-list span { text-align: left; } .tm-head p { display: none; } .rp-tools input { min-width: 100%; order: -1; } .rp-tools input, .rp-tools select { font-size: 16px; } }
     .rp-list a:hover { border-color: var(--ink); }
     .rp-list span { color: var(--steel); font-size: 14px; text-align: right; }
 </style>
@@ -31,12 +33,13 @@
         <li data-kind="{{ p.kinds }}"><a href="{% url 'timbering_map' p.pk %}"><b>{{ p.competition.name }}</b> <span>{{ p.title }} &middot; {{ p.competition.year|default:"" }}</span></a></li>
         {% endfor %}
     </ul>
+    <button type="button" class="tm-btn" id="more" style="margin-top:8px">Show more</button>
 </div>
 {% endblock %}
 {% block scripts %}
 <script>
 (function () {
-    var rows = [].slice.call(document.querySelectorAll('#list li')), shown = rows;
+    var rows = [].slice.call(document.querySelectorAll('#list li')), shown = rows, limit = 15;
     var q = document.getElementById('q'), kind = document.getElementById('kind'), random = document.getElementById('random');
     function run() {
         var words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
@@ -44,14 +47,18 @@
             var t = r.textContent.toLowerCase();
             var ok = (!kind.value || r.dataset.kind.split(' ').indexOf(kind.value) >= 0) &&
                 words.every(function (w) { return t.indexOf(w) >= 0; });
-            r.hidden = !ok;
             return ok;
         });
         document.getElementById('count').textContent = shown.length + (shown.length === 1 ? ' problem' : ' problems');
         random.disabled = !shown.length;
+        rows.forEach(function (r) { r.hidden = true; });
+        shown.slice(0, limit).forEach(function (r) { r.hidden = false; });
+        document.getElementById('more').hidden = shown.length <= limit;
     }
-    q.addEventListener('input', run);
-    kind.addEventListener('change', run);
+    function fresh() { limit = 15; run(); }
+    q.addEventListener('input', fresh);
+    kind.addEventListener('change', fresh);
+    document.getElementById('more').addEventListener('click', function () { limit += 15; run(); });
     random.addEventListener('click', function () {
         location.href = shown[Math.floor(Math.random() * shown.length)].querySelector('a').href;
     });

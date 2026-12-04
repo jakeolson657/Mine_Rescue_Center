@@ -1,6 +1,6 @@
 /* Draws timbering problems, and runs the drag-and-drop board on top of them. */
 (function () {
-    var NS = 'http://www.w3.org/2000/svg', uid = 0;
+    var NS = 'http://www.w3.org/2000/svg', uid = 0, LIFT = 44, GRAB = 24;   // pixels
 
     function el(name, attrs, parent, text) {
         var n = document.createElementNS(NS, name);
@@ -135,13 +135,26 @@
         svg.classList.add('is-live');
         svg.setAttribute('role', 'group');
 
+        // With a finger, the timber is held above the fingertip so it can be seen.
+        function lift(e) { return e.pointerType === 'touch' ? LIFT : 0; }
+        function raw(x, y) {
+            var q = new DOMPoint(x, y).matrixTransform(svg.getScreenCTM().inverse());
+            return [q.x, q.y];
+        }
         function at(e) {
-            var q = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
-            return [Math.round(q.x * 2) / 2, Math.round(q.y * 2) / 2];
+            return raw(e.clientX, e.clientY - lift(e)).map(function (v) { return Math.round(v * 2) / 2; });
         }
         function onMap(e) {
-            var r = svg.getBoundingClientRect();
-            return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom;
+            var q = raw(e.clientX, e.clientY - lift(e)), b = svg.viewBox.baseVal;
+            return q[0] > b.x && q[0] < b.x + b.width && q[1] > b.y && q[1] < b.y + b.height;
+        }
+        function nearest(x, y, touch) {
+            var q = raw(x, y), best = -1, r = touch ? Math.max(1.5, GRAB / svg.getScreenCTM().a) : 1.5;
+            posts.forEach(function (p, i) {
+                var dd = Timber.dist(p, q);
+                if (dd <= r) { r = dd; best = i; }
+            });
+            return best;
         }
         function paint() {
             d.layer.posts.textContent = '';
@@ -153,6 +166,7 @@
             });
             cells(d.layer.cells, shown ? shown.cells : []);
             links(d.layer.links, d.g, posts, sel);
+            if (opts.onPaint) opts.onPaint(self);
         }
         function changed() { shown = null; paint(); if (opts.onChange) opts.onChange(self); }
         function focusSel() {
@@ -162,6 +176,10 @@
         function move(i, p) { if (posts[i][0] !== p[0] || posts[i][1] !== p[1]) { posts[i] = p; changed(); } }
 
         self.posts = posts;
+        self.picked = function () { return sel != null; };
+        self.nudge = function (dx, dy) {
+            if (sel != null) move(sel, [posts[sel][0] + dx, posts[sel][1] + dy]);
+        };
         self.left = function () { return problem.budget - posts.length; };
         self.set = function (list) {
             posts.length = 0;
@@ -191,12 +209,16 @@
             if (self.left() <= 0 || e.button > 0) return;
             e.preventDefault();
             e.currentTarget.setPointerCapture(e.pointerId);   // the timber under a finger is about to be redrawn
-            var ghost = document.createElement('div'), idx = null;
+            var ghost = document.createElement('div'), idx = null, moved = false;
             ghost.className = 'tb-ghost';
+            ghost.style.display = 'none';
             document.body.appendChild(ghost);
             function track(ev) {
+                if (!moved && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 6) return;
+                moved = true;
+                ghost.style.display = '';
                 ghost.style.left = ev.clientX + 'px';
-                ghost.style.top = ev.clientY + 'px';
+                ghost.style.top = (ev.clientY - lift(ev)) + 'px';
                 if (onMap(ev)) {
                     ghost.style.display = 'none';
                     if (idx == null) { posts.push(at(ev)); idx = sel = posts.length - 1; changed(); } else move(idx, at(ev));
@@ -207,7 +229,8 @@
                     changed();
                 }
             }
-            function end() {
+            function end(ev) {
+                if (!moved && ev.type === 'pointerup') self.addAtStart();   // a tap
                 ghost.remove();
                 window.removeEventListener('pointermove', track);
                 window.removeEventListener('pointerup', end);
@@ -216,28 +239,35 @@
             window.addEventListener('pointermove', track);
             window.addEventListener('pointerup', end);
             window.addEventListener('pointercancel', end);
-            track(e);
         };
         svg.addEventListener('pointerdown', function (e) {
             if (e.button > 0) return;
-            var n = e.target.closest('.tb-post');
-            if (!n) { if (sel != null) { sel = null; paint(); } return; }
+            if (opts.onTouch) opts.onTouch();
+            var i = nearest(e.clientX, e.clientY, e.pointerType === 'touch');
+            if (i < 0) { if (sel != null) { sel = null; paint(); } return; }
             e.preventDefault();
-            sel = +n.getAttribute('data-i');
-            drag = { id: e.pointerId, from: at(e), was: posts[sel].slice() };
+            sel = i;
+            drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
             svg.setPointerCapture(e.pointerId);
-            paint();
+            // No repaint yet: removing the element under a finger ends the touch.
         });
         svg.addEventListener('pointermove', function (e) {
             if (!drag || e.pointerId !== drag.id) return;
-            var q = at(e);
-            move(sel, [drag.was[0] + q[0] - drag.from[0], drag.was[1] + q[1] - drag.from[1]]);
+            if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return;
+            drag.moved = true;
+            move(sel, at(e));
         });
         svg.addEventListener('pointerup', function (e) {
             if (!drag || e.pointerId !== drag.id) return;
+            var off = drag.moved && !onMap(e);
             drag = null;
-            if (onMap(e)) focusSel(); else self.remove();
+            if (off) self.remove(); else { paint(); focusSel(); }
         });
+        // Keep the page still while a finger is on a timber.
+        svg.addEventListener('touchstart', function (e) {
+            var t = e.changedTouches[0];
+            if (e.cancelable && nearest(t.clientX, t.clientY, true) >= 0) e.preventDefault();
+        }, { passive: false });
         svg.addEventListener('pointercancel', function () { drag = null; });
         svg.addEventListener('keydown', function (e) {
             var n = e.target.closest('.tb-post');
