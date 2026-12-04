@@ -222,34 +222,39 @@
                 kept.push(b);
             }
             if (!kept.length) return all;
-            dropTitle(kept, h, true);
-            dropTitle(kept, h, false);
+            ['t', 'b', 'l', 'r'].forEach(function (side) { dropStray(kept, side === 't' || side === 'b' ? h : w, side); });
             kept.forEach(function (b) {
                 box = box ? { l: Math.min(box.l, b.l), t: Math.min(box.t, b.t), r: Math.max(box.r, b.r), b: Math.max(box.b, b.b) } : b;
-                if (!main || (b.r - b.l) * (b.b - b.t) > (main.r - main.l) * (main.b - main.t)) main = b;
             });
+            // Where the ink is, column by column: the middle 90% of it is the mine.
+            var cols = new Float64Array(w), sum = 0;
+            for (var y = box.t; y <= box.b; y++) for (var x = box.l; x <= box.r; x++) if (ink(y * w + x)) { cols[x]++; sum++; }
+            var run = 0, lo = box.l, hi = box.r;
+            for (x = box.l; x <= box.r; x++) { run += cols[x]; if (run < sum * 0.05) lo = x; if (run <= sum * 0.95) hi = x; }
+            main = (lo + hi) / 2;
             var pad = 6, l = Math.max(0, box.l - pad), t = Math.max(0, box.t - pad);
             var out = { x: l * k, y: t * k, w: Math.min(W, (box.r + pad) * k) - l * k, h: Math.min(H, (box.b + pad) * k) - t * k };
             // Put the mine itself in the middle when there is room beside it.
             var s = $('scroll'), room = out.h * s.offsetWidth / s.offsetHeight - out.w;
-            if (room > 0 && (main.b - main.t) > (box.b - box.t) * 0.4) {
-                var shift = (main.l + main.r) * k - (out.x * 2 + out.w), grow = Math.min(room, Math.abs(shift));
+            if (room > 0) {
+                var shift = main * 2 * k - (out.x * 2 + out.w), grow = Math.min(room, Math.abs(shift));
                 out.w += grow;
                 if (shift < 0) out.x -= grow;
             }
             return out;
         } catch (e) { return all; }
     }
-    // Leave out a small title or footer that sits well away from the map.
-    function dropTitle(list, h, top) {
-        list.sort(function (a, b) { return top ? a.t - b.t : b.b - a.b; });
-        var total = list.reduce(function (s, b) { return s + b.n; }, 0), n = 0, end = top ? list[0].t : list[0].b, start = end;
+    // Leave out a small title, footer or smudge that sits well away from the map.
+    function dropStray(list, size, side) {
+        var lo = side === 't' || side === 'l', a = side === 't' || side === 'b' ? 't' : 'l', z = a === 't' ? 'b' : 'r';
+        list.sort(function (p, q) { return lo ? p[a] - q[a] : q[z] - p[z]; });
+        var total = list.reduce(function (s, b) { return s + b.n; }, 0), n = 0, start = lo ? list[0][a] : list[0][z], end = start;
         for (var i = 0; i < list.length - 1; i++) {
             n += list[i].n;
-            end = top ? Math.max(end, list[i].b) : Math.min(end, list[i].t);
-            if (n > total * 0.03 || Math.abs(end - start) > h * 0.06) return;
-            var gap = top ? list[i + 1].t - end : end - list[i + 1].b;
-            if (gap > h * 0.025) { list.splice(0, i + 1); return; }
+            end = lo ? Math.max(end, list[i][z]) : Math.min(end, list[i][a]);
+            if (n > total * 0.03 || Math.abs(end - start) > size * 0.08) return;
+            var gap = lo ? list[i + 1][a] - end : end - list[i + 1][z];
+            if (gap > size * 0.025) { list.splice(0, i + 1); return; }
         }
     }
     function focusSel() { var n = layer.querySelector('[data-i="' + sel + '"]'); if (n) n.focus({ preventScroll: true }); }
