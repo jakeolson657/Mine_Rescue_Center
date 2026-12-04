@@ -11,7 +11,7 @@ from django.utils import timezone
 from datetime import date, timedelta
 from calendar import Calendar, month_name, monthrange
 from .models import (
-    CalendarEvent, Competition,
+    CalendarEvent, Competition, CompetitionProblem,
     PROBLEM_CATEGORIES, categorize_problem,
     WRITTEN_TEST_SUBJECTS, written_test_subjects,
     InstructionGuide, CompetitionRuleDocument, PastRuleDocument, Scorecard,
@@ -20,6 +20,7 @@ from .models import (
 from .forms import FeedbackForm, ProblemSubmissionForm
 from forum.models import Status, Thread
 from .parts import find_assembly, unit_for_apparatus
+from .timbering import repository_pages, worksheet_problems
 from .geo import MAP_HEIGHT, MAP_WIDTH, is_surface, map_markers
 from .search import search_events, state_name
 from .calendar_export import (
@@ -187,6 +188,59 @@ def parts_practice(request, unit_slug, assembly_slug):
     })
 
 
+def timbering_tutorial(request):
+    return render(request, 'timbering/tutorial.html')
+
+
+def timbering_worksheet(request):
+    return render(request, 'timbering/worksheet.html', {'problems': worksheet_problems()})
+
+
+def timbering_print(request):
+    return render(request, 'timbering/print.html', {'problems': worksheet_problems()})
+
+
+def _timbering_archive():
+    return (
+        CompetitionProblem.objects
+        .filter(pk__in=repository_pages())
+        .select_related('competition')
+    )
+
+
+def timbering_repository(request):
+    problems = sorted(
+        _timbering_archive(),
+        key=lambda p: (-(p.competition.year or 0), p.competition.name, p.title),
+    )
+    for problem in problems:
+        # Title only: a contest named "National Coal..." can also hold MNM problems.
+        problem.kinds = ' '.join(
+            c for c in categorize_problem(problem.title) if c in ('coal', 'mnm')
+        )
+    return render(request, 'timbering/repository.html', {'problems': problems})
+
+
+def timbering_map(request, pk):
+    problem = get_object_or_404(_timbering_archive(), pk=pk)
+    docs = {d.pk: d for d in problem.documents.all() if d.file}
+    maps = [
+        {
+            'url': f"{settings.MEDIA_URL}training/timbering/maps/{page['doc']}-{page['page']}.webp",
+            'label': f"{docs[page['doc']].title}, page {page['page']}",
+        }
+        for page in repository_pages()[pk] if page['doc'] in docs
+    ]
+    if not maps:
+        raise Http404('The map for this problem is no longer available')
+    return render(request, 'timbering/map.html', {
+        'problem': problem,
+        'docs': docs.values(),
+        'map_data': {'id': pk, 'maps': maps},
+        'others': list(_timbering_archive().exclude(pk=pk).values_list('pk', flat=True)),
+    })
+
+
 def about(request):
     return render(request, 'about.html')
 
@@ -206,6 +260,8 @@ def training_resources(request):
         'first_aid_resources': FirstAidResource.objects.all(),
         'rope_rescue_resources': RopeRescueResource.objects.all(),
         'benching_apparatus': benching_apparatus,
+        'timbering_map_count': _timbering_archive().count(),
+        'timbering_worksheet_count': len(worksheet_problems()),
     })
 
 

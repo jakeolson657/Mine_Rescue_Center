@@ -1,0 +1,337 @@
+/* Timbering rules engine, used by the online worksheet, its printable version
+   and the tutorial. Everything is in feet; y runs down the page.
+
+   Rules come from "Roof or Ground Control", pages 26-32 of the 2026 M/NM rules:
+   supports at most 5 ft apart, first support at most 1 ft from the unsafe area,
+   safe ribs count as support, and a short area still needs one support on each
+   end and one underneath. The team may only be where supports (or a safe rib)
+   stand on both sides of it, so the grader looks for "cells":
+     - two posts and a safe rib, or
+     - four posts in a box,
+   with every side 5 ft or less. A team crosses from cell to cell through a side
+   that is at least MIN_GATE wide. */
+(function (root) {
+    var MAX = 5, FIRST = 1, MIN_GATE = 3, EPS = 0.01, HATCH = 1.2, REACH = 1;
+
+    function dist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+    function lerp(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
+    function same(a, b) { return dist(a, b) < 0.01; }
+
+    function nearest(p, a, b) {
+        var dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy;
+        var t = l ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l : 0;
+        return lerp(a, b, Math.max(0, Math.min(1, t)));
+    }
+
+    function inPoly(p, poly) {
+        var hit = false;
+        for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+            var a = poly[i], b = poly[j];
+            if ((a[1] > p[1]) !== (b[1] > p[1]) &&
+                p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) hit = !hit;
+        }
+        return hit;
+    }
+
+    function edgeDist(p, poly) {
+        var best = Infinity;
+        for (var i = 0; i < poly.length; i++) {
+            best = Math.min(best, dist(p, nearest(p, poly[i], poly[(i + 1) % poly.length])));
+        }
+        return best;
+    }
+
+    function polyDist(p, poly) { return inPoly(p, poly) ? 0 : edgeDist(p, poly); }
+
+    function cross(o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
+
+    function convex(q) {
+        var s = 0;
+        for (var i = 0; i < 4; i++) {
+            var c = cross(q[i], q[(i + 1) % 4], q[(i + 2) % 4]);
+            if (Math.abs(c) < 0.2 || (s && c * s < 0)) return false;
+            s = c;
+        }
+        return true;
+    }
+
+    /* Precompute what never changes while a problem is worked. */
+    function prepare(problem) {
+        if (problem._g) return problem._g;
+        var g = { ribs: [], hatch: [], unsafe: problem.unsafe, pillars: problem.pillars || [] };
+        var open = problem.open || [], edges = [];
+        problem.outline.forEach(function (p, i) {
+            if (open.indexOf(i) < 0) edges.push([p, problem.outline[(i + 1) % problem.outline.length]]);
+        });
+        g.pillars.forEach(function (pl) {
+            pl.forEach(function (p, i) { edges.push([p, pl[(i + 1) % pl.length]]); });
+        });
+        g.walls = edges;
+        g.inside = function (p) {
+            return inPoly(p, problem.outline) && !g.pillars.some(function (pl) { return inPoly(p, pl); });
+        };
+
+        edges.forEach(function (e) {
+            var len = dist(e[0], e[1]), cuts = [];
+            (problem.unsafeRibs || []).forEach(function (r) {
+                var a = [r[0], r[1]], b = [r[2], r[3]];
+                if (dist(a, nearest(a, e[0], e[1])) > 0.05 || dist(b, nearest(b, e[0], e[1])) > 0.05) return;
+                var ta = dist(e[0], a) / len, tb = dist(e[0], b) / len;
+                cuts.push([Math.min(ta, tb), Math.max(ta, tb)]);
+                var m = lerp(a, b, 0.5), n = [-(e[1][1] - e[0][1]) / len, (e[1][0] - e[0][0]) / len];
+                if (!g.inside([m[0] + n[0] * 0.3, m[1] + n[1] * 0.3])) n = [-n[0], -n[1]];
+                g.hatch.push([a, b, [b[0] + n[0] * HATCH, b[1] + n[1] * HATCH], [a[0] + n[0] * HATCH, a[1] + n[1] * HATCH]]);
+            });
+            cuts.sort(function (x, y) { return x[0] - y[0]; });
+            var at = 0;
+            cuts.concat([[1, 1]]).forEach(function (c) {
+                if (c[0] - at > 0.001) g.ribs.push([lerp(e[0], e[1], at), lerp(e[0], e[1], c[0])]);
+                at = Math.max(at, c[1]);
+            });
+        });
+
+        // Is this rib point on an unsafe stretch? (The very end of one is still safe.)
+        g.bad = function (f) {
+            return (problem.unsafeRibs || []).some(function (r) {
+                var a = [r[0], r[1]], b = [r[2], r[3]];
+                return dist(f, nearest(f, a, b)) < 0.02 && dist(f, a) > 0.02 && dist(f, b) > 0.02;
+            });
+        };
+        g.badBetween = function (a, b) {
+            for (var t = 0.1; t < 1; t += 0.1) if (g.bad(lerp(a, b, t))) return true;
+            return false;
+        };
+        g.inUnsafe = function (p) { return g.unsafe.some(function (u) { return inPoly(p, u); }); };
+        g.unsafeDist = function (p) {
+            return Math.min.apply(null, g.unsafe.map(function (u) { return polyDist(p, u); }));
+        };
+        g.deep = function (p) {
+            return g.unsafe.some(function (u) { return inPoly(p, u) && edgeDist(p, u) > 0.12; });
+        };
+        // Does any of the line lie under unsafe roof?
+        g.crosses = function (a, b) {
+            for (var i = 0, n = Math.max(6, Math.ceil(dist(a, b) * 5)); i <= n; i++) {
+                if (g.deep(lerp(a, b, i / n))) return true;
+            }
+            return false;
+        };
+        g.clear = function (a, b) {
+            for (var i = 1, n = 12; i < n; i++) if (!g.inside(lerp(a, b, i / n))) return false;
+            return true;
+        };
+
+        // Number the separate patches of safe ground.
+        var xs = problem.outline.map(function (p) { return p[0]; }), ys = problem.outline.map(function (p) { return p[1]; });
+        var x0 = Math.min.apply(null, xs), y0 = Math.min.apply(null, ys), S = 0.5;
+        var W = Math.ceil((Math.max.apply(null, xs) - x0) / S), H = Math.ceil((Math.max.apply(null, ys) - y0) / S);
+        var label = new Int16Array(W * H);
+        function pt(i) { return [x0 + (i % W + 0.5) * S, y0 + (Math.floor(i / W) + 0.5) * S]; }
+        for (var i = 0; i < W * H; i++) {
+            var p = pt(i);
+            label[i] = g.inside(p) && !g.inUnsafe(p) ? 0 : -1;
+        }
+        var next = 0;
+        for (i = 0; i < W * H; i++) {
+            if (label[i] !== 0) continue;
+            next++;
+            var stack = [i];
+            label[i] = next;
+            while (stack.length) {
+                var c = stack.pop(), x = c % W;
+                [x > 0 ? c - 1 : -1, x < W - 1 ? c + 1 : -1, c - W, c + W].forEach(function (k) {
+                    if (k >= 0 && k < W * H && label[k] === 0) { label[k] = next; stack.push(k); }
+                });
+            }
+        }
+        g.patch = function (p) {
+            var cx = Math.floor((p[0] - x0) / S), cy = Math.floor((p[1] - y0) / S), best = 0, bd = 9;
+            for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) {
+                var X = cx + dx, Y = cy + dy;
+                if (X < 0 || Y < 0 || X >= W || Y >= H) continue;
+                var l = label[Y * W + X], d = l > 0 ? dist(p, pt(Y * W + X)) : 9;
+                if (d < bd) { bd = d; best = l; }
+            }
+            return best;
+        };
+        g.start = g.patch(problem.start);
+        Object.defineProperty(problem, '_g', { value: g, enumerable: false });
+        return g;
+    }
+
+    // Safe-rib points that can act as a support for a post.
+    function feet(g, p) {
+        var out = [];
+        // Measured straight across to the rib, so a post beside an unsafe rib
+        // cannot reach along to the safe rib past its end.
+        g.walls.forEach(function (w, i) {
+            var f = nearest(p, w[0], w[1]), d = dist(p, f);
+            if (d <= MAX + EPS && g.clear(p, f) && !g.bad(f)) out.push({ rib: i, at: f, d: d });
+        });
+        return out;
+    }
+
+    function body(pt) {
+        var a = pt.dir * Math.PI / 180;
+        return [[pt.x, pt.y], [pt.x + Math.cos(a) * 2.75, pt.y + Math.sin(a) * 2.75], [pt.x + Math.cos(a) * 5.5, pt.y + Math.sin(a) * 5.5]];
+    }
+
+    function grade(problem, posts) {
+        var g = prepare(problem), res = { errors: [], notes: [], cells: [], bad: {}, goals: [] };
+        var valid = posts.map(function (p, i) {
+            if (!g.inside(p)) { res.bad[i] = 1; res.errors.push('Timber ' + (i + 1) + ' is not in the opening.'); return false; }
+            if (g.hatch.some(function (h) { return inPoly(p, h); })) {
+                res.bad[i] = 1; res.errors.push('Timber ' + (i + 1) + ' is set in the unsafe rib.'); return false;
+            }
+            return true;
+        });
+        var P = posts, n = P.length, near = [], F = [], out = [], gap = [];
+        for (var i = 0; i < n; i++) {
+            F[i] = valid[i] ? feet(g, P[i]) : [];
+            out[i] = g.unsafeDist(P[i]) > 0.05;   // on the line is not clear of it
+            gap[i] = g.unsafeDist(P[i]);
+            near[i] = [];
+            for (var j = 0; j < n; j++) {
+                if (i !== j && valid[i] && valid[j]) {
+                    var d = dist(P[i], P[j]);
+                    // Two posts on safe ground with unsafe roof between them skip the support underneath.
+                    if (d <= MAX + EPS && d > 0.4 && g.clear(P[i], P[j]) && !(out[i] && g.unsafeDist(P[j]) > 0.05 && g.crosses(P[i], P[j]))) near[i].push(j);
+                }
+            }
+        }
+
+        var cells = [];
+        function addCell(poly, sides) {
+            if (g.hatch.some(function (h) {
+                for (var a = 0.15; a < 1; a += 0.14) for (var b = 0.25; b < 1; b += 0.25) {
+                    if (inPoly(lerp(lerp(h[0], h[1], a), lerp(h[3], h[2], a), b), poly)) return true;
+                }
+                return false;
+            })) return;
+            if (g.pillars.some(function (pl) { return pl.some(function (v) { return inPoly(v, poly) && edgeDist(v, poly) > 0.05; }); })) return;
+            cells.push({ poly: poly, sides: sides.filter(function (s) { return dist(s.a, s.b) >= MIN_GATE - EPS; }) });
+        }
+        function postSide(a, b) { return { key: 'p' + Math.min(a, b) + '-' + Math.max(a, b), a: P[a], b: P[b], posts: [a, b] }; }
+        function ribSide(a, f) { return { key: 'r' + a + '@' + f.at[0].toFixed(2) + ',' + f.at[1].toFixed(2), a: P[a], b: f.at, posts: [a] }; }
+
+        for (i = 0; i < n; i++) near[i].forEach(function (j) {
+            if (j < i) return;
+            F[i].forEach(function (f) {
+                F[j].forEach(function (h) {
+                    var r = g.walls[f.rib], q = g.walls[h.rib], corner = null;
+                    if (g.badBetween(f.at, h.at)) return;
+                    if (f.rib !== h.rib) {
+                        [r[0], r[1]].forEach(function (v) { if (same(v, q[0]) || same(v, q[1])) corner = v; });
+                        if (!corner) return;
+                    }
+                    // Both posts on the same side of the rib line, lines not crossed.
+                    var m1 = [P[i][0] - f.at[0], P[i][1] - f.at[1]], m2 = [P[j][0] - h.at[0], P[j][1] - h.at[1]];
+                    if (m1[0] * m2[0] + m1[1] * m2[1] <= 0 && !corner) return;
+                    var poly = [P[i], P[j], h.at];
+                    if (corner && !same(corner, h.at) && !same(corner, f.at)) poly.push(corner);
+                    if (!same(f.at, h.at)) poly.push(f.at);
+                    addCell(poly, [postSide(i, j), ribSide(i, f), ribSide(j, h)]);
+                });
+            });
+        });
+        for (var a = 0; a < n; a++) near[a].forEach(function (b) {
+            if (b < a) return;
+            near[b].forEach(function (c) {
+                if (c < a || c === a) return;
+                near[c].forEach(function (d) {
+                    if (d <= b || d === c || near[a].indexOf(d) < 0) return;
+                    var q = [P[a], P[b], P[c], P[d]];
+                    if (convex(q)) addCell(q, [postSide(a, b), postSide(b, c), postSide(c, d), postSide(d, a)]);
+                });
+            });
+        });
+
+        cells.forEach(function (c) {
+            c.sides.forEach(function (s) {
+                s.safe = s.posts.every(function (k) { return out[k]; }) && !g.crosses(s.a, s.b);
+                s.first = s.safe && s.posts.every(function (k) { return gap[k] <= FIRST + EPS; });
+                s.patch = s.safe ? g.patch(lerp(s.a, s.b, 0.5)) : 0;
+            });
+        });
+        // Walk it: safe ground -> entry side -> cells -> safe ground ...
+        var patches = {}, seen = cells.map(function () { return false; }), moved = true, sawEntry = false, far = false, farPosts = {};
+        patches[g.start] = true;
+        while (moved) {
+            moved = false;
+            cells.forEach(function (c, k) {
+                if (!seen[k]) {
+                    var enter = c.sides.some(function (s) {
+                        if (s.patch && patches[s.patch]) {
+                            if (s.first) return true;
+                            if (g.deep(s.a) || c.poly.some(g.deep)) { far = true; s.posts.forEach(function (q) { if (gap[q] > FIRST + EPS) farPosts[q] = gap[q]; }); }
+                        }
+                        return cells.some(function (o, m) {
+                            return seen[m] && o.sides.some(function (t) { return t.key === s.key; });
+                        });
+                    });
+                    if (enter) { seen[k] = true; moved = true; }
+                }
+                if (seen[k]) c.sides.forEach(function (s) {
+                    if (s.patch && !patches[s.patch]) { patches[s.patch] = true; moved = true; }
+                });
+            });
+        }
+        res.cells = cells.filter(function (c, k) { return seen[k]; }).map(function (c) { return c.poly; });
+        sawEntry = res.cells.length > 0;
+
+        function covered(p, slack) {
+            if (!g.inUnsafe(p) && patches[g.patch(p)]) return 0;
+            var best = Infinity;
+            res.cells.forEach(function (c) { best = Math.min(best, polyDist(p, c)); });
+            return best <= slack + EPS ? 0 : best;
+        }
+        res.miss = 0;
+        (problem.through || []).forEach(function (t) {
+            var ok = !!patches[g.patch(t.at)];
+            res.goals.push({ label: 'Travel through to ' + t.label, ok: ok });
+            if (!ok) res.miss += 1 + covered(t.at, 0);
+        });
+        (problem.patients || []).forEach(function (pt, k) {
+            var name = pt.label || 'the patient', b = body(pt), gapTo, ok;
+            if (pt.treat) {
+                gapTo = b.reduce(function (s, q) { return s + covered(q, 0.05); }, 0);
+                ok = gapTo === 0;
+                res.goals.push({ label: 'Support the roof over ' + name + ' from head to feet', ok: ok });
+            } else {
+                gapTo = covered(b[0], REACH);
+                ok = gapTo === 0;
+                res.goals.push({ label: 'Reach ' + name, ok: ok });
+            }
+            if (!ok) res.miss += 1 + Math.min(gapTo, 60);
+        });
+
+        var done = res.goals.every(function (x) { return x.ok; });
+        if (problem.budget && n > problem.budget) res.errors.push('You used ' + n + ' timbers and the budget is ' + problem.budget + '.');
+        if (!done && n) {
+            if (!sawEntry && far) {
+                Object.keys(farPosts).forEach(function (q) {
+                    res.bad[q] = 1;
+                    res.errors.push('Timber ' + (+q + 1) + ' is ' + farPosts[q].toFixed(1) + ' ft from the unsafe area. The first support can be no more than 1 ft away.');
+                });
+            } else if (!sawEntry) {
+                res.errors.push('There is no safe way in yet. Start with a support on safe ground, within 1 ft of the unsafe area, and with a safe rib or a second timber no more than 5 ft away.');
+            }
+            for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
+                var dd = dist(P[i], P[j]), mid = lerp(P[i], P[j], 0.5);
+                if (!valid[i] || !valid[j]) continue;
+                if (dd > MAX + EPS && dd <= 7 && g.clear(P[i], P[j]) && !P.some(function (q, k) { return k !== i && k !== j && dist(q, mid) < dd / 2; })) {
+                    res.notes.push('Timbers ' + (i + 1) + ' and ' + (j + 1) + ' are ' + dd.toFixed(1) + ' ft apart (5 ft is the most allowed).');
+                } else if (dd <= MAX + EPS && out[i] && out[j] && g.crosses(P[i], P[j])) {
+                    res.notes.push('Timbers ' + (i + 1) + ' and ' + (j + 1) + ' are on opposite ends with nothing between them. A short area still needs one support under the unsafe roof.');
+                }
+            }
+            if (sawEntry) res.errors.push('The supported path (green) stops before it gets where the team needs to go.');
+        }
+        res.pass = done && !res.errors.length && n > 0;
+        res.count = n;
+        return res;
+    }
+
+    root.Timber = {
+        MAX: MAX, HATCH: HATCH, dist: dist, nearest: nearest, prepare: prepare, feet: feet, body: body, grade: grade, inPoly: inPoly
+    };
+})(typeof window !== 'undefined' ? window : globalThis);

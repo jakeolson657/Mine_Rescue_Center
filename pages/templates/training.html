@@ -223,7 +223,7 @@
     .year-drop-count { flex-shrink: 0; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
 
     /* Linked to from the parts practice pages; clear the sticky header. */
-    #benching, [id^="parts-"] { scroll-margin-top: 84px; }
+    #benching, #underground, #timbering, [id^="parts-"] { scroll-margin-top: 84px; }
 
     /* Identification of Parts: one practice tile per assembly */
     .parts-grid {
@@ -460,6 +460,41 @@
                     </div>
                 </details>
             {% endif %}
+        </div>
+    </details>
+
+    <details class="resource-section" id="underground">
+        <summary>
+            <span class="chev"><svg width="15" height="15"><use href="#i-chev"/></svg></span>
+            <span class="resource-head-text">
+                <span class="resource-eyebrow">Field</span>
+                <span class="resource-title">Underground</span>
+            </span>
+        </summary>
+        <div class="resource-body">
+            <details class="scorecards-drop" id="timbering" style="margin-top: 0">
+                <summary>
+                    <span class="chev"><svg width="14" height="14"><use href="#i-chev"/></svg></span>
+                    <span class="scorecards-drop-title">Timbering Practice</span>
+                </summary>
+                <div class="scorecards-drop-body">
+                    <p class="scorecards-drop-note">Learn the rules, work short problems, then timber maps from past contests.</p>
+                    <div class="parts-grid">
+                        <a class="parts-tile" href="{% url 'timbering_tutorial' %}">
+                            <span class="parts-tile-title">1. Tutorial</span>
+                            <span class="parts-tile-count">why and how</span>
+                        </a>
+                        <a class="parts-tile" href="{% url 'timbering_worksheet' %}">
+                            <span class="parts-tile-title">2. Worksheet</span>
+                            <span class="parts-tile-count">{{ timbering_worksheet_count }} problems</span>
+                        </a>
+                        <a class="parts-tile" href="{% url 'timbering_repository' %}">
+                            <span class="parts-tile-title">3. Past Contests</span>
+                            <span class="parts-tile-count">{{ timbering_map_count }} problems</span>
+                        </a>
+                    </div>
+                </div>
+            </details>
         </div>
     </details>
 

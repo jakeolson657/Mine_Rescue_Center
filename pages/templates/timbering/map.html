@@ -1,0 +1,263 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Timber {{ problem.competition.name }} - Mine Rescue Center{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'pages/timbering/timbering.css' %}">
+<style>
+    .mp-bar { padding: 10px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .mp-bar label { font-size: 14px; }
+    .mp-tray { touch-action: none; cursor: grab; display: inline-flex; align-items: center; gap: 8px; border: 1px dashed #8a857a; background: #fff; border-radius: 8px; padding: 8px 14px; font-weight: 600; font-size: 14px; user-select: none; -webkit-user-select: none; }
+    .mp-tray i { width: 20px; height: 20px; border-radius: 50%; background: #4a79b8; border: 2px solid #2f568d; }
+    .mp-scroll { overflow: auto; height: calc(100vh - 150px); min-height: 420px; border: 1px solid var(--line-2); border-radius: 10px; background: #fff; }
+    .mp-scroll svg { display: block; height: auto; user-select: none; -webkit-user-select: none; }
+    .mp-post { cursor: grab; touch-action: none; outline: none; }
+    .mp-post .dot { fill: #4a79b8; fill-opacity: .9; stroke: #2f568d; }
+    .mp-post.sel .dot { stroke: #111; }
+    .mp-post text { fill: #fff; font-weight: 700; pointer-events: none; }
+    .mp-ruler { cursor: grab; touch-action: none; }
+    .mp-count { font-size: 14px; color: var(--steel); }
+    .mp-width { width: 70px; font: inherit; padding: 6px 8px; border: 1px solid #d8d2c8; border-radius: 7px; }
+    .mp-tabs .on { border-color: var(--red); color: var(--red); }
+</style>
+{% endblock %}
+{% block content %}
+{% include 'partials/icon_symbols.html' %}
+<section class="tm-head"><div class="tm-head-inner">
+    <a class="tm-back" href="{% url 'timbering_repository' %}">&larr; Back to all past contests</a>
+    <h1>{{ problem.competition.name }}</h1>
+    <p>{{ problem.title }}{% if problem.competition.year %}, {{ problem.competition.year }}{% endif %}</p>
+</div></section>
+<div class="tm-wrap">
+    <div class="tm-card">
+        <ol>
+            <li><b>Set the scale.</b> Drag the ends of the orange line to the two sides of one drift. Then type that drift's width. Many contest drifts are 10 feet wide.</li>
+            <li><b>Set your timbers.</b> Drag them onto the map. Lines show how far apart they are: green is 5 feet or less, red is too far.</li>
+            <li><b>Check your work.</b> Open the packet to see how many timbers the team finds. If it has a solution, compare yours. These maps are not graded for you.</li>
+        </ol>
+        <div class="tm-btns" style="margin-top:12px">
+            {% for d in docs %}{% if d.preview_kind %}<button type="button" class="preview-btn" data-url="{{ d.file.url }}" data-kind="{{ d.preview_kind }}" data-title="{{ d.title }}">Open packet: {{ d.title }}</button>{% endif %}{% endfor %}
+            <button type="button" class="tm-btn" id="random">Random problem</button>
+        </div>
+    </div>
+    <div class="tm-btns mp-tabs" id="tabs"></div>
+    <div class="mp-bar">
+        <span class="mp-tray" id="tray"><i></i>Drag a timber</span>
+        <button type="button" class="tm-btn" id="add">Add</button>
+        <button type="button" class="tm-btn" id="undo">Remove</button>
+        <button type="button" class="tm-btn" id="clear">Clear</button>
+        <button type="button" class="tm-btn" id="zout" aria-label="Zoom out">&minus;</button>
+        <button type="button" class="tm-btn" id="zin" aria-label="Zoom in">+</button>
+        <label>Drift width <input class="mp-width" id="width" type="number" min="4" max="60" step="0.5" value="10"> ft</label>
+        <span class="mp-count" id="count" aria-live="polite"></span>
+    </div>
+    <div class="mp-scroll" id="scroll"></div>
+</div>
+{{ map_data|json_script:"map-data" }}
+{{ others|json_script:"others" }}
+{% include 'partials/preview_modal.html' %}
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+    function $(id) { return document.getElementById(id); }
+    var data = JSON.parse($('map-data').textContent), others = JSON.parse($('others').textContent);
+    var NS = 'http://www.w3.org/2000/svg', KEY = 'timber-map-' + data.id;
+    var store = {}, page = 0, zoom = 1, svg, layer, W, H, sel = null, drag = null, state;
+    try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { /* storage off */ }
+
+    function el(n, a, parent, text) {
+        var x = document.createElementNS(NS, n);
+        for (var k in a) x.setAttribute(k, a[k]);
+        if (text != null) x.textContent = text;
+        if (parent) parent.appendChild(x);
+        return x;
+    }
+    function dist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+    function perFoot() { return Math.max(1, dist(state.ruler[0], state.ruler[1]) / state.width); }
+    function at(e) {
+        var q = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+        return [q.x, q.y];
+    }
+    function over(e) {
+        var r = $('scroll').getBoundingClientRect(), p = at(e);
+        return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom &&
+            p[0] > 0 && p[1] > 0 && p[0] < W && p[1] < H;
+    }
+    function halo(x, y, text, color, size) {
+        el('text', { x: x, y: y, fill: color, 'font-size': size, 'font-weight': 700, 'text-anchor': 'middle', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke', 'pointer-events': 'none' }, layer, text);
+    }
+    function paint() {
+        var f = perFoot(), r = Math.max(5, f * 0.6), unit = Math.max(1, W / 1000 / zoom), a = state.ruler[0], b = state.ruler[1];
+        layer.textContent = '';
+        if (sel != null && state.posts[sel]) {
+            var p = state.posts[sel];
+            el('circle', { cx: p[0], cy: p[1], r: f * 5, fill: 'none', stroke: '#36609c', 'stroke-dasharray': '5 4', 'stroke-width': 1.5, 'pointer-events': 'none' }, layer);
+            state.posts.forEach(function (q, i) {
+                var d = dist(p, q) / f;
+                if (i === sel || d > 8) return;
+                var c = d <= 5.04 ? '#187149' : '#e0241b';   // same rounding as the label
+                el('line', { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: c, 'stroke-width': 2, 'pointer-events': 'none' }, layer);
+                halo((p[0] + q[0]) / 2, (p[1] + q[1]) / 2 - 3, d.toFixed(1) + ' ft', c, 15 * unit);
+            });
+        }
+        el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: '#e07b00', 'stroke-width': 4 * unit, 'pointer-events': 'none' }, layer);
+        halo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 10 * unit, state.width + ' ft', '#a85c00', 17 * unit);
+        [a, b].forEach(function (p, i) {
+            var g = el('g', { class: 'mp-ruler', 'data-r': i }, layer);
+            el('circle', { cx: p[0], cy: p[1], r: 18 * unit, fill: 'transparent' }, g);
+            el('circle', { cx: p[0], cy: p[1], r: 7 * unit, fill: '#fff', 'fill-opacity': 0.5, stroke: '#e07b00', 'stroke-width': 3 * unit }, g);
+        });
+        state.posts.forEach(function (p, i) {
+            var g = el('g', { class: 'mp-post' + (i === sel ? ' sel' : ''), 'data-i': i, tabindex: 0, role: 'button', 'aria-label': 'Timber ' + (i + 1) + '. Arrow keys move it. Delete removes it.', transform: 'translate(' + p[0] + ' ' + p[1] + ')' }, layer);
+            el('circle', { r: Math.max(12 * unit, r), fill: 'transparent' }, g);
+            el('circle', { r: r, class: 'dot', 'stroke-width': 2 }, g);
+            el('text', { y: r * 0.4, 'font-size': r * 1.2, 'text-anchor': 'middle' }, g, i + 1);
+        });
+        $('count').textContent = state.posts.length + (state.posts.length === 1 ? ' timber set' : ' timbers set');
+        $('undo').disabled = $('clear').disabled = !state.posts.length;
+        try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* storage off */ }
+    }
+    function size() { svg.style.width = (zoom * 100) + '%'; }
+    function focusSel() { var n = layer.querySelector('[data-i="' + sel + '"]'); if (n) n.focus({ preventScroll: true }); }
+    function remove() {
+        if (sel == null) sel = state.posts.length - 1;
+        if (sel >= 0) state.posts.splice(sel, 1);
+        sel = null;
+        paint();
+    }
+
+    function open(i) {
+        page = i;
+        sel = null;
+        [].forEach.call($('tabs').children, function (b, k) { b.classList.toggle('on', k === i); });
+        var img = new Image();
+        img.onerror = function () { $('scroll').textContent = 'This map could not be loaded.'; };
+        img.onload = function () {
+            if (page !== i) return;
+            W = img.naturalWidth;
+            H = img.naturalHeight;
+            state = store[i] = store[i] || { posts: [], width: 10, ruler: [[W * 0.45, H * 0.06], [W * 0.54, H * 0.06]] };
+            $('width').value = state.width;
+            $('scroll').textContent = '';
+            svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'group', 'aria-label': 'Contest map' }, $('scroll'));
+            el('image', { href: data.maps[i].url, width: W, height: H }, svg);
+            layer = el('g', {}, svg);
+            size();
+            wire();
+            paint();
+        };
+        img.src = data.maps[i].url;
+    }
+    function wire() {
+        svg.addEventListener('pointerdown', function (e) {
+            if (e.button > 0) return;
+            var n = e.target.closest('.mp-post'), r = e.target.closest('.mp-ruler'), q = at(e);
+            if (!n && !r) { if (sel != null) { sel = null; paint(); } return; }
+            e.preventDefault();
+            var list = n ? state.posts : state.ruler, i = +(n ? n.dataset.i : r.dataset.r);
+            sel = n ? i : null;
+            drag = { id: e.pointerId, list: list, i: i, off: [list[i][0] - q[0], list[i][1] - q[1]] };
+            svg.setPointerCapture(e.pointerId);
+            paint();
+        });
+        svg.addEventListener('pointermove', function (e) {
+            if (!drag || drag.id !== e.pointerId) return;
+            var q = at(e);
+            drag.list[drag.i] = [Math.max(0, Math.min(W, q[0] + drag.off[0])), Math.max(0, Math.min(H, q[1] + drag.off[1]))];
+            paint();
+        });
+        svg.addEventListener('pointerup', function (e) {
+            if (!drag) return;
+            var isPost = drag.list === state.posts;
+            drag = null;
+            if (isPost) { if (over(e)) focusSel(); else remove(); }
+        });
+        svg.addEventListener('pointercancel', function () { drag = null; });
+        svg.addEventListener('keydown', function (e) {
+            var n = e.target.closest('.mp-post');
+            if (!n) return;
+            sel = +n.dataset.i;
+            var s = perFoot() / 4, k = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key];
+            if (k) {
+                e.preventDefault();
+                state.posts[sel] = [state.posts[sel][0] + k[0], state.posts[sel][1] + k[1]];
+                paint();
+                focusSel();
+            } else if (e.key === 'Delete' || e.key === 'Backspace') {
+                e.preventDefault();
+                remove();
+            }
+        });
+    }
+    $('tray').addEventListener('pointerdown', function (e) {
+        if (!state || e.button > 0) return;
+        e.preventDefault();
+        var ghost = document.createElement('div'), idx = null;
+        ghost.className = 'tb-ghost';
+        document.body.appendChild(ghost);
+        function track(ev) {
+            ghost.style.left = ev.clientX + 'px';
+            ghost.style.top = ev.clientY + 'px';
+            if (over(ev)) {
+                ghost.style.display = 'none';
+                if (idx == null) { state.posts.push(at(ev)); idx = sel = state.posts.length - 1; } else state.posts[idx] = at(ev);
+                paint();
+            } else if (idx != null) {
+                state.posts.splice(idx, 1);
+                idx = sel = null;
+                ghost.style.display = '';
+                paint();
+            }
+        }
+        function end() {
+            ghost.remove();
+            window.removeEventListener('pointermove', track);
+            window.removeEventListener('pointerup', end);
+            window.removeEventListener('pointercancel', end);
+        }
+        window.addEventListener('pointermove', track);
+        window.addEventListener('pointerup', end);
+        window.addEventListener('pointercancel', end);
+        track(e);
+    });
+    $('add').addEventListener('click', function () {
+        if (!state) return;
+        var r = $('scroll').getBoundingClientRect(), p = at({ clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 });
+        state.posts.push([Math.max(0, Math.min(W, p[0])), Math.max(0, Math.min(H, p[1]))]);
+        sel = state.posts.length - 1;
+        paint();
+        focusSel();
+    });
+    $('undo').addEventListener('click', function () { if (state) remove(); });
+    $('clear').addEventListener('click', function () { if (state) { state.posts.length = 0; sel = null; paint(); } });
+    $('width').addEventListener('input', function () {
+        var v = parseFloat(this.value);
+        if (state && v >= 4 && v <= 60) { state.width = v; paint(); }
+    });
+    function rezoom(k) {
+        if (!svg) return;
+        var s = $('scroll'), cx = (s.scrollLeft + s.clientWidth / 2) / s.scrollWidth, cy = (s.scrollTop + s.clientHeight / 2) / s.scrollHeight;
+        zoom = Math.max(0.5, Math.min(4, zoom * k));
+        size();
+        paint();
+        s.scrollLeft = cx * s.scrollWidth - s.clientWidth / 2;
+        s.scrollTop = cy * s.scrollHeight - s.clientHeight / 2;
+    }
+    $('zin').addEventListener('click', function () { rezoom(1.35); });
+    $('zout').addEventListener('click', function () { rezoom(1 / 1.35); });
+    $('random').addEventListener('click', function () {
+        location.href = '../' + others[Math.floor(Math.random() * others.length)] + '/';
+    });
+    data.maps.forEach(function (m, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tm-btn';
+        b.textContent = m.label;
+        b.addEventListener('click', function () { open(i); });
+        $('tabs').appendChild(b);
+    });
+    if (data.maps.length < 2) $('tabs').style.display = 'none';
+    open(0);
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Timber Past Contests - Mine Rescue Center{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'pages/timbering/timbering.css' %}">
+<style>
+    .rp-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .rp-tools input, .rp-tools select { font: inherit; padding: 9px 12px; border: 1px solid #d8d2c8; border-radius: 8px; background: #fff; color: var(--ink); }
+    .rp-tools input { flex: 1; min-width: 200px; }
+    .rp-list { list-style: none; }
+    .rp-list a { display: flex; justify-content: space-between; gap: 14px; background: #fff; border: 1px solid var(--line-2); border-radius: 8px; padding: 11px 16px; margin-bottom: 6px; text-decoration: none; }
+    .rp-list a:hover { border-color: var(--ink); }
+    .rp-list span { color: var(--steel); font-size: 14px; text-align: right; }
+</style>
+{% endblock %}
+{% block content %}
+<section class="tm-head"><div class="tm-head-inner">
+    <a class="tm-back" href="{% url 'training_resources' %}#timbering">&larr; Back to Training Resources</a>
+    <h1>Timber Past Contests</h1>
+    <p>Pick a past contest problem that uses timbers, or get a random one.</p>
+</div></section>
+<div class="tm-wrap">
+    <div class="rp-tools">
+        <button type="button" class="tm-btn primary" id="random">Give me a random one</button>
+        <input type="search" id="q" placeholder="Search by contest or year" aria-label="Search by contest or year">
+        <select id="kind" aria-label="Mine type"><option value="">Coal and MNM</option><option value="coal">Coal</option><option value="mnm">MNM</option></select>
+    </div>
+    <p id="count" style="margin-bottom:10px;color:var(--steel)" aria-live="polite"></p>
+    <ul class="rp-list" id="list">
+        {% for p in problems %}
+        <li data-kind="{{ p.kinds }}"><a href="{% url 'timbering_map' p.pk %}"><b>{{ p.competition.name }}</b> <span>{{ p.title }} &middot; {{ p.competition.year|default:"" }}</span></a></li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+    var rows = [].slice.call(document.querySelectorAll('#list li')), shown = rows;
+    var q = document.getElementById('q'), kind = document.getElementById('kind'), random = document.getElementById('random');
+    function run() {
+        var words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+        shown = rows.filter(function (r) {
+            var t = r.textContent.toLowerCase();
+            var ok = (!kind.value || r.dataset.kind.split(' ').indexOf(kind.value) >= 0) &&
+                words.every(function (w) { return t.indexOf(w) >= 0; });
+            r.hidden = !ok;
+            return ok;
+        });
+        document.getElementById('count').textContent = shown.length + (shown.length === 1 ? ' problem' : ' problems');
+        random.disabled = !shown.length;
+    }
+    q.addEventListener('input', run);
+    kind.addEventListener('change', run);
+    random.addEventListener('click', function () {
+        location.href = shown[Math.floor(Math.random() * shown.length)].querySelector('a').href;
+    });
+    run();
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Timbering Worksheet (print) - Mine Rescue Center{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'pages/timbering/timbering.css' %}">
+<style>
+    @page { size: letter portrait; margin: .4in .5in; }
+    .sheet { width: 7.5in; height: 10.1in; margin: 24px auto; background: #fff; display: flex; flex-direction: column; color: #111; overflow: hidden; }
+    @media screen { .sheets { overflow-x: auto; } .sheet { padding: .4in; box-sizing: content-box; border: 1px solid var(--line); } }
+    .sheet-head { display: flex; justify-content: space-between; font-size: 12px; border-bottom: 1.5px solid #111; padding-bottom: 4px; margin-bottom: 8px; flex: none; }
+    .prob { height: 4.65in; display: grid; grid-template-columns: 2in 1fr; gap: .15in; break-inside: avoid; }
+    .prob + .prob { border-top: 1px dashed #777; padding-top: .1in; }
+    .prob h2 { font-size: 15px; line-height: 1.25; margin: 0 0 4px; }
+    .prob p { font-size: 12.5px; line-height: 1.4; margin: 0 0 7px; }
+    .prob .fig { display: flex; align-items: flex-start; justify-content: center; }
+    .prob .tb-svg { max-width: none; flex: none; }
+    .sheet-foot { font-size: 10.5px; margin-top: auto; display: flex; justify-content: space-between; align-items: center; flex: none; }
+    .bar { display: inline-block; width: 1in; border: 1px solid #111; border-top: 0; height: 5px; vertical-align: middle; margin-right: 6px; }
+    .rules { font-size: 14px; line-height: 1.55; }
+    .rules li { margin: 4px 0 4px 18px; }
+    .rules h3 { margin: 14px 0 4px; }
+    .print-bar { max-width: 7.5in; margin: 20px auto 0; padding: 0 12px; }
+    @media print {
+        .sheet { margin: 0; break-after: page; }
+        .sheet.last { break-after: auto; }
+        * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+</style>
+{% endblock %}
+{% block content %}
+<div class="print-bar no-print">
+    <a href="{% url 'timbering_worksheet' %}">&larr; Back to the online worksheet</a>
+    <div class="tm-btns" style="margin-top:10px">
+        <button type="button" class="tm-btn primary" onclick="window.print()">Print</button>
+        <label class="tm-btn"><input type="checkbox" id="with-key" checked> Include the answer key</label>
+    </div>
+    <p style="margin-top:8px;font-size:14px">Print at 100% size, not "fit to page". Then 1 inch on paper is 10 feet.</p>
+</div>
+<div class="sheets" id="sheets">
+    <section class="sheet">
+        <div class="sheet-head"><b>Timbering Worksheet: how to use it</b></div>
+        <div class="rules">
+            <p>Draw a dot for each timber. Stay within the budget, and try to use the minimum.</p>
+            {% include 'timbering/_grading.html' %}
+            <h3>Marks on the maps</h3>
+            {% include 'timbering/_legend.html' %}
+        </div>
+    </section>
+</div>
+{{ problems|json_script:"problems" }}
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'pages/timbering/engine.js' %}"></script>
+<script src="{% static 'pages/timbering/board.js' %}"></script>
+<script>
+(function () {
+    var problems = JSON.parse(document.getElementById('problems').textContent), host = document.getElementById('sheets');
+    function add(parent, tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text) n.textContent = text;
+        parent.appendChild(n);
+        return n;
+    }
+    function prob(body, p, key) {
+        var box = add(body, 'div', 'prob'), t = add(box, 'div');
+        add(t, 'h2', '', p.n + '. ' + p.title);
+        add(t, 'p', '', p.level);
+        if (!key) add(t, 'p', '', p.text);
+        add(t, 'p', '', 'Timber budget: ' + p.budget);
+        add(t, 'p', '', 'Minimum required: ' + p.min);
+        if (key) {
+            add(t, 'p', '', 'Green is the supported area.');
+            add(t, 'p', '', p.note || 'Other layouts can work too.');
+        } else {
+            add(t, 'p', '', 'Timbers I used: ________');
+        }
+        TimberBoard.still(add(box, 'div', 'fig'), p, key ? p.solution : [], { inches: true, cells: key });
+    }
+    function pages(key) {
+        for (var i = 0; i < problems.length; i += 2) {
+            var s = add(host, 'section', 'sheet' + (key ? ' key' : '')), h = add(s, 'div', 'sheet-head');
+            add(h, 'b', '', 'Timbering Worksheet' + (key ? ': answer key' : ''));
+            if (!key) add(h, 'span', '', 'Name ______________________   Date ____________');
+            var body = add(s, 'div');
+            prob(body, problems[i], key);
+            if (problems[i + 1]) prob(body, problems[i + 1], key);
+            var f = add(s, 'div', 'sheet-foot'), scale = add(f, 'span');
+            add(scale, 'i', 'bar');
+            scale.appendChild(document.createTextNode('1 inch = 10 feet. Each grid square is 1 foot.'));
+            add(f, 'span', '', 'minerescuecenter.com');
+        }
+    }
+    pages(false);
+    pages(true);
+    function last() {
+        var all = [].filter.call(document.querySelectorAll('.sheet'), function (s) { return s.style.display !== 'none'; });
+        all.forEach(function (s, i) { s.classList.toggle('last', i === all.length - 1); });
+    }
+    document.getElementById('with-key').addEventListener('change', function () {
+        var on = this.checked;
+        [].forEach.call(document.querySelectorAll('.sheet.key'), function (k) { k.style.display = on ? '' : 'none'; });
+        last();
+    });
+    last();
+})();
+</script>
+{% endblock %}

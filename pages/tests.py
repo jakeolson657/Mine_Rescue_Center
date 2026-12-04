@@ -6,12 +6,13 @@ from django.urls import reverse
 
 from . import geo
 from .search import search_events, state_name
+from .timbering import worksheet_problems
 from .calendar_export import (
     build_event_ics, google_calendar_url, outlook_calendar_url,
 )
 from .models import (
     CalendarEvent, Competition, CompetitionProblem, GeocodedLocation,
-    PROBLEM_CATEGORIES, categorize_problem,
+    PROBLEM_CATEGORIES, ProblemDocument, categorize_problem,
     written_test_subjects,
 )
 
@@ -389,3 +390,32 @@ class PastProblemsPageTests(TestCase):
         # Each problem ships a lazy-load container plus a JSON data bundle.
         self.assertContains(response, 'data-docs="docs-')
         self.assertContains(response, 'type="application/json"')
+
+
+class TimberingTests(TestCase):
+    def test_pages_load(self):
+        for name in ('training_resources', 'timbering_tutorial', 'timbering_worksheet',
+                     'timbering_print', 'timbering_repository'):
+            self.assertEqual(self.client.get(reverse(name)).status_code, 200, name)
+
+    def test_worksheet_data(self):
+        problems = worksheet_problems()
+        self.assertEqual([p['n'] for p in problems], list(range(1, len(problems) + 1)))
+        for p in problems:
+            self.assertEqual(len(p['solution']), p['min'], p['title'])
+            self.assertGreaterEqual(p['budget'], p['min'], p['title'])
+            self.assertTrue(p['dims'], p['title'])
+
+    def test_map_only_opens_for_listed_problems(self):
+        competition = Competition.objects.create(name='Test Contest', year=2026)
+        problem = CompetitionProblem.objects.create(competition=competition, title='MNM Field')
+        doc = ProblemDocument.objects.create(problem=problem, title='Field', file='x.pdf')
+        url = reverse('timbering_map', args=[problem.pk])
+        with mock.patch('pages.views.repository_pages', return_value={}):
+            self.assertEqual(self.client.get(url).status_code, 404)
+        pages = {problem.pk: [{'doc': doc.pk, 'page': 3}]}
+        with mock.patch('pages.views.repository_pages', return_value=pages):
+            self.assertContains(self.client.get(url), f'{doc.pk}-3.webp')
+        doc.delete()
+        with mock.patch('pages.views.repository_pages', return_value=pages):
+            self.assertEqual(self.client.get(url).status_code, 404)

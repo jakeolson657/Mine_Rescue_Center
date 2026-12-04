@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Timbering Worksheet - Mine Rescue Center{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'pages/timbering/timbering.css' %}">
+<style>
+    .ws-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 18px; align-items: start; }
+    .ws-board { background: #fff; border: 1px solid var(--line-2); border-radius: 12px; padding: 18px; min-height: 380px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .ws-board > div { max-width: 100%; }
+    .ws-side { position: sticky; top: 84px; }
+    .ws-level { font-family: var(--font-mono); font-size: 12px; color: var(--red); }
+    .ws-nums { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .ws-nums button { width: 38px; height: 36px; border-radius: 7px; border: 1px solid #d8d2c8; background: #fff; font-weight: 600; cursor: pointer; color: var(--ink); }
+    .ws-nums button.done { background: #e2f2ea; border-color: var(--green); }
+    .ws-nums button.on { outline: 2px solid var(--red); }
+    .ws-stats { display: flex; gap: 8px; margin: 14px 0; }
+    .ws-stats div { flex: 1; border: 1px solid var(--line-2); border-radius: 8px; padding: 6px 4px; text-align: center; font-size: 12.5px; color: var(--steel); }
+    .ws-stats b { display: block; font-size: 22px; line-height: 1.2; color: var(--ink); }
+    .ws-tray { border: 1px dashed #b9b2a5; border-radius: 10px; background: var(--surface-3); padding: 12px; margin-bottom: 12px; text-align: center; }
+    .ws-tray p { font-size: 13px; line-height: 1.45; color: var(--steel); margin: 6px 0 0; }
+    .ws-timbers { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; min-height: 34px; align-items: center; touch-action: none; cursor: grab; }
+    .ws-timbers i { width: 26px; height: 26px; border-radius: 50%; background: #4a79b8; border: 2px solid #2f568d; }
+    .ws-result { margin-top: 14px; border-radius: 10px; padding: 12px 14px; font-size: 14.5px; line-height: 1.5; border: 1px solid; }
+    .ws-result.ok { background: #e2f2ea; border-color: var(--green); }
+    .ws-result.no { background: var(--red-tint); border-color: var(--red-soft); }
+    .ws-result ul { padding-left: 18px; margin: 4px 0 0; }
+    .ws-result li { font-size: 14px; line-height: 1.5; }
+    @media (max-width: 860px) { .ws-grid { grid-template-columns: minmax(0, 1fr); } .ws-side { position: static; } }
+</style>
+{% endblock %}
+{% block content %}
+<section class="tm-head"><div class="tm-head-inner">
+    <a class="tm-back" href="{% url 'training_resources' %}#timbering">&larr; Back to Training Resources</a>
+    <h1>Timbering Worksheet</h1>
+    <p>{{ problems|length }} problems, from easy to very hard. Each square on the grid is 1 foot.</p>
+</div></section>
+<div class="tm-wrap">
+    <div class="tm-btns" style="margin-bottom:16px">
+        <a class="tm-btn" href="{% url 'timbering_print' %}">Print the worksheet</a>
+        <a class="tm-btn" href="{% url 'timbering_tutorial' %}">Read the tutorial</a>
+    </div>
+    <div class="ws-nums" id="nums" role="group" aria-label="Problems"></div>
+    <div class="ws-grid">
+        <div class="ws-board"><div id="board"></div>{% include 'timbering/_legend.html' %}</div>
+        <div class="tm-card ws-side">
+            <div class="ws-level" id="level"></div>
+            <h2 id="title"></h2>
+            <p id="text"></p>
+            <div class="ws-stats">
+                <div><b id="budget"></b>budget</div>
+                <div><b id="min"></b>minimum</div>
+                <div><b id="used"></b>set</div>
+            </div>
+            <div class="ws-tray">
+                <div class="ws-timbers" id="tray"></div>
+                <p>Drag a timber onto the map. Drag it off to remove it.</p>
+                <button type="button" class="tm-btn" id="add" style="margin-top:8px;padding:6px 12px">Add a timber</button>
+            </div>
+            <div class="tm-btns">
+                <button type="button" class="tm-btn primary" id="check">Grade it</button>
+                <button type="button" class="tm-btn" id="undo">Remove timber</button>
+                <button type="button" class="tm-btn" id="reset">Start over</button>
+                <button type="button" class="tm-btn" id="answer">Show an answer</button>
+            </div>
+            <div id="result" aria-live="polite"></div>
+            <div class="tm-btns" style="margin-top:14px">
+                <button type="button" class="tm-btn" id="prev">Back</button>
+                <button type="button" class="tm-btn" id="next">Next problem</button>
+            </div>
+        </div>
+    </div>
+    <div class="tm-card" style="margin-top:18px">{% include 'timbering/_grading.html' %}</div>
+</div>
+{{ problems|json_script:"problems" }}
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'pages/timbering/engine.js' %}"></script>
+<script src="{% static 'pages/timbering/board.js' %}"></script>
+<script>
+(function () {
+    var problems = JSON.parse(document.getElementById('problems').textContent);
+    function $(id) { return document.getElementById(id); }
+    var done = {}, cur = 0, board = null, KEY = 'timbering-done', work = {};
+    try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { /* storage off */ }
+
+    problems.forEach(function (p, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = p.n;
+        b.title = p.level + ': ' + p.title;
+        b.addEventListener('click', function () { open(i); });
+        $('nums').appendChild(b);
+    });
+    function marks() {
+        [].forEach.call($('nums').children, function (b, i) {
+            var ok = !!done[problems[i].n];
+            b.classList.toggle('done', ok);
+            b.classList.toggle('on', i === cur);
+            b.setAttribute('aria-label', 'Problem ' + problems[i].n + (ok ? ', solved' : ''));
+        });
+    }
+    function refresh(b) {
+        $('used').textContent = b.posts.length;
+        $('tray').textContent = '';
+        for (var i = 0; i < b.left(); i++) $('tray').appendChild(document.createElement('i'));
+        $('add').disabled = b.left() <= 0;
+        $('undo').disabled = $('reset').disabled = !b.posts.length;
+        work[cur] = b.posts.map(function (p) { return p.slice(); });
+        $('result').textContent = '';
+        $('result').className = '';
+    }
+    function open(i) {
+        var p = problems[i], saved = work[i] || [];
+        cur = i;
+        $('level').textContent = 'Problem ' + p.n + ' · ' + p.level;
+        $('title').textContent = p.title;
+        $('text').textContent = p.text;
+        $('budget').textContent = p.budget;
+        $('min').textContent = p.min;
+        board = TimberBoard.Board($('board'), p, { pxPerFt: 17, onChange: refresh });
+        board.set(saved);
+        $('prev').disabled = i === 0;
+        $('next').disabled = i === problems.length - 1;
+        history.replaceState(null, '', '#' + p.n);
+        marks();
+    }
+    function say(kind, head, list) {
+        var r = $('result'), b = document.createElement('b');
+        r.className = 'ws-result ' + kind;
+        r.textContent = '';
+        b.textContent = head;
+        r.appendChild(b);
+        if (!list.length) return;
+        var ul = document.createElement('ul');
+        list.forEach(function (t) {
+            var li = document.createElement('li');
+            li.textContent = t;
+            ul.appendChild(li);
+        });
+        r.appendChild(ul);
+    }
+    $('tray').addEventListener('pointerdown', function (e) { board.fromTray(e); });
+    $('add').addEventListener('click', function () { board.addAtStart(); });
+    $('undo').addEventListener('click', function () { board.remove(); });
+    $('reset').addEventListener('click', function () { board.set([]); });
+    $('answer').addEventListener('click', function () {
+        var p = problems[cur];
+        board.set(p.solution);
+        board.check();
+        say('ok', 'One right answer, using ' + p.min + ' timbers.', [p.note || 'Other layouts can work too.']);
+    });
+    $('check').addEventListener('click', function () {
+        var p = problems[cur], r = board.check();
+        if (!r.count) return say('no', 'Set some timbers first.', []);
+        if (r.pass) {
+            done[p.n] = 1;
+            try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) { /* storage off */ }
+            marks();
+            return say('ok', r.count <= p.min ? 'Correct, with the minimum number of timbers!' : 'Correct with ' + r.count + ' timbers. It can be done with ' + p.min + '.', []);
+        }
+        say('no', 'Not yet.', r.errors.concat(r.notes.slice(0, 4), r.goals.map(function (g) {
+            return (g.ok ? 'Done: ' : 'Still to do: ') + g.label + '.';
+        })));
+    });
+    $('prev').addEventListener('click', function () { open(cur - 1); });
+    $('next').addEventListener('click', function () { open(cur + 1); });
+    var want = parseInt(location.hash.slice(1), 10);
+    open(want >= 1 && want <= problems.length ? want - 1 : 0);
+})();
+</script>
+{% endblock %}
