@@ -10,124 +10,109 @@
     .tu-pair figure { flex: 1; min-width: 220px; text-align: center; }
     .tu-pair figcaption { font-size: 14px; line-height: 1.45; margin-top: 6px; }
     .tu-pair .tb-svg { margin: 0 auto; }
-    .tu-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; font-size: 14px; text-align: center; }
-    .tu-nav[hidden], #parts > .tm-card[hidden] { display: none; }
+    .tu-post { max-width: 760px; margin: 0 auto; padding: 36px 24px 70px; }
+    .tu-post h2 { font-family: var(--font-display); font-weight: 600; font-size: 26px; letter-spacing: .01em; margin: 44px 0 10px; }
+    .tu-post p, .tu-post li { font-size: 17px; line-height: 1.7; }
+    .tu-post > h2:first-child { margin-top: 0; }
+    .tu-post p + p { margin-top: 14px; }
+    .tu-post ul, .tu-post ol { padding-left: 24px; margin: 12px 0; }
+    .tu-post li + li { margin-top: 5px; }
+    .tu-post .tm-legend { margin: 16px 0; }
+    .tu-post .tu-pair, .tu-post .tu-row { margin: 24px 0; }
+    .tu-head .tm-head-inner { max-width: 760px; padding-left: 24px; padding-right: 24px; }
     @media (max-width: 760px) {
-        #parts { display: flex; flex-direction: column; padding-bottom: 0; }
-        .tu-nav { position: sticky; bottom: 0; order: 9; background: var(--bg); padding: 8px 0; margin: 0; }
-        .tu-pair { gap: 8px; align-items: flex-start; }
+        .tu-post { padding: 24px 16px 50px; }
+        .tu-post h2 { font-size: 23px; margin-top: 34px; }
+        .tu-post p, .tu-post li { font-size: 16px; }
+        .tu-head .tm-head-inner { padding-left: 16px; padding-right: 16px; }
+        .tu-pair { gap: 12px; align-items: flex-start; }
         .tu-pair figure { min-width: 0; flex: 1 1 28%; }
         .tu-pair figcaption { font-size: 13px; }
-        .tm-head p { display: none; }
-        .tu-fig .tb-svg { max-height: 300px; width: auto !important; }
+        .tu-fig .tb-svg { max-height: 340px; width: auto !important; }
     }
     .tu-step { font-weight: 600; min-height: 54px; margin: 12px 0 8px; }
     @media (max-width: 760px) { .tu-row { grid-template-columns: minmax(0, 1fr); } }
 </style>
 {% endblock %}
 {% block content %}
-<section class="tm-head"><div class="tm-head-inner">
+<section class="tm-head tu-head"><div class="tm-head-inner">
     <a class="tm-back" href="{% url 'training_resources' %}#timbering">&larr; Back to Training Resources</a>
     <h1>Why and How We Timber</h1>
     <p>Based on pages 26 to 32 of the 2026 Metal and Nonmetal (MNM) Mine Rescue Rules.</p>
 </div></section>
-<div class="tm-wrap" id="parts">
-    <div class="tu-nav" id="tu-nav" hidden><button type="button" class="tm-btn" data-go="-1">Back</button><span aria-live="polite"></span><button type="button" class="tm-btn primary" data-go="1">Next</button></div>
-    <section class="tm-card">
-        <h2>Why we timber</h2>
-        <p>Unsafe roof can fall without warning. No one goes under it until it is held up. A team hurt by a roof fall cannot help anyone and needs a rescue of its own.</p>
-        <p>A timber is a post set between the floor and the roof. Timbers let a team do three things:</p>
-        <ul>
-            <li>Travel through an unsafe area.</li>
-            <li>Reach and bring out a patient under unsafe roof.</li>
-            <li>Explore an unsafe intersection, so air can be moved through it safely.</li>
-        </ul>
-    </section>
-    <section class="tm-card">
-        <h2>Reading the map</h2>
-        {% include 'timbering/_legend.html' %}
-        <ul>
-            <li><b>Rib to rib:</b> unsafe roof goes all the way across. The way is blocked until it is timbered.</li>
-            <li><b>Elongated:</b> unsafe roof covers only part of the width. The team can walk past on the safe side.</li>
-            <li><b>Unsafe rib:</b> the wall itself is bad. It cannot be used as support.</li>
-        </ul>
-    </section>
-    <section class="tm-card">
-        <h2>The rules</h2>
-        <ol>
-            <li><b>5 feet at most</b> between supports.</li>
-            <li><b>1 foot at most</b> from the unsafe area to the first timber. Set that one from safe ground.</li>
-            <li><b>A safe rib is support.</b> An unsafe rib is not.</li>
-            <li><b>Short areas need three.</b> If the unsafe roof is under 5 feet long, set one on each end and one under it.</li>
-            <li><b>Never remove a timber</b> once it is holding up unsafe roof.</li>
-        </ol>
-        <p>The figures in the rulebook are examples. Other layouts are fine if they follow the same rules.</p>
-    </section>
-    <section class="tm-card">
-        <h2>Setting timbers, one at a time</h2>
-        <div class="tu-row">
-            <div>
-                <p>The team stays between the row of timbers and the safe rib. Each timber is set from a spot that is already safe. Press the button to set the next one.</p>
-                <p class="tu-step" id="step-text" aria-live="polite"></p>
-                <div class="tm-btns"><button type="button" class="tm-btn primary" id="step-next">Set the next timber</button><button type="button" class="tm-btn" id="step-reset">Start over</button></div>
-            </div>
-            <div class="tu-fig" id="step-fig"></div>
+<article class="tu-post">
+    <h2>Why we timber</h2>
+    <p>Unsafe roof can fall without warning. No one goes under it until it is held up. A team hurt by a roof fall cannot help anyone, and now it needs a rescue of its own.</p>
+    <p>That is why we set timbers. A timber is a post set between the floor and the roof. With enough of them in the right spots, a team can travel through an unsafe area, reach a patient under bad roof and bring them out, or explore an unsafe intersection so air can be moved through it safely.</p>
+
+    <h2>Reading the map</h2>
+    <p>Before you set anything, look at what kind of bad ground you have.</p>
+    {% include 'timbering/_legend.html' %}
+    <p>When unsafe roof goes <b>rib to rib</b>, it reaches all the way across, so the way is blocked until it is timbered. When it is <b>elongated</b>, it covers only part of the width, so the team can walk past on the safe side. An <b>unsafe rib</b> means the wall itself is bad, and it cannot be used as support.</p>
+
+    <h2>The rules</h2>
+    <p>Almost everything comes down to five rules:</p>
+    <ol>
+        <li><b>5 feet at most</b> between supports.</li>
+        <li><b>1 foot at most</b> from the unsafe area to the first timber. Set that one from safe ground.</li>
+        <li><b>A safe rib is support.</b> An unsafe rib is not.</li>
+        <li><b>Short areas need three.</b> If the unsafe roof is under 5 feet long, set one on each end and one under it.</li>
+        <li><b>Never remove a timber</b> once it is holding up unsafe roof.</li>
+    </ol>
+    <p>The figures in the rulebook are examples. Other layouts are fine if they follow the same rules.</p>
+
+    <h2>Setting timbers, one at a time</h2>
+    <p>Say the unsafe roof runs rib to rib and both ribs are safe. The team stays between the row of timbers and one safe rib. Each timber is set from a spot that is already safe. Press the button to set them one by one.</p>
+    <div class="tu-row">
+        <div>
+            <p class="tu-step" id="step-text" aria-live="polite"></p>
+            <div class="tm-btns"><button type="button" class="tm-btn primary" id="step-next">Set the next timber</button><button type="button" class="tm-btn" id="step-reset">Start over</button></div>
         </div>
-    </section>
-    <section class="tm-card">
-        <h2>What the team does in a contest</h2>
-        <ul>
-            <li>The captain warns the team about the loose ground.</li>
-            <li>Test the roof where the rulebook figures say "roof test".</li>
-            <li>Act out setting the timber. Then put the placard, or whatever the officials provide, on the floor in the right spot.</li>
-            <li>A team member gives the warning again on the way out.</li>
-        </ul>
-    </section>
-    <section class="tm-card">
-        <h2>Short areas</h2>
-        <p>A 3-foot bad spot still needs three timbers, even though the two end timbers are less than 5 feet apart.</p>
-        <div class="tu-pair"><figure><div data-fig="shortBad"></div><figcaption><b>Wrong.</b> Nothing is set under the unsafe roof.</figcaption></figure>
+        <div class="tu-fig" id="step-fig"></div>
+    </div>
+    <p>In a contest, the captain first warns the team about the loose ground. Test the roof where the rulebook figures say "roof test". Act out setting each timber, then put the placard, or whatever the officials provide, on the floor in the right spot. On the way out, a team member gives the warning again.</p>
+
+    <h2>Short areas</h2>
+    <p>Short areas are easy to get wrong. A 3-foot bad spot still needs three timbers, even though the two end timbers are less than 5 feet apart.</p>
+    <div class="tu-pair"><figure><div data-fig="shortBad"></div><figcaption><b>Wrong.</b> Nothing is set under the unsafe roof.</figcaption></figure>
         <figure><div data-fig="shortGood"></div><figcaption><b>Right.</b> One on each end and one under it.</figcaption></figure></div>
-    </section>
-    <section class="tm-card">
-        <h2>Unsafe ribs</h2>
-        <p>With one unsafe rib, work along the other rib. With two unsafe ribs, set two rows no more than 5 feet apart and stay between them.</p>
-        <div class="tu-pair"><figure><div data-fig="oneRib"></div><figcaption>One unsafe rib: use the safe side.</figcaption></figure>
+
+    <h2>Unsafe ribs</h2>
+    <p>With one unsafe rib, work along the other rib. With two unsafe ribs, there is no wall to count on, so set two rows no more than 5 feet apart and stay between them.</p>
+    <div class="tu-pair"><figure><div data-fig="oneRib"></div><figcaption>One unsafe rib: use the safe side.</figcaption></figure>
         <figure><div data-fig="twoRibs"></div><figcaption>Two unsafe ribs: set two rows (like Figure 2).</figcaption></figure></div>
-    </section>
-    <section class="tm-card">
-        <h2>Intersections</h2>
-        <p>Corners are safe unless marked unsafe. To turn a corner, stay close to it: the corner is your rib. To go straight across, set two rows. If the team will also turn east or west, set more on that side.</p>
-        <p>You may set only the minimum to explore an intersection. Before you move air through it, make the sides in the air path too.</p>
-        <div class="tu-pair"><figure><div data-fig="corner"></div><figcaption>Three timbers around a safe corner.</figcaption></figure>
+
+    <h2>Intersections</h2>
+    <p>Corners are safe unless marked unsafe. To turn a corner, stay close to it: the corner is your rib. To go straight across, set two rows. If the team will also turn east or west, set more on that side.</p>
+    <div class="tu-pair"><figure><div data-fig="corner"></div><figcaption>Three timbers around a safe corner.</figcaption></figure>
         <figure><div data-fig="cross"></div><figcaption>Straight across with two rows (like Figure 3).</figcaption></figure></div>
-    </section>
-    <section class="tm-card">
-        <h2>Patients under unsafe roof</h2>
-        <ul>
-            <li><b>To assess:</b> set enough to safely reach the patient.</li>
-            <li><b>To give first aid there:</b> set more, so other team members can work safely too.</li>
-            <li><b>Not enough timbers?</b> Set the smaller number shown in Figure 6. Then pull the patient out and treat them. You need at least two.</li>
-        </ul>
-        <p>These pictures show the fewest timbers that work. Figures 4 and 5 in the rulebook show fuller layouts. Use those when you have enough timbers.</p>
-        <div class="tu-pair"><figure><div data-fig="patientMin"></div><figcaption>Enough to reach the patient. The rib behind is safe.</figcaption></figure>
+    <p>You may set only the minimum to explore an intersection. Before you move air through it, make the sides in the air path safe too.</p>
+
+    <h2>Patients under unsafe roof</h2>
+    <p>How many timbers you need depends on what you plan to do. To assess the patient, set enough to safely reach them. To give first aid there, set more, so other team members can work safely too.</p>
+    <div class="tu-pair"><figure><div data-fig="patientMin"></div><figcaption>Enough to reach the patient. The rib behind is safe.</figcaption></figure>
         <figure><div data-fig="patientFull"></div><figcaption>The green timber is added for first aid.</figcaption></figure>
         <figure><div data-fig="patientRib"></div><figcaption>Unsafe rib behind the patient: use four.</figcaption></figure></div>
-    </section>
-    <section class="tm-card">
-        <h2>Common mistakes</h2>
-        <ul>
-            <li>The first timber is more than 1 foot from the unsafe area.</li>
-            <li>An unsafe rib is used as support.</li>
-            <li>The row stops before the far side, but the team walks out.</li>
-            <li>A team member steps outside the supported area.</li>
-            <li>All the timbers go in one place, with none left for a patient. Count first.</li>
-        </ul>
-        <h3>In coal contests</h3>
-        <p>The spacing is also 5 feet, but the coal rules spell out the order of roof tests and timbers. You also cannot count timbers that were already set or that another team set. Read the coal rules before a coal contest.</p>
-        <div class="tm-btns" style="margin-top:16px"><a class="tm-btn primary" href="{% url 'timbering_worksheet' %}">Start the worksheet</a><a class="tm-btn" href="{% url 'timbering_repository' %}">Past contests</a></div>
-    </section>
-</div>
+    <p>If you do not have enough timbers, set the smaller number shown in Figure 6. Then pull the patient out and treat them. You need at least two.</p>
+    <p>These pictures show the fewest timbers that work. Figures 4 and 5 in the rulebook show fuller layouts. Use those when you have enough timbers.</p>
+
+    <h2>Common mistakes</h2>
+    <p>Watch for these:</p>
+    <ul>
+        <li>The first timber is more than 1 foot from the unsafe area.</li>
+        <li>An unsafe rib is used as support.</li>
+        <li>The row stops before the far side, but the team walks out.</li>
+        <li>A team member steps outside the supported area.</li>
+        <li>All the timbers go in one place, with none left for a patient. Count first.</li>
+    </ul>
+
+    <h2>In coal contests</h2>
+    <p>The spacing is also 5 feet, but the coal rules spell out the order of roof tests and timbers. You also cannot count timbers that were already set or that another team set. Read the coal rules before a coal contest.</p>
+
+    <h2>Now try it</h2>
+    <p>The worksheet has 20 problems and checks your answers. You can also practice on maps from past contests.</p>
+    <div class="tm-btns" style="margin-top:16px"><a class="tm-btn primary" href="{% url 'timbering_worksheet' %}">Start the worksheet</a><a class="tm-btn" href="{% url 'timbering_repository' %}">Past contests</a></div>
+</article>
 {% endblock %}
 {% block scripts %}
 <script src="{% static 'pages/timbering/engine.js' %}"></script>
@@ -182,25 +167,6 @@
     document.getElementById('step-next').addEventListener('click', function () { n++; show(); });
     document.getElementById('step-reset').addEventListener('click', function () { n = 0; show(); });
     show();
-
-    // Show one part at a time, so there is little to scroll.
-    var host = document.getElementById('parts'), cards = [].slice.call(host.querySelectorAll('.tm-card')), part = 0, nav = document.getElementById('tu-nav');
-    function turn(i) {
-        part = i;
-        cards.forEach(function (c, k) { c.hidden = k !== i; });
-        nav.querySelector('span').textContent = (i + 1) + ' of ' + cards.length;
-        nav.querySelector('[data-go="-1"]').disabled = i === 0;
-        nav.querySelector('[data-go="1"]').disabled = i === cards.length - 1;
-    }
-    nav.hidden = false;
-    nav.addEventListener('click', function (e) {
-        var b = e.target.closest('button');
-        if (!b) return;
-        turn(part + +b.dataset.go);
-        var top = host.getBoundingClientRect().top + scrollY - 69;
-        if (scrollY > top) scrollTo(0, top);
-    });
-    turn(0);
 })();
 </script>
 {% endblock %}
