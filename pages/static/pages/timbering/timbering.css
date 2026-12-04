@@ -1,5 +1,5 @@
 .tm-head { background: var(--ink); color: var(--bg); }
-.tm-head-inner { max-width: 1180px; margin: 0 auto; padding: 30px 40px 28px; }
+.tm-head-inner { max-width: 1180px; margin: 0 auto; padding: 18px 40px 16px; }
 .tm-back { font-size: 14px; color: #c2c6cc; text-decoration: none; }
 .tm-back:hover { color: #fff; }
 .tm-head h1 { font-family: var(--font-display); font-weight: 600; font-size: 34px; line-height: 1.1; letter-spacing: .02em; text-transform: uppercase; margin: 10px 0 0; }
@@ -61,10 +61,10 @@
 .tm-pad button:disabled { opacity: .4; }
 .tm-app-head { display: none; }
 
-/* Phones: the working pages fill one screen. */
-@media (max-width: 860px), (max-height: 500px) and (max-width: 1000px) {
+/* The working pages fill one screen. */
+@media screen {
     .tm-app-page .tm-head, .tm-app-page .tm-desk { display: none; }
-    .tm-app-page .tm-wrap { padding: 0 0 40px; }
+    .tm-app-page .tm-wrap { padding: 0 0 40px; max-width: none; }
     .tm-app-page .tm-below { padding: 16px; }
     .tm-app-head { display: flex; align-items: center; gap: 10px; padding: 6px 12px; flex: none; }
     .tm-app-head a { font-size: 14px; white-space: nowrap; color: var(--ink); padding: 10px 0; }
@@ -74,11 +74,14 @@
     .tm-dock .tm-btn { padding: 11px 10px; touch-action: manipulation; }
 }
 
-/* Phone turned sideways: map on the left, controls on the right. */
-@media (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
+/* Wide screens: map on the left, controls on the right. */
+@media (min-width: 861px), (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
     .tm-app-page .tm-app { display: grid; grid-template-columns: minmax(0, 1fr) 330px; min-height: 0; }
     .tm-app-page .tm-app > * { grid-column: 2; }
     .tm-dock { align-self: end; }
+}
+@media (min-width: 861px) and (min-height: 600px) {
+    .tm-app-page .tm-app { grid-template-columns: minmax(0, 1fr) 350px; min-height: 420px; }
 }
 
 @media (max-width: 680px) {

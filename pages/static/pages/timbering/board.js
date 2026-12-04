@@ -287,5 +287,5 @@
         return self;
     }
 
-    window.TimberBoard = { still: still, Board: Board };
+    window.TimberBoard = { still: still, Board: Board, bounds: bounds };
 })();

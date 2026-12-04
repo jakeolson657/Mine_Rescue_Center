@@ -30,8 +30,7 @@
     .ws-dock { background: var(--surface); border: 1px solid var(--line-2); border-radius: 12px; padding: 18px 20px; }
     .ws-pick { display: none; }
     .ws-result .tm-btn { margin-top: 10px; }
-    @media (min-width: 1001px), (min-width: 861px) and (min-height: 501px) { .ws-links { display: none; } .ws-dock .tm-pad { display: none; } .ws-q { padding: 16px 20px; } .ws-q .ws-stats { margin-bottom: 0; } .ws-dock { padding: 14px 20px; } .tm-app-page .tm-head-inner { padding-top: 16px; padding-bottom: 16px; } .tm-app-page .tm-wrap { padding-top: 18px; } }
-    @media (max-width: 860px), (max-height: 500px) and (max-width: 1000px) {
+    @media screen {
         .ws-grid { gap: 0; }
         .ws-pick { display: flex; gap: 6px; align-items: center; flex: 1; min-width: 0; justify-content: flex-end; }
         .ws-pick select { font: inherit; font-size: 16px; padding: 8px; border: 1px solid #d8d2c8; border-radius: 8px; background: #fff; color: var(--ink); min-width: 0; flex: 1; max-width: 260px; }
@@ -39,13 +38,14 @@
         .ws-pick button:disabled { opacity: .4; }
         .ws-q { border: 0; border-radius: 0; padding: 2px 12px 6px; background: none; flex: none; }
         .ws-q .ws-level, .ws-q h2 { display: none; }
-        .ws-q p { font-size: 14.5px; line-height: 1.4; }
+        .ws-q p { font-size: 14.5px; line-height: 1.4; min-height: 5.6em; }
         .ws-stats { margin: 5px 0 0; gap: 16px; }
         .ws-stats div { flex: none; border: 0; padding: 0; font-size: 14px; }
         .ws-stats b { display: inline; font-size: 15px; }
-        .ws-board { border-radius: 0; border-width: 1px 0; padding: 4px; min-height: 0; flex: 1; gap: 0; }
+        .ws-board { align-items: stretch; border-radius: 0; border-width: 1px 0; padding: 4px; min-height: 0; flex: 1; gap: 0; }
         .ws-board > #board { flex: 1; min-height: 0; width: 100%; }
-        .ws-board .tb-svg { width: 100% !important; height: 100%; }
+        .ws-board > #board { display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .ws-board .tb-svg { flex: none; }
         .ws-board .tm-legend { display: none; }
         .ws-dock { position: static; border-width: 1px 0 0; border-radius: 0; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
         .ws-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
@@ -60,12 +60,20 @@
         .ws-dock .ws-acts .tm-btn { flex: 1; white-space: nowrap; }
         .ws-result { position: absolute; left: 8px; right: 8px; top: 54px; z-index: 5; margin: 0; max-height: 34vh; overflow: auto; box-shadow: 0 4px 18px rgba(0,0,0,.2); }
     }
-    @media (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
+    @media (min-width: 861px), (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
         .ws-grid { grid-template-rows: auto minmax(0, 1fr) auto; }
         .tm-app-page .tm-app > .ws-board { grid-column: 1; grid-row: 1 / 4; }
         .ws-q { overflow: auto; }
         .ws-result { left: auto; width: 314px; max-height: 45vh; }
     }
+    @media (min-width: 861px) and (min-height: 600px) {
+        .ws-result { position: static; width: auto; margin-top: 10px; max-height: 40vh; box-shadow: none; }
+        .ws-q { padding: 6px 16px; }
+        .ws-q h2 { display: block; }
+        .ws-q p { font-size: 16px; }
+        .ws-grid { gap: 0; }
+    }
+    @media (min-width: 861px) { .tm-app-page .tm-below { max-width: 900px; } }
 </style>
 {% endblock %}
 {% block content %}
@@ -181,6 +189,17 @@
     function pad(b) {
         [].forEach.call($('pad').children, function (n) { n.disabled = !b.picked(); });
     }
+    // Every problem is drawn to one scale: the largest that fits them all.
+    var boxes = problems.map(TimberBoard.bounds), most = function (k) { return Math.max.apply(null, boxes.map(function (b) { return b[k]; })); };
+    var widest = most('w'), tallest = most('h');
+    function scale() {
+        var h = $('board'), svg = h.querySelector('svg');
+        if (!svg) return;
+        var px = Math.min(h.clientWidth / widest, h.clientHeight / tallest, 24);
+        svg.style.width = boxes[cur].w * px + 'px';
+        svg.style.height = boxes[cur].h * px + 'px';
+    }
+    window.addEventListener('resize', scale);
     function open(i) {
         var p = problems[i], saved = work[i] || [];
         cur = i;
@@ -190,6 +209,7 @@
         $('budget').textContent = p.budget;
         $('min').textContent = p.min;
         board = TimberBoard.Board($('board'), p, { pxPerFt: 17, onChange: refresh, onPaint: pad, onTouch: hush });
+        scale();
         board.set(saved);
         $('pick').value = i;
         $('prev').disabled = $('prev2').disabled = i === 0;
