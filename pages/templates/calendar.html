@@ -658,8 +658,8 @@
     .cmy-pick select {
         appearance: none;
         -webkit-appearance: none;
-        margin: -4px -8px -4px -8px;
-        padding: 4px 34px 4px 8px;
+        margin: -4px -8px -4px -4px;
+        padding: 4px 8px 4px 30px;
         background: transparent;
         border: none;
         border-radius: 8px;
@@ -673,7 +673,7 @@
     .cmy-pick select:hover { color: var(--red); }
     .cmy-pick select:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
     .cmy-pick select option { font-family: var(--font-body); font-size: 15px; color: var(--ink); }
-    .cmy-chev { position: absolute; right: 0; color: var(--steel); pointer-events: none; transition: color 0.15s; }
+    .cmy-chev { position: absolute; left: 0; color: var(--steel); pointer-events: none; transition: color 0.15s; }
     .cmy-pick:hover .cmy-chev, .cmy-pick:focus-within .cmy-chev { color: var(--red); }
     .cmy-go { margin-left: 8px; }
 
