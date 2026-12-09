@@ -485,7 +485,7 @@
     }
 
     /* ---------- Locations map ---------- */
-    .cal-map { margin-top: 44px; }
+    .cal-map { margin-top: 44px; scroll-margin-top: 80px; }
 
     .cal-map-bar {
         display: flex;
@@ -651,6 +651,32 @@
     .cal-map-note { margin: 12px 2px 0; font-size: 13px; color: var(--muted); }
     .cal-map-sub { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
 
+    /* Map year dropdown: reads as part of the heading, like the calendar's
+       month / year title toggle above. */
+    .cal-map-year { margin: 0; }
+    .cmy-pick { position: relative; display: inline-flex; align-items: center; }
+    .cmy-pick select {
+        appearance: none;
+        -webkit-appearance: none;
+        margin: -4px -8px -4px -8px;
+        padding: 4px 34px 4px 8px;
+        background: transparent;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font: inherit;
+        letter-spacing: inherit;
+        text-transform: inherit;
+        color: var(--ink);
+        transition: color 0.15s;
+    }
+    .cmy-pick select:hover { color: var(--red); }
+    .cmy-pick select:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+    .cmy-pick select option { font-family: var(--font-body); font-size: 15px; color: var(--ink); }
+    .cmy-chev { position: absolute; right: 0; color: var(--steel); pointer-events: none; transition: color 0.15s; }
+    .cmy-pick:hover .cmy-chev, .cmy-pick:focus-within .cmy-chev { color: var(--red); }
+    .cmy-go { margin-left: 8px; }
+
     @media (max-width: 600px) {
         .cal-map-frame { padding: 8px; }
         /* Too narrow to float the card over the map: dock it below instead. */
@@ -765,11 +791,26 @@
         <div class="cal-empty">No events scheduled for this month.</div>
     {% endif %}
 
-    <section class="cal-map" aria-labelledby="cal-map-title">
+    <section class="cal-map" id="locations" aria-labelledby="cal-map-title">
         <div class="cal-map-bar">
             <div>
-                <h2 id="cal-map-title">{{ year }} Contest Locations</h2>
-                <p class="cal-map-sub">Based on the year selected above.</p>
+                <form class="cal-map-year" method="get" action="#locations">
+                    <input type="hidden" name="year" value="{{ year }}">
+                    <input type="hidden" name="month" value="{{ month }}">
+                    {% if search_query %}<input type="hidden" name="q" value="{{ search_query }}">{% endif %}
+                    <h2 id="cal-map-title">
+                        <label class="sr-only" for="cal-map-year-select">Map year</label>
+                        <span class="cmy-pick">
+                            <select name="map_year" id="cal-map-year-select">
+                                {% for y in map_years %}<option value="{{ y }}"{% if y == map_year %} selected{% endif %}>{{ y }}</option>{% endfor %}
+                            </select>
+                            <svg class="cmy-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                        Contest Locations
+                    </h2>
+                    <noscript><button type="submit" class="cmy-go">Show</button></noscript>
+                </form>
+                <p class="cal-map-sub">Pick a year to see where contests were held.</p>
             </div>
             {% if map_markers %}
             <ul class="cal-map-legend">
@@ -782,7 +823,7 @@
 
         <div class="cal-map-frame" id="cal-map">
             <svg class="cal-map-svg" viewBox="0 0 975 610" role="img"
-                 aria-label="Map of the United States showing {{ year }} mine rescue contest locations">
+                 aria-label="Map of the United States showing {{ map_year }} mine rescue contest locations">
                 <g class="map-states">{% include 'partials/us_states_paths.svg' %}</g>
                 <g class="map-dots">
                     {% for m in map_markers %}
@@ -804,7 +845,7 @@
             </svg>
 
             {% if not map_markers %}
-            <div class="cal-map-empty">No contests on the calendar for {{ year }} yet.</div>
+            <div class="cal-map-empty">No contests on the calendar for {{ map_year }} yet.</div>
             {% endif %}
 
             <div class="map-pop" id="map-pop" role="dialog" aria-label="Contests at this location" hidden>
@@ -840,6 +881,10 @@
 
 {% block scripts %}
 <script>
+    (function () {
+        var sel = document.getElementById('cal-map-year-select');
+        if (sel) { sel.addEventListener('change', function () { sel.form.submit(); }); }
+    })();
     (function () {
         var root = document.getElementById('cal-picker');
         if (!root) { return; }

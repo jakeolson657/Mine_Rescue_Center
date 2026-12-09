@@ -326,11 +326,20 @@ class CalendarView(ListView):
 
         context['events_by_day'] = events_by_day
 
-        # Map under the calendar: every contest in the shown year, colored by
-        # surface vs. underground.
+        # Map under the calendar: every contest in one year, colored by
+        # surface vs. underground. Follows the calendar's year unless the
+        # map's own year dropdown picked another (?map_year=).
+        try:
+            map_year = int(self.request.GET.get('map_year', year))
+        except (ValueError, TypeError):
+            map_year = year
+        context['map_year'] = map_year
+        map_years = {d.year for d in CalendarEvent.objects.dates('start_date', 'year')}
+        map_years.add(map_year)
+        context['map_years'] = sorted(map_years, reverse=True)
         year_events = list(CalendarEvent.objects.filter(
-            start_date__lte=date(year, 12, 31),
-            end_date__gte=date(year, 1, 1),
+            start_date__lte=date(map_year, 12, 31),
+            end_date__gte=date(map_year, 1, 1),
         ).order_by('start_date', '-end_date'))
         for event in year_events:
             event.is_surface = is_surface(event)
