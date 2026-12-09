@@ -207,9 +207,14 @@
   "location": "Carlsbad, New Mexico",
   "description": "",
   "contact_info": "Michael Runner: (575) 706-2629, michael.runner@intrepidpotash.com\nMatt Ridgway: (575) 361-5029, mathew.ridgway@wipp.ws",
-  "resources": [],
+  "resources": [
+   {
+    "label": "Final Results",
+    "url": "https://www.msha.gov/sites/default/files/Mine%20Rescue/2026%204Southwestern%20Regional%20Contest%20Results.pdf"
+   }
+  ],
   "created_at": "2026-06-08T02:25:18.018Z",
-  "updated_at": "2026-06-08T02:25:18.018Z"
+  "updated_at": "2026-12-09T19:35:04.038Z"
  }
 },
 {
@@ -222,9 +227,14 @@
   "location": "ODNR Mine Safety Training Center, Cadiz, OH",
   "description": "",
   "contact_info": "Russell Byers: (740) 491-2725, russell.byers@dnr.ohio.gov\nMichael Call: (304) 377-2305, mrc@csecorporation.com",
-  "resources": [],
+  "resources": [
+   {
+    "label": "Final Results",
+    "url": "https://www.msha.gov/sites/default/files/Mine%20Rescue/2026-%20Post%206%20Scores.pdf"
+   }
+  ],
   "created_at": "2026-06-08T02:25:18.020Z",
-  "updated_at": "2026-06-08T02:25:18.020Z"
+  "updated_at": "2026-12-09T19:35:04.002Z"
  }
 },
 {
@@ -237,9 +247,14 @@
   "location": "Vincennes University Gibson Center, Fort Branch, IN",
   "description": "",
   "contact_info": "Christine Riggleman: (812) 798-2259, christineriggleman40@gmail.com",
-  "resources": [],
+  "resources": [
+   {
+    "label": "Final Results",
+    "url": "https://www.msha.gov/sites/default/files/Mine%20Rescue/MRAI%20Contest%20Results.pdf"
+   }
+  ],
   "created_at": "2026-06-08T02:25:18.023Z",
-  "updated_at": "2026-06-08T02:25:18.023Z"
+  "updated_at": "2026-12-09T19:35:04.044Z"
  }
 },
 {
@@ -252,9 +267,14 @@
   "location": "Utah State University Eastern Campus, 451 East 400 North, Price, UT 84051",
   "description": "",
   "contact_info": "Justin Barrington: jbarrington@utah.gov\nDenny Erickson: denny.erickson@gentrymining.com",
-  "resources": [],
+  "resources": [
+   {
+    "label": "Final Results",
+    "url": "https://www.msha.gov/sites/default/files/Mine%20Rescue/2026%20RMMRA%20Price%20Mine%20Rescue%20Results.pdf"
+   }
+  ],
   "created_at": "2026-06-08T02:25:18.025Z",
-  "updated_at": "2026-06-08T02:25:18.025Z"
+  "updated_at": "2026-12-09T19:35:04.050Z"
  }
 },
 {
@@ -267,9 +287,14 @@
   "location": "The Pavillion, 1602 Sioux Dr., Marion, IL 62959",
   "description": "",
   "contact_info": "Jacob Gyore: jacob.gyore@illinios.gov",
-  "resources": [],
+  "resources": [
+   {
+    "label": "Final Results",
+    "url": "https://www.msha.gov/sites/default/files/Mine%20Rescue/Illinois%20State%20Contest%20Final%20Results.pdf"
+   }
+  ],
   "created_at": "2026-06-08T02:25:18.027Z",
-  "updated_at": "2026-06-08T02:25:18.027Z"
+  "updated_at": "2026-12-09T19:35:04.009Z"
  }
 },
 {
@@ -286,10 +311,14 @@
    {
     "label": "Registration Form",
     "url": "https://www.msha.gov/sites/default/files/events/2026%20Safety%20Olympiad%20Registration.pdf"
+   },
+   {
+    "label": "Final Results",
+    "url": "https://www.msha.gov/sites/default/files/Mine%20Rescue/Western%20Mine%20Rescue-Olympiad%20Results.pdf"
    }
   ],
   "created_at": "2026-06-08T02:25:18.030Z",
-  "updated_at": "2026-06-08T02:25:18.030Z"
+  "updated_at": "2026-12-09T19:35:04.057Z"
  }
 },
 {
@@ -302,9 +331,14 @@
   "location": "Alabama Fire College, Tuscaloosa, AL",
   "description": "",
   "contact_info": "Rachael Jones: rachael@alabamamining.org",
-  "resources": [],
+  "resources": [
+   {
+    "label": "Final Results",
+    "url": "https://www.msha.gov/sites/default/files/Mine%20Rescue/2026%20Surface%20Mine%20First%20Responder%20Results.pdf"
+   }
+  ],
   "created_at": "2026-06-08T02:25:18.032Z",
-  "updated_at": "2026-06-08T02:25:18.032Z"
+  "updated_at": "2026-12-09T19:35:04.024Z"
  }
 },
 {
@@ -317,9 +351,14 @@
   "location": "Cumberland Campus of S.K.C.T.C., 700 College Road, Cumberland, KY 40823",
   "description": "",
   "contact_info": "Suzie Williams: (606) 589-5812, tcchamber@blackbearmtn.org",
-  "resources": [],
+  "resources": [
+   {
+    "label": "Final Results",
+    "url": "https://www.msha.gov/sites/default/files/Mine%20Rescue/2026%20Harlan%20Safety%20Days%20Results_.pdf"
+   }
+  ],
   "created_at": "2026-06-08T02:25:18.034Z",
-  "updated_at": "2026-06-08T02:25:18.034Z"
+  "updated_at": "2026-12-09T19:35:04.070Z"
  }
 },
 {
@@ -332,9 +371,14 @@
   "location": "Embassy Suites - John Q. Hammons Conference Center, Loveland, CO",
   "description": "",
   "contact_info": "Brandon Neal: (303) 870-0431, brandon.neal@state.co.us",
-  "resources": [],
+  "resources": [
+   {
+    "label": "Final Results",
+    "url": "https://www.msha.gov/sites/default/files/Mine%20Rescue/2026%20CO%20Regional%20Mine%20Rescue%20Contest%20Results.pdf"
+   }
+  ],
   "created_at": "2026-06-08T02:25:18.037Z",
-  "updated_at": "2026-06-08T02:25:18.037Z"
+  "updated_at": "2026-12-09T19:35:04.030Z"
  }
 },
 {
@@ -347,9 +391,14 @@
   "location": "Chief Logan Conference Center, Logan, WV",
   "description": "",
   "contact_info": "Brent Bender: (304) 784-3405, bbender@blackhawkmining.com",
-  "resources": [],
+  "resources": [
+   {
+    "label": "Final Results",
+    "url": "https://www.msha.gov/sites/default/files/Mine%20Rescue/2026%20Fallen%20Heroes%20Mine%20Rescue%20Results.pdf"
+   }
+  ],
   "created_at": "2026-06-08T02:25:18.038Z",
-  "updated_at": "2026-06-08T02:25:18.038Z"
+  "updated_at": "2026-12-09T19:35:04.063Z"
  }
 },
 {
@@ -362,9 +411,14 @@
   "location": "Sevierville Convention Center, 202 Gists Creek Rd., Sevierville, TN",
   "description": "",
   "contact_info": "Erica Warren (Registration): warren.erica@dol.gov\nDavid Grimm (Registration): dag@csecorporation.com",
-  "resources": [],
+  "resources": [
+   {
+    "label": "Final Results",
+    "url": "https://www.msha.gov/sites/default/files/Mine%20Rescue/2026%20NMRC%20Final%20Results.pdf"
+   }
+  ],
   "created_at": "2026-06-08T02:25:18.041Z",
-  "updated_at": "2026-06-08T02:25:18.041Z"
+  "updated_at": "2026-12-09T19:35:03.973Z"
  }
 },
 {
@@ -377,9 +431,14 @@
   "location": "Experimental Mine, Rolla, MO",
   "description": "",
   "contact_info": "DeWayne Phelps: (320) 979-4701, dewayne@phelpssafety.com\nJesse Gegg: (573) 702-9584, jtgegg@mlc.com",
-  "resources": [],
+  "resources": [
+   {
+    "label": "Final Results",
+    "url": "https://www.msha.gov/sites/default/files/Mine%20Rescue/2026%20Misouri%20Mine%20Rescue%20Contest%20Results.pdf"
+   }
+  ],
   "created_at": "2026-06-08T02:25:18.043Z",
-  "updated_at": "2026-06-08T02:25:18.043Z"
+  "updated_at": "2026-12-09T19:35:04.016Z"
  }
 },
 {
