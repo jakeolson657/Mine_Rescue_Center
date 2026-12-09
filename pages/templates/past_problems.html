@@ -98,6 +98,11 @@
     }
 
     .chip:hover { border-color: var(--ink); color: var(--ink); }
+
+    /* A contest's date opens its calendar entry. */
+    .badge-link { text-decoration: none; transition: border-color 0.15s, color 0.15s; }
+    .badge-link:hover { border-color: var(--red); color: var(--red); }
+    .badge-link:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
     .chip.active { background: var(--red); border-color: var(--red); color: var(--bg); }
 
     /* The Written Test chip opens a menu of test subjects. */
@@ -558,7 +563,7 @@
                                 <span class="chev"><svg width="14" height="14"><use href="#i-chev"/></svg></span>
                                 <span class="competition-name">{{ competition.name }}</span>
                                 {% if competition.start_date %}
-                                    <span class="badge">{{ competition.start_date|date:"M j" }}{% if competition.calendar_event.end_date != competition.start_date %} – {{ competition.calendar_event.end_date|date:"M j" }}{% endif %}</span>
+                                    <a class="badge badge-link" href="{% url 'event_detail' competition.calendar_event_id %}" title="View on the calendar">{{ competition.start_date|date:"M j" }}{% if competition.calendar_event.end_date != competition.start_date %} – {{ competition.calendar_event.end_date|date:"M j" }}{% endif %}</a>
                                 {% endif %}
                                 {% if competition.short_location %}
                                     <span class="badge">{{ competition.short_location }}</span>
