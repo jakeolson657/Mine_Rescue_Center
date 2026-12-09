@@ -66,6 +66,7 @@ CITY_COORDS = {
     'Havana, FL': (30.624, -84.414),
     'Hazard, KY': (37.250, -83.193),
     'Hutchinson, KS': (38.061, -97.930),
+    'Juneau, AK': (58.302, -134.420),
     'Kellogg, ID': (47.538, -116.119),
     'Knoxville, TN': (35.961, -83.921),
     'Lakewood, CO': (39.705, -105.081),
