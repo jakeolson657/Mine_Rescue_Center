@@ -6751,6 +6751,21 @@
  }
 },
 {
+ "model": "pages.calendarevent",
+ "pk": 547,
+ "fields": {
+  "title": "Central Mine Rescue Contest",
+  "start_date": "2024-05-07",
+  "end_date": "2024-05-09",
+  "location": "Silver Mountain Resort, Kellogg, ID",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-09T20:40:25.082Z",
+  "updated_at": "2026-12-09T20:40:25.082Z"
+ }
+},
+{
  "model": "pages.competition",
  "pk": 1,
  "fields": {
