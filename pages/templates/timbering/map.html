@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
+{% block large_only %} class="large-only"{% endblock %}
 {% block title %}Timber {{ problem.competition.name }} - Mine Rescue Center{% endblock %}
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'pages/timbering/timbering.css' %}">

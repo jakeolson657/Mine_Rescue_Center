@@ -1,0 +1,16 @@
+{# Shown instead of an interactive trainer on phones and small windows (see base.html). #}
+<section class="large-screen-note" role="note">
+    <div class="lsn-inner">
+        <svg width="56" height="42" viewBox="0 0 56 42" aria-hidden="true"><rect x="2" y="2" width="52" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 40h20M28 34v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        <h1>This trainer needs a larger screen</h1>
+        <p>Maps and parts are drawn in fine detail, so this page works on a computer or a tablet turned sideways. Open it on a screen at least about 860 pixels wide, or make your browser window bigger.</p>
+        <a class="lsn-back" href="{% url 'training_resources' %}">&larr; Back to Training Resources</a>
+    </div>
+</section>
+<style>
+    .lsn-inner { max-width: 520px; margin: 0 auto; padding: 56px 24px 72px; text-align: center; color: var(--ink); }
+    .lsn-inner svg { color: var(--steel); margin-bottom: 14px; }
+    .lsn-inner h1 { font-family: var(--font-display); font-weight: 600; font-size: 26px; line-height: 1.2; margin-bottom: 12px; }
+    .lsn-inner p { font-size: 17px; line-height: 1.6; color: var(--steel); margin-bottom: 22px; }
+    .lsn-back { display: inline-block; font-family: var(--font-display); font-weight: 500; padding: 11px 18px; border-radius: 8px; background: var(--red); color: #fff; text-decoration: none; }
+</style>
