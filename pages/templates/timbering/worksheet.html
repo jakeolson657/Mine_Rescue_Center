@@ -237,15 +237,29 @@
         box.appendChild(h);
         TimberBoard.still(box, p, p.solution, { pxPerFt: 7, cells: true });
         $('result').appendChild(box);
-        fit();
     }
     // Where the result floats over the page, let it run down to the controls.
+    // Then shrink the answer map until everything shows without scrolling.
     function fit() {
-        var r = $('result'), dock = document.querySelector('.ws-dock');
+        var r = $('result'), dock = document.querySelector('.ws-dock'), svg = r.querySelector('.ws-answer svg');
         r.style.maxHeight = '';
-        if (!r.className || getComputedStyle(r).position !== 'absolute') return;
-        var room = dock.getBoundingClientRect().top - r.getBoundingClientRect().top - 10;
-        if (room > 120) r.style.maxHeight = room + 'px';
+        if (svg) svg.style.width = svg.dataset.w || svg.style.width;
+        if (!r.className) return;
+        if (getComputedStyle(r).position === 'absolute') {
+            var room = dock.getBoundingClientRect().top - r.getBoundingClientRect().top - 10;
+            if (room > 120) r.style.maxHeight = room + 'px';
+        } else {
+            // In the side panel: grow up into the free space under the question.
+            var free = dock.getBoundingClientRect().top - document.querySelector('.ws-stats').getBoundingClientRect().bottom - 10;
+            if (free > 0) r.style.maxHeight = r.clientHeight + free + 'px';
+        }
+        if (!svg) return;
+        svg.dataset.w = svg.dataset.w || svg.style.width;
+        for (var k = 0; k < 3; k++) {
+            var over = r.scrollHeight - r.clientHeight, box = svg.getBoundingClientRect();
+            if (over <= 0 || !box.height) break;
+            svg.style.width = box.width * Math.max(0.3, (box.height - over - 2) / box.height) + 'px';
+        }
     }
     window.addEventListener('resize', fit);
     $('check').addEventListener('click', function () {
@@ -261,7 +275,6 @@
                 marks();
             }
             say('ok', head, []);
-            answer();
             if (cur < problems.length - 1) {
                 var go = document.createElement('button');
                 go.type = 'button';
@@ -271,6 +284,8 @@
                 $('result').appendChild(document.createElement('br'));
                 $('result').appendChild(go);
             }
+            answer();
+            fit();
             return;
         }
         say('no', 'Not yet.', r.errors.concat(r.notes.slice(0, 4), r.goals.map(function (g) {
@@ -278,6 +293,7 @@
         })));
         peeked[p.n] = true;
         answer();
+        fit();
     });
     ['prev', 'prev2'].forEach(function (id) { $(id).addEventListener('click', function () { open(cur - 1); }); });
     ['next', 'next2'].forEach(function (id) { $(id).addEventListener('click', function () { open(cur + 1); }); });
