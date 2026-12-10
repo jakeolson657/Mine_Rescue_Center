@@ -9,6 +9,7 @@ urlpatterns = [
     path('problems/quiz/<int:pk>/', views.quiz_detail, name='quiz_detail'),
     path('training/', views.training_resources, name='training_resources'),
     path('training/parts/<slug:unit_slug>/<slug:assembly_slug>/', views.parts_practice, name='parts_practice'),
+    path('training/benching/<slug:unit_slug>/trainer/', views.bench_trainer, name='bench_trainer'),
     path('training/timbering/tutorial/', views.timbering_tutorial, name='timbering_tutorial'),
     path('training/timbering/worksheet/', views.timbering_worksheet, name='timbering_worksheet'),
     path('training/timbering/worksheet/print/', views.timbering_print, name='timbering_print'),

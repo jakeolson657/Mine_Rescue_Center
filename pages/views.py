@@ -20,6 +20,7 @@ from .models import (
 from .forms import FeedbackForm, ProblemSubmissionForm
 from forum.models import Status, Thread
 from .parts import find_assembly, unit_for_apparatus
+from .bench_trainer import trainer_unit
 from .timbering import repository_pages, worksheet_problems
 from .geo import MAP_HEIGHT, MAP_WIDTH, is_surface, map_markers
 from .search import search_events, state_name
@@ -188,6 +189,20 @@ def parts_practice(request, unit_slug, assembly_slug):
     })
 
 
+def bench_trainer(request, unit_slug):
+    unit = trainer_unit(unit_slug)
+    if unit is None:
+        raise Http404('No trainer for that apparatus')
+    return render(request, 'bench_trainer.html', {
+        'unit': unit,
+        'trainer_data': {
+            **unit,
+            'image_base': static(unit['image_dir']),
+        },
+        'back_url': reverse('training_resources') + f"#trainer-{unit['slug']}",
+    })
+
+
 def timbering_tutorial(request):
     return render(request, 'timbering/tutorial.html')
 
@@ -253,6 +268,7 @@ def training_resources(request):
         unit.manual_resources = [r for r in unit.resources.all() if not r.is_sds]
         unit.sds_resources = [r for r in unit.resources.all() if r.is_sds]
         unit.parts = unit_for_apparatus(unit.name)
+        unit.trainer = trainer_unit(unit.parts['slug']) if unit.parts else None
 
     return render(request, 'training.html', {
         'instruction_guides': InstructionGuide.objects.all(),

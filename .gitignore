@@ -14,3 +14,4 @@ miningquiz_ingest/*.err
 
 # Claude Code local settings (holds the deploy target; never commit)
 .claude/settings.local.json
+bench_pipeline/_bg4_sheet.png

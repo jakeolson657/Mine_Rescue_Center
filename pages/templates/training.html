@@ -559,6 +559,24 @@
                             </div>
                         {% endif %}
 
+                        {% if unit.trainer %}
+                            <details class="scorecards-drop" id="trainer-{{ unit.trainer.slug }}">
+                                <summary>
+                                    <span class="chev"><svg width="14" height="14"><use href="#i-chev"/></svg></span>
+                                    <span class="scorecards-drop-title">Benching Trainer</span>
+                                </summary>
+                                <div class="scorecards-drop-body">
+                                    <p class="scorecards-drop-note">Practice benching in your browser: inspect each part for flaws, assemble the {{ unit.trainer.short }}, and run the {{ unit.trainer.tester }} tests in order. Includes a tutorial, a flaw-free intro and random-flaw benches; instructor scenarios are coming soon.</p>
+                                    <div class="parts-grid">
+                                        <a class="parts-tile" href="{% url 'bench_trainer' unit.trainer.slug %}">
+                                            <span class="parts-tile-title">Open the {{ unit.trainer.short }} Benching Trainer</span>
+                                            <span class="parts-tile-count">{{ unit.trainer.parts|length }} parts &middot; {{ unit.trainer.tests|length }} tests</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </details>
+                        {% endif %}
+
                         {% if unit.parts %}
                             {# First thing in the dropdown when the unit has no manuals yet. #}
                             <details class="scorecards-drop" id="parts-{{ unit.parts.slug }}"{% if not unit.manual_resources %} style="margin-top: 0"{% endif %}>

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ unit.short }} Benching Trainer - Mine Rescue Center{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'pages/bench/trainer.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="bt-head">
+    <div class="bt-head-inner">
+        <a class="bt-back" href="{{ back_url }}">&larr; Back to Training Resources</a>
+        <h1>{{ unit.short }} Benching Trainer</h1>
+        <div class="bt-sub">{{ unit.name }} &middot; visual inspection, assembly and {{ unit.tester }} testing</div>
+    </div>
+</section>
+
+<div class="bt-wrap">
+    <noscript><p class="bt-card">The trainer needs JavaScript turned on.</p></noscript>
+    <div id="bt-app" aria-live="polite"></div>
+    <details class="bt-sources">
+        <summary>About this trainer</summary>
+        <ul>
+            {% for line in unit.sources %}<li>{{ line }}</li>{% endfor %}
+            <li>Test behaviour (how far a flaw throws a reading off) is simulated for practice and is not taken from Dräger data. Follow the Instructions for Use on a real apparatus.</li>
+        </ul>
+    </details>
+</div>
+{{ trainer_data|json_script:"trainer-data" }}
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'pages/bench/trainer.js' %}"></script>
+{% endblock %}

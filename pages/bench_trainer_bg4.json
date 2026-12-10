@@ -1,0 +1,316 @@
+{
+  "slug": "bg4",
+  "name": "Dräger PSS BG4 plus",
+  "short": "BG4",
+  "tester": "Dräger RZ 7000",
+  "image_dir": "pages/bench/bg4/",
+  "sources": [
+    "Parts, flaws and scoring follow the NIOSH BG 4 Benching Trainer (DHHS (NIOSH) Publication No. 2015-189c); part images are its renders.",
+    "Checklists follow the visual-examination items in the 2026 Bench BG-4 contest rules (Section V).",
+    "Tests, order and limits follow the Dräger PSS BG 4 plus Instructions for Use, chapter 4.5 and the RZ 7000 test sequence in its annex."
+  ],
+  "parts": [
+    {
+      "id": "drain",
+      "name": "Drain valve",
+      "views": [{"id": "drain", "label": "Exploded"}],
+      "checklist": [
+        "Valve disk clean and undamaged",
+        "Sinter filter fitted",
+        "Springs sit centrally on the valve disk",
+        "Pin (valve disk shaft) in place",
+        "Cover screwed on securely and not damaged"
+      ],
+      "flaws": [
+        {"id": "bent-spring", "name": "Bent spring", "view": "drain", "effect": {"drain_open": 6.5}},
+        {"id": "broken-cap", "name": "Broken cap", "view": "drain", "effect": {"leak": 3.0}},
+        {"id": "missing-pin", "name": "Missing pin", "view": "drain"}
+      ]
+    },
+    {
+      "id": "minvalve",
+      "name": "Minimum valve",
+      "views": [{"id": "minvalve-side", "label": "Side"}, {"id": "minvalve-top", "label": "Angled"}],
+      "checklist": [
+        "Toggle valve opens against spring pressure and is dry",
+        "Pin straight; lines up with the breathing bag marking",
+        "Hose connection tube clear",
+        "Sealing surfaces not damaged"
+      ],
+      "flaws": [
+        {"id": "bent-pin", "name": "Bent pin", "view": "minvalve-side"},
+        {"id": "gummed-tube", "name": "Gummed-up tube", "view": "minvalve-top", "effect": {"min_valve_stuck": true}}
+      ]
+    },
+    {
+      "id": "bag",
+      "name": "Breathing bag",
+      "views": [{"id": "bag-a", "label": "Top and back"}, {"id": "bag-b", "label": "Left side"}],
+      "checklist": [
+        "Massage the bag: pliable, no signs of deterioration",
+        "No tears, holes or cracks on any side",
+        "Sealing surfaces (sleeves) not damaged",
+        "Pressure plate fitted with all pegs"
+      ],
+      "flaws": [
+        {"id": "tear-back", "name": "Tear on the back side", "view": "bag-a", "effect": {"leak": 4.5}},
+        {"id": "tear-left", "name": "Tear on the left side", "view": "bag-b", "effect": {"leak": 4.5}},
+        {"id": "missing-peg", "name": "Missing peg", "view": "bag-a"}
+      ]
+    },
+    {
+      "id": "spring1",
+      "name": "Breathing bag spring (1)",
+      "image": "spring",
+      "views": [{"id": "spring", "label": "Spring"}],
+      "checklist": [
+        "Straight, not bent",
+        "Correct size: matches the other spring",
+        "Full length, not cut short"
+      ],
+      "flaws": [
+        {"id": "bent", "name": "Bent spring", "view": "spring"},
+        {"id": "wrong-size", "name": "Wrong size spring", "view": "spring"},
+        {"id": "cut-short", "name": "Spring cut short", "view": "spring"}
+      ]
+    },
+    {
+      "id": "spring2",
+      "name": "Breathing bag spring (2)",
+      "image": "spring",
+      "views": [{"id": "spring", "label": "Spring"}],
+      "checklist": [
+        "Straight, not bent",
+        "Correct size: matches the other spring",
+        "Full length, not cut short"
+      ],
+      "flaws": [
+        {"id": "bent", "name": "Bent spring", "view": "spring"},
+        {"id": "wrong-size", "name": "Wrong size spring", "view": "spring"},
+        {"id": "cut-short", "name": "Spring cut short", "view": "spring"}
+      ]
+    },
+    {
+      "id": "arm",
+      "name": "Motion arm (lever)",
+      "views": [{"id": "arm", "label": "Lever"}],
+      "checklist": [
+        "Straight, not bent",
+        "No cracks",
+        "Not broken; cable and end fitting intact"
+      ],
+      "flaws": [
+        {"id": "bent", "name": "Bent motion arm", "view": "arm"},
+        {"id": "cracked", "name": "Cracked motion arm", "view": "arm"},
+        {"id": "broken", "name": "Broken motion arm", "view": "arm"}
+      ]
+    },
+    {
+      "id": "cooler",
+      "name": "Breathing air cooler",
+      "views": [
+        {"id": "cooler-body", "label": "Body"},
+        {"id": "cooler-lid", "label": "Lid, top"},
+        {"id": "cooler-edge", "label": "Lid, edge"},
+        {"id": "cooler-exploded", "label": "Exploded"}
+      ],
+      "checklist": [
+        "Housing free of defects",
+        "Sealing surfaces (seal where the lid fits) not damaged",
+        "Lid not cracked; locking tabs intact",
+        "O-ring present and undamaged",
+        "Simulate adding ice"
+      ],
+      "flaws": [
+        {"id": "broken-seal", "name": "Broken seal where the lid fits", "view": "cooler-body", "effect": {"leak": 3.0}},
+        {"id": "broken-tab", "name": "Broken locking tab on the lid", "view": "cooler-lid"},
+        {"id": "cracked-lid", "name": "Cracked lid", "view": "cooler-edge", "effect": {"leak": 2.5}},
+        {"id": "missing-oring", "name": "Missing O-ring", "view": "cooler-exploded", "effect": {"leak": 3.5}}
+      ]
+    },
+    {
+      "id": "co2",
+      "name": "CO₂ absorber (refillable cartridge)",
+      "views": [{"id": "co2", "label": "Exploded"}],
+      "checklist": [
+        "Housing free of defects",
+        "Strap with tension spring hook and latches present",
+        "Seal (O-ring) present and undamaged",
+        "Scrubber screens and filter mats in place",
+        "Simulate adding Drägersorb"
+      ],
+      "flaws": [
+        {"id": "missing-oring", "name": "Missing O-ring", "view": "co2", "effect": {"leak": 3.0}},
+        {"id": "missing-latch", "name": "Missing latch", "view": "co2"},
+        {"id": "missing-filter", "name": "Missing mesh filter", "view": "co2"}
+      ]
+    },
+    {
+      "id": "relief",
+      "name": "Pressure relief valve",
+      "views": [{"id": "relief", "label": "Exploded"}],
+      "checklist": [
+        "Valve and valve disks clean and undamaged",
+        "O-ring present and undamaged",
+        "Spring straight",
+        "Tubing not torn"
+      ],
+      "flaws": [
+        {"id": "bent-spring", "name": "Bent spring", "view": "relief", "effect": {"relief_open": 1.2}},
+        {"id": "torn-tubing", "name": "Torn tubing", "view": "relief", "effect": {"leak": 2.0}},
+        {"id": "missing-oring", "name": "Missing O-ring", "view": "relief", "effect": {"leak": 3.0}},
+        {"id": "sticks-high", "name": "Opens too high (no visible sign)", "test_only": true, "effect": {"relief_open": 6.8}}
+      ]
+    },
+    {
+      "id": "clip",
+      "name": "Holding clamp",
+      "views": [{"id": "clip", "label": "Holding clamp"}],
+      "checklist": [
+        "Not broken; both jaws intact"
+      ],
+      "flaws": [
+        {"id": "broken", "name": "Broken holding clamp", "view": "clip"}
+      ]
+    },
+    {
+      "id": "hoses",
+      "name": "Breathing hoses and coupling",
+      "views": [{"id": "hoses", "label": "Laid out"}],
+      "checklist": [
+        "Massage the hoses: pliable, no signs of deterioration",
+        "No tears, not crushed",
+        "Sealing edges, bayonet rings and anti-crush rings good",
+        "Coupling O-ring present",
+        "Inhalation and exhalation valve disks not damaged"
+      ],
+      "flaws": [
+        {"id": "torn", "name": "Torn hose", "view": "hoses", "effect": {"leak": 5.0}},
+        {"id": "crushed", "name": "Crushed hose", "view": "hoses"},
+        {"id": "missing-oring", "name": "Missing coupling O-ring", "view": "hoses", "effect": {"leak": 3.0}},
+        {"id": "inhalation-disk", "name": "Damaged inhalation valve disk (no visible sign)", "test_only": true, "effect": {"inhalation_bad": true}},
+        {"id": "exhalation-disk", "name": "Damaged exhalation valve disk (no visible sign)", "test_only": true, "effect": {"exhalation_bad": true}}
+      ]
+    },
+    {
+      "id": "cylinder",
+      "name": "Oxygen cylinder",
+      "views": [{"id": "cyl-gauge", "label": "Valve and gauge"}, {"id": "cyl-body", "label": "Cylinder"}],
+      "checklist": [
+        "Read the pressure on the gauge: at least 2,600 psi",
+        "Pressure rating, hydrostatic test date and manufactured date",
+        "Gauge needle present and readable",
+        "No dents or damage to the cylinder"
+      ],
+      "flaws": [
+        {"id": "empty", "name": "Empty cylinder", "view": "cyl-gauge", "effect": {"cylinder_psi": 0}},
+        {"id": "missing-needle", "name": "Missing gauge needle", "view": "cyl-gauge"},
+        {"id": "dent", "name": "Dent on the back side", "view": "cyl-body"}
+      ]
+    },
+    {
+      "id": "mask",
+      "name": "Full-face mask",
+      "views": [{"id": "mask-front", "label": "Front"}, {"id": "mask-side", "label": "Side"}, {"id": "mask-top", "label": "Head harness"}],
+      "checklist": [
+        "Head strap assembly complete, no broken straps",
+        "Mask body and sealing surfaces good",
+        "Visor not cracked or scratched",
+        "Speaking diaphragm and wiper in place",
+        "Simulate defogging the visor"
+      ],
+      "flaws": [
+        {"id": "cracked-lens", "name": "Cracked visor", "view": "mask-front"},
+        {"id": "missing-wiper", "name": "Missing wiper", "view": "mask-side"},
+        {"id": "broken-strap", "name": "Broken head strap", "view": "mask-top"}
+      ],
+      "set_aside": true
+    }
+  ],
+  "frame_checklist": [
+    "Harness assembly and frame",
+    "Back cover",
+    "Visible sealing rings",
+    "Sentinel, O₂ regulator and anti-vibe",
+    "Switch box"
+  ],
+  "tests": [
+    {
+      "id": "lpw",
+      "name": "Low pressure warning",
+      "how": "Connect the breathing hoses to the tester. Selector on + (positive pressure). Pump slowly and watch the display.",
+      "limit": "Warning before 1.4 mbar",
+      "unit": "mbar"
+    },
+    {
+      "id": "inhalation",
+      "name": "Inhalation valve",
+      "how": "Pinch the exhalation hose. Selector on +. Pump.",
+      "limit": "At least +10 mbar",
+      "unit": "mbar"
+    },
+    {
+      "id": "exhalation",
+      "name": "Exhalation valve",
+      "how": "Selector on − (negative pressure). Pinch the inhalation hose. Pump.",
+      "limit": "At least −10 mbar",
+      "unit": "mbar"
+    },
+    {
+      "id": "drain",
+      "name": "Drain valve",
+      "how": "Selector on +. Put the protective cap over the relief valve tappet. Pump until flow noise at the drain valve and read the display.",
+      "limit": "Opens between 10 and 25 mbar (usually 15 to 20)",
+      "unit": "mbar"
+    },
+    {
+      "id": "leak",
+      "name": "Leak test with positive pressure",
+      "how": "Selector on leak test. Vent down to about 7.5 mbar, let it settle, press OK and wait 60 seconds.",
+      "limit": "Drop of 1 mbar or less in 60 s",
+      "unit": "mbar"
+    },
+    {
+      "id": "relief",
+      "name": "Relief valve",
+      "how": "Selector on − and remove the protective cap. Selector on +. Pump until flow noise at the relief valve and read the display.",
+      "limit": "Opens between 2 and 5 mbar",
+      "unit": "mbar"
+    },
+    {
+      "id": "hp",
+      "name": "High pressure leak test",
+      "how": "Selector on leak test. Open the cylinder. When the Sentinel shows Close cylinder valve, close it and wait for the result (about 15 s).",
+      "limit": "Cylinder 2,600 psi or more; Sentinel shows Open cylinder valve",
+      "unit": ""
+    },
+    {
+      "id": "metering",
+      "name": "Constant metering and bypass valve",
+      "how": "Selector on +, cap on the relief valve, pump until the cap holds. Open the cylinder. Press the bypass (flow noise). Pump to at least +10 mbar, then selector on L/min.",
+      "limit": "Flow between 1.5 and 1.9 L/min",
+      "unit": "L/min"
+    },
+    {
+      "id": "minimum",
+      "name": "Minimum valve",
+      "how": "Remove the protective cap. Selector on − (or vent) and draw the bag down until the minimum valve is heard to open.",
+      "limit": "Opens between 0.1 and 2.5 mbar",
+      "unit": "mbar"
+    },
+    {
+      "id": "residual",
+      "name": "Residual pressure warning",
+      "how": "Close the cylinder and watch the Sentinel. Then remove the connecting piece from the tester.",
+      "limit": "Warning at about 700 psi",
+      "unit": "psi"
+    },
+    {
+      "id": "battery",
+      "name": "Battery charge",
+      "how": "Switch off the Sentinel (hold both buttons) and read the battery display.",
+      "limit": "Battery full",
+      "unit": ""
+    }
+  ]
+}

@@ -419,3 +419,42 @@ class TimberingTests(TestCase):
         doc.delete()
         with mock.patch('pages.views.repository_pages', return_value=pages):
             self.assertEqual(self.client.get(url).status_code, 404)
+
+
+class BenchTrainerTests(TestCase):
+    def test_trainer_page_renders_with_its_data(self):
+        response = self.client.get(reverse('bench_trainer', args=['bg4']))
+        self.assertContains(response, 'BG4 Benching Trainer')
+        self.assertContains(response, 'id="trainer-data"')
+        self.assertContains(response, 'pages/bench/trainer.js')
+
+    def test_unknown_apparatus_is_404(self):
+        self.assertEqual(self.client.get(reverse('bench_trainer', args=['nope'])).status_code, 404)
+
+    def test_every_view_and_flaw_has_an_image(self):
+        from pathlib import Path
+        from django.conf import settings
+        from .bench_trainer import UNITS, trainer_unit
+        static_root = Path(settings.BASE_DIR) / 'pages' / 'static'
+        for slug in UNITS:
+            unit = trainer_unit(slug)
+            folder = static_root / unit['image_dir']
+            for part in unit['parts']:
+                view_ids = {v['id'] for v in part['views']}
+                for view in view_ids:
+                    self.assertTrue((folder / f'{view}.webp').exists(), f'{slug}: {view}.webp')
+                for flaw in part['flaws']:
+                    if flaw.get('test_only'):
+                        self.assertNotIn('view', flaw, f"{part['id']}/{flaw['id']}")
+                        self.assertTrue(flaw.get('effect'), f"{part['id']}/{flaw['id']} must show up in testing")
+                        continue
+                    self.assertIn(flaw['view'], view_ids, f"{part['id']}/{flaw['id']}")
+                    name = f"{flaw['view']}-{flaw['id']}.webp"
+                    self.assertTrue((folder / name).exists(), f'{slug}: {name}')
+
+    def test_flaw_ids_are_unique_within_a_part(self):
+        from .bench_trainer import UNITS, trainer_unit
+        for slug in UNITS:
+            for part in trainer_unit(slug)['parts']:
+                ids = [f['id'] for f in part['flaws']]
+                self.assertEqual(len(ids), len(set(ids)), part['id'])
