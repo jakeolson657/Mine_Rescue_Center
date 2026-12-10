@@ -31,6 +31,9 @@
     .ws-dock { background: var(--surface); border: 1px solid var(--line-2); border-radius: 12px; padding: 18px 20px; }
     .ws-pick { display: none; }
     .ws-result .tm-btn { margin-top: 10px; }
+    .ws-answer { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(0,0,0,.15); text-align: center; }
+    .ws-answer p { font-size: 13.5px; line-height: 1.45; margin: 0 0 8px; text-align: left; }
+    .ws-answer .tb-svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
     @media screen {
         .ws-grid { gap: 0; }
         .ws-pick { display: flex; gap: 6px; align-items: center; flex: 1; min-width: 0; justify-content: flex-end; }
@@ -244,14 +247,30 @@
     $('add').addEventListener('click', function () { board.addAtStart(); });
     $('undo').addEventListener('click', function () { board.remove(); });
     $('reset').addEventListener('click', function () { board.set([]); });
+    // The answer, drawn small under the grade. Their own timbers stay on the board.
+    var peeked = {};
+    function answer() {
+        var p = problems[cur], box = document.createElement('div'), h = document.createElement('p');
+        box.className = 'ws-answer';
+        h.textContent = 'One right answer, with ' + p.min + ' timbers. ' + (p.note || 'Other layouts can work too.');
+        box.appendChild(h);
+        TimberBoard.still(box, p, p.solution, { pxPerFt: 7, cells: true });
+        $('result').appendChild(box);
+    }
     $('check').addEventListener('click', function () {
         var p = problems[cur], r = board.check();
         if (!r.count) return say('no', 'Set some timbers first.', []);
         if (r.pass) {
-            done[p.n] = 1;
-            try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) { /* storage off */ }
-            marks();
-            say('ok', r.count <= p.min ? 'Correct, with the minimum number of timbers!' : 'Correct with ' + r.count + ' timbers. It can be done with ' + p.min + '.', []);
+            var head = r.count <= p.min ? 'Correct, with the minimum number of timbers!' : 'Correct with ' + r.count + ' timbers. It can be done with ' + p.min + '.';
+            if (peeked[p.n]) {
+                head += ' You saw the answer first, so it is not marked solved.';
+            } else {
+                done[p.n] = 1;
+                try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) { /* storage off */ }
+                marks();
+            }
+            say('ok', head, []);
+            answer();
             if (cur < problems.length - 1) {
                 var go = document.createElement('button');
                 go.type = 'button';
@@ -266,6 +285,8 @@
         say('no', 'Not yet.', r.errors.concat(r.notes.slice(0, 4), r.goals.map(function (g) {
             return (g.ok ? 'Done: ' : 'Still to do: ') + g.label + '.';
         })));
+        peeked[p.n] = true;
+        answer();
     });
     ['prev', 'prev2'].forEach(function (id) { $(id).addEventListener('click', function () { open(cur - 1); }); });
     ['next', 'next2'].forEach(function (id) { $(id).addEventListener('click', function () { open(cur + 1); }); });
