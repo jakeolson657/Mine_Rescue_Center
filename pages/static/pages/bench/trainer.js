@@ -224,7 +224,7 @@
                 h('div', { class: 'bt-field' }, 'Player name (shown on the score sheet)', h('div', { class: 'bt-row' }, name,
                     h('button', { class: 'bt-btn small', type: 'button', title: 'Random name', onclick: function () { name.value = randomName(); save('player', name.value); } }, 'Random'))),
                 sound,
-                h('p', { class: 'bt-muted', style: 'margin-top:12px', text: 'Works best on a laptop or tablet. Hold the RZ 7000 Pump button to pump; tap it for a short stroke.' }))));
+                h('p', { class: 'bt-muted', style: 'margin-top:12px', text: 'Works best on a laptop or tablet. Hold the RZ 7000 pump dome to pump; tap it for a short stroke.' }))));
     }
 
     function startMode(mode) {
@@ -809,12 +809,15 @@
 
     var T = {};   // element refs on the testing screen
 
+    // Selector positions as printed on the RZ 7000 case: L/min, −, leak test, +, venting.
+    var ICON_LEAK = '<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7.5"/><path d="M6 10h8"/></svg>';
+    var ICON_VENT = '<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14.5 5.2A7 7 0 1 0 14.5 14.8"/><path d="M8 10h10M15 7l3 3-3 3"/></svg>';
     var KNOB = [
-        { id: 'flow', label: 'L/min', x: 18, y: 66, rot: -90 },
-        { id: 'neg', label: '−', x: 28, y: 22, rot: -45 },
-        { id: 'leak', label: 'leak', x: 70, y: 8, rot: 0 },
-        { id: 'pos', label: '+', x: 112, y: 22, rot: 45 },
-        { id: 'vent', label: 'vent', x: 122, y: 66, rot: 90 },
+        { id: 'flow', label: 'L/min', rot: -90 },
+        { id: 'neg', label: '−', rot: -45 },
+        { id: 'leak', html: ICON_LEAK, rot: 0 },
+        { id: 'pos', label: '+', rot: 45 },
+        { id: 'vent', html: ICON_VENT, rot: 90 },
     ];
     var MODE_NAME = { flow: 'flow L/min', neg: 'negative pressure', leak: 'leak test', pos: 'positive pressure', vent: 'venting' };
 
@@ -833,42 +836,63 @@
         S.phase = 'test';
         T = {};
 
-        // --- RZ 7000
+        // --- RZ 7000, laid out like the case: storage pocket and connecting piece on the left,
+        // the handheld display unit with the venting switch below it, the selector and pump on the right.
         T.lcdMode = h('div', { class: 'rz-mode' });
         T.lcdVal = h('div', { class: 'rz-val' });
         T.lcdMsg = h('div', { class: 'rz-msg' });
         T.lcd = h('div', { class: 'rz-lcd' }, T.lcdMode, T.lcdVal, T.lcdMsg);
-        T.dial = h('div', { class: 'rz-dial' });
+        T.dial = h('div', { class: 'rz-dial' }, h('span', { class: 'rz-fin' }));
         T.knobBtns = KNOB.map(function (k) {
-            return h('button', { type: 'button', style: 'left:' + k.x + 'px;top:' + k.y + 'px', title: MODE_NAME[k.id], 'data-mode': k.id,
-                onclick: function () { SIM.mode = k.id; ctx(); coach.emit('mode:' + k.id); refreshTesting(); } }, k.label);
+            var a = k.rot * Math.PI / 180, r = 58;
+            return h('button', { type: 'button', class: 'rz-pos', title: MODE_NAME[k.id], 'aria-label': 'Selector: ' + MODE_NAME[k.id], 'data-mode': k.id,
+                style: 'left:calc(50% + ' + Math.round(Math.sin(a) * r) + 'px);top:calc(50% - ' + Math.round(Math.cos(a) * r) + 'px)',
+                html: k.html || null,
+                onclick: function () { SIM.mode = k.id; ctx(); coach.emit('mode:' + k.id); refreshTesting(); } }, k.html ? null : k.label);
         });
-        T.pump = h('button', { class: 'rz-pump', type: 'button', id: 'bt-pump' }, 'PUMP');
+        T.dial.addEventListener('click', function () {   // turning the knob itself steps to the next position
+            var ix = KNOB.map(function (k) { return k.id; }).indexOf(SIM.mode);
+            T.knobBtns[(ix + 1) % KNOB.length].click();
+        });
+        T.pump = h('button', { class: 'rz-pump', type: 'button', id: 'bt-pump', title: 'Pump (hold)', 'aria-label': 'Pump' });
         holdButton(T.pump, function () { SIM.pumping = true; SIM.pumpUntil = SIM.t + 0.35; coach.emit('pump'); }, function () { SIM.pumping = false; });
-        T.vent = h('button', { type: 'button', title: 'Venting switch (hold)' }, 'Vent ⇩');
+        T.vent = h('button', { class: 'rz-vent', type: 'button', id: 'bt-vent', title: 'Venting switch (hold)', 'aria-label': 'Venting switch' });
         holdButton(T.vent, function () { SIM.venting = true; }, function () { SIM.venting = false; });
-        T.ok = h('button', { type: 'button', onclick: function () {
+        T.ok = h('button', { class: 'rz-ok', type: 'button', id: 'bt-ok', title: 'OK: starts the leak-test timer', onclick: function () {
             ctx();
             if (!SIM.connected) { flash('Connect the apparatus first.'); return; }
             if (SIM.mode !== 'leak') { flash('The OK button starts the leak-test timer: set the selector to leak test first.'); return; }
             SIM.leak = { running: true, t: 60, p0: display(), done: null };
             beep(1, 1800);
-        } }, 'OK ▸');
-        T.port = h('button', { type: 'button', id: 'bt-connect', onclick: function () {
+        } }, 'OK');
+        function arrow(dir) {
+            return h('button', { class: 'rz-arrow', type: 'button', title: 'Menu ' + dir + ' (not used in this trainer)', 'aria-label': 'Menu ' + dir,
+                onclick: function () { flash('The arrow keys move through the RZ 7000 menus. This trainer goes straight to the measuring screen, so they are not needed.'); } },
+                dir === 'up' ? '\u25B2' : '\u25BC');
+        }
+        T.portLabel = h('span', { class: 'rz-port-label' });
+        T.port = h('button', { type: 'button', id: 'bt-connect', class: 'rz-port', title: 'Connecting piece: fit it to the apparatus', onclick: function () {
             SIM.connected = !SIM.connected;
             if (!SIM.connected) { SIM.iso = false; SIM.leak.running = false; }
             ctx();
             coach.emit(SIM.connected ? 'connect' : 'disconnect');
             refreshTesting();
-        } });
+        } }, h('span', { class: 'rz-ring' }), T.portLabel);
         var rz = h('div', { class: 'bt-panel' },
             h('h3', { text: DATA.tester }),
             h('div', { class: 'rz' },
-                h('div', { class: 'rz-top' }, T.lcd,
-                    h('div', { class: 'rz-knob-wrap' }, h('div', { class: 'rz-knob' }, T.dial, T.knobBtns), h('div', { style: 'font-size:11px;opacity:.8', text: 'Selector' }))),
-                h('div', { class: 'rz-ctrls' }, T.pump,
-                    h('div', { class: 'rz-small' }, T.vent, T.ok),
-                    h('div', { class: 'rz-port' }, 'Connecting piece', T.port))),
+                h('div', { class: 'rz-left' },
+                    h('div', { class: 'rz-pocket', 'aria-hidden': 'true' }, h('span', { class: 'rz-bag' })),
+                    T.port),
+                h('div', { class: 'rz-mid' },
+                    h('div', { class: 'rz-unit' }, T.lcd,
+                        h('div', { class: 'rz-keys' }, h('div', { class: 'rz-arrows' }, arrow('up'), arrow('down')), T.ok),
+                        h('div', { class: 'rz-brand', text: 'RZ 7000' })),
+                    h('div', { class: 'rz-vent-wrap' }, T.vent, h('span', { class: 'rz-icon', html: ICON_VENT, title: 'Venting switch' }))),
+                h('div', { class: 'rz-right' },
+                    h('div', { class: 'rz-knob' }, h('span', { class: 'rz-arc' }), T.dial, T.knobBtns),
+                    h('div', { class: 'rz-pump-well' }, T.pump))),
+            h('p', { class: 'rz-legend' }, 'Hold the silver dome to pump; hold the small black button to vent. Click a symbol (or the knob) to turn the selector.'),
             h('div', { class: 'bt-row', style: 'margin-top:10px' },
                 T.speed = h('button', { class: 'bt-btn small', type: 'button', onclick: function () { SIM.speed = SIM.speed === 1 ? 5 : 1; refreshTesting(); } }),
                 h('span', { class: 'bt-muted', text: 'Speeds up waits (leak test, Sentinel).' })));
@@ -963,7 +987,7 @@
         T.knobBtns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-mode') === SIM.mode); });
         var k = KNOB.filter(function (x) { return x.id === SIM.mode; })[0];
         T.dial.style.transform = 'rotate(' + k.rot + 'deg)';
-        T.port.textContent = SIM.connected ? 'Connected – remove' : 'Connect hoses';
+        T.portLabel.textContent = SIM.connected ? 'Connected – remove' : 'Connect hoses';
         T.port.classList.toggle('on', SIM.connected);
         T.speed.textContent = SIM.speed === 1 ? 'Speed 1×' : 'Speed 5×';
         Object.keys(T.toggles).forEach(function (key) {
@@ -1235,7 +1259,7 @@
             { text: 'Click Go to ' + DATA.tester + ' testing.', wait: 'phase:test', glow: '#bt-go-test' },
             { text: 'Connect the breathing hoses to the tester: click Connect hoses on the ' + DATA.tester + '.', wait: 'connect', glow: '#bt-connect' },
             { text: 'Tests are done in order. Click Begin next to Low pressure warning.', wait: 'begin:lpw', glow: '[data-test="lpw"]' },
-            { text: 'Set the selector to + (positive pressure), then pump slowly: tap or hold PUMP and watch the display and the Sentinel.', wait: 'lpw', glow: '#bt-pump' },
+            { text: 'Set the selector to + (positive pressure), then pump slowly: tap or hold the silver pump dome and watch the display and the Sentinel.', wait: 'lpw', glow: '#bt-pump' },
             { text: 'The Sentinel warned (Open cylinder valve) below 1.4 mbar. Click Record: Pass.', wait: 'record:lpw', glow: '[data-rec="pass"]' },
             { text: 'That is the workflow: Begin a test, run it, record it. Carry on with the Inhalation valve test and the rest, or click Finish to see the score sheet.', next: true, last: true },
         ];
