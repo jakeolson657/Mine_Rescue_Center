@@ -37,9 +37,7 @@
     @media screen {
         .ws-grid { gap: 0; }
         .ws-pick { display: flex; gap: 6px; align-items: center; flex: 1; min-width: 0; justify-content: flex-end; }
-        .ws-pick select { font: inherit; font-size: 16px; padding: 8px; border: 1px solid #d8d2c8; border-radius: 8px; background: #fff; color: var(--ink); min-width: 0; flex: 1; max-width: 260px; }
-        .ws-pick button { width: 42px; height: 42px; flex: none; border: 1px solid #d8d2c8; border-radius: 8px; background: #fff; color: var(--ink); font-size: 20px; }
-        .ws-pick button:disabled { opacity: .4; }
+        .ws-pick select { font: inherit; font-size: 15px; padding: 8px; border: 1px solid #d8d2c8; border-radius: 8px; background: #fff; color: var(--ink); min-width: 0; flex: 1; text-overflow: ellipsis; }
         .ws-q { border: 0; border-radius: 0; padding: 2px 12px 6px; background: none; flex: none; }
         .ws-q .ws-level, .ws-q h2 { display: none; }
         .ws-q p { font-size: 14.5px; line-height: 1.4; min-height: 5.6em; }
@@ -94,11 +92,8 @@
     <div class="ws-nums tm-desk" id="nums" role="group" aria-label="Problems"></div>
     <div class="ws-grid tm-app">
         <div class="tm-app-head">
-            <a href="{% url 'training_resources' %}#timbering">&larr; Back</a>
             <div class="ws-pick">
-                <button type="button" id="prev2" aria-label="Previous problem">&lsaquo;</button>
                 <select id="pick" aria-label="Problem"></select>
-                <button type="button" id="next2" aria-label="Next problem">&rsaquo;</button>
             </div>
         </div>
         <div class="tm-card ws-q">
@@ -202,8 +197,8 @@
         scale();
         board.set(saved);
         $('pick').value = i;
-        $('prev').disabled = $('prev2').disabled = i === 0;
-        $('next').disabled = $('next2').disabled = i === problems.length - 1;
+        $('prev').disabled = i === 0;
+        $('next').disabled = i === problems.length - 1;
         history.replaceState(null, '', '#' + p.n);
         marks();
     }
@@ -295,8 +290,8 @@
         answer();
         fit();
     });
-    ['prev', 'prev2'].forEach(function (id) { $(id).addEventListener('click', function () { open(cur - 1); }); });
-    ['next', 'next2'].forEach(function (id) { $(id).addEventListener('click', function () { open(cur + 1); }); });
+    $('prev').addEventListener('click', function () { open(cur - 1); });
+    $('next').addEventListener('click', function () { open(cur + 1); });
     var want = parseInt(location.hash.slice(1), 10);
     open(want >= 1 && want <= problems.length ? want - 1 : 0);
 })();
