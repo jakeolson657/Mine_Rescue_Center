@@ -91,8 +91,16 @@
 .bt-dialog { background: var(--surface); border-radius: 14px; width: min(1120px, 100%); max-height: calc(100vh - 36px); display: grid; grid-template-columns: minmax(0, 1fr) 320px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
 .bt-dialog.narrow { width: min(520px, 100%); display: block; padding: 20px 22px; }
 .bt-viewer { position: relative; background: #fff; min-height: 380px; display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+.bt-pic { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .bt-stage { position: relative; flex: 1; overflow: hidden; cursor: grab; touch-action: none; min-height: 320px; }
 .bt-stage.drag { cursor: grabbing; }
+.bt-stage[hidden], .bt-3d[hidden], .bt-3d-note[hidden] { display: none; }
+.bt-3d { position: relative; flex: 1; min-height: 320px; background: #f3f1ec; cursor: grab; touch-action: none; }
+.bt-3d.drag { cursor: grabbing; }
+.bt-3d .bv3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.bt-3d-note { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 13.5px; color: var(--steel); text-align: center; max-width: 80%; }
+.bt-views .bt-view-3d { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.bt-cube { display: flex; align-items: center; justify-content: center; height: 52px; color: var(--ink); }
 .bt-stage img { position: absolute; left: 50%; top: 50%; max-width: 92%; max-height: 92%; transform-origin: center center; user-select: none; -webkit-user-drag: none; pointer-events: none; }
 .bt-zoom { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; }
 .bt-zoom button { width: 38px; height: 38px; border-radius: 8px; border: 1px solid #d3ccc0; background: rgba(255,255,255,.92); font-size: 18px; cursor: pointer; color: var(--ink); }
@@ -262,7 +270,7 @@
     .bt-modes { grid-template-columns: minmax(0, 1fr); }
     .bt-dialog { grid-template-columns: minmax(0, 1fr); overflow-y: auto; }
     .bt-viewer { border-right: 0; min-height: 300px; }
-    .bt-stage { min-height: 280px; }
+    .bt-stage, .bt-3d { min-height: 280px; }
     .bt-modal { padding: 8px; }
     .bt-scores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .bt-scores .total { grid-column: span 2; }

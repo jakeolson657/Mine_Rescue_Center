@@ -70,6 +70,10 @@
         for (var i = 0; i < p.flaws.length; i++) if (p.flaws[i].id === flawId) return p.flaws[i];
         return null;
     }
+    function modelUrl(part, flaw) {
+        if (!DATA.model_base || !part.model) return null;
+        return DATA.model_base + part.model + (flaw && flaw.view ? '-' + flaw.id : '') + '.glb';
+    }
     function imageUrl(view, flaw) {
         var name = view.id + (flaw && flaw.view === view.id ? '-' + flaw.id : '');
         return DATA.image_base + name + '.webp';
@@ -452,12 +456,29 @@
 
         var img = h('img', { alt: p.name });
         var stage = h('div', { class: 'bt-stage' }, img);
+        // NIOSH's 3D model of the part, if there is one: shown first, with the photos as the other views.
+        var model = window.BenchViewer3D && BenchViewer3D.supported() ? modelUrl(p, flaw) : null;
+        var host3d = model ? h('div', { class: 'bt-3d', hidden: true }) : null;
+        var note3d = model ? h('div', { class: 'bt-3d-note', text: 'Loading the 3D model\u2026' }) : null;
+        if (host3d) host3d.appendChild(note3d);
+        var viewer = null;
+        function show3d() {
+            stage.hidden = true; host3d.hidden = false;
+            Array.prototype.forEach.call(views.children, function (b, k) { b.classList.toggle('on', k === 0); });
+            if (viewer) return;
+            viewer = BenchViewer3D.create(host3d);
+            if (!viewer) { note3d.textContent = 'This browser cannot show 3D. Use the photos below.'; return; }
+            viewer.onInteract(function () { coach.emit('zoom'); });
+            viewer.load(model).then(function () { note3d.hidden = true; })
+                .catch(function () { note3d.textContent = 'The 3D model did not load. Use the photos below.'; });
+        }
         function apply() { img.style.transform = 'translate(-50%, -50%) translate(' + tx + 'px,' + ty + 'px) scale(' + zoom + ')'; }
         function setView(i) {
+            if (host3d) { host3d.hidden = true; stage.hidden = false; }
             viewIx = i; zoom = 1; tx = 0; ty = 0;
             img.src = imageUrl(p.views[i], flaw);
             apply();
-            Array.prototype.forEach.call(views.children, function (b, k) { b.classList.toggle('on', k === i); });
+            Array.prototype.forEach.call(views.children, function (b, k) { b.classList.toggle('on', k === i + (model ? 1 : 0)); });
         }
         function zoomBy(f, cx, cy) {
             var nz = clamp(zoom * f, 1, 6);
@@ -507,10 +528,15 @@
         stage.addEventListener('pointerup', up);
         stage.addEventListener('pointercancel', up);
 
-        var views = h('div', { class: 'bt-views' }, p.views.map(function (v, i) {
-            return h('button', { type: 'button', onclick: function () { setView(i); coach.emit('view'); } },
-                h('img', { src: imageUrl(v, flaw), alt: '' }), v.label);
-        }));
+        var views = h('div', { class: 'bt-views' },
+            model ? h('button', { type: 'button', class: 'bt-view-3d', 'data-view': '3d', onclick: function () { show3d(); coach.emit('view'); } },
+                h('span', { class: 'bt-cube', 'aria-hidden': 'true', html: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="M4 7l8 4.2L20 7M12 11.2v10"/></svg>' }),
+                'Turn in 3D') : null,
+            p.views.map(function (v, i) {
+                return h('button', { type: 'button', onclick: function () { setView(i); coach.emit('view'); } },
+                    h('img', { src: imageUrl(v, flaw), alt: '' }), v.label);
+            }));
+        function on3d() { return viewer && host3d && !host3d.hidden; }
 
         var checklist = S.hideChecklist
             ? h('p', { class: 'bt-muted', text: 'Checklists are hidden in this scenario.' })
@@ -521,7 +547,7 @@
 
         var actions = h('div', { class: 'bt-actions' });
         var installed = S.installed[partId];
-        function close() { modal.remove(); document.removeEventListener('keydown', esc); }
+        function close() { if (viewer) viewer.dispose(); modal.remove(); document.removeEventListener('keydown', esc); }
         function esc(e) { if (e.key === 'Escape') { close(); after(); } }
         function after() { if (S.phase === 'bench') renderBench(); else refreshTesting(); }
 
@@ -563,23 +589,24 @@
 
         var modal = h('div', { class: 'bt-modal', role: 'dialog', 'aria-label': p.name },
             h('div', { class: 'bt-dialog' },
-                h('div', { class: 'bt-viewer' }, stage,
+                h('div', { class: 'bt-viewer' }, h('div', { class: 'bt-pic' }, stage, host3d,
                     h('div', { class: 'bt-zoom' },
-                        h('button', { type: 'button', title: 'Zoom in', onclick: function () { zoomBy(1.4); } }, '+'),
-                        h('button', { type: 'button', title: 'Zoom out', onclick: function () { zoomBy(1 / 1.4); } }, '−'),
-                        h('button', { type: 'button', title: 'Reset view', onclick: function () { zoom = 1; tx = 0; ty = 0; apply(); } }, '↺')),
+                        h('button', { type: 'button', title: 'Zoom in', onclick: function () { if (on3d()) { viewer.zoomBy(1.3); coach.emit('zoom'); } else zoomBy(1.4); } }, '+'),
+                        h('button', { type: 'button', title: 'Zoom out', onclick: function () { if (on3d()) viewer.zoomBy(1 / 1.3); else zoomBy(1 / 1.4); } }, '−'),
+                        h('button', { type: 'button', title: 'Reset view', onclick: function () { if (on3d()) viewer.reset(); else { zoom = 1; tx = 0; ty = 0; apply(); } } }, '↺'))),
                     views),
                 h('div', { class: 'bt-side' },
                     h('h2', { text: p.name }),
                     h('p', { class: 'bt-muted', style: 'margin:0', text: installed ? 'On the apparatus.' : (fromTester ? 'Spare parts are available for any part.' : 'On the bench table.') }),
                     h('h3', { text: 'Checklist' }),
                     checklist,
-                    h('p', { class: 'bt-muted', text: 'Zoom with the mouse wheel, a pinch or the + button; drag to look around. ' + (p.views.length > 1 ? 'Check every view below the picture.' : '') }),
+                    h('p', { class: 'bt-muted', text: (model ? 'Drag the 3D model to turn it all the way around; ' : 'Drag to look around; ') + 'zoom with the mouse wheel, a pinch or the + button. ' + (model || p.views.length > 1 ? 'Check every view below the picture.' : '') }),
                     actions)));
         modal.addEventListener('click', function (e) { if (e.target === modal) { close(); after(); } });
         document.addEventListener('keydown', esc);
         document.body.appendChild(modal);
         setView(0);
+        if (model) show3d();
     }
 
     function swap(partId) {
@@ -1249,7 +1276,7 @@
         var steps = [
             { text: 'Welcome. This is the bench table: every part of a disassembled ' + DATA.short + ' starts here. You inspect each part, install it, then test the apparatus on the ' + DATA.tester + '.', next: true },
             { text: 'Click the Drain valve on the table to inspect it.', wait: 'inspect:drain', glow: '[data-part="drain"]' },
-            { text: 'This is the inspection view. Zoom in with the mouse wheel, a pinch, or the + button, and drag to look around.', wait: 'zoom' },
+            { text: 'This is the inspection view. Drag the part to turn it around, and zoom in with the mouse wheel, a pinch, or the + button.', wait: 'zoom' },
             { text: 'Work down the checklist on the right as you look the part over. Tick an item.', wait: 'check' },
             { text: 'This drain valve is good. Click Install to put it on the apparatus. (If you find a flaw, Swap for a new part instead. Swapping a good part costs points.)', wait: 'install:drain', glow: '[data-act="install"]' },
             { text: 'In a full bench you inspect and install every part the same way. For the tutorial the rest are installed for you.', next: true, done: function () {

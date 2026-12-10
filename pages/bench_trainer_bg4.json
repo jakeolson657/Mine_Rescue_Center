@@ -4,14 +4,17 @@
   "short": "BG4",
   "tester": "Dräger RZ 7000",
   "image_dir": "pages/bench/bg4/",
+  "model_dir": "pages/bench/bg4/3d/",
   "sources": [
     "Parts, flaws and scoring follow the NIOSH BG 4 Benching Trainer (DHHS (NIOSH) Publication No. 2015-189c); part images are its renders.",
+    "The 3D part models come from the NIOSH BG 4 Benching Trainer software, version 1.0.5 (DHHS (NIOSH) Publication No. 2015-189). Like the guide, they show the original BG 4.",
     "Checklists follow the visual-examination items in the 2026 Bench BG-4 contest rules (Section V).",
     "Tests, order and limits follow the Dräger PSS BG 4 plus Instructions for Use, chapter 4.5 and the RZ 7000 test sequence in its annex."
   ],
   "parts": [
     {
       "id": "drain",
+      "model": "drain",
       "name": "Drain valve",
       "views": [{"id": "drain", "label": "Exploded"}],
       "checklist": [
@@ -29,6 +32,7 @@
     },
     {
       "id": "minvalve",
+      "model": "minvalve",
       "name": "Minimum valve",
       "views": [{"id": "minvalve-side", "label": "Side"}, {"id": "minvalve-top", "label": "Angled"}],
       "checklist": [
@@ -44,6 +48,7 @@
     },
     {
       "id": "bag",
+      "model": "bag",
       "name": "Breathing bag",
       "views": [{"id": "bag-a", "label": "Top and back"}, {"id": "bag-b", "label": "Left side"}],
       "checklist": [
@@ -60,6 +65,7 @@
     },
     {
       "id": "spring1",
+      "model": "spring",
       "name": "Breathing bag spring (1)",
       "image": "spring",
       "views": [{"id": "spring", "label": "Spring"}],
@@ -76,6 +82,7 @@
     },
     {
       "id": "spring2",
+      "model": "spring",
       "name": "Breathing bag spring (2)",
       "image": "spring",
       "views": [{"id": "spring", "label": "Spring"}],
@@ -92,6 +99,7 @@
     },
     {
       "id": "arm",
+      "model": "arm",
       "name": "Motion arm (lever)",
       "views": [{"id": "arm", "label": "Lever"}],
       "checklist": [
@@ -107,6 +115,7 @@
     },
     {
       "id": "cooler",
+      "model": "cooler",
       "name": "Breathing air cooler",
       "views": [
         {"id": "cooler-body", "label": "Body"},
@@ -130,6 +139,7 @@
     },
     {
       "id": "co2",
+      "model": "co2",
       "name": "CO₂ absorber (refillable cartridge)",
       "views": [{"id": "co2", "label": "Exploded"}],
       "checklist": [
@@ -147,6 +157,7 @@
     },
     {
       "id": "relief",
+      "model": "relief",
       "name": "Pressure relief valve",
       "views": [{"id": "relief", "label": "Exploded"}],
       "checklist": [
@@ -164,6 +175,7 @@
     },
     {
       "id": "clip",
+      "model": "clip",
       "name": "Holding clamp",
       "views": [{"id": "clip", "label": "Holding clamp"}],
       "checklist": [
@@ -175,6 +187,7 @@
     },
     {
       "id": "hoses",
+      "model": "hoses",
       "name": "Breathing hoses and coupling",
       "views": [{"id": "hoses", "label": "Laid out"}],
       "checklist": [
@@ -194,6 +207,7 @@
     },
     {
       "id": "cylinder",
+      "model": "cylinder",
       "name": "Oxygen cylinder",
       "views": [{"id": "cyl-gauge", "label": "Valve and gauge"}, {"id": "cyl-body", "label": "Cylinder"}],
       "checklist": [
@@ -210,6 +224,7 @@
     },
     {
       "id": "mask",
+      "model": "mask",
       "name": "Full-face mask",
       "views": [{"id": "mask-front", "label": "Front"}, {"id": "mask-side", "label": "Side"}, {"id": "mask-top", "label": "Head harness"}],
       "checklist": [

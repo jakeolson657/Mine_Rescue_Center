@@ -459,3 +459,22 @@ class BenchTrainerTests(TestCase):
             for part in trainer_unit(slug)['parts']:
                 ids = [f['id'] for f in part['flaws']]
                 self.assertEqual(len(ids), len(set(ids)), part['id'])
+
+    def test_every_part_and_visible_flaw_has_a_3d_model(self):
+        from pathlib import Path
+        from django.conf import settings
+        from .bench_trainer import UNITS, trainer_unit
+        static_root = Path(settings.BASE_DIR) / 'pages' / 'static'
+        for slug in UNITS:
+            unit = trainer_unit(slug)
+            if not unit.get('model_dir'):
+                continue
+            folder = static_root / unit['model_dir']
+            for part in unit['parts']:
+                # all or nothing per part, or the missing model would give the flaw away
+                self.assertTrue(part.get('model'), f"{slug}: {part['id']} has no model")
+                self.assertTrue((folder / f"{part['model']}.glb").exists(), part['model'])
+                for flaw in part['flaws']:
+                    if flaw.get('view'):
+                        name = f"{part['model']}-{flaw['id']}.glb"
+                        self.assertTrue((folder / name).exists(), f'{slug}: {name}')

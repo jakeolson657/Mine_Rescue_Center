@@ -198,6 +198,7 @@ def bench_trainer(request, unit_slug):
         'trainer_data': {
             **unit,
             'image_base': static(unit['image_dir']),
+            'model_base': static(unit['model_dir']) if unit.get('model_dir') else None,
         },
         'back_url': reverse('training_resources') + f"#trainer-{unit['slug']}",
     })
