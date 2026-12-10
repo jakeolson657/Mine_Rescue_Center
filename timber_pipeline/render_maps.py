@@ -1,14 +1,16 @@
-"""Render the map pages used by Timbering > Repository Practice.
+"""Render the map pages used by Timbering and Ventilation > Past Contests.
 
 pages/timbering_repository.json lists, for every archive problem that calls for
 timbers, the main problem map to work on (one page; more only when
 the listing holds several separate problems or mines) (doc = ProblemDocument pk,
 page = 1-based PDF page). Run from the project root after editing it:
 
-    venv/Scripts/python timber_pipeline/render_maps.py
+    venv/Scripts/python timber_pipeline/render_maps.py              # timbering
+    venv/Scripts/python timber_pipeline/render_maps.py ventilation  # ventilation
 
-Images go to media/training/timbering/maps-hd/{doc}-{page}.webp (media is not in
-git, so copy that folder to the server). Existing images are kept.
+Images go to media/training/{name}/maps-hd/{doc}-{page}.webp, listed by
+pages/{name}_repository.json (media is not in git, so copy that folder to the
+server). Existing images are kept.
 """
 import io
 import json
@@ -21,7 +23,6 @@ import fitz
 from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'media' / 'training' / 'timbering' / 'maps-hd'
 LONG_SIDE = 3000
 CLEAN = ROOT / 'timber_pipeline' / 'clean'   # hand-cleaned page images (see merge_scans.py)
 
@@ -84,9 +85,9 @@ def sharpen(image):
 
 
 def render(job):
-    path, entry = job
+    path, entry, out = job
     doc, page = entry['doc'], entry['page']
-    target = OUT / map_name(entry)
+    target = out / map_name(entry)
     if target.exists():
         return None
     if entry.get('clean'):
@@ -112,11 +113,13 @@ def main():
     django.setup()
     from pages.models import ProblemDocument
 
-    OUT.mkdir(parents=True, exist_ok=True)
-    listing = json.loads((ROOT / 'pages' / 'timbering_repository.json').read_text(encoding='utf-8'))
+    name = sys.argv[1] if len(sys.argv) > 1 else 'timbering'
+    out = ROOT / 'media' / 'training' / name / 'maps-hd'
+    out.mkdir(parents=True, exist_ok=True)
+    listing = json.loads((ROOT / 'pages' / f'{name}_repository.json').read_text(encoding='utf-8'))
     files = {d.pk: d.file.path for d in ProblemDocument.objects.all() if d.file}
     jobs = {(files[p['doc']], json.dumps(p, sort_keys=True)) for pages in listing.values() for p in pages if p['doc'] in files}
-    jobs = [(path, json.loads(p)) for path, p in sorted(jobs)]
+    jobs = [(path, json.loads(p), out) for path, p in sorted(jobs)]
     with ProcessPoolExecutor() as pool:
         made = [name for name in pool.map(render, jobs, chunksize=4) if name]
     print(f'{len(jobs)} map pages, {len(made)} newly rendered')

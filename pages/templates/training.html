@@ -223,7 +223,7 @@
     .year-drop-count { flex-shrink: 0; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
 
     /* Linked to from the parts practice pages; clear the sticky header. */
-    #benching, #underground, #timbering, [id^="parts-"] { scroll-margin-top: 84px; }
+    #benching, #underground, #timbering, #ventilation, [id^="parts-"] { scroll-margin-top: 84px; }
 
     /* Identification of Parts: one practice tile per assembly */
     .parts-grid {
@@ -491,6 +491,29 @@
                         <a class="parts-tile" href="{% url 'timbering_repository' %}">
                             <span class="parts-tile-title">3. Past Contests</span>
                             <span class="parts-tile-count">{{ timbering_map_count }} problems</span>
+                        </a>
+                    </div>
+                </div>
+            </details>
+            <details class="scorecards-drop" id="ventilation">
+                <summary>
+                    <span class="chev"><svg width="14" height="14"><use href="#i-chev"/></svg></span>
+                    <span class="scorecards-drop-title">Ventilation Practice</span>
+                </summary>
+                <div class="scorecards-drop-body">
+                    <p class="scorecards-drop-note">For Metal and Nonmetal teams, based on Module 3 of IG 6 (MSHA 3027). Learn how air moves and how controls change it, solve airflow problems, then plan the air on maps from past contests.</p>
+                    <div class="parts-grid">
+                        <a class="parts-tile" href="{% url 'ventilation_tutorial' %}">
+                            <span class="parts-tile-title">1. Tutorial</span>
+                            <span class="parts-tile-count">how air moves</span>
+                        </a>
+                        <a class="parts-tile" href="{% url 'ventilation_worksheet' %}">
+                            <span class="parts-tile-title">2. Worksheet</span>
+                            <span class="parts-tile-count">{{ ventilation_worksheet_count }} problems</span>
+                        </a>
+                        <a class="parts-tile" href="{% url 'ventilation_repository' %}">
+                            <span class="parts-tile-title">3. Past Contests</span>
+                            <span class="parts-tile-count">{{ ventilation_map_count }} problems</span>
                         </a>
                     </div>
                 </div>

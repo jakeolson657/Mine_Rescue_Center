@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Ventilation Past Contests - Mine Rescue Center{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'pages/timbering/timbering.css' %}">
+<style>
+    .rp-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .rp-tools input { font: inherit; padding: 9px 12px; border: 1px solid #d8d2c8; border-radius: 8px; background: #fff; color: var(--ink); flex: 1; min-width: 200px; }
+    .rp-list { list-style: none; }
+    .rp-list a { display: flex; justify-content: space-between; gap: 14px; background: #fff; border: 1px solid var(--line-2); border-radius: 8px; padding: 11px 16px; margin-bottom: 6px; text-decoration: none; }
+    .rp-list a:hover { border-color: var(--ink); }
+    .rp-list span { color: var(--steel); font-size: 14px; text-align: right; }
+    #more[hidden] { display: none; }
+    @media (max-width: 680px) { .rp-list a { flex-direction: column; gap: 2px; padding: 9px 14px; line-height: 1.35; } .rp-list span { text-align: left; } .tm-head p { display: none; } .rp-tools input { min-width: 100%; order: -1; font-size: 16px; } }
+</style>
+{% endblock %}
+{% block content %}
+<section class="tm-head"><div class="tm-head-inner">
+    <a class="tm-back" href="{% url 'training_resources' %}#ventilation">&larr; Back to Training Resources</a>
+    <h1>Ventilation Past Contests</h1>
+    <p>Pick a past Metal and Nonmetal field problem and plan the air on its map, or get a random one.</p>
+</div></section>
+<div class="tm-wrap">
+    <div class="rp-tools">
+        <button type="button" class="tm-btn primary" id="random">Give me a random one</button>
+        <input type="search" id="q" placeholder="Search by contest or year" aria-label="Search by contest or year">
+    </div>
+    <p id="count" style="margin-bottom:10px;color:var(--steel)" aria-live="polite"></p>
+    <ul class="rp-list" id="list">
+        {% for p in problems %}
+        <li><a href="{% url 'ventilation_map' p.pk %}"><b>{{ p.competition.name }}</b> <span>{{ p.title }} &middot; {{ p.competition.year|default:"" }}</span></a></li>
+        {% endfor %}
+    </ul>
+    <button type="button" class="tm-btn" id="more" style="margin-top:8px">Show more</button>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+    var rows = [].slice.call(document.querySelectorAll('#list li')), shown = rows, limit = 15;
+    var q = document.getElementById('q'), random = document.getElementById('random');
+    function run() {
+        var words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+        shown = rows.filter(function (r) {
+            var t = r.textContent.toLowerCase();
+            return words.every(function (w) { return t.indexOf(w) >= 0; });
+        });
+        document.getElementById('count').textContent = shown.length + (shown.length === 1 ? ' problem' : ' problems');
+        random.disabled = !shown.length;
+        rows.forEach(function (r) { r.hidden = true; });
+        shown.slice(0, limit).forEach(function (r) { r.hidden = false; });
+        document.getElementById('more').hidden = shown.length <= limit;
+    }
+    function fresh() { limit = 15; run(); }
+    q.addEventListener('input', fresh);
+    document.getElementById('more').addEventListener('click', function () { limit += 15; run(); });
+    random.addEventListener('click', function () {
+        location.href = shown[Math.floor(Math.random() * shown.length)].querySelector('a').href;
+    });
+    run();
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,237 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Ventilation Tutorial - Mine Rescue Center{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'pages/timbering/timbering.css' %}">
+<link rel="stylesheet" href="{% static 'pages/ventilation/ventilation.css' %}">
+<style>
+    .tu-page { background: #fff; }
+    .tu-head .tm-head-inner { max-width: 860px; padding-left: 24px; padding-right: 24px; text-align: center; }
+    .tu-head .tm-head-inner p { margin-left: auto; margin-right: auto; }
+    .tu-post { max-width: 860px; margin: 0 auto; padding: 44px 24px 80px; color: #1a1d22; }
+    .tu-post > p, .tu-post > ul, .tu-post > ol, .tu-post > .tu-note, .tu-post > .tu-math { max-width: 680px; margin-left: auto; margin-right: auto; }
+    .tu-post h2 { font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1.2; text-align: center; margin: 60px 0 16px; }
+    .tu-post h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; max-width: 680px; margin: 32px auto 8px; }
+    .tu-post > h2:first-child { margin-top: 0; }
+    .tu-post p, .tu-post li { font-size: 19px; line-height: 1.7; }
+    .tu-post p + p { margin-top: 18px; }
+    .tu-post ul, .tu-post ol { padding-left: 28px; margin-top: 16px; margin-bottom: 16px; }
+    .tu-post li + li { margin-top: 10px; }
+    .tu-post .vl-legend { justify-content: center; gap: 10px 24px; margin: 22px auto; font-size: 16px; color: #1a1d22; max-width: 760px; }
+    .tu-post .tm-btns { justify-content: center; }
+    .tu-post .tm-btn { font-size: 16px; padding: 12px 20px; }
+    .tu-note { border-left: 4px solid var(--red); background: var(--red-tint, #fdeceb); padding: 14px 18px; margin: 24px auto; border-radius: 0 8px 8px 0; }
+    .tu-note p { font-size: 18px; }
+    .tu-math { background: var(--surface-3, #f4f1ea); border-radius: 10px; padding: 16px 20px; margin: 22px auto; font-size: 18px; line-height: 1.8; }
+    .tu-math b { font-family: var(--font-mono); font-weight: 600; }
+    .tu-row, .tu-pair { margin: 32px 0; }
+    .tu-pair { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 32px; }
+    .tu-pair figure { flex: 1 1 0; min-width: 0; margin: 0; text-align: center; }
+    .tu-pair figure > div { display: flex; justify-content: center; }
+    .tu-pair figcaption { font-size: 17px; line-height: 1.45; margin: 12px auto 0; max-width: 340px; min-height: 50px; }
+    .tu-row { text-align: center; }
+    .tu-row .tu-step { font-weight: 600; min-height: 66px; max-width: 620px; margin: 0 auto 10px; }
+    .tu-fig { margin-top: 20px; display: flex; justify-content: center; }
+    @media (max-width: 680px) {
+        .tu-head .tm-head-inner, .tu-post { padding-left: 18px; padding-right: 18px; }
+        .tu-post { padding-top: 30px; padding-bottom: 50px; }
+        .tu-post h2 { font-size: 26px; margin-top: 44px; }
+        .tu-post p, .tu-post li { font-size: 18px; line-height: 1.6; }
+        .tu-pair { flex-direction: column; align-items: center; gap: 30px; }
+        .tu-pair figure { flex: none; width: 100%; }
+        .tu-pair figcaption { min-height: 0; }
+    }
+</style>
+{% endblock %}
+{% block content %}
+<section class="tm-head tu-head"><div class="tm-head-inner">
+    <a class="tm-back" href="{% url 'training_resources' %}#ventilation">&larr; Back to Training Resources</a>
+    <h1>How Air Moves and How We Move It</h1>
+    <p>For Metal and Nonmetal teams. Based on Module 3, Mine Ventilation, of IG 6 (MSHA 3027, Mine Rescue Team Training: Metal and Nonmetal Mines).</p>
+</div></section>
+<div class="tu-page"><article class="tu-post">
+    <h2>Why ventilation matters to a team</h2>
+    <p>After a fire, explosion or flood, teams are usually sent in to check the mine's ventilation and help put it back. As you explore, you check every control you pass and report what you find. The command center can only see the mine through your reports, so they have to be accurate.</p>
+    <p>Then, when the command center decides how to fix the air, it counts on you to build controls exactly where and how it says.</p>
+    <div class="tu-note"><p><b>Never change the ventilation without orders from the command center.</b> A wrong change can push smoke or deadly gas onto survivors, move explosive gas over a fire or hot spot, feed air to a fire, or change the air at the fresh air base.</p></div>
+    <p>Terms vary from mine to mine. This guide says <b>bulkhead</b> where some mines say stopping, and <b>back</b> where some say roof.</p>
+
+    <h2>How air moves</h2>
+    <p>Air always moves from high pressure to low pressure. To get air through a mine, the exhaust side has to be at lower pressure than the intake side.</p>
+    <ul>
+        <li><b>Intake</b> is where fresh air comes in. An intake shaft is called the <b>downcast</b>.</li>
+        <li><b>Exhaust</b> (or return) is where used air goes out. An exhaust shaft is called the <b>upcast</b>.</li>
+        <li><b>Natural ventilation</b> comes from temperature and elevation differences. It is rarely strong or steady enough to rely on.</li>
+        <li><b>Mechanical ventilation</b> uses fans. An <b>exhaust fan</b> pulls air out of the mine, which draws fresh air in at the intake. A <b>blower fan</b> pushes air in. Blowers are used where there is little cover, so air leaking through surface cracks leaks out of the mine, not in.</li>
+        <li>Large multi-level mines may have <b>booster fans</b> on some levels. Know where they are.</li>
+    </ul>
+    <p>While teams are underground, someone authorized should watch or guard the main fan. It must keep running, and no one may change it without orders from the command center. If the fan goes down and conditions get worse, you may be called out of the mine.</p>
+    <p>Controls direct the air. They decide which way it goes and how much goes there. Given a choice, air takes the easiest way to the fan. Press the button to see what one blown-out bulkhead does.</p>
+    <div class="tu-row">
+        <div>
+            <p class="tu-step" id="step-text" aria-live="polite"></p>
+            <div class="tm-btns"><button type="button" class="tm-btn primary" id="step-next">Next</button><button type="button" class="tm-btn" id="step-reset">Start over</button></div>
+        </div>
+        <div class="tu-fig" id="step-fig"></div>
+    </div>
+
+    <h2>Reading a ventilation map</h2>
+    <p>At the briefing you get an up-to-date ventilation map of the area to explore. Study it so you know what you should see underground. If other teams have been in, the map shows what they found and did. The map person marks what your team finds as you go.</p>
+    <p>Symbols differ between mines, so learn the ones on your map. Tape a legend and the scale to the bottom of the mapboard. These are the symbols used on this site, after Visual 1 of the guide:</p>
+    {% include 'ventilation/_legend.html' %}
+    <p>Some maps use red lines or arrows for intake and blue for exhaust. In an emergency you may get a photocopy, and the colors will not show. If the system is badly damaged, the old intake and exhaust may not mean much anymore.</p>
+
+    <h2>Ventilation controls</h2>
+    <h3>Bulkheads</h3>
+    <p>Bulkheads keep intake air from short-circuiting into the exhaust before it reaches the working area. <b>Permanent bulkheads</b> are built of concrete block, sandfill or other material that will not burn, sealed tight to the back, floor and ribs. Block bulkheads are usually plastered on the high-pressure side. Some have a <b>man door</b> for people to pass through. A man door is not a ventilation control, but one propped open lets air short-circuit. Some have a <b>blast door</b> that opens to relieve blasting pressure.</p>
+    <p><b>Temporary bulkheads</b> hold the air until a stronger permanent one is built. They are usually brattice cloth or plastic, sometimes wood or metal. Teams use them to advance ventilation as exploration goes forward. Inflatable and self-sealing "parachute" bulkheads go up fast, and urethane foam can seal the edges.</p>
+    <h3>Check curtains</h3>
+    <p>A check curtain (or run-through check) is a curtain hung across a passage, fastened only at the top, that lets people and equipment through and falls closed behind them. It turns intake air into a working area. If your team finds one pulled down, leave it and report it. The command center decides what to change.</p>
+    <h3>Line brattice, and auxiliary fans and tubing</h3>
+    <p>A dead end has no way through, so air will not go into it on its own. <b>Line brattice</b> is cloth or plastic hung along the drift to split it: air goes in on one side and comes back out on the other. It is extended as the drift advances. Teams also use it to flush a small area. In drilling and blasting areas, an <b>auxiliary fan and tubing</b> (vent bag or fanline) can force air in or exhaust it out.</p>
+    <div class="tu-pair"><figure><div data-fig="deadNo"></div><figcaption>No brattice: the gas in the dead end does not move.</figcaption></figure>
+        <figure><div data-fig="deadYes"></div><figcaption>Brattice at the mouth carries air to the face and the gas out to the exhaust.</figcaption></figure></div>
+    <h3>Overcasts and undercasts</h3>
+    <p>Where intake and exhaust have to cross, an <b>overcast</b> carries one over the other like an enclosed bridge. An <b>undercast</b> goes under, but undercasts are rare because they fill with water and debris.</p>
+    <h3>Mine doors and air locks</h3>
+    <p>Mine doors close off a haulageway but open for traffic. They are hung so air pressure pushes them closed, and they are usually hung in pairs to form an <b>air lock</b>: open one, close it, then open the other, so the air never short-circuits. Always close a door after you pass through. Some mines have <b>fire doors</b> at shaft stations and shops that close in a fire, some of them automatically when carbon monoxide rises.</p>
+    <h3>Regulators</h3>
+    <p>Most controls set the direction of the air. A <b>regulator</b> sets how much. It can be a sliding door or window in a bulkhead, a partly open mine door, or blocks knocked out of a bulkhead. If you open a regulator door to pass through, put it back exactly the way you found it.</p>
+    <div class="tu-pair"><figure><div data-fig="regNo"></div><figcaption>A full bulkhead in the crosscut: no air reaches the crew there.</figcaption></figure>
+        <figure><div data-fig="regYes"></div><figcaption>A regulator lets some air through and sends the rest on to the face.</figcaption></figure></div>
+
+    <h2>Assessing the ventilation</h2>
+    <p>Check every control as you advance, especially in the affected area. Note the position of every door and regulator on the map and report it.</p>
+    <ul>
+        <li>Report what kind of damage you find and how bad it is. If a bulkhead was blown out, note which way it blew. Report blocks that have moved, even if the bulkhead still stands.</li>
+        <li>Check auxiliary fans and tubing.</li>
+        <li>Check the compressed air line and report whether its valves are open or closed. Some auxiliary fans and foam generators run on it, and barricaded miners may be breathing from it.</li>
+    </ul>
+    <div class="tu-note"><p><b>Rule of thumb:</b> do not change the ventilation going into an unexplored area.</p></div>
+    <p>Air feeding a fire is one of the worst things a change can do. Here a fire burns in a crosscut on the intake side:</p>
+    <div class="tu-pair"><figure><div data-fig="fireNo"></div><figcaption>Air crosses the fire and carries smoke to the face.</figcaption></figure>
+        <figure><div data-fig="fireYes"></div><figcaption>A temporary bulkhead keeps air off the fire. The face still has fresh air.</figcaption></figure></div>
+
+    <h2>Measuring airflow</h2>
+    <p>You may be asked for the direction and velocity of the air in part of the mine. You report your readings, and the command center works out the quantity and compares it with the mine's normal readings.</p>
+    <div class="tu-math">
+        <b>Quantity (cfm) = Area (sq ft) x Velocity (ft/min)</b><br>
+        Area = width x height. Velocity is always in feet per minute.
+    </div>
+    <h3>Anemometer</h3>
+    <p>A small windmill with a counter. A <b>medium-velocity</b> anemometer reads 120 to 2,000 ft/min. A <b>high-velocity</b> one reads 2,000 to 10,000 ft/min. To get the average across the airway, <b>traverse</b> it:</p>
+    <ol>
+        <li>Stand with your back to one rib. Hold the anemometer upright at arm's length, so the air enters the back (the side without the dials). Keep your other arm close to your body.</li>
+        <li>Start it and walk slowly to the far rib, raising and lowering it as you go, so the walk takes one minute.</li>
+        <li>Stop it and read the dials. Correct the reading with the maker's table.</li>
+        <li>Measure the width and height of the airway.</li>
+        <li>Report the velocity and area. A reading taken for less than a minute must be converted to feet per minute.</li>
+    </ol>
+    <p>In ducts and tubing, where an anemometer will not fit, a <b>pitot tube</b> is used instead.</p>
+    <h3>Smoke tube</h3>
+    <p>For slow air, under 120 ft/min, or when you cannot tell which way the air is going. Break both ends off the glass tube and squeeze the bulb: the smoke cloud drifts with the air. Do not breathe it. It is very irritating. Cap the tube if you will use it again soon.</p>
+    <ol>
+        <li>Measure off a distance in a straight, even airway. 25 feet usually works.</li>
+        <li>One person with the smoke tube stands upwind and one with a stopwatch stands downwind.</li>
+        <li>Release a cloud at each <b>quarter point</b> (the middle of each quarter of the airway) and time each one separately. Repeat, throw out readings that are far too high or too low, and average the rest.</li>
+        <li>Quarter-point readings run about 10% high, so multiply the average by 0.9. (A single reading in the center of the airway is quicker, but reads high.)</li>
+        <li>Measure the area and report the velocity and area.</li>
+    </ol>
+    <div class="tu-math">
+        Example from the guide: a cloud takes 23 seconds to travel 25 feet.<br>
+        23 / 60 = 0.38 minute &nbsp;&rarr;&nbsp; 25 ft / 0.38 min = 65.7 ft/min<br>
+        In a 200 sq ft airway: 200 x 65.7 = <b>13,140 cfm</b>
+    </div>
+
+    <h2>Building ventilation controls</h2>
+    <p>Building controls with apparatus on takes practice, especially in smoke or in a hurry to reach survivors. Build nothing without approval from the command center.</p>
+    <h3>Temporary bulkheads</h3>
+    <ul>
+        <li>Set it <b>at least 4 to 6 feet</b> into the passage, so there is room to build a permanent bulkhead later.</li>
+        <li>Pick good ground with little debris on the floor, so it seals. Scale loose material from the back if needed.</li>
+        <li>Set a post at each rib, and more between them in a wide passage. Nail boards to the top and bottom of the posts and fasten the brattice or plastic to them. Or shovel loose material onto the extra cloth at the bottom.</li>
+        <li>Use <b>non-sparking tools and nails</b>, and non-sparking shovels, where the air may be explosive.</li>
+        <li>Spring-loaded "pogo sticks" can replace posts and go up much faster, where they are used.</li>
+        <li>If equipment or debris is in the way, hang the brattice from the back, cut it to fit around the obstruction, and shovel loose material onto the extra cloth and the equipment.</li>
+    </ul>
+    <h3>Permanent bulkheads</h3>
+    <p>Permanent bulkheads replace temporary ones once the air is restored. In good air, barefaced crews usually build them. Teams under apparatus may have to build them, for example to seal a fire area.</p>
+    <h3>Air locks</h3>
+    <p>An air lock is two doors, or two bulkheads with flaps or doors, close together in the same passage. It separates two atmospheres while people pass through: one door stays closed while the other is open. Build the two bulkheads as close as you can while leaving room for the team and its gear between them. Teams build air locks to:</p>
+    <ul>
+        <li>set up or advance a fresh air base,</li>
+        <li>open a door or break through a bulkhead when conditions on the other side are not known, and</li>
+        <li>open a refuge chamber, barricade or door in bad air when survivors may be behind it.</li>
+    </ul>
+    <h3>Line brattice</h3>
+    <p>To flush gas from an area, hang line brattice from posts with boards along the back, or from pogo sticks. If it only needs to stay up for a short time, team members can hold it up in sections, as close to the back as they can.</p>
+
+    <h2>Now try it</h2>
+    <p>The worksheet has {{ worksheet_count|default:"19" }} problems. Most are airflow problems that are graded for you. The rest are air measurement problems like the ones above. Then plan the air on maps from past Metal and Nonmetal contests.</p>
+    <div class="tm-btns" style="margin-top:16px"><a class="tm-btn primary" href="{% url 'ventilation_worksheet' %}">Start the worksheet</a><a class="tm-btn" href="{% url 'ventilation_repository' %}">Past contests</a></div>
+</article></div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'pages/ventilation/engine.js' %}"></script>
+<script src="{% static 'pages/ventilation/board.js' %}"></script>
+<script>
+(function () {
+    var COLS = 'ABCDEFGH';
+    // A panel like the worksheet's: intake under the first entry, exhaust under the last.
+    function panel(cols, rows, extra) {
+        var nodes = {}, edges = [];
+        for (var c = 0; c < cols; c++) for (var r = 1; r <= rows; r++) nodes[COLS[c] + r] = [c * 2, (r - 1) * 2];
+        for (c = 0; c < cols; c++) for (r = 1; r <= rows; r++) {
+            if (c < cols - 1) edges.push(COLS[c] + r + '-' + COLS[c + 1] + r);
+            if (r < rows) edges.push(COLS[c] + r + '-' + COLS[c] + (r + 1));
+        }
+        var a = 'A' + rows, z = COLS[cols - 1] + rows;
+        nodes.IN = [nodes[a][0], nodes[a][1] + 1.6];
+        nodes.EX = [nodes[z][0], nodes[z][1] + 1.6];
+        edges.push(a + '-IN', z + '-EX');
+        return Object.assign({ nodes: nodes, edges: edges, intake: 'IN', exhaust: 'EX' }, extra || {});
+    }
+    function bh(list, more) { var o = {}; list.forEach(function (e) { o[e] = 'permanent'; }); return Object.assign(o, more || {}); }
+    function show(host, p, placed, px) {
+        var b = VentBoard.bounds(p), out = VentBoard.draw(host, p, placed || {});
+        out.svg.style.width = b.w * (px || 42) + 'px';
+        out.svg.style.maxWidth = '100%';
+    }
+
+    var dead = panel(3, 3, { fixed: bh(['B2-C2', 'B3-C3']), bad: { 'A1-A0': 'gas' } });
+    dead.nodes.A0 = [0, -2];
+    dead.edges.push('A1-A0');
+    var reg = panel(3, 3, { fixed: bh(['B3-C3']) });
+    var fire = panel(3, 3, { fixed: bh(['B2-C2', 'B3-C3']), bad: { 'A2-B2': 'smoke' }, fire: ['A2-B2'] });
+    var figs = {
+        deadNo: [dead, {}],
+        deadYes: [dead, { 'A1-A0': 'brattice' }],
+        regNo: [reg, { 'B2-C2': 'temp' }],
+        regYes: [reg, { 'B2-C2': 'regulator' }],
+        fireNo: [fire, {}],
+        fireYes: [fire, { 'A2-B2': 'temp' }]
+    };
+    [].forEach.call(document.querySelectorAll('[data-fig]'), function (n) {
+        var f = figs[n.dataset.fig];
+        show(n, f[0], f[1]);
+    });
+
+    var demo = panel(4, 4, { fab: 'A4' });
+    var steps = [
+        [bh(['B2-C2', 'B3-C3', 'B4-C4']), {}, 'Fresh air comes in the intake shaft and up the A and B entries. Bulkheads between B and C keep it from cutting across, so it all sweeps the face (row 1) and goes out C and D to the fan.'],
+        [bh(['B2-C2', 'B4-C4'], { 'B3-C3': 'blown' }), {}, 'An explosion blows out the bulkhead at row 3. Most of the air now short-circuits across row 3 and only a little reaches the face. The team reports it and waits for orders.'],
+        [bh(['B2-C2', 'B4-C4'], { 'B3-C3': 'blown' }), { 'B3-C3': 'temp' }, 'Ordered to, the team builds a temporary bulkhead (blue) where the blown one was. The air sweeps the face again.']
+    ], n = 0;
+    function draw() {
+        var host = document.getElementById('step-fig');
+        demo.fixed = steps[n][0];
+        show(host, demo, steps[n][1], 40);
+        document.getElementById('step-text').textContent = steps[n][2];
+        document.getElementById('step-next').disabled = n >= steps.length - 1;
+    }
+    document.getElementById('step-next').addEventListener('click', function () { n++; draw(); });
+    document.getElementById('step-reset').addEventListener('click', function () { n = 0; draw(); });
+    draw();
+})();
+</script>
+{% endblock %}

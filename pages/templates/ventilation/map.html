@@ -1,0 +1,394 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Ventilation: {{ problem.competition.name }} - Mine Rescue Center{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'pages/timbering/timbering.css' %}">
+<link rel="stylesheet" href="{% static 'pages/ventilation/ventilation.css' %}">
+<style>
+    .mp-scroll { overflow: auto; height: calc(100vh - 190px); min-height: 420px; border: 1px solid var(--line-2); border-radius: 10px; background: #fff; }
+    .mp-scroll svg { display: block; margin: auto; flex: none; user-select: none; -webkit-user-select: none; }
+    .mp-mark { cursor: grab; touch-action: none; outline: none; }
+    .mp-mark .ring { fill: transparent; }
+    .mp-mark.sel .ring { fill: rgba(47, 98, 176, .12); stroke: #2f62b0; }
+    .mp-bar { padding: 10px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .mp-bar .vt-tools { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; }
+    .mp-bar .vt-tools button { flex: 1 0 auto; min-width: 64px; }
+    .mp-size { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+    .mp-size input { width: 90px; }
+    .mp-slide, .mp-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mp-slide { margin-bottom: 10px; }
+    .mp-how { margin-bottom: 12px; font-size: 15px; line-height: 1.5; }
+    .mp-how summary { cursor: pointer; font-weight: 600; }
+    .mp-how ol { padding-left: 22px; margin: 6px 0; }
+    .mp-tabs .on { border-color: var(--red); color: var(--red); }
+    @media screen {
+        .mp-how { margin: 0; padding: 0 12px 8px; flex: none; max-height: 45vh; overflow: auto; font-size: 14.5px; }
+        .mp-slide, .mp-tabs { flex-wrap: nowrap; flex: none; }
+        .mp-slide { overflow-x: auto; padding: 0 12px 8px; margin: 0; }
+        .mp-slide button { flex: none; white-space: nowrap; }
+        .mp-slide > button { padding: 8px 12px; }
+        .mp-scroll { display: flex; flex: 1; min-height: 0; height: auto; border-radius: 0; border-width: 1px 0; overscroll-behavior: contain; touch-action: pan-x pan-y; }
+        .mp-bar.tm-dock { gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+    }
+    @media (min-width: 861px), (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
+        .tm-app-page .tm-app { grid-template-rows: auto auto auto minmax(0, 1fr); }
+        .tm-app-page .tm-app > .mp-scroll { grid-column: 1; grid-row: 1 / 5; }
+        .mp-how { max-height: 30vh; }
+        .mp-bar .vt-tools { flex-wrap: wrap; }
+    }
+    @media (min-width: 861px) and (min-height: 600px) {
+        .mp-how { max-height: none; font-size: 15px; padding: 6px 16px 10px; }
+        .mp-slide, .mp-tabs { flex-wrap: wrap; overflow: visible; }
+        .mp-tabs { flex: 0 1 auto; min-width: 0; }
+        .mp-slide { padding: 0 16px 8px; }
+        .mp-slide .tm-btn, .mp-slide > button { padding: 8px 12px; white-space: normal; flex: 0 1 auto; text-align: left; }
+        .tm-app-page .tm-app { overflow-y: auto; }
+    }
+</style>
+{% endblock %}
+{% block content %}
+{% include 'partials/icon_symbols.html' %}
+<script>document.body.classList.add('tm-app-page')</script>
+<section class="tm-head"><div class="tm-head-inner">
+    <a class="tm-back" href="{% url 'ventilation_repository' %}">&larr; Back to all past contests</a>
+    <h1>{{ problem.competition.name }}</h1>
+    <p>{{ problem.title }}{% if problem.competition.year %}, {{ problem.competition.year }}{% endif %}</p>
+</div></section>
+<div class="tm-wrap"><div class="tm-app">
+    <div class="tm-app-head"><a href="{% url 'ventilation_repository' %}">&larr; Back</a><b>{{ problem.competition.name }}: {{ problem.title }}{% if problem.competition.year %}, {{ problem.competition.year }}{% endif %}</b></div>
+    <details class="mp-how" id="how" open>
+        <summary>How this works</summary>
+        <ol>
+            <li><b>Read the map.</b> Open the packet for the briefing. Find the intake and exhaust, the fan, the fresh air base and every control.</li>
+            <li><b>Trace the air.</b> Put fresh air arrows where air moves now, and smoky air arrows where it carries smoke or gas.</li>
+            <li><b>Plan the changes.</b> Place the bulkheads, brattice, regulators and doors you would ask the command center for. Leave the air into unexplored areas alone.</li>
+            <li><b>Check your work.</b> Compare with the packet's vent plans or solution if it has them. These maps are not graded for you.</li>
+        </ol>
+        <p>Tap a symbol to add it, then drag it into place. Pinch or scroll to zoom. Drag an empty spot to move the map.</p>
+    </details>
+    <div class="mp-slide">
+        <span id="tabs" class="mp-tabs"></span>
+        {% for d in docs %}{% if d.preview_kind %}<button type="button" class="preview-btn" data-url="{{ d.file.url }}" data-kind="{{ d.preview_kind }}" data-title="{{ d.title }}">Open packet: {{ d.title }}</button>{% endif %}{% endfor %}
+        <button type="button" class="tm-btn" id="random">Random problem</button>
+    </div>
+    <div class="mp-scroll" id="scroll"></div>
+    <div class="mp-bar tm-dock">
+        <div class="vt-tools" id="tools" role="group" aria-label="Add a symbol"></div>
+        <span class="tm-pad" id="pad" role="group" aria-label="The picked symbol">
+            <button type="button" id="rotl" aria-label="Turn left">&#10226;</button>
+            <button type="button" id="rotr" aria-label="Turn right">&#10227;</button>
+            <button type="button" id="undo" aria-label="Remove symbol">&#10005;</button>
+        </span>
+        <button type="button" class="tm-btn" id="clear">Clear</button>
+        <button type="button" class="tm-btn" id="zout" aria-label="Zoom out">&minus;</button>
+        <button type="button" class="tm-btn" id="zin" aria-label="Zoom in">+</button>
+        <button type="button" class="tm-btn" id="fit">Fit</button>
+        <label class="mp-size">Size <input type="range" id="size" min="0.4" max="2.5" step="0.05" value="1" aria-label="Symbol size"></label>
+    </div>
+</div></div>
+{{ map_data|json_script:"map-data" }}
+{{ others|json_script:"others" }}
+{% include 'partials/preview_modal.html' %}
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+    function $(id) { return document.getElementById(id); }
+    var data = JSON.parse($('map-data').textContent), others = JSON.parse($('others').textContent);
+    var NS = 'http://www.w3.org/2000/svg', KEY = 'vent-map-' + data.maps.map(function (m) { return m.url; }).join();
+    var store = {}, page = 0, zoom = 1, svg, layer, W, H, sel = null, drag = null, pinch = null, pan = null, crop, state;
+    var LIFT = 44;   // with a finger, hold things this many pixels above the fingertip
+    var BLUE = '#2f62b0', AIR = '#2a73c9', DIRTY = '#8b5a2b';
+    // Each symbol in its own frame: x along the drift, y across it, 1 unit = one symbol size.
+    var KINDS = {
+        fresh: { label: 'Fresh air', icon: '<path d="M3 10h20" stroke="#2a73c9" stroke-width="2.4"/><path d="M31 10l-9-5v10z" fill="#2a73c9"/>',
+            draw: function (g, u) { line(g, -1, 0, 0.45, 0, AIR, 0.16 * u); el('path', { d: 'M1 0 L0.35 -0.4 L0.35 0.4Z', fill: AIR }, g); } },
+        dirty: { label: 'Smoky air', icon: '<path d="M3 10h20" stroke="#8b5a2b" stroke-width="2.4" stroke-dasharray="4 2"/><path d="M31 10l-9-5v10z" fill="#8b5a2b"/>',
+            draw: function (g, u) { line(g, -1, 0, 0.45, 0, DIRTY, 0.16 * u, '0.22 0.12'); el('path', { d: 'M1 0 L0.35 -0.4 L0.35 0.4Z', fill: DIRTY }, g); } },
+        temp: { label: 'Temporary bulkhead', icon: '<path d="M17 2v16" stroke="#2f62b0" stroke-width="3" stroke-linecap="round"/>',
+            draw: function (g, u) { line(g, 0, -0.6, 0, 0.6, BLUE, 0.2 * u); } },
+        brattice: { label: 'Line brattice', icon: '<path d="M2 10h30" stroke="#2f62b0" stroke-width="2" stroke-dasharray="5 3"/>',
+            draw: function (g, u) { line(g, -1.4, 0, 1.4, 0, BLUE, 0.13 * u, '0.3 0.18'); } },
+        regulator: { label: 'Regulator', icon: '<path d="M12 2v6M12 12v6" stroke="#2f62b0" stroke-width="3"/><text x="23" y="14.5" font-size="11" font-weight="800" fill="#2f62b0" text-anchor="middle">R</text>',
+            draw: function (g, u) { line(g, 0, -0.6, 0, -0.15, BLUE, 0.2 * u); line(g, 0, 0.15, 0, 0.6, BLUE, 0.2 * u); el('text', { x: 0.55, y: -0.45, 'font-size': 0.8, 'font-weight': 800, fill: BLUE, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, g, 'R'); } },
+        door: { label: 'Mine door', icon: '<path d="M12 2v16" stroke="#2f62b0" stroke-width="3"/><path d="M12 3a7 7 0 0 1 0 14" stroke="#2f62b0" stroke-width="1.6" fill="none"/>',
+            draw: function (g, u) { line(g, 0, -0.6, 0, 0.6, BLUE, 0.2 * u); el('path', { d: 'M0 -0.55 A0.55 0.55 0 0 1 0 0.55', fill: 'none', stroke: BLUE, 'stroke-width': 0.1 * u }, g); } }
+    };
+    if (!matchMedia('(min-width: 861px) and (min-height: 600px)').matches) $('how').open = false;
+    try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { /* storage off */ }
+
+    function el(n, a, parent, text) {
+        var x = document.createElementNS(NS, n);
+        for (var k in a) x.setAttribute(k, a[k]);
+        if (text != null) x.textContent = text;
+        if (parent) parent.appendChild(x);
+        return x;
+    }
+    function line(g, x1, y1, x2, y2, color, w, dash) {
+        var a = { x1: x1, y1: y1, x2: x2, y2: y2, stroke: color, 'stroke-width': w, 'stroke-linecap': 'round' };
+        if (dash) a['stroke-dasharray'] = dash;
+        return el('line', a, g);
+    }
+    function dist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+    function unit() { return Math.min(crop.w, crop.h) / 40 * state.size; }   // one symbol size, in map pixels
+    function at(e) { return raw(e.clientX, e.clientY - lift(e)); }
+    function lift(e) { return e.pointerType === 'touch' ? LIFT : 0; }
+    function raw(x, y) {
+        var q = new DOMPoint(x, y).matrixTransform(svg.getScreenCTM().inverse());
+        return [q.x, q.y];
+    }
+    // The closest symbol under the pointer.
+    function nearest(x, y, touch) {
+        var q = raw(x, y), px = 1 / svg.getScreenCTM().a, best = null, r = Math.max(touch ? 24 * px : 12 * px, unit() * 1.1);
+        state.marks.forEach(function (m, i) {
+            var d = dist([m.x, m.y], q);
+            if (d <= r) { r = d; best = i; }
+        });
+        return best;
+    }
+    function over(e) {
+        var r = $('scroll').getBoundingClientRect(), p = at(e), y = e.clientY - lift(e);
+        return e.clientX > r.left && e.clientX < r.right && y > r.top && y < r.bottom &&
+            p[0] > crop.x && p[1] > crop.y && p[0] < crop.x + crop.w && p[1] < crop.y + crop.h;
+    }
+    function paint() {
+        var u = unit(), px = 1 / svg.getScreenCTM().a;
+        layer.textContent = '';
+        state.marks.forEach(function (m, i) {
+            var g = el('g', { class: 'mp-mark' + (i === sel ? ' sel' : ''), 'data-i': i, tabindex: 0, role: 'button', 'aria-label': KINDS[m.k].label + '. Arrow keys move it, R turns it, Delete removes it.', transform: 'translate(' + m.x + ' ' + m.y + ') rotate(' + m.a + ') scale(' + u + ')' }, layer);
+            el('circle', { r: 1.1, class: 'ring', 'stroke-width': 1.5 * px / u }, g);
+            KINDS[m.k].draw(g, 1);
+        });
+        [].forEach.call($('pad').children, function (n) { n.disabled = sel == null; });
+        $('clear').disabled = !state.marks.length;
+        try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* storage off */ }
+    }
+    // Zoom 1 shows the whole map.
+    function size() {
+        var s = $('scroll'), px = Math.min(s.clientWidth / crop.w, s.clientHeight / crop.h) * zoom;
+        if (zoom === 1) px = Math.min((s.offsetWidth - 2) / crop.w, (s.offsetHeight - 2) / crop.h);
+        svg.style.width = crop.w * px + 'px';
+        svg.style.height = crop.h * px + 'px';
+        s.style.overflow = zoom <= 1 ? 'hidden' : 'auto';
+    }
+    function clamp(p) {
+        return [Math.max(crop.x, Math.min(crop.x + crop.w, p[0])), Math.max(crop.y, Math.min(crop.y + crop.h, p[1]))];
+    }
+    // The part of the page with something on it: blank margins and scanner specks are left out.
+    // (Same method as the timbering maps.)
+    function trim(img) {
+        var w = 300, k = img.naturalWidth / w, h = Math.max(1, Math.round(img.naturalHeight / k)), all = { x: 0, y: 0, w: W, h: H };
+        try {
+            var c = document.createElement('canvas'), g = c.getContext('2d');
+            c.width = w; c.height = h;
+            g.imageSmoothingQuality = 'high';
+            g.fillStyle = '#fff';
+            g.fillRect(0, 0, w, h);
+            g.drawImage(img, 0, 0, w, h);
+            var d = g.getImageData(0, 0, w, h).data, seen = new Uint8Array(w * h), kept = [], box;
+            var ink = function (n) { return d[n * 4] + d[n * 4 + 1] + d[n * 4 + 2] < 690; };
+            for (var n = 0; n < w * h; n++) {
+                if (seen[n] || !ink(n)) continue;
+                var stack = [n], b = { l: w, t: h, r: 0, b: 0, n: 0 };
+                seen[n] = 1;
+                while (stack.length) {
+                    var q = stack.pop(), x = q % w, y = (q - x) / w;
+                    b.n++;
+                    b.l = Math.min(b.l, x); b.r = Math.max(b.r, x); b.t = Math.min(b.t, y); b.b = Math.max(b.b, y);
+                    for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) {
+                        var X = x + dx, Y = y + dy, m = Y * w + X;
+                        if (X >= 0 && Y >= 0 && X < w && Y < h && !seen[m] && ink(m)) { seen[m] = 1; stack.push(m); }
+                    }
+                }
+                var bw = b.r - b.l, bh = b.b - b.t, cx = (b.l + b.r) / 2 / w, cy = (b.t + b.b) / 2 / h;
+                var rim = cx < 0.12 || cx > 0.88 || cy < 0.12 || cy > 0.88;
+                if (b.n < 8 && bw < 5 && bh < 5 || rim && b.n < 14 && bw < 9 && bh < 9) continue;   // a speck
+                if (b.r < 5 || b.l > w - 6 || b.b < 5 || b.t > h - 6) continue;   // on the very edge of the page
+                if (rim && (bw < 4 && bh > h * 0.15 || bh < 4 && bw > w * 0.6) && (b.l < w * 0.12 || b.r > w * 0.88 || b.t < h * 0.04 || b.b > h * 0.96)) continue;   // the scanner's page edge
+                kept.push(b);
+            }
+            if (!kept.length) return all;
+            kept.forEach(function (b) {
+                box = box ? { l: Math.min(box.l, b.l), t: Math.min(box.t, b.t), r: Math.max(box.r, b.r), b: Math.max(box.b, b.b) } : b;
+            });
+            var pad = 6, l = Math.max(0, box.l - pad), t = Math.max(0, box.t - pad);
+            return { x: l * k, y: t * k, w: Math.min(W, (box.r + pad) * k) - l * k, h: Math.min(H, (box.b + pad) * k) - t * k };
+        } catch (e) { return all; }
+    }
+    function focusSel() { var n = layer.querySelector('[data-i="' + sel + '"]'); if (n) n.focus({ preventScroll: true }); }
+    function remove() {
+        if (sel == null) sel = state.marks.length - 1;
+        if (sel >= 0) state.marks.splice(sel, 1);
+        sel = null;
+        paint();
+    }
+    function turn(by) {
+        if (sel == null) return;
+        state.marks[sel].a = ((state.marks[sel].a + by) % 360 + 360) % 360;
+        paint();
+    }
+
+    function open(i) {
+        page = i;
+        sel = null;
+        [].forEach.call($('tabs').children, function (b, k) { b.classList.toggle('on', k === i); });
+        var img = new Image();
+        img.onerror = function () { $('scroll').textContent = 'This map could not be loaded.'; };
+        img.onload = function () {
+            if (page !== i) return;
+            W = img.naturalWidth;
+            H = img.naturalHeight;
+            crop = trim(img);
+            zoom = 1;
+            state = store[i] = store[i] || { marks: [], size: 1 };
+            state.marks = state.marks.filter(function (m) { return KINDS[m.k]; });
+            $('size').value = state.size;
+            $('scroll').textContent = '';
+            svg = el('svg', { viewBox: [crop.x, crop.y, crop.w, crop.h].join(' '), role: 'group', 'aria-label': 'Contest map' }, $('scroll'));
+            el('image', { href: data.maps[i].url, width: W, height: H }, svg);
+            layer = el('g', {}, svg);
+            size();
+            wire();
+            paint();
+        };
+        img.src = data.maps[i].url;
+    }
+    function wire() {
+        svg.addEventListener('pointerdown', function (e) {
+            if (e.button > 0 || pinch) return;
+            var n = nearest(e.clientX, e.clientY, e.pointerType === 'touch');
+            if (n == null) {
+                if (sel != null) { sel = null; paint(); }
+                if (e.pointerType !== 'touch') {   // fingers scroll on their own
+                    pan = { id: e.pointerId, x: e.clientX + $('scroll').scrollLeft, y: e.clientY + $('scroll').scrollTop };
+                    svg.setPointerCapture(e.pointerId);
+                }
+                return;
+            }
+            e.preventDefault();
+            sel = n;
+            drag = { id: e.pointerId, i: n, x: e.clientX, y: e.clientY, moved: false };
+            svg.setPointerCapture(e.pointerId);
+            // No repaint yet: removing the element under a finger ends the touch.
+        });
+        svg.addEventListener('pointermove', function (e) {
+            if (pan && pan.id === e.pointerId) {
+                $('scroll').scrollLeft = pan.x - e.clientX;
+                $('scroll').scrollTop = pan.y - e.clientY;
+                return;
+            }
+            if (!drag || drag.id !== e.pointerId) return;
+            if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return;
+            drag.moved = true;
+            var q = clamp(at(e));
+            state.marks[drag.i].x = q[0];
+            state.marks[drag.i].y = q[1];
+            paint();
+        });
+        svg.addEventListener('pointerup', function (e) {
+            pan = null;
+            if (!drag) return;
+            var off = drag.moved && !over(e);
+            drag = null;
+            if (off) return remove();
+            paint();
+            focusSel();
+        });
+        svg.addEventListener('pointercancel', function () { drag = pan = null; });
+        // One finger moves the map or drags a symbol; two fingers zoom.
+        svg.addEventListener('touchstart', function (e) {
+            var t = e.touches;
+            if (t.length === 2) {
+                drag = null;
+                pinch = { d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY), zoom: zoom };
+                if (e.cancelable) e.preventDefault();
+            } else if (e.cancelable && nearest(t[0].clientX, t[0].clientY, true) != null) e.preventDefault();
+        }, { passive: false });
+        svg.addEventListener('touchmove', function (e) {
+            var t = e.touches;
+            if (!pinch || t.length !== 2) return;
+            if (e.cancelable) e.preventDefault();
+            rezoom(pinch.zoom * Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) / pinch.d / zoom, (t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2);
+        }, { passive: false });
+        svg.addEventListener('touchend', function (e) { if (e.touches.length < 2) pinch = null; });
+        svg.addEventListener('touchcancel', function () { pinch = null; });
+        svg.addEventListener('keydown', function (e) {
+            var n = e.target.closest('.mp-mark');
+            if (!n) return;
+            sel = +n.dataset.i;
+            var s = unit() / 4, k = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key];
+            if (k) {
+                e.preventDefault();
+                state.marks[sel].x += k[0];
+                state.marks[sel].y += k[1];
+                paint();
+                focusSel();
+            } else if (e.key === 'r' || e.key === 'R') {
+                e.preventDefault();
+                turn(e.shiftKey ? -45 : 45);
+                focusSel();
+            } else if (e.key === 'Delete' || e.key === 'Backspace') {
+                e.preventDefault();
+                remove();
+            }
+        });
+    }
+    // Tapping a symbol button drops one in the middle of the view, picked.
+    Object.keys(KINDS).forEach(function (k) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.innerHTML = '<svg viewBox="0 0 34 20" aria-hidden="true">' + KINDS[k].icon + '</svg><span>' + KINDS[k].label + '</span>';
+        b.addEventListener('click', function () {
+            if (!state) return;
+            var r = $('scroll').getBoundingClientRect(), p = clamp(raw(r.left + r.width / 2, r.top + r.height / 2));
+            var last = state.marks[state.marks.length - 1];
+            state.marks.push({ k: k, x: p[0], y: p[1], a: last ? last.a : 0 });
+            sel = state.marks.length - 1;
+            paint();
+            focusSel();
+        });
+        $('tools').appendChild(b);
+    });
+    $('rotl').addEventListener('click', function () { turn(-45); });
+    $('rotr').addEventListener('click', function () { turn(45); });
+    $('undo').addEventListener('click', function () { if (state) remove(); });
+    $('clear').addEventListener('click', function () { if (state) { state.marks.length = 0; sel = null; paint(); } });
+    $('size').addEventListener('input', function () { if (state) { state.size = +this.value; paint(); } });
+    function rezoom(k, x, y) {
+        if (!svg || !state) return;
+        var s = $('scroll'), r = s.getBoundingClientRect();
+        if (x == null) { x = r.left + r.width / 2; y = r.top + r.height / 2; }
+        var keep = raw(x, y);   // this spot stays under the pointer
+        zoom = Math.max(1, Math.min(8, zoom * k));
+        size();
+        var now = new DOMPoint(keep[0], keep[1]).matrixTransform(svg.getScreenCTM());
+        s.scrollLeft += now.x - x;
+        s.scrollTop += now.y - y;
+        paint();
+    }
+    $('zin').addEventListener('click', function () { rezoom(1.35); });
+    $('zout').addEventListener('click', function () { rezoom(1 / 1.35); });
+    $('fit').addEventListener('click', function () { rezoom(1 / zoom); });
+    $('random').addEventListener('click', function () {
+        location.href = '../' + others[Math.floor(Math.random() * others.length)] + '/';
+    });
+    data.maps.forEach(function (m, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tm-btn';
+        b.textContent = m.label;
+        b.addEventListener('click', function () { open(i); });
+        $('tabs').appendChild(b);
+    });
+    if (data.maps.length < 2) $('tabs').style.display = 'none';
+    window.addEventListener('resize', function () { if (svg && state) { size(); paint(); } });
+    $('how').addEventListener('toggle', function () { if (svg && state) { size(); paint(); } });
+    $('scroll').addEventListener('wheel', function (e) {
+        if (!svg || !state) return;
+        e.preventDefault();
+        rezoom(Math.pow(1.0015, -Math.max(-200, Math.min(200, e.deltaY * (e.deltaMode ? 30 : 1)))), e.clientX, e.clientY);
+    }, { passive: false });
+    open(0);
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,346 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Ventilation Worksheet - Mine Rescue Center{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'pages/timbering/timbering.css' %}">
+<link rel="stylesheet" href="{% static 'pages/ventilation/ventilation.css' %}">
+<style>
+    .ws-level { font-family: var(--font-mono); font-size: 12px; color: var(--red); }
+    .ws-nums { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .ws-nums button { width: 38px; height: 36px; border-radius: 7px; border: 1px solid #d8d2c8; background: #fff; font-weight: 600; cursor: pointer; color: var(--ink); }
+    .ws-nums button.done { background: #e2f2ea; border-color: var(--green); }
+    .ws-nums button.on { outline: 2px solid var(--red); }
+    .ws-q { margin: 0; border: 0; border-radius: 0; padding: 2px 12px 6px; background: none; flex: none; }
+    .ws-q h2 { display: none; }
+    .ws-q p { font-size: 14.5px; line-height: 1.45; }
+    .ws-goals { list-style: none; padding: 0; margin: 6px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--steel); }
+    .ws-goals li { padding-left: 18px; position: relative; margin-top: 3px; }
+    .ws-goals li::before { content: ''; position: absolute; left: 2px; top: 6px; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--steel); }
+    .ws-goals li.ok::before { background: var(--green); border-color: var(--green); }
+    .ws-board { background: #fff; border: 1px solid var(--line-2); border-width: 1px 0; display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 4px; }
+    .ws-board > #board { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .ws-board .vb-svg { flex: none; }
+    .ws-air { display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--steel); padding: 2px 8px; }
+    .ws-calc { width: 100%; max-width: 560px; margin: auto; padding: 18px; }
+    .ws-calc p { font-size: 18px; line-height: 1.55; margin-bottom: 16px; }
+    .ws-calc label { display: flex; align-items: center; gap: 10px; font-size: 16px; }
+    .ws-calc input[type=text] { font: inherit; font-size: 18px; width: 170px; padding: 9px 12px; border: 1px solid #d8d2c8; border-radius: 8px; }
+    .ws-choices { display: grid; gap: 8px; }
+    .ws-choices label { border: 1px solid #d8d2c8; border-radius: 8px; padding: 10px 12px; cursor: pointer; background: #fff; }
+    .ws-choices label:has(input:checked) { border-color: #2f62b0; background: #eef3fb; }
+    .ws-dock .tm-btns { flex-wrap: nowrap; }
+    .ws-dock .tm-btns .tm-btn { flex: 1; white-space: nowrap; }
+    .ws-dock .vt-tools { margin-bottom: 8px; }
+    .ws-hint { font-size: 13px; color: var(--steel); margin: 0 0 8px; line-height: 1.4; }
+    .ws-result { position: absolute; left: 8px; right: 8px; top: 54px; z-index: 5; max-height: 40vh; overflow: auto; border-radius: 10px; padding: 12px 14px; font-size: 14.5px; line-height: 1.5; border: 1px solid; box-shadow: 0 4px 18px rgba(0,0,0,.2); }
+    .ws-result.ok { background: #e2f2ea; border-color: var(--green); }
+    .ws-result.no { background: var(--red-tint); border-color: var(--red-soft); }
+    .ws-result ul, .ws-result ol { padding-left: 18px; margin: 4px 0 0; }
+    .ws-result li { font-size: 14px; line-height: 1.5; }
+    .ws-result .tm-btn { margin-top: 10px; }
+    .ws-move { display: none; }
+    .ws-pick { display: flex; gap: 6px; align-items: center; flex: 1; min-width: 0; justify-content: flex-end; }
+    .ws-pick select { font: inherit; font-size: 16px; padding: 8px; border: 1px solid #d8d2c8; border-radius: 8px; background: #fff; color: var(--ink); min-width: 0; flex: 1; max-width: 280px; }
+    .ws-pick button { width: 42px; height: 42px; flex: none; border: 1px solid #d8d2c8; border-radius: 8px; background: #fff; color: var(--ink); font-size: 20px; }
+    .ws-pick button:disabled { opacity: .4; }
+    @media (min-width: 861px), (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
+        .tm-app-page .tm-app { grid-template-rows: auto minmax(0, 1fr) auto; }
+        .tm-app-page .tm-app > .ws-board { grid-column: 1; grid-row: 1 / 4; border-width: 0 1px 0 0; }
+        .ws-q { overflow: auto; }
+        .ws-result { left: auto; width: 334px; }
+    }
+    @media (min-width: 861px) and (min-height: 600px) {
+        .ws-result { position: static; width: auto; margin-top: 10px; box-shadow: none; max-height: 42vh; }
+        .ws-q { padding: 8px 16px; }
+        .ws-q h2 { display: block; font-size: 20px; margin: 2px 0 4px; }
+        .ws-q p { font-size: 15.5px; }
+        .ws-move { display: flex; margin-top: 10px; }
+    }
+    @media (min-width: 861px) { .tm-app-page .tm-below { max-width: 900px; } }
+</style>
+{% endblock %}
+{% block content %}
+<script>document.body.classList.add('tm-app-page')</script>
+<section class="tm-head"><div class="tm-head-inner">
+    <a class="tm-back" href="{% url 'training_resources' %}#ventilation">&larr; Back to Training Resources</a>
+    <h1>Ventilation Worksheet</h1>
+    <p>{{ problems|length }} problems for Metal and Nonmetal teams.</p>
+</div></section>
+<div class="tm-wrap">
+    <div class="tm-app">
+        <div class="tm-app-head">
+            <a href="{% url 'training_resources' %}#ventilation">&larr; Back</a>
+            <div class="ws-pick">
+                <button type="button" id="prev2" aria-label="Previous problem">&lsaquo;</button>
+                <select id="pick" aria-label="Problem"></select>
+                <button type="button" id="next2" aria-label="Next problem">&rsaquo;</button>
+            </div>
+        </div>
+        <div class="tm-card ws-q">
+            <div class="ws-level" id="level"></div>
+            <h2 id="title"></h2>
+            <p id="text"></p>
+            <ul class="ws-goals" id="goals"></ul>
+        </div>
+        <div class="ws-board">
+            <div id="board"></div>
+            <label class="ws-air" id="airbox"><input type="checkbox" id="air" checked> Show the air</label>
+        </div>
+        <div class="ws-dock tm-dock">
+            <div id="mapctl">
+                <div class="vt-tools" id="tools" role="group" aria-label="Control to build"></div>
+                <p class="ws-hint" id="hint">Pick a control, then tap a drift to build it. Tap it again to take it down.</p>
+            </div>
+            <div class="tm-btns">
+                <button type="button" class="tm-btn primary" id="check">Grade it</button>
+                <button type="button" class="tm-btn" id="reset">Start over</button>
+                <button type="button" class="tm-btn" id="answer">Show answer</button>
+            </div>
+            <div id="result" aria-live="polite"></div>
+            <div class="tm-btns ws-move">
+                <button type="button" class="tm-btn" id="prev">Back</button>
+                <button type="button" class="tm-btn" id="next">Next problem</button>
+            </div>
+        </div>
+    </div>
+    <div class="tm-below">
+        <details class="tm-card" style="margin-top:18px" open><summary style="cursor:pointer;font-weight:600">Map marks and how it is graded</summary>
+            <div style="margin-top:14px">
+                {% include 'ventilation/_legend.html' %}
+                <ul style="margin-top:14px">
+                    <li>Air moves from the intake shaft to the exhaust shaft, where the main fan is. It splits between every open way, and more goes where the way is shorter.</li>
+                    <li>Bulkheads and closed doors stop air. A regulator lets a little through. A dead end gets no air until line brattice is hung at its mouth, and only if air is moving past the mouth.</li>
+                    <li>Air that passes through smoke or gas carries it downstream. Brown dashed arrows show where it goes.</li>
+                    <li>Every answer must keep the fresh air base in fresh air, build nothing in the shafts or unexplored areas, and leave the air going into unexplored areas as it was.</li>
+                    <li>The share of air in each drift is worked out by the site. Real mines have leaks and doors that change it. The goals are about the direction you send the air, not exact numbers.</li>
+                </ul>
+            </div>
+        </details>
+        <div class="tm-btns" style="margin-top:4px"><a class="tm-btn" href="{% url 'ventilation_tutorial' %}">Read the tutorial</a><a class="tm-btn" href="{% url 'ventilation_repository' %}">Past contests</a></div>
+    </div>
+</div>
+{{ problems|json_script:"problems" }}
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'pages/ventilation/engine.js' %}"></script>
+<script src="{% static 'pages/ventilation/board.js' %}"></script>
+<script>
+(function () {
+    var problems = JSON.parse(document.getElementById('problems').textContent);
+    function $(id) { return document.getElementById(id); }
+    var done = {}, cur = 0, board = null, KEY = 'ventilation-done', work = {}, tool = 'temp';
+    var TOOLS = [
+        ['temp', 'Temporary bulkhead', '<path d="M17 2v16" stroke="#2f62b0" stroke-width="3" stroke-linecap="round"/>'],
+        ['brattice', 'Line brattice', '<path d="M2 10h30" stroke="#2f62b0" stroke-width="2" stroke-dasharray="5 3"/>'],
+        ['regulator', 'Regulator', '<path d="M12 2v6M12 12v6" stroke="#2f62b0" stroke-width="3"/><text x="23" y="14.5" font-size="11" font-weight="800" fill="#2f62b0" text-anchor="middle">R</text>']
+    ];
+    try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { /* storage off */ }
+
+    problems.forEach(function (p, i) { $('pick').appendChild(new Option('', i)); });
+    function marks() {
+        problems.forEach(function (p, i) {
+            $('pick').options[i].textContent = (done[p.n] ? '✓ ' : '') + p.n + '. ' + p.title;
+        });
+    }
+    function hush() { $('result').textContent = ''; $('result').className = ''; }
+    function say(kind, head, list, ordered) {
+        var r = $('result'), b = document.createElement('b');
+        r.className = 'ws-result ' + kind;
+        r.textContent = '';
+        b.textContent = head;
+        r.appendChild(b);
+        if (!list || !list.length) return;
+        var ul = document.createElement(ordered ? 'ol' : 'ul');
+        list.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+        r.appendChild(ul);
+    }
+    function pct(x) { return Math.round((x || 0) * 100) + '%'; }
+    function goalText(g) {
+        var t = g.label;
+        if (g.got != null && (g.type === 'reach' || (g.type === 'flush' && g.need))) t += ' (now ' + pct(g.got) + ')';
+        return t;
+    }
+    function tools(p) {
+        $('tools').textContent = '';
+        var have = TOOLS.filter(function (t) { return (p.tools || {})[t[0]]; });
+        if (have.length && !(p.tools || {})[tool]) tool = have[0][0];
+        have.forEach(function (t) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.dataset.t = t[0];
+            b.innerHTML = '<svg viewBox="0 0 34 20" aria-hidden="true">' + t[2] + '</svg><span>' + t[1] + '</span><b></b>';
+            b.addEventListener('click', function () { tool = t[0]; board.tool(tool); counts(); });
+            $('tools').appendChild(b);
+        });
+        $('tools').style.display = have.length ? '' : 'none';
+        $('hint').textContent = have.length
+            ? 'Pick a control, then tap a drift to build it. Tap it again to take it down.' + (p.doors ? ' Tap a door to open or close it.' : '')
+            : 'Tap a door to open or close it.';
+    }
+    function counts() {
+        var p = problems[cur];
+        [].forEach.call($('tools').children, function (b) {
+            var t = b.dataset.t, left = p.tools[t] - board.used(t);
+            b.classList.toggle('on', t === tool);
+            b.setAttribute('aria-pressed', t === tool);
+            b.querySelector('b').textContent = left + ' left';
+        });
+    }
+    function goals(p, r) {
+        $('goals').textContent = '';
+        (p.goals || []).forEach(function (g, i) {
+            var li = document.createElement('li');
+            li.textContent = r ? goalText(r.goals[i]) : g.label;
+            if (r && r.goals[i].ok) li.classList.add('ok');
+            $('goals').appendChild(li);
+        });
+    }
+    // The board fills its box; every map is drawn to one scale.
+    var boxes = problems.filter(function (p) { return p.kind === 'map'; }).map(VentBoard.bounds);
+    var widest = Math.max.apply(null, boxes.map(function (b) { return b.w; })), tallest = Math.max.apply(null, boxes.map(function (b) { return b.h; }));
+    function scale() {
+        var h = $('board'), svg = h.querySelector('svg'), p = problems[cur];
+        if (!svg || p.kind !== 'map') return;
+        var b = VentBoard.bounds(p), px = Math.min(h.clientWidth / widest, h.clientHeight / tallest, 70);
+        px = Math.max(px, Math.min(h.clientWidth / b.w, h.clientHeight / b.h) * 0.8);
+        px = Math.min(px, h.clientWidth / b.w, h.clientHeight / b.h);
+        svg.style.width = b.w * px + 'px';
+        svg.style.height = b.h * px + 'px';
+    }
+    window.addEventListener('resize', scale);
+
+    function openMap(p) {
+        $('mapctl').style.display = '';
+        $('airbox').style.display = '';
+        $('answer').textContent = 'Show answer';
+        board = VentBoard.Board($('board'), p, {
+            onChange: function (b) {
+                work[cur] = Object.assign({}, b.placed);
+                if ($('tools').children.length) counts();
+                goals(p, b.grade());
+                scale();
+                hush();
+            },
+            onSay: function (t) { say('no', t, []); }
+        });
+        tools(p);
+        board.tool(tool);
+        board.showAir($('air').checked);
+        board.set(work[cur] || {});
+    }
+    function openCalc(p) {
+        board = null;
+        $('mapctl').style.display = 'none';
+        $('airbox').style.display = 'none';
+        $('goals').textContent = '';
+        var box = document.createElement('form'), q = document.createElement('p');
+        box.className = 'ws-calc';
+        q.textContent = p.text;
+        box.appendChild(q);
+        if (p.kind === 'calc') {
+            var lab = document.createElement('label'), inp = document.createElement('input');
+            inp.type = 'text'; inp.id = 'calc'; inp.inputMode = 'decimal'; inp.autocomplete = 'off';
+            inp.setAttribute('aria-label', 'Your answer in ' + p.unit);
+            inp.value = work[cur] != null ? work[cur] : '';
+            inp.addEventListener('input', function () { work[cur] = inp.value; hush(); });
+            lab.appendChild(inp);
+            lab.appendChild(document.createTextNode(p.unit));
+            box.appendChild(lab);
+        } else {
+            var list = document.createElement('div');
+            list.className = 'ws-choices';
+            list.setAttribute('role', 'radiogroup');
+            p.choices.forEach(function (c, i) {
+                var l = document.createElement('label'), r = document.createElement('input');
+                r.type = 'radio'; r.name = 'choice'; r.value = i;
+                r.checked = work[cur] === i;
+                r.addEventListener('change', function () { work[cur] = i; hush(); });
+                l.appendChild(r);
+                l.appendChild(document.createTextNode(' ' + c));
+                list.appendChild(l);
+            });
+            box.appendChild(list);
+        }
+        box.addEventListener('submit', function (e) { e.preventDefault(); check(); });
+        $('board').textContent = '';
+        $('board').appendChild(box);
+        $('answer').textContent = 'Show working';
+    }
+    function open(i) {
+        var p = problems[i];
+        cur = i;
+        hush();
+        $('level').textContent = 'Problem ' + p.n + ' · ' + p.level;
+        $('title').textContent = p.title;
+        $('text').textContent = p.kind === 'map' ? p.text : '';
+        $('text').style.display = p.kind === 'map' ? '' : 'none';
+        if (p.kind === 'map') openMap(p); else openCalc(p);
+        $('pick').value = i;
+        $('prev').disabled = $('prev2').disabled = i === 0;
+        $('next').disabled = $('next2').disabled = i === problems.length - 1;
+        history.replaceState(null, '', '#' + p.n);
+        marks();
+    }
+    function nextButton() {
+        if (cur >= problems.length - 1) return;
+        var go = document.createElement('button');
+        go.type = 'button';
+        go.className = 'tm-btn';
+        go.textContent = 'Next problem';
+        go.addEventListener('click', function () { open(cur + 1); });
+        $('result').appendChild(document.createElement('br'));
+        $('result').appendChild(go);
+    }
+    function solved(p) {
+        done[p.n] = 1;
+        try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) { /* storage off */ }
+        marks();
+    }
+    function check() {
+        var p = problems[cur];
+        if (p.kind === 'calc') {
+            var v = parseFloat(String(work[cur] || '').replace(/,/g, ''));
+            if (isNaN(v)) return say('no', 'Type a number first.', []);
+            if (Math.abs(v - p.answer) <= p.tolerance) { solved(p); say('ok', 'Correct: ' + p.answer.toLocaleString() + ' ' + p.unit + '.', p.steps, true); return nextButton(); }
+            return say('no', 'Not yet. Check your working.', []);
+        }
+        if (p.kind === 'choice') {
+            if (work[cur] == null) return say('no', 'Pick an answer first.', []);
+            if (work[cur] === p.answer) { solved(p); say('ok', 'Correct.', p.steps); return nextButton(); }
+            return say('no', 'Not that one. Try again.', []);
+        }
+        var r = board.grade();
+        if (r.pass) {
+            solved(p);
+            say('ok', r.count <= p.min ? 'Correct, with the fewest controls!' : 'Correct with ' + r.count + ' controls. It can be done with ' + p.min + '.', []);
+            return nextButton();
+        }
+        say('no', 'Not yet.', r.errors.concat(r.goals.map(function (g) { return (g.ok ? 'Done: ' : 'Still to do: ') + goalText(g) + '.'; })));
+    }
+    $('check').addEventListener('click', check);
+    $('reset').addEventListener('click', function () {
+        var p = problems[cur];
+        delete work[cur];
+        open(cur);
+        if (p.kind !== 'map') hush();
+    });
+    $('answer').addEventListener('click', function () {
+        var p = problems[cur];
+        if (p.kind === 'map') {
+            board.set(p.solution);
+            say('ok', 'One right answer' + (p.min ? ', using ' + p.min + (p.min === 1 ? ' control.' : ' controls.') : '.'), [p.note || 'Other answers can work too.']);
+        } else if (p.kind === 'calc') {
+            say('ok', 'Answer: ' + p.answer.toLocaleString() + ' ' + p.unit, p.steps, true);
+        } else {
+            say('ok', 'Answer: ' + p.choices[p.answer], p.steps);
+        }
+    });
+    $('air').addEventListener('change', function () { if (board) board.showAir(this.checked); });
+    $('pick').addEventListener('change', function () { open(+this.value); });
+    ['prev', 'prev2'].forEach(function (id) { $(id).addEventListener('click', function () { open(cur - 1); }); });
+    ['next', 'next2'].forEach(function (id) { $(id).addEventListener('click', function () { open(cur + 1); }); });
+    var want = parseInt(location.hash.slice(1), 10);
+    open(want >= 1 && want <= problems.length ? want - 1 : 0);
+})();
+</script>
+{% endblock %}

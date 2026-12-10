@@ -1,0 +1,267 @@
+/* Airflow for the ventilation worksheet.
+ *
+ * A problem is a small mine: nodes (grid points) joined by drifts (edges, named
+ * "A-B"). Air enters at the intake node and leaves at the exhaust node, where
+ * the main fan is. Each drift passes air in proportion to the pressure
+ * difference across it, like a resistor; a bulkhead or closed door stops it and
+ * a regulator lets a little through. Air moving through smoke or gas carries it
+ * downstream. A dead end gets no air unless line brattice is hung at its mouth.
+ *
+ * Works in the browser (window.VentEngine) and in Node (module.exports), so
+ * the worksheet problems can be checked from the command line.
+ */
+(function (root) {
+    'use strict';
+
+    var BLOCKS = { temp: 1, permanent: 1, door: 1, seal: 1 };
+    var REGULATOR = 0.12;   // a regulator passes this share of an open drift's air
+    var MOVING = 0.04;      // air counts as moving above this share of the mine's air
+    var MOUTH = 0.25;       // line brattice needs this share moving past its mouth
+    var REACH = 0.5;        // a "reach" goal wants this share unless it says otherwise
+
+    function key(a, b) { return a + '-' + b; }
+    function ends(e) { return e.split('-'); }
+    function length(p, e) {
+        var n = ends(e), a = p.nodes[n[0]], b = p.nodes[n[1]];
+        return Math.max(0.2, Math.hypot(a[0] - b[0], a[1] - b[1]));
+    }
+
+    // The control in each drift: the trainee's, else what was there to start.
+    function controls(p, placed) {
+        var out = {};
+        Object.keys(p.fixed || {}).forEach(function (e) { out[e] = p.fixed[e]; });
+        Object.keys(p.doors || {}).forEach(function (e) { out[e] = p.doors[e]; });
+        Object.keys(placed || {}).forEach(function (e) {
+            if (placed[e] === 'door' || placed[e] === 'doorOpen') out[e] = placed[e];
+            else if (placed[e] !== 'brattice') out[e] = placed[e];
+        });
+        return out;
+    }
+
+    function conductance(p, e, c) {
+        var kind = c[e];
+        if (BLOCKS[kind]) return 0;
+        var g = 1 / length(p, e);
+        return kind === 'regulator' ? g * REGULATOR : g;
+    }
+
+    // Pressure at every node (intake 1, exhaust 0) by Gaussian elimination.
+    function pressures(p, c) {
+        var names = Object.keys(p.nodes), idx = {}, free = [];
+        names.forEach(function (n) {
+            if (n !== p.intake && n !== p.exhaust) { idx[n] = free.length; free.push(n); }
+        });
+        var N = free.length, A = [], b = [], P = {};
+        for (var i = 0; i < N; i++) { A.push(new Array(N).fill(0)); b.push(0); }
+        p.edges.forEach(function (e) {
+            var g = conductance(p, e, c);
+            if (!g) return;
+            var n = ends(e);
+            [[n[0], n[1]], [n[1], n[0]]].forEach(function (pair) {
+                var me = pair[0], other = pair[1];
+                if (!(me in idx)) return;
+                A[idx[me]][idx[me]] += g;
+                if (other in idx) A[idx[me]][idx[other]] -= g;
+                else if (other === p.intake) b[idx[me]] += g;
+            });
+        });
+        // Nodes cut off from the fan have no row; pin them at 0.
+        for (i = 0; i < N; i++) if (!A[i][i]) { A[i][i] = 1; b[i] = 0; }
+        for (var col = 0; col < N; col++) {
+            var pivot = col;
+            for (var r = col + 1; r < N; r++) if (Math.abs(A[r][col]) > Math.abs(A[pivot][col])) pivot = r;
+            var t = A[col]; A[col] = A[pivot]; A[pivot] = t;
+            t = b[col]; b[col] = b[pivot]; b[pivot] = t;
+            for (r = col + 1; r < N; r++) {
+                var f = A[r][col] / A[col][col];
+                if (!f) continue;
+                for (var k = col; k < N; k++) A[r][k] -= f * A[col][k];
+                b[r] -= f * b[col];
+            }
+        }
+        var x = new Array(N).fill(0);
+        for (i = N - 1; i >= 0; i--) {
+            var s = b[i];
+            for (k = i + 1; k < N; k++) s -= A[i][k] * x[k];
+            x[i] = s / A[i][i];
+        }
+        free.forEach(function (n, j) { P[n] = x[j]; });
+        P[p.intake] = 1;
+        P[p.exhaust] = 0;
+        return P;
+    }
+
+    // Drifts that lead nowhere (no way back to the fan except the way in),
+    // found by trimming dead ends over and over. Returns {edge: mouthNode}.
+    function deadEnds(p, c) {
+        var open = p.edges.filter(function (e) { return !BLOCKS[c[e]]; });
+        var deg = {}, gone = {}, mouth = {};
+        open.forEach(function (e) { ends(e).forEach(function (n) { deg[n] = (deg[n] || 0) + 1; }); });
+        var changed = true, trees = {};
+        while (changed) {
+            changed = false;
+            open.forEach(function (e) {
+                if (gone[e]) return;
+                var n = ends(e);
+                for (var s = 0; s < 2; s++) {
+                    var tip = n[s], base = n[1 - s];
+                    if (deg[tip] === 1 && tip !== p.intake && tip !== p.exhaust) {
+                        gone[e] = base;
+                        deg[tip]--; deg[base]--;
+                        changed = true;
+                        trees[e] = [tip, base];
+                        return;
+                    }
+                }
+            });
+        }
+        // Walk each trimmed drift toward the core to find the mouth of its dead end.
+        Object.keys(trees).forEach(function (e) {
+            var base = trees[e][1], seen = {};
+            for (;;) {
+                var next = null;
+                Object.keys(trees).forEach(function (f) { if (!seen[f] && trees[f][0] === base) next = f; });
+                if (!next) break;
+                seen[next] = 1;
+                base = trees[next][1];
+            }
+            mouth[e] = base;
+        });
+        return mouth;
+    }
+
+    function solve(p, placed) {
+        placed = placed || {};
+        var c = controls(p, placed), P = pressures(p, c), flow = {}, total = 0;
+        p.edges.forEach(function (e) {
+            var n = ends(e);
+            flow[e] = conductance(p, e, c) * (P[n[0]] - P[n[1]]);
+            if (n[0] === p.intake) total += flow[e];
+            if (n[1] === p.intake) total -= flow[e];
+        });
+        var air = {}, dir = {}, through = {};
+        p.edges.forEach(function (e) {
+            air[e] = total > 0 && Math.abs(flow[e]) > MOVING * total;
+            dir[e] = flow[e] >= 0 ? 1 : -1;   // 1: from the first node to the second
+            if (!air[e]) return;
+            ends(e).forEach(function (n) { through[n] = (through[n] || 0) + Math.abs(flow[e]) / 2; });
+        });
+        var mouths = deadEnds(p, c), brattice = {}, bratticeOk = {};
+        Object.keys(placed).forEach(function (e) {
+            if (placed[e] !== 'brattice') return;
+            var m = mouths[e], ok = m != null && ends(e).indexOf(m) >= 0 && (through[m] || 0) >= MOUTH * total;
+            bratticeOk[e] = ok;
+            if (!ok) return;
+            // The whole dead end beyond this mouth drift gets air.
+            Object.keys(mouths).forEach(function (f) {
+                if (mouths[f] === m && reachable(p, e, f, mouths, m)) brattice[f] = m;
+            });
+        });
+        var share = {};
+        p.edges.forEach(function (e) { share[e] = total > 0 ? Math.abs(flow[e]) / total : 0; });
+        // Brattice carries about half the air passing its mouth in and back out.
+        Object.keys(brattice).forEach(function (e) { air[e] = true; share[e] = through[brattice[e]] / total / 2; });
+
+        // Follow smoke and gas downstream, from high pressure to low.
+        var bad = p.bad || {}, dirty = {}, dirtyNode = {};
+        Object.keys(brattice).forEach(function (e) { if (bad[e]) dirtyNode[brattice[e]] = true; });
+        var order = Object.keys(p.nodes).sort(function (a, b) { return P[b] - P[a]; });
+        order.forEach(function (n) {
+            p.edges.forEach(function (e) {
+                if (!air[e] || brattice[e]) return;
+                var m = ends(e), down = dir[e] > 0 ? m[1] : m[0], up = dir[e] > 0 ? m[0] : m[1];
+                if (down !== n) return;
+                if (dirtyNode[up] || bad[e]) { dirty[e] = true; dirtyNode[n] = true; }
+            });
+        });
+        p.edges.forEach(function (e) {
+            if (air[e] && !brattice[e]) {
+                var m = ends(e), up = dir[e] > 0 ? m[0] : m[1];
+                if (dirtyNode[up] || bad[e]) dirty[e] = true;
+            }
+        });
+        Object.keys(brattice).forEach(function (e) { if (bad[e] || dirtyNode[brattice[e]]) dirty[e] = true; });
+        return { flow: flow, total: total, share: share, air: air, dir: dir, dirty: dirty, dirtyNode: dirtyNode, brattice: brattice, bratticeOk: bratticeOk, mouths: mouths, controls: c, P: P };
+    }
+
+    // Is drift f in the same dead end as mouth drift e (joined without passing the mouth)?
+    function reachable(p, e, f, mouths, m) {
+        if (e === f) return true;
+        var seen = {}, stack = ends(e).filter(function (n) { return n !== m; });
+        while (stack.length) {
+            var n = stack.pop();
+            if (seen[n]) continue;
+            seen[n] = 1;
+            for (var g in mouths) {
+                if (mouths[g] !== m) continue;
+                var k = ends(g);
+                if (k.indexOf(n) < 0) continue;
+                if (g === f) return true;
+                k.forEach(function (x) { if (x !== m && !seen[x]) stack.push(x); });
+            }
+        }
+        return false;
+    }
+
+    function nodeAir(p, s, n) {
+        return p.edges.some(function (e) { return s.air[e] && ends(e).indexOf(n) >= 0; });
+    }
+    function nodeDirty(p, s, n) {
+        return !!s.dirtyNode[n] || p.edges.some(function (e) { return s.dirty[e] && ends(e).indexOf(n) >= 0 && (s.dir[e] > 0 ? ends(e)[1] : ends(e)[0]) === n; });
+    }
+
+    // Check a trainee's controls against the rules and the problem's goals.
+    function grade(p, placed) {
+        placed = placed || {};
+        var s = solve(p, placed), start = solve(p, {}), errors = [], goals = [];
+        var unexplored = {}, used = {};
+        (p.unexplored || []).forEach(function (e) { unexplored[e] = 1; });
+        Object.keys(placed).forEach(function (e) {
+            var kind = placed[e];
+            if (kind === 'door' || kind === 'doorOpen') return;
+            used[kind] = (used[kind] || 0) + 1;
+            if (unexplored[e]) errors.push('A control was built in an unexplored area. Teams build only where they have explored.');
+            if (ends(e).indexOf(p.intake) >= 0 || ends(e).indexOf(p.exhaust) >= 0) errors.push('Nothing is built in the shafts. The main fan must keep running.');
+            if (kind === 'brattice' && !s.bratticeOk[e]) errors.push('Line brattice must be hung at the mouth of a dead end, where air is moving past.');
+        });
+        Object.keys(used).forEach(function (kind) {
+            var have = (p.tools || {})[kind] || 0;
+            if (used[kind] > have) errors.push('You used ' + used[kind] + ' ' + NAMES[kind] + (used[kind] > 1 ? 's' : '') + ' but only have ' + have + '.');
+        });
+        // Rule of thumb: never change the air going into an unexplored area.
+        var changed = Object.keys(unexplored).filter(function (e) {
+            return s.air[e] !== start.air[e] || (s.air[e] && s.dir[e] !== start.dir[e]);
+        });
+        if (changed.length) errors.push('The air in the unexplored area changed. Do not change ventilation into an area that has not been explored.');
+        if (p.fab && nodeDirty(p, s, p.fab)) errors.push('Smoke or gas now reaches the fresh air base.');
+        if (p.fab && !nodeAir(p, s, p.fab)) errors.push('The fresh air base lost its fresh air.');
+
+        (p.goals || []).forEach(function (g) {
+            var ok = true, need = g.share != null ? g.share : g.type === 'reach' ? REACH : 0, got = null;
+            (g.edges || []).forEach(function (e) {
+                got = got == null ? s.share[e] : Math.min(got, s.share[e]);
+                if (g.type === 'reach') ok = ok && s.air[e] && !s.dirty[e] && s.share[e] >= need;
+                if (g.type === 'flush') ok = ok && s.air[e] && s.share[e] >= need;
+                if (g.type === 'still') ok = ok && !s.air[e];
+                if (g.type === 'clean') ok = ok && !s.dirty[e];
+            });
+            (g.nodes || []).forEach(function (n) {
+                if (g.type === 'clean') ok = ok && !nodeDirty(p, s, n);
+                if (g.type === 'reach') ok = ok && nodeAir(p, s, n) && !nodeDirty(p, s, n);
+            });
+            goals.push({ label: g.label, ok: ok, type: g.type, need: need, got: got });
+        });
+        var count = Object.keys(placed).filter(function (e) { return placed[e] !== 'door' && placed[e] !== 'doorOpen'; }).length;
+        return {
+            pass: !errors.length && goals.every(function (g) { return g.ok; }),
+            errors: errors.filter(function (x, i, a) { return a.indexOf(x) === i; }),
+            goals: goals, count: count, state: s
+        };
+    }
+
+    var NAMES = { temp: 'temporary bulkhead', brattice: 'line brattice', regulator: 'regulator' };
+
+    var api = { solve: solve, grade: grade, key: key, ends: ends, names: NAMES, nodeDirty: nodeDirty, REACH: REACH, MOUTH: MOUTH };
+    if (typeof module !== 'undefined' && module.exports) module.exports = api;
+    else root.VentEngine = api;
+})(this);

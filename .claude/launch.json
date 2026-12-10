@@ -6,6 +6,12 @@
       "runtimeExecutable": "venv\\Scripts\\python.exe",
       "runtimeArgs": ["manage.py", "runserver"],
       "port": 8000
+    },
+    {
+      "name": "Vent Check",
+      "runtimeExecutable": "venv\\Scripts\\python.exe",
+      "runtimeArgs": ["vent_pipeline/check_server.py"],
+      "port": 8765
     }
   ]
 }
