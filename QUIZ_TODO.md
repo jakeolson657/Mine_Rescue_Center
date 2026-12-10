@@ -137,7 +137,7 @@ These written tests either have no answer key in the archived PDF (answers were 
 
 - **2014 Missouri Regional Mine Rescue Contest**
   - [ ] First Aid Written Test
-  - [ ] Technician Drager BG4 Written Test
+  - [ ] Technician Dräger BG4 Written Test
   - [ ] Technician BioPak 240R Written Test
   - [ ] Technician Multi-gas Detector Written Test
 - **2014 Southern Regional Mine Rescue Contest**
@@ -145,7 +145,7 @@ These written tests either have no answer key in the archived PDF (answers were 
   - [ ] First Aid Written Test
 - **2014 Southwest Regional Mine Rescue Contest**
   - [ ] Field Written Test
-  - [ ] Technician Drager BG4 Written Test
+  - [ ] Technician Dräger BG4 Written Test
 - **2014 Walter Energy Mine Rescue Contest**
   - [ ] Field Written Test
 
@@ -184,7 +184,7 @@ These have an answer key, but the format could not be parsed into a reliable qui
 - **2023 Colorado Regional Mine Rescue Contest**
   - [ ] First Aid Written Test  _( key/highlight:ffff00(partial) )_
 - **2023 Missouri Regional Mine Rescue Contest**
-  - [ ] Drager Written Test  _( no-parse )_
+  - [ ] Dräger Written Test  _( no-parse )_
 - **2023 West Virginia State Intra Agency Mine Rescue Contest**
   - [ ] Day 1 Written Test  _( key/highlight:ffff00(partial) )_
 

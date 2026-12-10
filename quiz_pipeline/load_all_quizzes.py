@@ -22,6 +22,7 @@ post_delete.disconnect(delete_image_on_question_delete, sender=QuizQuestion)
 import extractor
 import parts_extract
 from run_report import pair_docs
+from house_spelling import house_spelling
 
 DRY = '--load' not in sys.argv
 # residual leak: a TRAILING parenthetical/bracket citation still on the answer
@@ -256,12 +257,12 @@ with transaction.atomic():
                     produced_pks.add(quiz.pk)
                     quiz.questions.all().delete()
                     for qi, q in enumerate(combined):
-                        qq = QuizQuestion(quiz=quiz, text=q['text'], sort_order=qi)
+                        qq = QuizQuestion(quiz=quiz, text=house_spelling(q['text']), sort_order=qi)
                         if q.get('image_rel'):
                             qq.image.name = q['image_rel']
                         qq.save()
                         for ci, c in enumerate(q['choices']):
-                            QuizChoice.objects.create(question=qq, text=c['text'], is_correct=c['is_correct'], sort_order=ci)
+                            QuizChoice.objects.create(question=qq, text=house_spelling(c['text']), is_correct=c['is_correct'], sort_order=ci)
             elif answer_doc is None and not clean:
                 needs_answers.append((wt.competition.year, wt.competition.name, test_doc.title))
             else:
@@ -300,12 +301,12 @@ with transaction.atomic():
             produced_pks.add(quiz.pk)
             quiz.questions.all().delete()
             for qi, q in enumerate(qs):
-                qq = QuizQuestion(quiz=quiz, text=q['text'], sort_order=qi)
+                qq = QuizQuestion(quiz=quiz, text=house_spelling(q['text']), sort_order=qi)
                 if q.get('image_rel'):        # parts-ID questions carry a diagram
                     qq.image.name = q['image_rel']
                 qq.save()
                 for ci, c in enumerate(q['choices']):
-                    QuizChoice.objects.create(question=qq, text=c['text'], is_correct=c['is_correct'], sort_order=ci)
+                    QuizChoice.objects.create(question=qq, text=house_spelling(c['text']), is_correct=c['is_correct'], sort_order=ci)
 
     # SAFETY GUARD: never let a rebuild silently drop a deployed quiz. If any
     # source_document that had a quiz before this run wasn't reproduced, abort

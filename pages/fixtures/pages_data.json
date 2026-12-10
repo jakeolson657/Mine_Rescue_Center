@@ -4560,11 +4560,11 @@
     "url": "/media/problems/2026_Post_5_Results_Day_3_Preshift_NMRA_Post_5_07_30_26.pdf"
    },
    {
-    "label": "Draeger BG 4 Bench Results",
+    "label": "Dräger BG 4 Bench Results",
     "url": "/media/problems/2026_Post_5_Results_Day_3_BG4_NMRA_Post_5_07_30_26.pdf"
    },
    {
-    "label": "Draeger BG ProAir Bench Results",
+    "label": "Dräger BG ProAir Bench Results",
     "url": "/media/problems/2026_Post_5_Results_Day_3_ProAir_NMRA_Post_5_07_30_26.pdf"
    },
    {
@@ -25126,7 +25126,7 @@
  "pk": 372,
  "fields": {
   "problem": 677,
-  "title": "Drager Written Test",
+  "title": "Dräger Written Test",
   "file": "problems/2023_missouri_Bench_2023_Rolla_BG4_Written_Test.pdf",
   "answer_key": "problems/2023_missouri_Bench_2023_Rolla_BG4_Written_Test_Answers.pdf",
   "sort_order": 70,
@@ -29710,7 +29710,7 @@
  "pk": 827,
  "fields": {
   "problem": 879,
-  "title": "Technician Drager BG4 Written Test",
+  "title": "Technician Dräger BG4 Written Test",
   "file": "problems/2013_national_Technician_Team_2012_RENO_Drager_BG4_wexam.pdf",
   "answer_key": "problems/2013_national_Technician_Team_2012_RENO_Drager_BG4_Answers.pdf",
   "sort_order": 120,
@@ -29890,7 +29890,7 @@
  "pk": 847,
  "fields": {
   "problem": 881,
-  "title": "Technician Drager BG4 Written Test",
+  "title": "Technician Dräger BG4 Written Test",
   "file": "problems/2013_north_central_Technician_Team_2013_North_Central_Technician_Team_Exam_Drager_BG4.pdf",
   "answer_key": "",
   "sort_order": 70,
@@ -30070,7 +30070,7 @@
  "pk": 866,
  "fields": {
   "problem": 883,
-  "title": "Technician Drager Written Test",
+  "title": "Technician Dräger Written Test",
   "file": "problems/2013_nevada_Technician_Team_2013_Nevada_Drager_Test_MASTER.pdf",
   "answer_key": "",
   "sort_order": 30,
@@ -30190,7 +30190,7 @@
  "pk": 878,
  "fields": {
   "problem": 884,
-  "title": "Technician Apparatus Drager Written Test",
+  "title": "Technician Apparatus Dräger Written Test",
   "file": "problems/2013_southern_Technician_Team_Apparatus_2013_New_Iberia_BG4_Written_Test.pdf",
   "answer_key": "",
   "sort_order": 70,
@@ -31798,7 +31798,7 @@
  "pk": 1035,
  "fields": {
   "problem": 855,
-  "title": "Technician Drager BG4 Written Test",
+  "title": "Technician Dräger BG4 Written Test",
   "file": "problems/2014_midwest_Technician_Team_Technician_Team_Exam_Drager_BG4_2014_NC.pdf",
   "answer_key": "problems/2014_midwest_Technician_Team_Test_Answer_Sheet_Drager_BG4_2014_NC.pdf",
   "sort_order": 90,
@@ -31810,7 +31810,7 @@
  "pk": 1037,
  "fields": {
   "problem": 855,
-  "title": "Technician Drager BG4 PSS+ Written Test",
+  "title": "Technician Dräger BG4 PSS+ Written Test",
   "file": "problems/2014_midwest_Technician_Team_Technician_Team_Exam_Drager_BG4_PSS_2014_NC.pdf",
   "answer_key": "problems/2014_midwest_Technician_Team_Test_Answer_Sheet_Drager_BG4_PSS_2014_NC.pdf",
   "sort_order": 110,
@@ -31990,7 +31990,7 @@
  "pk": 1068,
  "fields": {
   "problem": 857,
-  "title": "Technician Drager BG4 Written Test",
+  "title": "Technician Dräger BG4 Written Test",
   "file": "problems/2014_southeast_Technician_Team_BG4_2014_Dalton_GA.pdf",
   "answer_key": "problems/2014_southeast_Technician_Team_Test_Answers_page_Module_BG4.pdf",
   "sort_order": 60,
@@ -32158,7 +32158,7 @@
  "pk": 1088,
  "fields": {
   "problem": 858,
-  "title": "Technician Drager BG4 Written Test",
+  "title": "Technician Dräger BG4 Written Test",
   "file": "problems/2014_colorado_Technician_Team_Colorado_1_Technician_BG4_Team_Test.pdf",
   "answer_key": "problems/2014_colorado_Technician_Team_Colorado_1_Technician_BG4_Test_Answers.pdf",
   "sort_order": 60,
@@ -32230,7 +32230,7 @@
  "pk": 1101,
  "fields": {
   "problem": 859,
-  "title": "Technician Drager BG4 Written Test",
+  "title": "Technician Dräger BG4 Written Test",
   "file": "problems/2014_northern_Technician_Team_2014_Northern_MRC_Written_Exam_Team_Tech_BG4.pdf",
   "answer_key": "",
   "sort_order": 30,
@@ -32410,7 +32410,7 @@
  "pk": 1117,
  "fields": {
   "problem": 861,
-  "title": "Technician Drager BG4 Written Test",
+  "title": "Technician Dräger BG4 Written Test",
   "file": "problems/2014_southwest_Technician_Team_Carlsbad_2014_BG4_Written_Test.pdf",
   "answer_key": "",
   "sort_order": 40,
@@ -32494,7 +32494,7 @@
  "pk": 1124,
  "fields": {
   "problem": 862,
-  "title": "Technician Drager BG4 Written Test",
+  "title": "Technician Dräger BG4 Written Test",
   "file": "problems/2014_rolla_Technician_Team_2014_Rolla_BG4_Written_Test_Final.pdf",
   "answer_key": "",
   "sort_order": 20,
@@ -32710,7 +32710,7 @@
  "pk": 1142,
  "fields": {
   "problem": 367,
-  "title": "Drager BG4 Contest Problem",
+  "title": "Dräger BG4 Contest Problem",
   "file": "problems/2015_Post_6_Bench_2015_BG4_Post_6_Contest.pdf",
   "answer_key": "",
   "sort_order": 10,
@@ -35182,7 +35182,7 @@
  "pk": 1353,
  "fields": {
   "problem": 803,
-  "title": "Technician Drager Written Test",
+  "title": "Technician Dräger Written Test",
   "file": "problems/2016_southern_Technician_Team_2016_New_Iberia_Team_Tech_BG4_Written_Test_wAnswers.pdf",
   "answer_key": "",
   "sort_order": 30,
@@ -35830,7 +35830,7 @@
  "pk": 1415,
  "fields": {
   "problem": 496,
-  "title": "Drager BG4 Contest Problem",
+  "title": "Dräger BG4 Contest Problem",
   "file": "problems/2017_Post_5_Bench_2017_Post_5_BG4_Contest.pdf",
   "answer_key": "",
   "sort_order": 10,
@@ -39706,7 +39706,7 @@
  "pk": 1747,
  "fields": {
   "problem": 759,
-  "title": "Technician Drager Written Test",
+  "title": "Technician Dräger Written Test",
   "file": "problems/2018_national_Tech_Team_2018_NATIONAL_DRAGER_Q_A.pdf",
   "answer_key": "",
   "sort_order": 30,
@@ -39766,7 +39766,7 @@
  "pk": 1752,
  "fields": {
   "problem": 742,
-  "title": "Technician Drager BG4 Written Test",
+  "title": "Technician Dräger BG4 Written Test",
   "file": "problems/2019_southwest_Technician_Team_2019_Ruidoso_Written_Team_Tech_BG4_test_answers.pdf",
   "answer_key": "",
   "sort_order": 30,
@@ -39826,7 +39826,7 @@
  "pk": 1757,
  "fields": {
   "problem": 739,
-  "title": "Technician Drager BG4 Written Test",
+  "title": "Technician Dräger BG4 Written Test",
   "file": "problems/2019_southern_Technician_Team_2019_New_Iberia_Written_Team_Tech_BG4_test_answers.pdf",
   "answer_key": "",
   "sort_order": 50,
@@ -44132,7 +44132,7 @@
  "pk": 5287,
  "fields": {
   "problem": 739,
-  "title": "Technician Drager BG4 Written Test",
+  "title": "Technician Dräger BG4 Written Test",
   "source_document": 1757,
   "sort_order": 4,
   "created_at": "2026-07-16T09:46:33.531Z"
@@ -44176,7 +44176,7 @@
  "pk": 5291,
  "fields": {
   "problem": 742,
-  "title": "Technician Drager BG4 Written Test",
+  "title": "Technician Dräger BG4 Written Test",
   "source_document": 1752,
   "sort_order": 2,
   "created_at": "2026-07-16T09:46:34.788Z"
@@ -44286,7 +44286,7 @@
  "pk": 5301,
  "fields": {
   "problem": 759,
-  "title": "Technician Drager Written Test",
+  "title": "Technician Dräger Written Test",
   "source_document": 1747,
   "sort_order": 2,
   "created_at": "2026-07-16T09:46:37.924Z"
@@ -44869,7 +44869,7 @@
  "pk": 5354,
  "fields": {
   "problem": 803,
-  "title": "Technician Drager Written Test",
+  "title": "Technician Dräger Written Test",
   "source_document": 1353,
   "sort_order": 2,
   "created_at": "2026-07-16T09:46:58.554Z"
@@ -45276,7 +45276,7 @@
  "pk": 5392,
  "fields": {
   "problem": 858,
-  "title": "Technician Drager BG4 Written Test",
+  "title": "Technician Dräger BG4 Written Test",
   "source_document": 1088,
   "sort_order": 2,
   "created_at": "2026-07-16T09:47:11.474Z"
@@ -45364,7 +45364,7 @@
  "pk": 5401,
  "fields": {
   "problem": 855,
-  "title": "Technician Drager BG4 Written Test",
+  "title": "Technician Dräger BG4 Written Test",
   "source_document": 1035,
   "sort_order": 4,
   "created_at": "2026-07-16T09:47:18.553Z"
@@ -45375,7 +45375,7 @@
  "pk": 5402,
  "fields": {
   "problem": 855,
-  "title": "Technician Drager BG4 PSS+ Written Test",
+  "title": "Technician Dräger BG4 PSS+ Written Test",
   "source_document": 1037,
   "sort_order": 5,
   "created_at": "2026-07-16T09:47:19.853Z"
@@ -45441,7 +45441,7 @@
  "pk": 5408,
  "fields": {
   "problem": 859,
-  "title": "Technician Drager BG4 Written Test",
+  "title": "Technician Dräger BG4 Written Test",
   "source_document": 1101,
   "sort_order": 2,
   "created_at": "2026-07-16T09:47:23.614Z"
@@ -45518,7 +45518,7 @@
  "pk": 5415,
  "fields": {
   "problem": 857,
-  "title": "Technician Drager BG4 Written Test",
+  "title": "Technician Dräger BG4 Written Test",
   "source_document": 1068,
   "sort_order": 2,
   "created_at": "2026-07-16T09:47:28.453Z"
@@ -45749,7 +45749,7 @@
  "pk": 5437,
  "fields": {
   "problem": 879,
-  "title": "Technician Drager BG4 Written Test",
+  "title": "Technician Dräger BG4 Written Test",
   "source_document": 827,
   "sort_order": 5,
   "created_at": "2026-07-16T09:47:49.934Z"
@@ -45782,7 +45782,7 @@
  "pk": 5440,
  "fields": {
   "problem": 883,
-  "title": "Technician Drager Written Test",
+  "title": "Technician Dräger Written Test",
   "source_document": 866,
   "sort_order": 2,
   "created_at": "2026-07-16T09:47:50.380Z"
@@ -45848,7 +45848,7 @@
  "pk": 5446,
  "fields": {
   "problem": 881,
-  "title": "Technician Drager BG4 Written Test",
+  "title": "Technician Dräger BG4 Written Test",
   "source_document": 847,
   "sort_order": 4,
   "created_at": "2026-07-16T09:47:52.788Z"
@@ -45958,7 +45958,7 @@
  "pk": 5456,
  "fields": {
   "problem": 884,
-  "title": "Technician Apparatus Drager Written Test",
+  "title": "Technician Apparatus Dräger Written Test",
   "source_document": 878,
   "sort_order": 4,
   "created_at": "2026-07-16T09:47:57.989Z"
@@ -46442,7 +46442,7 @@
  "pk": 5500,
  "fields": {
   "problem": 861,
-  "title": "Technician Drager BG4 Written Test",
+  "title": "Technician Dräger BG4 Written Test",
   "source_document": 1117,
   "sort_order": 90,
   "created_at": "2026-07-19T00:27:47.623Z"
@@ -46541,7 +46541,7 @@
  "pk": 5509,
  "fields": {
   "problem": 677,
-  "title": "Drager Written Test",
+  "title": "Dräger Written Test",
   "source_document": 372,
   "sort_order": 90,
   "created_at": "2026-07-23T00:09:53.148Z"
@@ -47610,7 +47610,7 @@
  "pk": 253993,
  "fields": {
   "quiz": 5235,
-  "text": "Only DRAGERSORB 400 is to be used to fill the refillable ______",
+  "text": "Only DRÄGERSORB 400 is to be used to fill the refillable ______",
   "image": "",
   "sort_order": 2
  }
@@ -48780,7 +48780,7 @@
  "pk": 254112,
  "fields": {
   "quiz": 5242,
-  "text": "Only DRAGERSORB _____ is to be used to fill the refillable cartridge",
+  "text": "Only DRÄGERSORB _____ is to be used to fill the refillable cartridge",
   "image": "",
   "sort_order": 4
  }
@@ -53950,7 +53950,7 @@
  "pk": 254649,
  "fields": {
   "quiz": 5271,
-  "text": "For the Draeger BG-4 with Sentinel, open the oxygen cylinder valve. The icon “Close cylinder valve” appears on the display, the backlight is on, and a double alarm beep sounds when the pressure is greater than 2600 psi/______ bar",
+  "text": "For the Dräger BG-4 with Sentinel, open the oxygen cylinder valve. The icon “Close cylinder valve” appears on the display, the backlight is on, and a double alarm beep sounds when the pressure is greater than 2600 psi/______ bar",
   "image": "",
   "sort_order": 13
  }
@@ -66450,7 +66450,7 @@
  "pk": 255899,
  "fields": {
   "quiz": 5334,
-  "text": "All repairs beyond the scope of the BioPak 240R and BioPak 240S manual must be repaired by a Drager Representative",
+  "text": "All repairs beyond the scope of the BioPak 240R and BioPak 240S manual must be repaired by a Dräger Representative",
   "image": "",
   "sort_order": 26
  }
@@ -86920,7 +86920,7 @@
  "pk": 258037,
  "fields": {
   "quiz": 5415,
-  "text": "Drager Safety needs to perform a major overhaul of the pressure reducer every 5 years",
+  "text": "Dräger Safety needs to perform a major overhaul of the pressure reducer every 5 years",
   "image": "",
   "sort_order": 24
  }
@@ -93390,7 +93390,7 @@
  "pk": 258719,
  "fields": {
   "quiz": 5440,
-  "text": "Repair and general overhaul of the apparatus may only be carried out by Draeger personnel",
+  "text": "Repair and general overhaul of the apparatus may only be carried out by Dräger personnel",
   "image": "",
   "sort_order": 10
  }
@@ -94880,7 +94880,7 @@
  "pk": 258868,
  "fields": {
   "quiz": 5446,
-  "text": "Drager BG 4s meet MSHA explosion-proofing standards for:",
+  "text": "Dräger BG 4s meet MSHA explosion-proofing standards for:",
   "image": "",
   "sort_order": 0
  }
@@ -95690,7 +95690,7 @@
  "pk": 258949,
  "fields": {
   "quiz": 5449,
-  "text": "Repair and general overhaul of the apparatus can only be performed by Draeger personnel",
+  "text": "Repair and general overhaul of the apparatus can only be performed by Dräger personnel",
   "image": "",
   "sort_order": 1
  }
@@ -154580,7 +154580,7 @@
  "pk": 820035,
  "fields": {
   "question": 255114,
-  "text": "Dragersorb",
+  "text": "Drägersorb",
   "is_correct": false,
   "sort_order": 2
  }

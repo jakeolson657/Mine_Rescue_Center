@@ -16,6 +16,7 @@ import django
 django.setup()
 from django.db.models.signals import post_delete
 from pages.models import ProblemDocument, Quiz, QuizQuestion, QuizChoice, delete_image_on_question_delete
+from house_spelling import house_spelling
 
 # Deleting the old questions on an update would fire the image-delete signal and
 # wipe the diagram files this quiz points at. Disconnect it for the operation.
@@ -33,12 +34,12 @@ quiz, created = Quiz.objects.update_or_create(
     defaults={'sort_order': 90})
 quiz.questions.all().delete()
 for qi, q in enumerate(qs):
-    qq = QuizQuestion(quiz=quiz, text=q['text'], sort_order=qi)
+    qq = QuizQuestion(quiz=quiz, text=house_spelling(q['text']), sort_order=qi)
     if q.get('image_rel'):
         qq.image.name = q['image_rel']
     qq.save()
     for ci, c in enumerate(q['choices']):
-        QuizChoice.objects.create(question=qq, text=c['text'], is_correct=c['is_correct'], sort_order=ci)
+        QuizChoice.objects.create(question=qq, text=house_spelling(c['text']), is_correct=c['is_correct'], sort_order=ci)
 
 bad = [x.id for x in quiz.questions.all() if sum(c.is_correct for c in x.choices.all()) != 1]
 print(f"{'created' if created else 'updated'} quiz pk={quiz.pk} '{quiz.title}' "

@@ -6,7 +6,7 @@
  * Scenarios. Scoring is NIOSH's: +10 for each good part installed and each
  * tester test completed; -5 for a part left out, a flawed part left in, a
  * good part swapped, or a test not completed. Testing is on a simulated
- * Draeger RZ 7000 and Sentinel, in the order the Instructions for Use give.
+ * Dräger RZ 7000 and Sentinel, in the order the Instructions for Use give.
  */
 (function () {
     'use strict';

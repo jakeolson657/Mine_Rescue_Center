@@ -270,7 +270,7 @@ _WRITTEN_TEST_KEYWORDS = [
     ('first-aid', ('first aid', 'first-aid')),
     ('team-trainer', ('trainer',)),
     ('preshift', ('preshift', 'pre-shift')),
-    ('bench', ('bench', 'bg4', 'bg-4', 'drager', 'biopak', 'biomarine',
+    ('bench', ('bench', 'bg4', 'bg-4', 'dräger', 'drager', 'draeger', 'biopak', 'biomarine',
                'bio 240', '240r', 'pro air', 'proair')),
     ('technician', ('technician', 'tech team')),
     ('field', ('field', 'mine rescue', 'day 1', 'day 2', 'general')),
@@ -572,9 +572,9 @@ def delete_files_on_scorecard_delete(sender, instance, **kwargs):
 
 
 class BenchingApparatus(models.Model):
-    """A breathing apparatus teams bench, e.g. Draeger PSS BG4 plus. Groups
+    """A breathing apparatus teams bench, e.g. Dräger PSS BG4 plus. Groups
     the benching resources (manuals, IFUs, checklists) for that unit."""
-    name = models.CharField(max_length=255, help_text="e.g. Draeger PSS BG4 plus")
+    name = models.CharField(max_length=255, help_text="e.g. Dräger PSS BG4 plus")
     description = models.TextField(blank=True, help_text="Optional note shown above the unit's resource list")
     sort_order = models.PositiveIntegerField(default=0, help_text="Units are listed lowest number first")
 

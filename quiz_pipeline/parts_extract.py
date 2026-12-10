@@ -1,4 +1,4 @@
-"""Extract diagram-based 'parts identification' questions from Draeger 240R
+"""Extract diagram-based 'parts identification' questions from Dräger 240R
 bench-test PDFs. Each such page has: a title, an exploded diagram, a table
 mapping consecutive part numbers to designations with a blank and a "(NN)"
 question marker, and a choice grid where each column is one question (NN) with

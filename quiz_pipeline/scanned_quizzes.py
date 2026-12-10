@@ -56,7 +56,7 @@ SW_FIELD = [
  q("The command center for rescue and recovery operations is generally only consisting of federal and state officials?", TF, 'B'),
 ]
 
-# ---- 2014 Southwest Regional TECHNICIAN Drager BG4 (pk1117); handwritten key p0.
+# ---- 2014 Southwest Regional TECHNICIAN Dräger BG4 (pk1117); handwritten key p0.
 # Dropped: q4 & q6 (answer depends on a circled diagram), q10 (key blank, "not a
 # good question"), q11 & q21 (protested / ambiguous key marks). ----
 SW_BG4 = [
@@ -346,7 +346,7 @@ WV_DAY1 = [
  q("The main objectives of exploration work during a mine fire are locating the fire and ___ conditions in the fire area.", ["Evaluating", "Observation", "Assessing"], 'C'),
 ]
 
-# ---- 2023 Missouri Regional Drager BG-4 (pk372, scanned); clean printed key
+# ---- 2023 Missouri Regional Dräger BG-4 (pk372, scanned); clean printed key
 # pk373. q1-6 MC; q11-20 parts (Sentinel p1, Oxygen Cylinder p2). The q7-10 pages
 # are missing from the source PDF (key lists them but no question pages). ----
 _MD = '2023_missouri_drager_'
@@ -476,7 +476,7 @@ SCANNED = [
  {'source_pk': 1652, 'title': 'Written Test', 'questions': NMRA2019},
  {'source_pk': 1145, 'title': 'BioPak Written Test', 'questions': BIOPAK_2015 + OV_BENCH_PARTS},
  {'source_pk': 1114, 'title': 'Field Written Test', 'questions': SW_FIELD},
- {'source_pk': 1117, 'title': 'Technician Drager BG4 Written Test', 'questions': SW_BG4},
+ {'source_pk': 1117, 'title': 'Technician Dräger BG4 Written Test', 'questions': SW_BG4},
  {'source_pk': 1383, 'title': 'Technician Written Test', 'questions': TENN_TECH},
  {'source_pk': 917, 'title': 'Preshift Written Test', 'questions': OV_PRESHIFT},
  {'source_pk': 913, 'title': 'Bench Written Test', 'questions': OV_BENCH + OV_BENCH_PARTS},
