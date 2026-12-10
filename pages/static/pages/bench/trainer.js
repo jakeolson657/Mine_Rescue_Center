@@ -180,7 +180,7 @@
         { id: 'quick', name: 'Quick Bench', text: 'Random flaws in random parts. Find them on the table or with the tester, swap them, and finish ready for use.' },
         { id: 'scenario', name: 'Scenarios', soon: !SCENARIOS_READY, text: SCENARIOS_READY
             ? 'Run a scenario an instructor built, or (instructors) build one: pick the flaws, timer and checklist options.'
-            : 'Instructors will be able to build a scenario (pick the flaws, timer and checklist options) and send trainees a link to it.' },
+            : 'Run bench problems from previous competitions.' },
     ];
 
     function renderMenu(note) {
