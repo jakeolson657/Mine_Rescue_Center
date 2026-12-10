@@ -39,7 +39,13 @@
     .ws-result ul, .ws-result ol { padding-left: 18px; margin: 4px 0 0; }
     .ws-result li { font-size: 14px; line-height: 1.5; }
     .ws-result .tm-btn { margin-top: 10px; }
+    .ws-answer { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(0,0,0,.15); text-align: center; }
+    .ws-answer p { font-size: 13.5px; line-height: 1.45; margin: 0 0 8px; text-align: left; }
+    .ws-answer ol, .ws-answer ul { text-align: left; }
+    .ws-answer .vb-svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
     .ws-move { display: none; }
+    .ws-dock { position: static; }   /* the floating result hangs from the top of the panel, not the controls */
+    .ws-dock.showing .ws-hint, .ws-dock.showing .ws-move { display: none; }   /* make room for a grade result */
     .ws-pick { display: flex; gap: 6px; align-items: center; flex: 1; min-width: 0; justify-content: flex-end; }
     .ws-pick select { font: inherit; font-size: 15px; padding: 8px; border: 1px solid #d8d2c8; border-radius: 8px; background: #fff; color: var(--ink); min-width: 0; flex: 1; text-overflow: ellipsis; }
     @media (min-width: 861px), (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
@@ -90,7 +96,6 @@
             <div class="tm-btns">
                 <button type="button" class="tm-btn primary" id="check">Grade it</button>
                 <button type="button" class="tm-btn" id="reset">Start over</button>
-                <button type="button" class="tm-btn" id="answer">Show answer</button>
             </div>
             <div id="result" aria-live="polite"></div>
             <div class="tm-btns ws-move">
@@ -144,17 +149,21 @@
             $('pick').options[i].textContent = (done[p.n] ? '✓ ' : '') + p.n + '. ' + p.title;
         });
     }
-    function hush() { $('result').textContent = ''; $('result').className = ''; }
+    function hush() { $('result').textContent = ''; $('result').className = ''; document.querySelector('.ws-dock').classList.remove('showing'); }
     function say(kind, head, list, ordered) {
         var r = $('result'), b = document.createElement('b');
         r.className = 'ws-result ' + kind;
         r.textContent = '';
+        document.querySelector('.ws-dock').classList.add('showing');
         b.textContent = head;
         r.appendChild(b);
-        if (!list || !list.length) return;
+        if (list && list.length) r.appendChild(listOf(list, ordered));
+        fit();
+    }
+    function listOf(list, ordered) {
         var ul = document.createElement(ordered ? 'ol' : 'ul');
         list.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
-        r.appendChild(ul);
+        return ul;
     }
     function pct(x) { return Math.round((x || 0) * 100) + '%'; }
     function goalText(g) {
@@ -216,11 +225,11 @@
     function openMap(p) {
         $('mapctl').style.display = '';
         $('airbox').style.display = '';
-        $('answer').textContent = 'Show answer';
         board = VentBoard.Board($('board'), p, {
             onChange: function (b) {
                 work[cur] = Object.assign({}, b.placed);
-                if ($('tools').children.length) counts();
+                // board is still unset (or the last problem's) while the new map first paints.
+                if (board === b && $('tools').children.length) counts();
                 goals(p, b.grade());
                 scale();
                 hush();
@@ -268,7 +277,6 @@
         box.addEventListener('submit', function (e) { e.preventDefault(); check(); });
         $('board').textContent = '';
         $('board').appendChild(box);
-        $('answer').textContent = 'Show working';
     }
     function open(i) {
         var p = problems[i];
@@ -300,26 +308,82 @@
         try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) { /* storage off */ }
         marks();
     }
+    // After grading, show the answer under the result. Seeing it before
+    // getting the problem right means the problem is not marked solved.
+    var peeked = {};
+    function answer() {
+        var p = problems[cur], box = document.createElement('div'), h = document.createElement('p');
+        box.className = 'ws-answer';
+        if (p.kind === 'map') {
+            h.textContent = 'One right answer' + (p.min ? ', with ' + p.min + (p.min === 1 ? ' control. ' : ' controls. ') : '. ') + (p.note || 'Other answers can work too.');
+            box.appendChild(h);
+            var pic = document.createElement('div'), b = VentBoard.bounds(p);
+            box.appendChild(pic);
+            VentBoard.draw(pic, p, p.solution).svg.style.width = b.w * 30 + 'px';
+        } else {
+            h.textContent = 'Answer: ' + (p.kind === 'calc' ? p.answer.toLocaleString() + ' ' + p.unit : p.choices[p.answer]);
+            box.appendChild(h);
+            if (p.steps && p.steps.length) box.appendChild(listOf(p.steps, p.kind === 'calc'));
+        }
+        $('result').appendChild(box);
+    }
+    function passed(p, head, list, ordered) {
+        if (peeked[p.n]) head += ' You saw the answer first, so it is not marked solved.';
+        else solved(p);
+        say('ok', head, list, ordered);
+        nextButton();
+        if (p.kind === 'map') answer();
+        fit();
+    }
+    function failed(head, list) {
+        say('no', head, list);
+        peeked[problems[cur].n] = true;
+        answer();
+        fit();
+    }
+    // Where the result floats over the page, let it run down to the buttons;
+    // in the side panel, let it grow up to the problem title.
+    // Then shrink the answer map until everything shows without scrolling.
+    function fit() {
+        var r = $('result'), dock = document.querySelector('.ws-dock'), svg = r.querySelector('.ws-answer svg');
+        r.style.maxHeight = '';
+        if (svg) svg.style.width = svg.dataset.w || svg.style.width;
+        if (!r.className) return;
+        if (getComputedStyle(r).position === 'absolute') {
+            // It may cover the control picker too, down to the Grade it row.
+            var room = $('check').parentNode.getBoundingClientRect().top - r.getBoundingClientRect().top - 10;
+            if (room > 120) r.style.maxHeight = room + 'px';
+        } else {
+            // In the side panel: everything under the problem title is free
+            // while a result shows. Any change to the map clears the result.
+            var free = dock.getBoundingClientRect().top - $('title').getBoundingClientRect().bottom - 10;
+            r.style.maxHeight = Math.max(120, r.clientHeight + free) + 'px';
+        }
+        if (!svg) return;
+        svg.dataset.w = svg.dataset.w || svg.style.width;
+        for (var k = 0; k < 3; k++) {
+            var over = r.scrollHeight - r.clientHeight, box = svg.getBoundingClientRect();
+            if (over <= 0 || !box.height) break;
+            svg.style.width = box.width * Math.max(0.3, (box.height - over - 2) / box.height) + 'px';
+        }
+    }
+    window.addEventListener('resize', fit);
     function check() {
         var p = problems[cur];
         if (p.kind === 'calc') {
             var v = parseFloat(String(work[cur] || '').replace(/,/g, ''));
             if (isNaN(v)) return say('no', 'Type a number first.', []);
-            if (Math.abs(v - p.answer) <= p.tolerance) { solved(p); say('ok', 'Correct: ' + p.answer.toLocaleString() + ' ' + p.unit + '.', p.steps, true); return nextButton(); }
-            return say('no', 'Not yet. Check your working.', []);
+            if (Math.abs(v - p.answer) <= p.tolerance) return passed(p, 'Correct: ' + p.answer.toLocaleString() + ' ' + p.unit + '.', p.steps, true);
+            return failed('Not yet. Check your working.', []);
         }
         if (p.kind === 'choice') {
             if (work[cur] == null) return say('no', 'Pick an answer first.', []);
-            if (work[cur] === p.answer) { solved(p); say('ok', 'Correct.', p.steps); return nextButton(); }
-            return say('no', 'Not that one. Try again.', []);
+            if (work[cur] === p.answer) return passed(p, 'Correct.', p.steps);
+            return failed('Not that one.', []);
         }
         var r = board.grade();
-        if (r.pass) {
-            solved(p);
-            say('ok', r.count <= p.min ? 'Correct, with the fewest controls!' : 'Correct with ' + r.count + ' controls. It can be done with ' + p.min + '.', []);
-            return nextButton();
-        }
-        say('no', 'Not yet.', r.errors.concat(r.goals.map(function (g) { return (g.ok ? 'Done: ' : 'Still to do: ') + goalText(g) + '.'; })));
+        if (r.pass) return passed(p, r.count <= p.min ? 'Correct, with the fewest controls!' : 'Correct with ' + r.count + ' controls. It can be done with ' + p.min + '.', []);
+        failed('Not yet.', r.errors.concat(r.goals.map(function (g) { return (g.ok ? 'Done: ' : 'Still to do: ') + goalText(g) + '.'; })));
     }
     $('check').addEventListener('click', check);
     $('reset').addEventListener('click', function () {
@@ -327,17 +391,6 @@
         delete work[cur];
         open(cur);
         if (p.kind !== 'map') hush();
-    });
-    $('answer').addEventListener('click', function () {
-        var p = problems[cur];
-        if (p.kind === 'map') {
-            board.set(p.solution);
-            say('ok', 'One right answer' + (p.min ? ', using ' + p.min + (p.min === 1 ? ' control.' : ' controls.') : '.'), [p.note || 'Other answers can work too.']);
-        } else if (p.kind === 'calc') {
-            say('ok', 'Answer: ' + p.answer.toLocaleString() + ' ' + p.unit, p.steps, true);
-        } else {
-            say('ok', 'Answer: ' + p.choices[p.answer], p.steps);
-        }
     });
     $('air').addEventListener('change', function () { if (board) board.showAir(this.checked); });
     $('pick').addEventListener('change', function () { open(+this.value); });
