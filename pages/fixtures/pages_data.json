@@ -25380,7 +25380,7 @@
   "problem": 666,
   "title": "Day 2 Written Test",
   "file": "problems/2024_southeast_Mine_Rescue_SETENN_Day_2_MR_TEST.pdf",
-  "answer_key": "",
+  "answer_key": "problems/2024_southeast_Field_Day_2_Written_Test_Key.pdf",
   "sort_order": 10,
   "uploaded_at": "2026-06-12T04:28:21.359Z"
  }
@@ -26064,7 +26064,7 @@
   "problem": 119,
   "title": "Field Day 1 Written Test",
   "file": "problems/2024_harlan_Written_Exams_Harlan_24_D1_MR_Written_Exam.pdf",
-  "answer_key": "",
+  "answer_key": "problems/2024_harlan_Field_Day_1_Written_Test_Key.pdf",
   "sort_order": 10,
   "uploaded_at": "2026-06-12T05:00:06.824Z"
  }
@@ -26076,7 +26076,7 @@
   "problem": 119,
   "title": "Field Day 2 Written Test",
   "file": "problems/2024_harlan_Written_Exams_Harlan_24_D2_MR_Written_Exam.pdf",
-  "answer_key": "",
+  "answer_key": "problems/2024_harlan_Field_Day_2_Written_Test_Key.pdf",
   "sort_order": 20,
   "uploaded_at": "2026-06-12T05:00:09.101Z"
  }
