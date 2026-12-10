@@ -11448,7 +11448,7 @@
   "competition": 1,
   "title": "Bench",
   "description": "",
-  "sort_order": 50,
+  "sort_order": 60,
   "created_at": "2026-06-11T22:12:51.747Z",
   "updated_at": "2026-06-11T22:12:51.747Z"
  }
@@ -11460,7 +11460,7 @@
   "competition": 1,
   "title": "First Aid",
   "description": "",
-  "sort_order": 60,
+  "sort_order": 50,
   "created_at": "2026-06-11T22:12:51.778Z",
   "updated_at": "2026-06-11T22:12:51.778Z"
  }
@@ -11652,7 +11652,7 @@
   "competition": 31,
   "title": "JA",
   "description": "",
-  "sort_order": 60,
+  "sort_order": 30,
   "created_at": "2026-06-12T02:19:31.681Z",
   "updated_at": "2026-06-12T02:19:31.681Z"
  }
@@ -11664,7 +11664,7 @@
   "competition": 31,
   "title": "DK",
   "description": "",
-  "sort_order": 70,
+  "sort_order": 40,
   "created_at": "2026-06-12T02:19:47.861Z",
   "updated_at": "2026-06-12T02:19:47.861Z"
  }
@@ -11676,7 +11676,7 @@
   "competition": 31,
   "title": "DC",
   "description": "",
-  "sort_order": 80,
+  "sort_order": 50,
   "created_at": "2026-06-12T02:22:05.202Z",
   "updated_at": "2026-06-12T02:22:05.202Z"
  }
@@ -11688,7 +11688,7 @@
   "competition": 31,
   "title": "Practice Written Tests",
   "description": "",
-  "sort_order": 90,
+  "sort_order": 60,
   "created_at": "2026-06-12T02:23:48.436Z",
   "updated_at": "2026-06-12T02:23:48.436Z"
  }
@@ -12036,7 +12036,7 @@
   "competition": 53,
   "title": "Preshift",
   "description": "",
-  "sort_order": 30,
+  "sort_order": 40,
   "created_at": "2026-06-12T03:18:28.302Z",
   "updated_at": "2026-06-12T03:18:28.302Z"
  }
@@ -12048,7 +12048,7 @@
   "competition": 53,
   "title": "Team Technician",
   "description": "",
-  "sort_order": 40,
+  "sort_order": 30,
   "created_at": "2026-06-12T03:18:47.513Z",
   "updated_at": "2026-06-12T03:18:47.513Z"
  }
@@ -12096,7 +12096,7 @@
   "competition": 55,
   "title": "Bench",
   "description": "",
-  "sort_order": 20,
+  "sort_order": 30,
   "created_at": "2026-06-12T03:27:29.980Z",
   "updated_at": "2026-06-12T03:27:29.980Z"
  }
@@ -12108,7 +12108,7 @@
   "competition": 55,
   "title": "First Aid",
   "description": "",
-  "sort_order": 30,
+  "sort_order": 20,
   "created_at": "2026-06-12T03:27:44.691Z",
   "updated_at": "2026-06-12T03:27:44.691Z"
  }
@@ -12276,7 +12276,7 @@
   "competition": 65,
   "title": "Bench",
   "description": "",
-  "sort_order": 20,
+  "sort_order": 30,
   "created_at": "2026-06-12T03:59:38.613Z",
   "updated_at": "2026-06-12T03:59:38.613Z"
  }
@@ -12288,7 +12288,7 @@
   "competition": 65,
   "title": "First Aid",
   "description": "",
-  "sort_order": 30,
+  "sort_order": 20,
   "created_at": "2026-06-12T03:59:45.587Z",
   "updated_at": "2026-06-12T03:59:45.587Z"
  }
@@ -12336,7 +12336,7 @@
   "competition": 67,
   "title": "Bench",
   "description": "",
-  "sort_order": 30,
+  "sort_order": 40,
   "created_at": "2026-06-12T04:05:40.429Z",
   "updated_at": "2026-06-12T04:05:40.429Z"
  }
@@ -12348,7 +12348,7 @@
   "competition": 67,
   "title": "First Aid",
   "description": "",
-  "sort_order": 40,
+  "sort_order": 30,
   "created_at": "2026-06-12T04:05:58.564Z",
   "updated_at": "2026-06-12T04:05:58.564Z"
  }
@@ -12564,7 +12564,7 @@
   "competition": 77,
   "title": "Bench",
   "description": "",
-  "sort_order": 30,
+  "sort_order": 40,
   "created_at": "2026-06-12T04:47:51.446Z",
   "updated_at": "2026-06-12T04:47:51.446Z"
  }
@@ -12576,7 +12576,7 @@
   "competition": 77,
   "title": "First Aid",
   "description": "",
-  "sort_order": 40,
+  "sort_order": 30,
   "created_at": "2026-06-12T04:48:07.687Z",
   "updated_at": "2026-06-12T04:48:07.687Z"
  }
@@ -13440,7 +13440,7 @@
   "competition": 123,
   "title": "Preshift",
   "description": "",
-  "sort_order": 30,
+  "sort_order": 40,
   "created_at": "2026-06-12T21:38:20.322Z",
   "updated_at": "2026-06-12T21:38:20.322Z"
  }
@@ -13452,7 +13452,7 @@
   "competition": 123,
   "title": "Bench",
   "description": "",
-  "sort_order": 40,
+  "sort_order": 30,
   "created_at": "2026-06-12T21:38:38.441Z",
   "updated_at": "2026-06-12T21:38:38.441Z"
  }
@@ -13488,7 +13488,7 @@
   "competition": 125,
   "title": "Preshift",
   "description": "",
-  "sort_order": 20,
+  "sort_order": 30,
   "created_at": "2026-06-12T21:38:56.433Z",
   "updated_at": "2026-06-12T21:38:56.433Z"
  }
@@ -13500,7 +13500,7 @@
   "competition": 125,
   "title": "First Aid",
   "description": "",
-  "sort_order": 30,
+  "sort_order": 20,
   "created_at": "2026-06-12T21:39:49.316Z",
   "updated_at": "2026-06-12T21:39:49.316Z"
  }
@@ -13632,7 +13632,7 @@
   "competition": 132,
   "title": "Preshift",
   "description": "",
-  "sort_order": 30,
+  "sort_order": 40,
   "created_at": "2026-06-13T00:07:02.473Z",
   "updated_at": "2026-06-13T00:07:02.473Z"
  }
@@ -13644,7 +13644,7 @@
   "competition": 132,
   "title": "First Aid",
   "description": "",
-  "sort_order": 40,
+  "sort_order": 30,
   "created_at": "2026-06-13T00:07:17.446Z",
   "updated_at": "2026-06-13T00:07:17.446Z"
  }
@@ -13824,7 +13824,7 @@
   "competition": 143,
   "title": "Preshift",
   "description": "",
-  "sort_order": 20,
+  "sort_order": 30,
   "created_at": "2026-06-13T00:21:04.389Z",
   "updated_at": "2026-06-13T00:21:04.389Z"
  }
@@ -13836,7 +13836,7 @@
   "competition": 143,
   "title": "First Aid",
   "description": "",
-  "sort_order": 30,
+  "sort_order": 20,
   "created_at": "2026-06-13T00:22:00.157Z",
   "updated_at": "2026-06-13T00:22:00.157Z"
  }
@@ -14088,7 +14088,7 @@
   "competition": 156,
   "title": "Team Technician",
   "description": "",
-  "sort_order": 30,
+  "sort_order": 20,
   "created_at": "2026-06-13T01:04:07Z",
   "updated_at": "2026-06-13T01:04:07Z"
  }
@@ -14316,7 +14316,7 @@
   "competition": 169,
   "title": "Preshift",
   "description": "",
-  "sort_order": 20,
+  "sort_order": 30,
   "created_at": "2026-06-13T01:34:48.479Z",
   "updated_at": "2026-06-13T01:34:48.479Z"
  }
@@ -14328,7 +14328,7 @@
   "competition": 169,
   "title": "First Aid",
   "description": "",
-  "sort_order": 30,
+  "sort_order": 20,
   "created_at": "2026-06-13T01:35:34.125Z",
   "updated_at": "2026-06-13T01:35:34.125Z"
  }
@@ -14592,7 +14592,7 @@
   "competition": 185,
   "title": "Preshift",
   "description": "",
-  "sort_order": 30,
+  "sort_order": 40,
   "created_at": "2026-06-13T02:02:31.677Z",
   "updated_at": "2026-06-13T02:02:31.677Z"
  }
@@ -14604,7 +14604,7 @@
   "competition": 185,
   "title": "First Aid",
   "description": "",
-  "sort_order": 40,
+  "sort_order": 30,
   "created_at": "2026-06-13T02:06:02.019Z",
   "updated_at": "2026-06-13T02:06:02.019Z"
  }
@@ -14880,7 +14880,7 @@
   "competition": 202,
   "title": "Preshift",
   "description": "",
-  "sort_order": 30,
+  "sort_order": 40,
   "created_at": "2026-06-13T02:25:11.738Z",
   "updated_at": "2026-06-13T02:25:11.738Z"
  }
@@ -14892,7 +14892,7 @@
   "competition": 202,
   "title": "Bench",
   "description": "",
-  "sort_order": 40,
+  "sort_order": 30,
   "created_at": "2026-06-13T02:26:51.584Z",
   "updated_at": "2026-06-13T02:26:51.584Z"
  }
@@ -14976,7 +14976,7 @@
   "competition": 205,
   "title": "Preshift",
   "description": "",
-  "sort_order": 40,
+  "sort_order": 50,
   "created_at": "2026-06-13T02:34:14.094Z",
   "updated_at": "2026-06-13T02:34:14.094Z"
  }
@@ -14988,7 +14988,7 @@
   "competition": 205,
   "title": "Bench",
   "description": "",
-  "sort_order": 50,
+  "sort_order": 40,
   "created_at": "2026-06-13T02:34:21.188Z",
   "updated_at": "2026-06-13T02:34:21.189Z"
  }
@@ -15624,7 +15624,7 @@
   "competition": 243,
   "title": "Preshift",
   "description": "",
-  "sort_order": 40,
+  "sort_order": 50,
   "created_at": "2026-06-13T03:10:01.852Z",
   "updated_at": "2026-06-13T03:10:01.852Z"
  }
@@ -15636,7 +15636,7 @@
   "competition": 243,
   "title": "Bench",
   "description": "",
-  "sort_order": 50,
+  "sort_order": 40,
   "created_at": "2026-06-13T03:10:15.093Z",
   "updated_at": "2026-06-13T03:10:15.093Z"
  }
@@ -15888,7 +15888,7 @@
   "competition": 256,
   "title": "Preshift",
   "description": "",
-  "sort_order": 30,
+  "sort_order": 40,
   "created_at": "2026-06-13T03:19:12.812Z",
   "updated_at": "2026-06-13T03:19:12.812Z"
  }
@@ -15900,7 +15900,7 @@
   "competition": 256,
   "title": "First Aid",
   "description": "",
-  "sort_order": 40,
+  "sort_order": 30,
   "created_at": "2026-06-13T03:19:34.937Z",
   "updated_at": "2026-06-13T03:19:34.937Z"
  }
@@ -19344,7 +19344,7 @@
   "competition": 298,
   "title": "Written Tests",
   "description": "",
-  "sort_order": 30,
+  "sort_order": 20,
   "created_at": "2026-07-02T21:32:04.318Z",
   "updated_at": "2026-07-02T21:32:04.318Z"
  }
@@ -20604,7 +20604,7 @@
   "competition": 156,
   "title": "Written Tests",
   "description": "",
-  "sort_order": 40,
+  "sort_order": 30,
   "created_at": "2026-07-02T22:37:39.847Z",
   "updated_at": "2026-07-02T22:37:39.847Z"
  }
@@ -20820,7 +20820,7 @@
   "competition": 367,
   "title": "Written Tests",
   "description": "",
-  "sort_order": 40,
+  "sort_order": 30,
   "created_at": "2026-07-24T04:47:56.548Z",
   "updated_at": "2026-07-24T04:47:56.548Z"
  }
@@ -21000,7 +21000,7 @@
   "competition": 400,
   "title": "Bench Day 1",
   "description": "",
-  "sort_order": 0,
+  "sort_order": 10,
   "created_at": "2026-08-15T12:00:00Z",
   "updated_at": "2026-08-15T12:00:00Z"
  }
@@ -21012,7 +21012,7 @@
   "competition": 400,
   "title": "Bench Day 2",
   "description": "",
-  "sort_order": 1,
+  "sort_order": 20,
   "created_at": "2026-08-15T12:00:00Z",
   "updated_at": "2026-08-15T12:00:00Z"
  }
@@ -21180,7 +21180,7 @@
   "competition": 400,
   "title": "Written Tests",
   "description": "",
-  "sort_order": 10,
+  "sort_order": 30,
   "created_at": "2026-08-18T22:29:22.586Z",
   "updated_at": "2026-08-18T22:29:22.587Z"
  }

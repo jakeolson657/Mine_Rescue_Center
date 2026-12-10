@@ -209,9 +209,9 @@ class Competition(models.Model):
 PROBLEM_CATEGORIES = [
     ('coal', 'Coal'),
     ('mnm', 'MNM'),
+    ('first-aid', 'First Aid'),
     ('bench', 'Bench'),
     ('team-technician', 'Team Technician'),
-    ('first-aid', 'First Aid'),
     ('preshift', 'Preshift'),
     ('written', 'Written Test'),
 ]

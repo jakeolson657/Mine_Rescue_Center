@@ -295,7 +295,7 @@ class CategorizeProblemTests(TestCase):
         self.assertEqual(categorize_problem("Team Technician"), ['team-technician'])
         # "Benchman" is the bench contest, not the team technician contest.
         self.assertEqual(categorize_problem("First Aid & Benchman Day 1"),
-                         ['bench', 'first-aid'])
+                         ['first-aid', 'bench'])
 
     def test_mine_type_matches_title_or_competition(self):
         self.assertEqual(categorize_problem("2024 Loveland COAL Day 1"), ['coal'])
