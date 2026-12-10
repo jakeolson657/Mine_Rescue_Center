@@ -43,8 +43,18 @@
             ys.push(d[1], d[3]);
             if (d[0] === d[2]) xs.push(d[0] + textSide(p, d) * 4.4);   // room for the text
         });
+        var bd = bottomDim(p);
+        if (bd) ys.push(bd[1] + 1.6);   // its text sits under the line
         var x = Math.min.apply(null, xs), y = Math.min.apply(null, ys);
         return { x: x - 0.6, y: y - 1.8, w: Math.max.apply(null, xs) - x + 1.2, h: Math.max.apply(null, ys) - y + 2.4 };
+    }
+
+    // A width drawn across the bottom of the drift, inside it: its text goes
+    // under the line, so the start arrow can stand just above it. (A width
+    // drawn below the drift's end, as in the tutorial, is left alone.)
+    function bottomDim(p) {
+        var low = Math.max.apply(null, p.outline.map(function (q) { return q[1]; }));
+        return (p.dims || []).filter(function (d) { return d[1] === d[3] && d[1] >= low - 2 && d[1] < low; })[0];
     }
 
     function dim(g, p, d) {
@@ -59,7 +69,7 @@
         });
         var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
         if (d[1] === d[3]) {
-            el('text', { x: mx, y: my - 0.4, class: 'tb-dimtext', 'text-anchor': 'middle' }, g, feet(len));
+            el('text', { x: mx, y: d === bottomDim(p) ? my + 1.45 : my - 0.4, class: 'tb-dimtext', 'text-anchor': 'middle' }, g, feet(len));
         } else {
             var side = textSide(p, d);
             el('text', { x: mx + side * 0.5, y: my + 0.45, class: 'tb-dimtext', 'text-anchor': side < 0 ? 'end' : 'start' }, g, feet(len));
@@ -94,13 +104,24 @@
         });
 
         // Direction of travel: where the team starts, and where it has to get to.
-        var s = problem.start;
-        arrow(svg, s, [s[0], s[1] - 4], 'tb-travel');
+        // Both arrows are the same length and keep clear of the measurements
+        // and the unsafe roof.
+        var ARROW = 3.4, CLEAR = 1.1, s = problem.start, bd = bottomDim(problem);
+        var foot = bd ? [(bd[0] + bd[2]) / 2, bd[1] - 0.6] : s;   // centred across the drift
+        var roof = Math.max.apply(null, [].concat.apply([], problem.unsafe).map(function (q) { return q[1]; }));
+        arrow(svg, foot, [foot[0], foot[1] - Math.max(2, Math.min(ARROW, foot[1] - roof - CLEAR))], 'tb-travel');
         var mid = centre(problem.unsafe);
         (problem.through || []).forEach(function (t) {
             var dx = t.at[0] - mid[0], dy = t.at[1] - mid[1], u = Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)];
-            var a = [t.at[0] - u[0] * 3.4, t.at[1] - u[1] * 3.4], b = t.at;
-            arrow(svg, a, b, 'tb-goal');
+            var tip = t.at.slice(), k = u[0] ? 0 : 1;
+            // Stop short of a measurement line that crosses its path.
+            (problem.dims || []).forEach(function (d) {
+                var across = u[0] ? d[0] === d[2] : d[1] === d[3];
+                if (!across) return;
+                var c = d[k], lo = Math.min(d[1 - k], d[3 - k]), hi = Math.max(d[1 - k], d[3 - k]), ahead = (c - tip[k]) * u[k];
+                if (t.at[1 - k] >= lo && t.at[1 - k] <= hi && ahead > -ARROW && ahead < 1.4) tip[k] = c - u[k] * 1.4;
+            });
+            arrow(svg, [tip[0] - u[0] * ARROW, tip[1] - u[1] * ARROW], tip, 'tb-goal');
         });
         (problem.dims || []).forEach(function (d) { dim(svg, problem, d); });
         layer.links = el('g', {}, svg);

@@ -53,7 +53,10 @@
 .lg-rib { border: 1px solid #3b5f94; background: repeating-linear-gradient(-45deg, #e0241b 0 2px, #fff 2px 5px); }
 .tm-legend .lg-post { width: 14px; border-radius: 50%; background: #4a79b8; border: 1px solid #2f568d; }
 .lg-cell { background: rgba(51, 160, 106, .25); }
-.tm-legend .lg-travel { height: 3px; background: #5b87c4; }
+.tm-legend .lg-travel, .tm-legend .lg-goal { height: 3px; background: #36609c; position: relative; margin-right: 4px; }
+.tm-legend .lg-goal { background: #1f8a5b; }
+.tm-legend .lg-travel::after, .tm-legend .lg-goal::after { content: ''; position: absolute; right: -5px; top: -4px; border: 5.5px solid transparent; border-left: 7px solid #36609c; border-right: 0; }
+.tm-legend .lg-goal::after { border-left-color: #1f8a5b; }
 
 /* Arrow buttons that move the picked timber. */
 .tm-pad { display: inline-flex; gap: 4px; }
