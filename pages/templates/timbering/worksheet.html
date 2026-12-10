@@ -52,15 +52,14 @@
         .ws-board .tb-svg { flex: none; }
         .ws-board .tm-legend { display: none; }
         .ws-dock { position: static; border-width: 1px 0 0; border-radius: 0; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
-        .ws-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
-        .ws-tray { margin: 0; padding: 0 4px; min-height: 44px; flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; }
+        .ws-tray { margin: 0; padding: 0 12px; min-height: 44px; flex: none; display: flex; align-items: center; justify-content: center; }
         .ws-timbers { flex-wrap: nowrap; gap: 8px; }
         .ws-timbers i { display: none; }
         .ws-timbers i:first-child { display: block; }
         .ws-timbers::after { content: attr(data-left); font-size: 14px; font-weight: 600; white-space: nowrap; }
         @media (max-width: 360px) { .ws-timbers { gap: 5px; } .ws-timbers i { width: 20px; height: 20px; } }
         .ws-tray p, .ws-tray #add, #undo, .ws-move { display: none; }
-        .ws-dock .ws-acts { flex-wrap: nowrap; }
+        .ws-dock .ws-acts { flex-wrap: nowrap; align-items: stretch; }
         .ws-dock .ws-acts .tm-btn { flex: 1; white-space: nowrap; }
         .ws-result { position: absolute; left: 8px; right: 8px; top: 54px; z-index: 5; margin: 0; max-height: 34vh; overflow: auto; box-shadow: 0 4px 18px rgba(0,0,0,.2); }
     }
@@ -114,21 +113,12 @@
         </div>
         <div class="ws-board"><div id="board"></div>{% include 'timbering/_legend.html' %}</div>
         <div class="ws-dock tm-dock">
-            <div class="ws-row">
+            <div class="tm-btns ws-acts">
                 <div class="ws-tray" id="traybox">
                     <div class="ws-timbers" id="tray"></div>
                     <p>Drag a timber onto the map. Drag it off to remove it.</p>
                     <button type="button" class="tm-btn" id="add" style="margin-top:8px;padding:6px 12px">Add a timber</button>
                 </div>
-                <div class="tm-pad" id="pad" role="group" aria-label="Move the picked timber half a foot">
-                    <button type="button" data-d="-0.5,0" aria-label="Left">&#9664;&#xFE0E;</button>
-                    <button type="button" data-d="0,-0.5" aria-label="Up">&#9650;&#xFE0E;</button>
-                    <button type="button" data-d="0,0.5" aria-label="Down">&#9660;&#xFE0E;</button>
-                    <button type="button" data-d="0.5,0" aria-label="Right">&#9654;&#xFE0E;</button>
-                    <button type="button" id="del" aria-label="Remove timber">&#10005;</button>
-                </div>
-            </div>
-            <div class="tm-btns ws-acts">
                 <button type="button" class="tm-btn primary" id="check">Grade it</button>
                 <button type="button" class="tm-btn" id="undo">Remove timber</button>
                 <button type="button" class="tm-btn" id="reset">Start over</button>
@@ -189,9 +179,6 @@
         $('result').textContent = '';
         $('result').className = '';
     }
-    function pad(b) {
-        [].forEach.call($('pad').children, function (n) { n.disabled = !b.picked(); });
-    }
     // Every problem is drawn to one scale: the largest that fits them all.
     var boxes = problems.map(TimberBoard.bounds), most = function (k) { return Math.max.apply(null, boxes.map(function (b) { return b[k]; })); };
     var widest = most('w'), tallest = most('h');
@@ -211,7 +198,7 @@
         $('text').textContent = p.text;
         $('budget').textContent = p.budget;
         $('min').textContent = p.min;
-        board = TimberBoard.Board($('board'), p, { pxPerFt: 17, onChange: refresh, onPaint: pad, onTouch: hush });
+        board = TimberBoard.Board($('board'), p, { pxPerFt: 17, onChange: refresh, onTouch: hush });
         scale();
         board.set(saved);
         $('pick').value = i;
@@ -234,15 +221,9 @@
             ul.appendChild(li);
         });
         r.appendChild(ul);
+        fit();
     }
     $('traybox').addEventListener('pointerdown', function (e) { if (!e.target.closest('button')) board.fromTray(e); });
-    $('pad').addEventListener('click', function (e) {
-        var n = e.target.closest('button');
-        if (!n) return;
-        if (n.id === 'del') return board.remove();
-        var d = n.dataset.d.split(',');
-        board.nudge(+d[0], +d[1]);
-    });
     $('pick').addEventListener('change', function () { open(+this.value); });
     $('add').addEventListener('click', function () { board.addAtStart(); });
     $('undo').addEventListener('click', function () { board.remove(); });
@@ -256,7 +237,17 @@
         box.appendChild(h);
         TimberBoard.still(box, p, p.solution, { pxPerFt: 7, cells: true });
         $('result').appendChild(box);
+        fit();
     }
+    // Where the result floats over the page, let it run down to the controls.
+    function fit() {
+        var r = $('result'), dock = document.querySelector('.ws-dock');
+        r.style.maxHeight = '';
+        if (!r.className || getComputedStyle(r).position !== 'absolute') return;
+        var room = dock.getBoundingClientRect().top - r.getBoundingClientRect().top - 10;
+        if (room > 120) r.style.maxHeight = room + 'px';
+    }
+    window.addEventListener('resize', fit);
     $('check').addEventListener('click', function () {
         var p = problems[cur], r = board.check();
         if (!r.count) return say('no', 'Set some timbers first.', []);
