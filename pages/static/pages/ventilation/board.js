@@ -3,13 +3,16 @@
  * VentBoard.draw(host, problem, placed, opts) draws a still picture.
  * VentBoard.Board(host, problem, opts) is the worksheet board: tap a drift to
  * build the picked control there, tap it again to take it down, tap a door to
- * open or close it. Symbols follow IG 6 Module 3, Visual 1.
+ * open or close it. Symbols follow IG 6 Module 3, Visual 1; after
+ * VentBoard.coal() they follow IG 7 Module 3 (D for a door, check curtains,
+ * box checks, belt conveyors) and use coal words.
  */
 (function () {
     'use strict';
     var NS = 'http://www.w3.org/2000/svg', V = window.VentEngine;
     var W = 0.62;             // drift width, in grid units (2 units between crosscuts)
     var COLS = 'ABCDEFGH';
+    var COAL = false, WAY = 'Drift';
 
     function el(n, a, parent, text) {
         var x = document.createElementNS(NS, n);
@@ -41,6 +44,20 @@
             el('line', { x1: 0.1, y1: -h, x2: 0.1, y2: h, class: cls }, g);
         }
         if (kind === 'seal') [-0.16, 0, 0.16].forEach(function (x) { el('line', { x1: x, y1: -h, x2: x, y2: h, class: c + ' vb-thick' }, g); });
+        if (COAL && (kind === 'door' || kind === 'doorOpen')) {
+            if (kind === 'door') el('line', { x1: 0, y1: -h, x2: 0, y2: h, class: c + ' vb-thick' }, g);
+            else el('line', { x1: 0, y1: -h, x2: W * 0.9, y2: -h, class: c + ' vb-thick' }, g);
+            return;
+        }
+        if (kind === 'check') el('line', { x1: 0, y1: -h, x2: 0, y2: h, class: c + ' vb-thin' }, g);
+        if (kind === 'checkDown') el('line', { x1: -W * 0.4, y1: h - 0.06, x2: W * 0.4, y2: h - 0.06, class: c + ' vb-thin vb-dash' }, g);
+        if (kind === 'boxcheck') {
+            [-0.1, 0.1].forEach(function (x) {
+                el('line', { x1: x, y1: -h, x2: x, y2: -0.13, class: c + ' vb-thick' }, g);
+                el('line', { x1: x, y1: 0.13, x2: x, y2: h, class: c + ' vb-thick' }, g);
+            });
+            el('circle', { cx: 0, cy: 0, r: 0.1, class: c + ' vb-thin' }, g);
+        }
         if (kind === 'door') {
             el('line', { x1: 0, y1: -h, x2: 0, y2: h, class: c + ' vb-thick' }, g);
             el('path', { d: 'M0 ' + (-W / 2) + ' A' + W / 2 + ' ' + W / 2 + ' 0 0 1 0 ' + W / 2, class: c + ' vb-thin' }, g);
@@ -118,6 +135,17 @@
         el('path', { d: 'M-0.3 -0.3 L0.3 0.3 M0.3 -0.3 L-0.3 0.3', class: 'vb-ink vb-thin' }, fan);
         el('text', { x: 0, y: -0.45, class: 'vb-small' }, fan, 'Main fan');
 
+        // Belt conveyor: a heavy line along one rib of the belt entry, clear of the air arrows.
+        (p.belt || []).forEach(function (e) {
+            var q = ends(p, e), a = angle(q[0], q[1]) * Math.PI / 180, ox = -Math.sin(a) * 0.19, oy = Math.cos(a) * 0.19;
+            if (ox > 0 || oy < 0) { ox = -ox; oy = -oy; }
+            el('line', { x1: q[0][0] + ox, y1: q[0][1] + oy, x2: q[1][0] + ox, y2: q[1][1] + oy, class: 'vb-belt' }, svg);
+        });
+        if (p.belt && p.belt.length) {
+            var bq = ends(p, p.belt[0]), bm = mid(bq[0], bq[1]);
+            el('text', { x: bm[0] + 0.42, y: bm[1] + 0.12, class: 'vb-tag is-belt', 'text-anchor': 'start' }, svg, 'BELT');
+        }
+
         // Line brattice: a dashed line down each dead end it ventilates.
         var hung = {};
         Object.keys(s.brattice).forEach(function (e) { hung[e] = 'ok'; });
@@ -134,10 +162,11 @@
         Object.keys(c).forEach(function (e) {
             if (!c[e] || p.edges.indexOf(e) < 0) return;
             var q = ends(p, e), m = mid(q[0], q[1]);
-            var mine = placed[e] && placed[e] !== 'door' && placed[e] !== 'doorOpen';
+            var mine = placed[e] && !V.TOGGLE[placed[e]];
             var g = el('g', { transform: 'translate(' + m[0] + ' ' + m[1] + ') rotate(' + angle(q[0], q[1]) + ')', class: 'vb-control' }, svg);
             symbol(g, c[e], mine);
-            if (c[e] === 'regulator') el('text', { x: 0, y: 0, class: 'vb-r' + (mine ? ' is-mine' : ''), transform: 'rotate(' + (-angle(q[0], q[1])) + ') translate(0.36 -0.36)' }, g, 'R');
+            var letter = c[e] === 'regulator' ? 'R' : COAL && /^door/.test(c[e]) ? 'D' : /^check/.test(c[e]) ? 'C' : '';
+            if (letter) el('text', { x: 0, y: 0, class: 'vb-r' + (mine ? ' is-mine' : '') + (letter !== 'R' ? ' is-small' : ''), transform: 'rotate(' + (-angle(q[0], q[1])) + ') translate(0.36 -0.36)' }, g, letter);
         });
 
         // Markers.
@@ -186,10 +215,12 @@
         return { svg: svg, state: s, hits: hits };
     }
 
+    function name(p, n) { return (p.labels || {})[n] || n; }
     function label(p, e, c, placed) {
-        var n = V.ends(e), what = { temp: 'temporary bulkhead', permanent: 'permanent bulkhead', blown: 'blown-out bulkhead', door: 'closed mine door', doorOpen: 'open mine door', regulator: 'regulator', seal: 'seal' }[c[e]];
+        var wall = COAL ? 'stopping' : 'bulkhead';
+        var n = V.ends(e), what = { temp: 'temporary ' + wall, permanent: 'permanent ' + wall, blown: 'blown-out ' + wall, door: 'closed mine door', doorOpen: 'open mine door', regulator: 'regulator', seal: 'seal', check: 'check curtain, hung', checkDown: 'check curtain, down', boxcheck: 'box check' }[c[e]];
         if (placed[e] === 'brattice') what = 'line brattice';
-        return 'Drift ' + n[0] + ' to ' + n[1] + (what ? ', ' + what : ', open');
+        return WAY + ' ' + name(p, n[0]) + ' to ' + name(p, n[1]) + (what ? ', ' + what : ', open');
     }
 
     function Board(host, p, opts) {
@@ -211,7 +242,7 @@
             var doors = p.doors || {};
             if (doors[e]) {
                 var now = placed[e] || doors[e];
-                placed[e] = now === 'door' ? 'doorOpen' : 'door';
+                placed[e] = V.TOGGLE[now];
                 if (placed[e] === doors[e]) delete placed[e];
                 return paint();
             }
@@ -239,5 +270,16 @@
     V.names.doorOpen = 'mine door';
     V.names.seal = 'seal';
 
-    window.VentBoard = { draw: draw, Board: Board, bounds: bounds };
+    V.names.check = V.names.checkDown = 'check curtain';
+    V.names.boxcheck = 'box check';
+
+    // Switch the words and symbols to coal (IG 7 Module 3).
+    function coal() {
+        COAL = true;
+        WAY = 'Airway';
+        V.names.temp = 'temporary stopping';
+        V.names.permanent = 'permanent stopping';
+    }
+
+    window.VentBoard = { draw: draw, Board: Board, bounds: bounds, coal: coal };
 })();

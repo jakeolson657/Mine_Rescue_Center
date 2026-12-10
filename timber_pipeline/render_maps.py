@@ -7,6 +7,7 @@ page = 1-based PDF page). Run from the project root after editing it:
 
     venv/Scripts/python timber_pipeline/render_maps.py              # timbering
     venv/Scripts/python timber_pipeline/render_maps.py ventilation  # ventilation
+    venv/Scripts/python timber_pipeline/render_maps.py ventilation_coal  # coal ventilation
 
 Images go to media/training/{name}/maps-hd/{doc}-{page}.webp, listed by
 pages/{name}_repository.json (media is not in git, so copy that folder to the

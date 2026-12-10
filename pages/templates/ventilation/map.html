@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block large_only %} class="large-only"{% endblock %}
-{% block title %}Ventilation: {{ problem.competition.name }} - Mine Rescue Center{% endblock %}
+{% block title %}{{ v.name }}: {{ problem.competition.name }} - Mine Rescue Center{% endblock %}
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'pages/timbering/timbering.css' %}">
 <link rel="stylesheet" href="{% static 'pages/ventilation/ventilation.css' %}">
@@ -51,18 +51,18 @@
 {% include 'partials/icon_symbols.html' %}
 <script>document.body.classList.add('tm-app-page')</script>
 <section class="tm-head"><div class="tm-head-inner">
-    <a class="tm-back" href="{% url 'ventilation_repository' %}">&larr; Back to all past contests</a>
+    <a class="tm-back" href="{% url v.urls.repository %}">&larr; Back to all past contests</a>
     <h1>{{ problem.competition.name }}</h1>
     <p>{{ problem.title }}{% if problem.competition.year %}, {{ problem.competition.year }}{% endif %}</p>
 </div></section>
 <div class="tm-wrap"><div class="tm-app">
-    <div class="tm-app-head"><a href="{% url 'ventilation_repository' %}">&larr; Back</a><b>{{ problem.competition.name }}: {{ problem.title }}{% if problem.competition.year %}, {{ problem.competition.year }}{% endif %}</b></div>
+    <div class="tm-app-head"><a href="{% url v.urls.repository %}">&larr; Back</a><b>{{ problem.competition.name }}: {{ problem.title }}{% if problem.competition.year %}, {{ problem.competition.year }}{% endif %}</b></div>
     <details class="mp-how" id="how" open>
         <summary>How this works</summary>
         <ol>
             <li><b>Read the map.</b> Open the packet for the briefing. Find the intake and exhaust, the fan, the fresh air base and every control.</li>
             <li><b>Trace the air.</b> Put fresh air arrows where air moves now, and smoky air arrows where it carries smoke or gas.</li>
-            <li><b>Plan the changes.</b> Place the bulkheads, brattice, regulators and doors you would ask the command center for. Leave the air into unexplored areas alone.</li>
+            <li><b>Plan the changes.</b> Place the {% if v.coal %}stoppings, line brattice, regulators, doors and check curtains{% else %}bulkheads, brattice, regulators and doors{% endif %} you would ask the command center for. Leave the air into unexplored areas alone.</li>
             <li><b>Check your work.</b> Compare with the packet's vent plans or solution if it has them. These maps are not graded for you.</li>
         </ol>
         <p>Tap a symbol to add it, then drag it into place. Pinch or scroll to zoom. Drag an empty spot to move the map.</p>
@@ -96,7 +96,7 @@
 (function () {
     function $(id) { return document.getElementById(id); }
     var data = JSON.parse($('map-data').textContent), others = JSON.parse($('others').textContent);
-    var NS = 'http://www.w3.org/2000/svg', KEY = 'vent-map-' + data.maps.map(function (m) { return m.url; }).join();
+    var NS = 'http://www.w3.org/2000/svg', KEY = data.key + data.maps.map(function (m) { return m.url; }).join();
     var store = {}, page = 0, zoom = 1, svg, layer, W, H, sel = null, drag = null, pinch = null, pan = null, crop, state;
     var LIFT = 44;   // with a finger, hold things this many pixels above the fingertip
     var BLUE = '#2f62b0', AIR = '#2a73c9', DIRTY = '#8b5a2b';
@@ -115,6 +115,14 @@
         door: { label: 'Mine door', icon: '<path d="M12 2v16" stroke="#2f62b0" stroke-width="3"/><path d="M12 3a7 7 0 0 1 0 14" stroke="#2f62b0" stroke-width="1.6" fill="none"/>',
             draw: function (g, u) { line(g, 0, -0.6, 0, 0.6, BLUE, 0.2 * u); el('path', { d: 'M0 -0.55 A0.55 0.55 0 0 1 0 0.55', fill: 'none', stroke: BLUE, 'stroke-width': 0.1 * u }, g); } }
     };
+    // Coal maps use IG 7's words and marks: stoppings, D for a door, check curtains.
+    if (data.coal) {
+        KINDS.temp.label = 'Temporary stopping';
+        KINDS.door = { label: 'Mine door', icon: '<path d="M10 2v16" stroke="#2f62b0" stroke-width="3"/><text x="22" y="14.5" font-size="11" font-weight="800" fill="#2f62b0" text-anchor="middle">D</text>',
+            draw: function (g, u) { line(g, 0, -0.6, 0, 0.6, BLUE, 0.2 * u); el('text', { x: 0.55, y: -0.45, 'font-size': 0.8, 'font-weight': 800, fill: BLUE, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, g, 'D'); } };
+        KINDS.check = { label: 'Check curtain', icon: '<path d="M10 2v16" stroke="#2f62b0" stroke-width="1.6"/><text x="22" y="14.5" font-size="11" font-weight="800" fill="#2f62b0" text-anchor="middle">C</text>',
+            draw: function (g, u) { line(g, 0, -0.6, 0, 0.6, BLUE, 0.1 * u); el('text', { x: 0.55, y: -0.45, 'font-size': 0.8, 'font-weight': 800, fill: BLUE, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, g, 'C'); } };
+    }
     if (!matchMedia('(min-width: 861px) and (min-height: 600px)').matches) $('how').open = false;
     try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { /* storage off */ }
 

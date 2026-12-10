@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}Ventilation Past Contests - Mine Rescue Center{% endblock %}
+{% block title %}{{ v.name }} Past Contests - Mine Rescue Center{% endblock %}
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'pages/timbering/timbering.css' %}">
 <style>
@@ -16,9 +16,9 @@
 {% endblock %}
 {% block content %}
 <section class="tm-head"><div class="tm-head-inner">
-    <a class="tm-back" href="{% url 'training_resources' %}#ventilation">&larr; Back to Training Resources</a>
-    <h1>Ventilation Past Contests</h1>
-    <p>Pick a past Metal and Nonmetal field problem and plan the air on its map, or get a random one.</p>
+    <a class="tm-back" href="{% url 'training_resources' %}#{{ v.anchor }}">&larr; Back to Training Resources</a>
+    <h1>{{ v.name }} Past Contests</h1>
+    <p>Pick a past {{ v.audience }} field problem and plan the air on its map, or get a random one.</p>
 </div></section>
 <div class="tm-wrap">
     <div class="rp-tools">
@@ -28,7 +28,7 @@
     <p id="count" style="margin-bottom:10px;color:var(--steel)" aria-live="polite"></p>
     <ul class="rp-list" id="list">
         {% for p in problems %}
-        <li><a href="{% url 'ventilation_map' p.pk %}"><b>{{ p.competition.name }}</b> <span>{{ p.title }} &middot; {{ p.competition.year|default:"" }}</span></a></li>
+        <li><a href="{% url v.urls.map p.pk %}"><b>{{ p.competition.name }}</b> <span>{{ p.title }} &middot; {{ p.competition.year|default:"" }}</span></a></li>
         {% endfor %}
     </ul>
     <button type="button" class="tm-btn" id="more" style="margin-top:8px">Show more</button>

@@ -260,38 +260,44 @@ def timbering_map(request, pk):
     })
 
 
-def ventilation_tutorial(request):
-    return render(request, 'ventilation/tutorial.html', {'worksheet_count': len(ventilation.worksheet_problems())})
+def ventilation_tutorial(request, kind='mnm'):
+    v = ventilation.SETS[kind]
+    template = 'ventilation/coal_tutorial.html' if v['coal'] else 'ventilation/tutorial.html'
+    return render(request, template, {'v': v, 'worksheet_count': len(ventilation.worksheet_problems(kind))})
 
 
-def ventilation_worksheet(request):
-    return render(request, 'ventilation/worksheet.html', {'problems': ventilation.worksheet_problems()})
+def ventilation_worksheet(request, kind='mnm'):
+    return render(request, 'ventilation/worksheet.html', {
+        'v': ventilation.SETS[kind],
+        'problems': ventilation.worksheet_problems(kind),
+    })
 
 
-def _ventilation_archive():
+def _ventilation_archive(kind='mnm'):
     return (
         CompetitionProblem.objects
-        .filter(pk__in=ventilation.repository_pages())
+        .filter(pk__in=ventilation.repository_pages(kind))
         .select_related('competition')
     )
 
 
-def ventilation_repository(request):
+def ventilation_repository(request, kind='mnm'):
     problems = sorted(
-        _ventilation_archive(),
+        _ventilation_archive(kind),
         key=lambda p: (-(p.competition.year or 0), p.competition.name, p.title),
     )
-    return render(request, 'ventilation/repository.html', {'problems': problems})
+    return render(request, 'ventilation/repository.html', {'v': ventilation.SETS[kind], 'problems': problems})
 
 
-def ventilation_map(request, pk):
-    problem = get_object_or_404(_ventilation_archive(), pk=pk)
+def ventilation_map(request, pk, kind='mnm'):
+    v = ventilation.SETS[kind]
+    problem = get_object_or_404(_ventilation_archive(kind), pk=pk)
     docs = {d.pk: d for d in problem.documents.all() if d.file}
-    pages = [page for page in ventilation.repository_pages()[pk] if page['doc'] in docs]
+    pages = [page for page in ventilation.repository_pages(kind)[pk] if page['doc'] in docs]
     titles = [docs[page['doc']].title for page in pages]
     maps = [
         {
-            'url': f"{settings.MEDIA_URL}training/ventilation/maps-hd/{page['doc']}-{page['page']}" + (f"-s{page['scrub']}" if page.get('scrub') else '') + ('-c' if page.get('clean') else '') + '.webp',
+            'url': f"{settings.MEDIA_URL}training/{v['media']}/maps-hd/{page['doc']}-{page['page']}" + (f"-s{page['scrub']}" if page.get('scrub') else '') + ('-c' if page.get('clean') else '') + '.webp',
             'label': title if titles.count(title) == 1 else f"{title}, page {page['page']}",
         }
         for page, title in zip(pages, titles)
@@ -299,10 +305,11 @@ def ventilation_map(request, pk):
     if not maps:
         raise Http404('The map for this problem is no longer available')
     return render(request, 'ventilation/map.html', {
+        'v': v,
         'problem': problem,
         'docs': docs.values(),
-        'map_data': {'id': pk, 'maps': maps},
-        'others': list(_ventilation_archive().exclude(pk=pk).values_list('pk', flat=True)),
+        'map_data': {'id': pk, 'maps': maps, 'coal': v['coal'], 'key': v['map_key']},
+        'others': list(_ventilation_archive(kind).exclude(pk=pk).values_list('pk', flat=True)),
     })
 
 
@@ -330,6 +337,8 @@ def training_resources(request):
         'timbering_worksheet_count': len(worksheet_problems()),
         'ventilation_map_count': _ventilation_archive().count(),
         'ventilation_worksheet_count': len(ventilation.worksheet_problems()),
+        'coal_ventilation_map_count': _ventilation_archive('coal').count(),
+        'coal_ventilation_worksheet_count': len(ventilation.worksheet_problems('coal')),
     })
 
 

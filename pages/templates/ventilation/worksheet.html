@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block large_only %} class="large-only"{% endblock %}
-{% block title %}Ventilation Worksheet - Mine Rescue Center{% endblock %}
+{% block title %}{{ v.name }} Worksheet - Mine Rescue Center{% endblock %}
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'pages/timbering/timbering.css' %}">
 <link rel="stylesheet" href="{% static 'pages/ventilation/ventilation.css' %}">
@@ -63,14 +63,14 @@
 {% block content %}
 <script>document.body.classList.add('tm-app-page')</script>
 <section class="tm-head"><div class="tm-head-inner">
-    <a class="tm-back" href="{% url 'training_resources' %}#ventilation">&larr; Back to Training Resources</a>
-    <h1>Ventilation Worksheet</h1>
-    <p>{{ problems|length }} problems for Metal and Nonmetal teams.</p>
+    <a class="tm-back" href="{% url 'training_resources' %}#{{ v.anchor }}">&larr; Back to Training Resources</a>
+    <h1>{{ v.name }} Worksheet</h1>
+    <p>{{ problems|length }} problems for {{ v.audience }} teams{% if v.coal %}, from IG 7 Module 3{% endif %}.</p>
 </div></section>
 <div class="tm-wrap">
     <div class="tm-app">
         <div class="tm-app-head">
-            <a href="{% url 'training_resources' %}#ventilation">&larr; Back</a>
+            <a href="{% url 'training_resources' %}#{{ v.anchor }}">&larr; Back</a>
             <div class="ws-pick">
                 <button type="button" id="prev2" aria-label="Previous problem">&lsaquo;</button>
                 <select id="pick" aria-label="Problem"></select>
@@ -90,7 +90,7 @@
         <div class="ws-dock tm-dock">
             <div id="mapctl">
                 <div class="vt-tools" id="tools" role="group" aria-label="Control to build"></div>
-                <p class="ws-hint" id="hint">Pick a control, then tap a drift to build it. Tap it again to take it down.</p>
+                <p class="ws-hint" id="hint"></p>
             </div>
             <div class="tm-btns">
                 <button type="button" class="tm-btn primary" id="check">Grade it</button>
@@ -107,20 +107,23 @@
     <div class="tm-below">
         <details class="tm-card" style="margin-top:18px" open><summary style="cursor:pointer;font-weight:600">Map marks and how it is graded</summary>
             <div style="margin-top:14px">
-                {% include 'ventilation/_legend.html' %}
+                {% if v.coal %}{% include 'ventilation/_legend_coal.html' %}{% else %}{% include 'ventilation/_legend.html' %}{% endif %}
                 <ul style="margin-top:14px">
                     <li>Air moves from the intake shaft to the exhaust shaft, where the main fan is. It splits between every open way, and more goes where the way is shorter.</li>
-                    <li>Bulkheads and closed doors stop air. A regulator lets a little through. A dead end gets no air until line brattice is hung at its mouth, and only if air is moving past the mouth.</li>
+                    {% if v.coal %}<li>Stoppings, closed doors and hung check curtains stop air. A regulator or box check lets a little through. A dead end gets no air until line brattice is hung at its mouth, and only if air is moving past the mouth.</li>
+                    <li>Air that passes through smoke or methane carries it downstream. Brown dashed arrows show where it goes. Never carry methane over a fire.</li>
+                    {% else %}<li>Bulkheads and closed doors stop air. A regulator lets a little through. A dead end gets no air until line brattice is hung at its mouth, and only if air is moving past the mouth.</li>
                     <li>Air that passes through smoke or gas carries it downstream. Brown dashed arrows show where it goes.</li>
-                    <li>Every answer must keep the fresh air base in fresh air, build nothing in the shafts or unexplored areas, and leave the air going into unexplored areas as it was.</li>
-                    <li>The share of air in each drift is worked out by the site. Real mines have leaks and doors that change it. The goals are about the direction you send the air, not exact numbers.</li>
+                    {% endif %}<li>Every answer must keep the fresh air base in fresh air, build nothing in the shafts or unexplored areas, and leave the air going into unexplored areas as it was.</li>
+                    <li>The share of air in each {% if v.coal %}airway{% else %}drift{% endif %} is worked out by the site. Real mines have leaks and doors that change it. The goals are about the direction you send the air, not exact numbers.</li>
                 </ul>
             </div>
         </details>
-        <div class="tm-btns" style="margin-top:4px"><a class="tm-btn" href="{% url 'ventilation_tutorial' %}">Read the tutorial</a><a class="tm-btn" href="{% url 'ventilation_repository' %}">Past contests</a></div>
+        <div class="tm-btns" style="margin-top:4px"><a class="tm-btn" href="{% url v.urls.tutorial %}">Read the tutorial</a><a class="tm-btn" href="{% url v.urls.repository %}">Past contests</a></div>
     </div>
 </div>
 {{ problems|json_script:"problems" }}
+{{ v|json_script:"vent-set" }}
 {% endblock %}
 {% block scripts %}
 <script src="{% static 'pages/ventilation/engine.js' %}"></script>
@@ -128,10 +131,13 @@
 <script>
 (function () {
     var problems = JSON.parse(document.getElementById('problems').textContent);
+    var SET = JSON.parse(document.getElementById('vent-set').textContent), COAL = SET.coal;
+    if (COAL) VentBoard.coal();
     function $(id) { return document.getElementById(id); }
-    var done = {}, cur = 0, board = null, KEY = 'ventilation-done', work = {}, tool = 'temp';
+    var done = {}, cur = 0, board = null, KEY = SET.key, work = {}, tool = 'temp';
+    var WAY = COAL ? 'an entry or crosscut' : 'a drift';
     var TOOLS = [
-        ['temp', 'Temporary bulkhead', '<path d="M17 2v16" stroke="#2f62b0" stroke-width="3" stroke-linecap="round"/>'],
+        ['temp', COAL ? 'Temporary stopping' : 'Temporary bulkhead', '<path d="M17 2v16" stroke="#2f62b0" stroke-width="3" stroke-linecap="round"/>'],
         ['brattice', 'Line brattice', '<path d="M2 10h30" stroke="#2f62b0" stroke-width="2" stroke-dasharray="5 3"/>'],
         ['regulator', 'Regulator', '<path d="M12 2v6M12 12v6" stroke="#2f62b0" stroke-width="3"/><text x="23" y="14.5" font-size="11" font-weight="800" fill="#2f62b0" text-anchor="middle">R</text>']
     ];
@@ -174,9 +180,11 @@
             $('tools').appendChild(b);
         });
         $('tools').style.display = have.length ? '' : 'none';
+        var toggles = Object.keys(p.doors || {}).map(function (e) { return p.doors[e]; }).join();
+        var tapWhat = /check/.test(toggles) ? (/door/.test(toggles) ? 'Tap a door or check curtain to open or close it.' : 'Tap a check curtain to hang it or take it down.') : 'Tap a door to open or close it.';
         $('hint').textContent = have.length
-            ? 'Pick a control, then tap a drift to build it. Tap it again to take it down.' + (p.doors ? ' Tap a door to open or close it.' : '')
-            : 'Tap a door to open or close it.';
+            ? 'Pick a control, then tap ' + WAY + ' to build it. Tap it again to take it down.' + (p.doors ? ' ' + tapWhat : '')
+            : tapWhat;
     }
     function counts() {
         var p = problems[cur];

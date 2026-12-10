@@ -6,6 +6,8 @@
  * difference across it, like a resistor; a bulkhead or closed door stops it and
  * a regulator lets a little through. Air moving through smoke or gas carries it
  * downstream. A dead end gets no air unless line brattice is hung at its mouth.
+ * Doors and check curtains can be opened or closed (or rehung) by the trainee;
+ * a box check lets a little air through, like a regulator.
  *
  * Works in the browser (window.VentEngine) and in Node (module.exports), so
  * the worksheet problems can be checked from the command line.
@@ -13,7 +15,9 @@
 (function (root) {
     'use strict';
 
-    var BLOCKS = { temp: 1, permanent: 1, door: 1, seal: 1 };
+    var BLOCKS = { temp: 1, permanent: 1, door: 1, seal: 1, check: 1 };
+    // Controls already in the mine that the trainee can open or close.
+    var TOGGLE = { door: 'doorOpen', doorOpen: 'door', check: 'checkDown', checkDown: 'check' };
     var REGULATOR = 0.12;   // a regulator passes this share of an open drift's air
     var MOVING = 0.04;      // air counts as moving above this share of the mine's air
     var MOUTH = 0.25;       // line brattice needs this share moving past its mouth
@@ -32,8 +36,7 @@
         Object.keys(p.fixed || {}).forEach(function (e) { out[e] = p.fixed[e]; });
         Object.keys(p.doors || {}).forEach(function (e) { out[e] = p.doors[e]; });
         Object.keys(placed || {}).forEach(function (e) {
-            if (placed[e] === 'door' || placed[e] === 'doorOpen') out[e] = placed[e];
-            else if (placed[e] !== 'brattice') out[e] = placed[e];
+            if (placed[e] !== 'brattice') out[e] = placed[e];
         });
         return out;
     }
@@ -42,7 +45,7 @@
         var kind = c[e];
         if (BLOCKS[kind]) return 0;
         var g = 1 / length(p, e);
-        return kind === 'regulator' ? g * REGULATOR : g;
+        return kind === 'regulator' || kind === 'boxcheck' ? g * REGULATOR : g;
     }
 
     // Pressure at every node (intake 1, exhaust 0) by Gaussian elimination.
@@ -163,25 +166,31 @@
         Object.keys(brattice).forEach(function (e) { air[e] = true; share[e] = through[brattice[e]] / total / 2; });
 
         // Follow smoke and gas downstream, from high pressure to low.
-        var bad = p.bad || {}, dirty = {}, dirtyNode = {};
-        Object.keys(brattice).forEach(function (e) { if (bad[e]) dirtyNode[brattice[e]] = true; });
         var order = Object.keys(p.nodes).sort(function (a, b) { return P[b] - P[a]; });
-        order.forEach(function (n) {
-            p.edges.forEach(function (e) {
-                if (!air[e] || brattice[e]) return;
-                var m = ends(e), down = dir[e] > 0 ? m[1] : m[0], up = dir[e] > 0 ? m[0] : m[1];
-                if (down !== n) return;
-                if (dirtyNode[up] || bad[e]) { dirty[e] = true; dirtyNode[n] = true; }
+        function taint(bad) {
+            var dirty = {}, dirtyNode = {};
+            Object.keys(brattice).forEach(function (e) { if (bad[e]) dirtyNode[brattice[e]] = true; });
+            order.forEach(function (n) {
+                p.edges.forEach(function (e) {
+                    if (!air[e] || brattice[e]) return;
+                    var m = ends(e), down = dir[e] > 0 ? m[1] : m[0], up = dir[e] > 0 ? m[0] : m[1];
+                    if (down !== n) return;
+                    if (dirtyNode[up] || bad[e]) { dirty[e] = true; dirtyNode[n] = true; }
+                });
             });
-        });
-        p.edges.forEach(function (e) {
-            if (air[e] && !brattice[e]) {
-                var m = ends(e), up = dir[e] > 0 ? m[0] : m[1];
-                if (dirtyNode[up] || bad[e]) dirty[e] = true;
-            }
-        });
-        Object.keys(brattice).forEach(function (e) { if (bad[e] || dirtyNode[brattice[e]]) dirty[e] = true; });
-        return { flow: flow, total: total, share: share, air: air, dir: dir, dirty: dirty, dirtyNode: dirtyNode, brattice: brattice, bratticeOk: bratticeOk, mouths: mouths, controls: c, P: P };
+            p.edges.forEach(function (e) {
+                if (air[e] && !brattice[e]) {
+                    var m = ends(e), up = dir[e] > 0 ? m[0] : m[1];
+                    if (dirtyNode[up] || bad[e]) dirty[e] = true;
+                }
+            });
+            Object.keys(brattice).forEach(function (e) { if (bad[e] || dirtyNode[brattice[e]]) dirty[e] = true; });
+            return { dirty: dirty, dirtyNode: dirtyNode };
+        }
+        var all = taint(p.bad || {}), gasOnly = {};
+        Object.keys(p.bad || {}).forEach(function (e) { if (p.bad[e] === 'gas') gasOnly[e] = 'gas'; });
+        var gas = taint(gasOnly).dirty;
+        return { flow: flow, total: total, share: share, air: air, dir: dir, dirty: all.dirty, dirtyNode: all.dirtyNode, gas: gas, brattice: brattice, bratticeOk: bratticeOk, mouths: mouths, controls: c, P: P };
     }
 
     // Is drift f in the same dead end as mouth drift e (joined without passing the mouth)?
@@ -218,7 +227,7 @@
         (p.unexplored || []).forEach(function (e) { unexplored[e] = 1; });
         Object.keys(placed).forEach(function (e) {
             var kind = placed[e];
-            if (kind === 'door' || kind === 'doorOpen') return;
+            if (TOGGLE[kind]) return;
             used[kind] = (used[kind] || 0) + 1;
             if (unexplored[e]) errors.push('A control was built in an unexplored area. Teams build only where they have explored.');
             if (ends(e).indexOf(p.intake) >= 0 || ends(e).indexOf(p.exhaust) >= 0) errors.push('Nothing is built in the shafts. The main fan must keep running.');
@@ -235,6 +244,10 @@
         if (changed.length) errors.push('The air in the unexplored area changed. Do not change ventilation into an area that has not been explored.');
         if (p.fab && nodeDirty(p, s, p.fab)) errors.push('Smoke or gas now reaches the fresh air base.');
         if (p.fab && !nodeAir(p, s, p.fab)) errors.push('The fresh air base lost its fresh air.');
+        // Explosive gas must never be carried over a fire or hot spot.
+        if ((p.fire || []).some(function (e) { return s.air[e] && s.gas[e] && (p.bad || {})[e] !== 'gas'; })) {
+            errors.push('Methane is now being carried over the fire. Moving explosive gas over a fire or hot spot can cause an explosion.');
+        }
 
         (p.goals || []).forEach(function (g) {
             var ok = true, need = g.share != null ? g.share : g.type === 'reach' ? REACH : 0, got = null;
@@ -251,7 +264,7 @@
             });
             goals.push({ label: g.label, ok: ok, type: g.type, need: need, got: got });
         });
-        var count = Object.keys(placed).filter(function (e) { return placed[e] !== 'door' && placed[e] !== 'doorOpen'; }).length;
+        var count = Object.keys(placed).filter(function (e) { return !TOGGLE[placed[e]]; }).length;
         return {
             pass: !errors.length && goals.every(function (g) { return g.ok; }),
             errors: errors.filter(function (x, i, a) { return a.indexOf(x) === i; }),
@@ -261,7 +274,7 @@
 
     var NAMES = { temp: 'temporary bulkhead', brattice: 'line brattice', regulator: 'regulator' };
 
-    var api = { solve: solve, grade: grade, key: key, ends: ends, names: NAMES, nodeDirty: nodeDirty, REACH: REACH, MOUTH: MOUTH };
+    var api = { solve: solve, grade: grade, key: key, ends: ends, names: NAMES, nodeDirty: nodeDirty, TOGGLE: TOGGLE, REACH: REACH, MOUTH: MOUTH };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.VentEngine = api;
 })(this);

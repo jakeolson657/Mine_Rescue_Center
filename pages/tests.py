@@ -4,7 +4,7 @@ from unittest import mock
 from django.test import TestCase
 from django.urls import reverse
 
-from . import geo
+from . import geo, ventilation
 from .search import search_events, state_name
 from .timbering import worksheet_problems
 from .calendar_export import (
@@ -419,6 +419,39 @@ class TimberingTests(TestCase):
             self.assertContains(self.client.get(url), f'{doc.pk}-3.webp')
         doc.delete()
         with mock.patch('pages.views.repository_pages', return_value=pages):
+            self.assertEqual(self.client.get(url).status_code, 404)
+
+
+class VentilationTests(TestCase):
+    def test_pages_load(self):
+        for kind in ('', 'coal_'):
+            for name in ('tutorial', 'worksheet', 'repository'):
+                url = reverse(f'{kind}ventilation_{name}')
+                self.assertEqual(self.client.get(url).status_code, 200, url)
+        page = self.client.get(reverse('training_resources'))
+        self.assertContains(page, 'Metal and Nonmetal Ventilation Practice')
+        self.assertContains(page, 'Coal Ventilation Practice')
+
+    def test_worksheet_data(self):
+        for kind in ('mnm', 'coal'):
+            problems = ventilation.worksheet_problems(kind)
+            self.assertEqual([p['n'] for p in problems], list(range(1, len(problems) + 1)), kind)
+            for p in problems:
+                if p['kind'] == 'map':
+                    self.assertTrue(p['goals'], p['title'])
+                    self.assertGreaterEqual(len(p['solution']), p['min'], p['title'])
+                else:
+                    self.assertIn('answer', p, p['title'])
+
+    def test_coal_map_uses_coal_images(self):
+        competition = Competition.objects.create(name='Test Contest', year=2026)
+        problem = CompetitionProblem.objects.create(competition=competition, title='Coal Field')
+        doc = ProblemDocument.objects.create(problem=problem, title='Field', file='x.pdf')
+        url = reverse('coal_ventilation_map', args=[problem.pk])
+        pages = {problem.pk: [{'doc': doc.pk, 'page': 2}]}
+        with mock.patch('pages.ventilation.repository_pages', return_value=pages):
+            self.assertContains(self.client.get(url), f'ventilation_coal/maps-hd/{doc.pk}-2.webp')
+        with mock.patch('pages.ventilation.repository_pages', return_value={}):
             self.assertEqual(self.client.get(url).status_code, 404)
 
 

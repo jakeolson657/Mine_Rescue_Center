@@ -1,6 +1,8 @@
-/* Build pages/ventilation_data.json, the Ventilation Worksheet problems.
+/* Build pages/ventilation_data.json, the Ventilation Worksheet problems,
+ * or with "coal", pages/ventilation_coal_data.json (problems in coal_maps.js
+ * and coal_calc_problems.js).
  *
- *     node vent_pipeline/build_worksheet.js
+ *     node vent_pipeline/build_worksheet.js [coal] [show]
  *
  * Without Node, open any page that loads ventilation/engine.js and
  * calc_problems.js, run this file in the console, and save the text it
@@ -16,6 +18,8 @@
  */
 var NODE = typeof module !== 'undefined' && typeof require === 'function';
 var V = NODE ? require('../pages/static/pages/ventilation/engine.js') : window.VentEngine;
+var mode = NODE ? process.argv.slice(2).join(' ') : window.VENT_MODE || '';
+var COAL = /coal/.test(mode);
 var log = [];
 function say() { var t = [].join.call(arguments, " "); log.push(t); if (NODE) console.log(t); }
 
@@ -47,6 +51,7 @@ function merge() { var o = {}; [].forEach.call(arguments, function (a) { for (va
 var maps = [], SEARCH = 'search';
 function problem(p) { p.kind = 'map'; maps.push(p); return p; }
 
+function mnmMaps() {
 // ---------------------------------------------------------------- Easy
 
 problem(merge(panel(4, 5), {
@@ -179,6 +184,11 @@ problem(merge(big, {
     note: 'Closing the C entry between C2 and C3 stops the air coming up C from the south. The air from B then crosses through the smoke and leaves by D, away from the survivor. Anything built in D would change the air going into E.'
 }));
 
+}
+
+if (COAL) (NODE ? require('./coal_maps.js') : window.VENT_COAL_MAPS)({ panel: panel, drop: drop, addNode: addNode, merge: merge, stoppings: bulkheads, problem: problem, SEARCH: SEARCH });
+else mnmMaps();
+
 // ---------------------------------------------------------------- Checks
 
 function combos(list, k, start, acc, out) {
@@ -198,7 +208,7 @@ function shorter(p, n, every) {
     });
     var doorSets = [{}];
     Object.keys(p.doors || {}).forEach(function (d) {
-        doorSets = doorSets.concat(doorSets.map(function (s) { var o = merge(s); o[d] = p.doors[d] === 'door' ? 'doorOpen' : 'door'; return o; }));
+        doorSets = doorSets.concat(doorSets.map(function (s) { var o = merge(s); o[d] = V.TOGGLE[p.doors[d]]; return o; }));
     });
     var found = [];
     for (var k = 0; k < n; k++) {
@@ -225,7 +235,7 @@ function show(p, placed) {
     }).join(' ');
 }
 
-var bad = 0, mode = NODE ? process.argv[2] : window.VENT_MODE;
+var bad = 0;
 maps.forEach(function (p, i) {
     p.n = i + 1;
     // Typo guard: every named drift must exist.
@@ -234,12 +244,12 @@ maps.forEach(function (p, i) {
     [p.fixed, p.doors, p.bad, p.solution === SEARCH ? null : p.solution].forEach(function (o) {
         Object.keys(o || {}).forEach(function (e) { if (!known[e]) { delete o[e]; if (o !== p.fixed) { say('#' + p.n + ' unknown drift ' + e); bad++; } } });
     });
-    (p.unexplored || []).concat(p.fire || []).concat([].concat.apply([], (p.goals || []).map(function (g) { return g.edges || []; }))).forEach(function (e) {
+    (p.unexplored || []).concat(p.fire || []).concat(p.belt || []).concat([].concat.apply([], (p.goals || []).map(function (g) { return g.edges || []; }))).forEach(function (e) {
         if (!known[e]) { say('#' + p.n + ' unknown drift ' + e); bad++; }
     });
     var start = V.grade(p, {});
     if (start.pass) { say('#' + p.n + ' ' + p.title + ': passes untouched'); bad++; }
-    if (mode === 'show' || p.solution === SEARCH) say('#' + p.n + ' start: ' + show(p));
+    if (/show/.test(mode) || p.solution === SEARCH) say('#' + p.n + ' start: ' + show(p));
     if (p.solution === SEARCH) {
         say('#' + p.n + ' ' + p.title + ' answers: ' + JSON.stringify(shorter(p, 5, true)));
         bad++;
@@ -252,19 +262,19 @@ maps.forEach(function (p, i) {
         bad++;
         return;
     }
-    p.min = Object.keys(p.solution).filter(function (e) { return p.solution[e] !== 'door' && p.solution[e] !== 'doorOpen'; }).length;
+    p.min = Object.keys(p.solution).filter(function (e) { return !V.TOGGLE[p.solution[e]]; }).length;
     var s = shorter(p, p.min);
     if (s) { say('#' + p.n + ' ' + p.title + ': shorter answer ' + JSON.stringify(s)); bad++; }
     say('#' + p.n + ' ok (' + p.min + ')');
 });
 
-var calcs = NODE ? require('./calc_problems.js') : window.VENT_CALCS;
+var calcs = COAL ? (NODE ? require('./coal_calc_problems.js') : window.VENT_COAL_CALCS) : (NODE ? require('./calc_problems.js') : window.VENT_CALCS);
 var all = maps.concat(calcs);
 all.forEach(function (p, i) { p.n = i + 1; });
 var text = '[\n' + all.map(function (p) { return JSON.stringify(p); }).join(',\n') + '\n]\n';
 if (bad) say(bad + ' problem(s); not written');
 else if (NODE) {
-    require('fs').writeFileSync(require('path').join(__dirname, '..', 'pages', 'ventilation_data.json'), text);
+    require('fs').writeFileSync(require('path').join(__dirname, '..', 'pages', COAL ? 'ventilation_coal_data.json' : 'ventilation_data.json'), text);
     say('wrote ' + all.length + ' problems');
 } else window.VENT_WORKSHEET = text;
 if (!NODE) log.join('\n');
