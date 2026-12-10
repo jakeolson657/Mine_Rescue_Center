@@ -10,7 +10,24 @@
         return n;
     }
     function pts(p) { return p.map(function (q) { return q.join(','); }).join(' '); }
-    function feet(n) { return (Math.round(n * 10) / 10) + ' ft'; }
+    function feet(n) { return Timber.ft(n) + ' ft'; }
+
+    function arrow(parent, a, b, cls) {
+        var len = Timber.dist(a, b), ux = (b[0] - a[0]) / len, uy = (b[1] - a[1]) / len, h = 1.1, w = 0.85;
+        el('path', {
+            d: 'M' + a.join(' ') + 'L' + b.join(' ') +
+               'M' + (b[0] - ux * h - uy * w) + ' ' + (b[1] - uy * h + ux * w) + 'L' + b.join(' ') +
+               'L' + (b[0] - ux * h + uy * w) + ' ' + (b[1] - uy * h - ux * w),
+            class: cls
+        }, parent);
+    }
+
+    // Middle of all the unsafe roof, to tell which way a goal lies.
+    function centre(polys) {
+        var xs = [], ys = [];
+        polys.forEach(function (u) { u.forEach(function (q) { xs.push(q[0]); ys.push(q[1]); }); });
+        return [(Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2, (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2];
+    }
 
     // Which side of a vertical dimension line its text sits on: away from the middle.
     function textSide(p, d) {
@@ -76,9 +93,19 @@
             if (p.label) el('text', { x: p.x, y: p.y + 0.4, class: 'tb-plabel', 'text-anchor': 'middle' }, svg, p.label.replace(/^patient /i, ''));
         });
 
-        // Direction of travel.
-        var s = problem.start, t = [s[0], s[1] - 3.4];
-        el('path', { d: 'M' + s.join(' ') + 'L' + t.join(' ') + 'M' + (t[0] - 0.8) + ' ' + (t[1] + 1) + 'L' + t.join(' ') + 'L' + (t[0] + 0.8) + ' ' + (t[1] + 1), class: 'tb-travel' }, svg);
+        // Direction of travel: where the team starts, and where it has to get to.
+        var s = problem.start;
+        arrow(svg, s, [s[0], s[1] - 4], 'tb-travel');
+        el('text', { x: s[0] + 1.1, y: s[1] - 2.6, class: 'tb-tag tb-tag-start' }, svg, 'START');
+        var mid = centre(problem.unsafe);
+        (problem.through || []).forEach(function (t) {
+            var dx = t.at[0] - mid[0], dy = t.at[1] - mid[1], u = Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)];
+            var a = [t.at[0] - u[0] * 3.4, t.at[1] - u[1] * 3.4], b = t.at;
+            arrow(svg, a, b, 'tb-goal');
+            // The word goes beside the arrow, across from its direction.
+            el('text', u[0] ? { x: t.at[0], y: t.at[1] + 2.1, class: 'tb-tag tb-tag-goal', 'text-anchor': 'middle' }
+                            : { x: t.at[0] + 1, y: t.at[1] + 1.3, class: 'tb-tag tb-tag-goal' }, svg, 'GOAL');
+        });
         (problem.dims || []).forEach(function (d) { dim(svg, problem, d); });
         layer.links = el('g', {}, svg);
         layer.posts = el('g', {}, svg);
@@ -118,12 +145,19 @@
             el('line', { x1: p[0], y1: p[1], x2: q[0], y2: q[1], class: 'tb-link ' + ok }, layer);
             el('text', { x: (p[0] + q[0]) / 2, y: (p[1] + q[1]) / 2 + 0.35, class: 'tb-linktext ' + ok, 'text-anchor': 'middle' }, layer, feet(d));
         }
+        // Only measure to a neighbour: skip anything with another timber
+        // closer to both ends of the line (it would be measured through it).
+        function screened(q, d) {
+            return posts.some(function (o, k) {
+                return k !== i && Timber.dist(o, q) > 0.05 && Timber.dist(p, o) < d - 0.05 && Timber.dist(o, q) < d - 0.05;
+            });
+        }
         posts.forEach(function (q, k) {
             var d = Timber.dist(p, q);
-            if (k !== i && d <= 7) line(q, d);
+            if (k !== i && d <= 7 && !screened(q, d)) line(q, d);
         });
         Timber.feet(g, p).filter(function (f, k, all) {
-            return all.findIndex(function (o) { return Timber.dist(o.at, f.at) < 0.05; }) === k;
+            return all.findIndex(function (o) { return Timber.dist(o.at, f.at) < 0.05; }) === k && !screened(f.at, f.d);
         }).forEach(function (f) { line(f.at, f.d); });
     }
 

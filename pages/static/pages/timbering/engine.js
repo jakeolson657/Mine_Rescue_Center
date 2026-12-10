@@ -14,6 +14,15 @@
     var MAX = 5, FIRST = 1, MIN_GATE = 3, EPS = 0.01, HATCH = 1.2, REACH = 1;
 
     function dist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+
+    /* A distance to one decimal, never rounded down onto the 5 ft limit:
+       anything over 5 ft reads at least 5.1, so "5" always means allowed.
+       limit: the rule it is measured against (5 ft by default). */
+    function ft(d, limit) {
+        var r = Math.round(d * 10) / 10;
+        limit = limit == null ? MAX : limit;
+        return d > limit + 0.001 ? String(Math.max(r, Math.round((limit + 0.1) * 10) / 10)) : String(r);
+    }
     function lerp(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
     function same(a, b) { return dist(a, b) < 0.01; }
 
@@ -310,7 +319,7 @@
             if (!sawEntry && far) {
                 Object.keys(farPosts).forEach(function (q) {
                     res.bad[q] = 1;
-                    res.errors.push('Timber ' + (+q + 1) + ' is ' + farPosts[q].toFixed(1) + ' ft from the unsafe area. The first support can be no more than 1 ft away.');
+                    res.errors.push('Timber ' + (+q + 1) + ' is ' + ft(farPosts[q], FIRST) + ' ft from the unsafe area. The first support can be no more than 1 ft away.');
                 });
             } else if (!sawEntry) {
                 res.errors.push('There is no safe way in yet. Start with a support on safe ground, within 1 ft of the unsafe area, and with a safe rib or a second timber no more than 5 ft away.');
@@ -319,7 +328,7 @@
                 var dd = dist(P[i], P[j]), mid = lerp(P[i], P[j], 0.5);
                 if (!valid[i] || !valid[j]) continue;
                 if (dd > MAX + EPS && dd <= 7 && g.clear(P[i], P[j]) && !P.some(function (q, k) { return k !== i && k !== j && dist(q, mid) < dd / 2; })) {
-                    res.notes.push('Timbers ' + (i + 1) + ' and ' + (j + 1) + ' are ' + dd.toFixed(1) + ' ft apart (5 ft is the most allowed).');
+                    res.notes.push('Timbers ' + (i + 1) + ' and ' + (j + 1) + ' are ' + ft(dd) + ' ft apart (5 ft is the most allowed).');
                 } else if (dd <= MAX + EPS && out[i] && out[j] && g.crosses(P[i], P[j])) {
                     res.notes.push('Timbers ' + (i + 1) + ' and ' + (j + 1) + ' are on opposite ends with nothing between them. A short area still needs one support under the unsafe roof.');
                 }
@@ -332,6 +341,6 @@
     }
 
     root.Timber = {
-        MAX: MAX, HATCH: HATCH, dist: dist, nearest: nearest, prepare: prepare, feet: feet, body: body, grade: grade, inPoly: inPoly
+        MAX: MAX, HATCH: HATCH, dist: dist, ft: ft, nearest: nearest, prepare: prepare, feet: feet, body: body, grade: grade, inPoly: inPoly
     };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -25,7 +25,7 @@
 .tb-hatch { stroke: #3b5f94; stroke-width: .12; }
 .tb-person { fill: none; stroke: #111; stroke-width: .25; stroke-linecap: round; }
 .tb-plabel { font-size: 1.15px; font-weight: 700; }
-.tb-travel { fill: none; stroke: #5b87c4; stroke-width: .4; stroke-linecap: round; stroke-linejoin: round; }
+.tb-travel { fill: none; stroke: #36609c; stroke-width: .4; stroke-linecap: round; stroke-linejoin: round; }
 .tb-dim { stroke: #111; stroke-width: .12; }
 .tb-dimhead { fill: #111; }
 .tb-dimtext { font-size: 1.3px; font-weight: 700; fill: #111; paint-order: stroke; stroke: #fff; stroke-width: .4px; }
@@ -96,3 +96,7 @@
     .site-header, .site-footer, .tm-head, .no-print { display: none !important; }
     body { background: #fff !important; }
 }
+.tb-goal { fill: none; stroke: #1f8a5b; stroke-width: .4; stroke-linecap: round; stroke-linejoin: round; }
+.tb-tag { font-size: 1.15px; font-weight: 800; letter-spacing: .06px; paint-order: stroke; stroke: #fff; stroke-width: .35px; }
+.tb-tag-start { fill: #36609c; }
+.tb-tag-goal { fill: #187149; }

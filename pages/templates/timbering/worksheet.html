@@ -129,7 +129,6 @@
                 <button type="button" class="tm-btn primary" id="check">Grade it</button>
                 <button type="button" class="tm-btn" id="undo">Remove timber</button>
                 <button type="button" class="tm-btn" id="reset">Start over</button>
-                <button type="button" class="tm-btn" id="answer">Show answer</button>
             </div>
             <div id="result" aria-live="polite"></div>
             <div class="tm-btns ws-move" style="margin-top:14px">
@@ -245,12 +244,6 @@
     $('add').addEventListener('click', function () { board.addAtStart(); });
     $('undo').addEventListener('click', function () { board.remove(); });
     $('reset').addEventListener('click', function () { board.set([]); });
-    $('answer').addEventListener('click', function () {
-        var p = problems[cur];
-        board.set(p.solution);
-        board.check();
-        say('ok', 'One right answer, using ' + p.min + ' timbers.', [p.note || 'Other layouts can work too.']);
-    });
     $('check').addEventListener('click', function () {
         var p = problems[cur], r = board.check();
         if (!r.count) return say('no', 'Set some timbers first.', []);
