@@ -96,15 +96,11 @@
         // Direction of travel: where the team starts, and where it has to get to.
         var s = problem.start;
         arrow(svg, s, [s[0], s[1] - 4], 'tb-travel');
-        el('text', { x: s[0] + 1.1, y: s[1] - 2.6, class: 'tb-tag tb-tag-start' }, svg, 'START');
         var mid = centre(problem.unsafe);
         (problem.through || []).forEach(function (t) {
             var dx = t.at[0] - mid[0], dy = t.at[1] - mid[1], u = Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)];
             var a = [t.at[0] - u[0] * 3.4, t.at[1] - u[1] * 3.4], b = t.at;
             arrow(svg, a, b, 'tb-goal');
-            // The word goes beside the arrow, across from its direction.
-            el('text', u[0] ? { x: t.at[0], y: t.at[1] + 2.1, class: 'tb-tag tb-tag-goal', 'text-anchor': 'middle' }
-                            : { x: t.at[0] + 1, y: t.at[1] + 1.3, class: 'tb-tag tb-tag-goal' }, svg, 'GOAL');
         });
         (problem.dims || []).forEach(function (d) { dim(svg, problem, d); });
         layer.links = el('g', {}, svg);

@@ -97,6 +97,3 @@
     body { background: #fff !important; }
 }
 .tb-goal { fill: none; stroke: #1f8a5b; stroke-width: .4; stroke-linecap: round; stroke-linejoin: round; }
-.tb-tag { font-size: 1.15px; font-weight: 800; letter-spacing: .06px; paint-order: stroke; stroke: #fff; stroke-width: .35px; }
-.tb-tag-start { fill: #36609c; }
-.tb-tag-goal { fill: #187149; }
