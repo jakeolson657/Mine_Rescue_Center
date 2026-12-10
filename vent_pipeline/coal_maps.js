@@ -59,7 +59,7 @@ function coalMaps(h) {
     // ------------------------------------------------------------ Medium
 
     problem(merge(panel(4, 5), {
-        level: 'Medium', title: 'Two stoppings out after an explosion',
+        level: 'Medium', title: 'Two stoppings out after a blast',
         text: 'An explosion blew out two stoppings between the B and C entries. Bring fresh air back to the face crosscut.',
         fixed: merge(stoppings(['B3-C3', 'B5-C5']), { 'B2-C2': 'blown', 'B4-C4': 'blown' }),
         fab: 'A5', tools: { temp: 3 },
@@ -93,7 +93,7 @@ function coalMaps(h) {
     }));
 
     problem(merge(panel(4, 5), {
-        level: 'Medium', title: 'Methane at the face, fire in the return',
+        level: 'Medium', title: 'Methane at face, fire in return',
         text: 'The stopping between B3 and C3 is out, so little air reaches the face and methane has built up across the face crosscut. There is a fire in the return crosscut between C2 and D2. Sweep the methane from the face without carrying it over the fire.',
         fixed: merge(stoppings(['B2-C2', 'B4-C4', 'B5-C5']), { 'B3-C3': 'blown' }),
         bad: { 'B1-C1': 'gas', 'C2-D2': 'smoke' }, fire: ['C2-D2'], fab: 'A5', tools: { temp: 2 },
@@ -136,7 +136,7 @@ function coalMaps(h) {
     }));
 
     problem(merge(panel(5, 6), {
-        level: 'Hard', title: 'Smoke, a barricade and an unexplored entry',
+        level: 'Hard', title: 'Smoke, barricade, unexplored',
         text: 'Smoke fills the crosscut between B2 and C2. Miners are barricaded at C4. The E entry is unexplored. Move the smoke to the return without it reaching the barricade and without changing the air into the E entry.',
         fixed: stoppings(['C3-D3', 'C4-D4', 'C5-D5', 'C6-D6']),
         unexplored: ['D1-E1', 'E1-E2', 'D2-E2', 'E2-E3', 'D3-E3', 'E3-E4', 'D4-E4', 'E4-E5', 'D5-E5', 'E5-E6', 'D6-E6'],

@@ -41,9 +41,7 @@
     .ws-result .tm-btn { margin-top: 10px; }
     .ws-move { display: none; }
     .ws-pick { display: flex; gap: 6px; align-items: center; flex: 1; min-width: 0; justify-content: flex-end; }
-    .ws-pick select { font: inherit; font-size: 16px; padding: 8px; border: 1px solid #d8d2c8; border-radius: 8px; background: #fff; color: var(--ink); min-width: 0; flex: 1; max-width: 280px; }
-    .ws-pick button { width: 42px; height: 42px; flex: none; border: 1px solid #d8d2c8; border-radius: 8px; background: #fff; color: var(--ink); font-size: 20px; }
-    .ws-pick button:disabled { opacity: .4; }
+    .ws-pick select { font: inherit; font-size: 15px; padding: 8px; border: 1px solid #d8d2c8; border-radius: 8px; background: #fff; color: var(--ink); min-width: 0; flex: 1; text-overflow: ellipsis; }
     @media (min-width: 861px), (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
         .tm-app-page .tm-app { grid-template-rows: auto minmax(0, 1fr) auto; }
         .tm-app-page .tm-app > .ws-board { grid-column: 1; grid-row: 1 / 4; border-width: 0 1px 0 0; }
@@ -70,11 +68,8 @@
 <div class="tm-wrap">
     <div class="tm-app">
         <div class="tm-app-head">
-            <a href="{% url 'training_resources' %}#{{ v.anchor }}">&larr; Back</a>
             <div class="ws-pick">
-                <button type="button" id="prev2" aria-label="Previous problem">&lsaquo;</button>
                 <select id="pick" aria-label="Problem"></select>
-                <button type="button" id="next2" aria-label="Next problem">&rsaquo;</button>
             </div>
         </div>
         <div class="tm-card ws-q">
@@ -285,8 +280,8 @@
         $('text').style.display = p.kind === 'map' ? '' : 'none';
         if (p.kind === 'map') openMap(p); else openCalc(p);
         $('pick').value = i;
-        $('prev').disabled = $('prev2').disabled = i === 0;
-        $('next').disabled = $('next2').disabled = i === problems.length - 1;
+        $('prev').disabled = i === 0;
+        $('next').disabled = i === problems.length - 1;
         history.replaceState(null, '', '#' + p.n);
         marks();
     }
@@ -346,8 +341,8 @@
     });
     $('air').addEventListener('change', function () { if (board) board.showAir(this.checked); });
     $('pick').addEventListener('change', function () { open(+this.value); });
-    ['prev', 'prev2'].forEach(function (id) { $(id).addEventListener('click', function () { open(cur - 1); }); });
-    ['next', 'next2'].forEach(function (id) { $(id).addEventListener('click', function () { open(cur + 1); }); });
+    $('prev').addEventListener('click', function () { open(cur - 1); });
+    $('next').addEventListener('click', function () { open(cur + 1); });
     var want = parseInt(location.hash.slice(1), 10);
     open(want >= 1 && want <= problems.length ? want - 1 : 0);
 })();

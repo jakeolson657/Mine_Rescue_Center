@@ -171,7 +171,7 @@ problem(merge(two, {
 
 var big = panel(5, 6);
 problem(merge(big, {
-    level: 'Hard', title: 'Smoke, survivors and an unexplored entry',
+    level: 'Hard', title: 'Smoke, survivors, unexplored',
     text: 'Smoke fills the crosscut between B2 and C2. A survivor is at C4. The E entry is unexplored. Move the smoke to the exhaust without it reaching the survivor and without changing the air into the E entry.',
     fixed: bulkheads(['C3-D3', 'C4-D4', 'C5-D5', 'C6-D6']),
     unexplored: ['D1-E1', 'E1-E2', 'D2-E2', 'E2-E3', 'D3-E3', 'E3-E4', 'D4-E4', 'E4-E5', 'D5-E5', 'E5-E6', 'D6-E6'],
