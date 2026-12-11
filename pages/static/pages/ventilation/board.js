@@ -86,8 +86,9 @@
         var s = V.solve(p, placed), b = bounds(p);
         host.textContent = '';
         var svg = el('svg', { viewBox: [b.x, b.y, b.w, b.h].join(' '), class: 'vb-svg' + (opts.live ? ' is-live' : ''), role: 'img', 'aria-label': p.title ? 'Mine map: ' + p.title : 'Mine map' }, host);
-        var unexplored = {}, fire = {};
+        var unexplored = {}, fire = {}, hot = {};
         (p.unexplored || []).forEach(function (e) { unexplored[e] = 1; });
+        (p.hot || []).forEach(function (e) { hot[e] = 1; });
         (p.fire || []).forEach(function (e) { fire[e] = 1; });
 
         // Column letters and row numbers, so problems can name a spot.
@@ -100,7 +101,8 @@
         var top = Math.min.apply(null, Object.keys(rows).map(function (r) { return rows[r]; }));
         var left = Math.min.apply(null, Object.keys(cols).map(function (c) { return cols[c]; }));
         Object.keys(cols).forEach(function (c) { el('text', { x: cols[c], y: b.y + 0.55, class: 'vb-grid' }, svg, c); });
-        Object.keys(rows).forEach(function (r) { el('text', { x: left - 1.05, y: rows[r] + 0.17, class: 'vb-grid' }, svg, r); });
+        // At the map's left edge, so a dead end running west of the first entry stays clear of them.
+        Object.keys(rows).forEach(function (r) { el('text', { x: Math.min(left - 1.05, b.x + 0.45), y: rows[r] + 0.17, class: 'vb-grid' }, svg, r); });
 
         // Drifts: a black outline under a light fill, so crossings join cleanly.
         var under = el('g', {}, svg), fill = el('g', {}, svg);
@@ -108,7 +110,7 @@
             var q = ends(p, e), d = { x1: q[0][0], y1: q[0][1], x2: q[1][0], y2: q[1][1] };
             el('line', Object.assign({ class: 'vb-wall', 'stroke-width': W + 0.14 }, d), under);
             var bad = (p.bad || {})[e];
-            el('line', Object.assign({ class: 'vb-floor' + (unexplored[e] ? ' is-unexplored' : '') + (bad ? ' is-' + bad : ''), 'stroke-width': W }, d), fill);
+            el('line', Object.assign({ class: 'vb-floor' + (unexplored[e] ? ' is-unexplored' : '') + (hot[e] && !bad ? ' is-hot' : '') + (bad ? ' is-' + bad : ''), 'stroke-width': W }, d), fill);
         });
         // Labels for smoke, gas, fire and the unexplored area.
         Object.keys(p.bad || {}).forEach(function (e) {
@@ -175,6 +177,11 @@
             el('rect', { x: f[0] - 0.33, y: f[1] - 0.22, width: 0.66, height: 0.44, rx: 0.05, class: 'vb-fab' }, svg);
             el('text', { x: f[0], y: f[1] + 0.1, class: 'vb-fabt' }, svg, 'FAB');
         }
+        (p.equipment || []).forEach(function (n) {
+            var q = p.nodes[n], hit = V.nodeGas(p, s, n);
+            el('rect', { x: q[0] - 0.33, y: q[1] - 0.22, width: 0.66, height: 0.44, rx: 0.05, class: 'vb-equip' + (hit ? ' is-hit' : '') }, svg);
+            el('text', { x: q[0], y: q[1] + 0.1, class: 'vb-equipt' + (hit ? ' is-hit' : '') }, svg, 'BAT');
+        });
         (p.patients || []).forEach(function (n) {
             var q = p.nodes[n];
             el('circle', { cx: q[0], cy: q[1], r: 0.26, class: 'vb-patient' + (V.nodeDirty(p, s, n) ? ' is-hit' : '') }, svg);

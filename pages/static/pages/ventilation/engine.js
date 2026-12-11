@@ -7,7 +7,8 @@
  * a regulator lets a little through. Air moving through smoke or gas carries it
  * downstream. A dead end gets no air unless line brattice is hung at its mouth.
  * Doors and check curtains can be opened or closed (or rehung) by the trainee;
- * a box check lets a little air through, like a regulator.
+ * a box check lets a little air through, like a regulator. Battery-powered
+ * equipment can still spark, so explosive gas must never be carried to it.
  *
  * Works in the browser (window.VentEngine) and in Node (module.exports), so
  * the worksheet problems can be checked from the command line.
@@ -142,6 +143,8 @@
             if (n[0] === p.intake) total += flow[e];
             if (n[1] === p.intake) total -= flow[e];
         });
+        // With every way to the fan closed, only rounding noise is left: no air moves.
+        if (total < 1e-9) total = 0;
         var air = {}, dir = {}, through = {};
         p.edges.forEach(function (e) {
             air[e] = total > 0 && Math.abs(flow[e]) > MOVING * total;
@@ -189,8 +192,8 @@
         }
         var all = taint(p.bad || {}), gasOnly = {};
         Object.keys(p.bad || {}).forEach(function (e) { if (p.bad[e] === 'gas') gasOnly[e] = 'gas'; });
-        var gas = taint(gasOnly).dirty;
-        return { flow: flow, total: total, share: share, air: air, dir: dir, dirty: all.dirty, dirtyNode: all.dirtyNode, gas: gas, brattice: brattice, bratticeOk: bratticeOk, mouths: mouths, controls: c, P: P };
+        var gasT = taint(gasOnly);
+        return { flow: flow, total: total, share: share, air: air, dir: dir, dirty: all.dirty, dirtyNode: all.dirtyNode, gas: gasT.dirty, gasNode: gasT.dirtyNode, brattice: brattice, bratticeOk: bratticeOk, mouths: mouths, controls: c, P: P };
     }
 
     // Is drift f in the same dead end as mouth drift e (joined without passing the mouth)?
@@ -219,16 +222,23 @@
         return !!s.dirtyNode[n] || p.edges.some(function (e) { return s.dirty[e] && ends(e).indexOf(n) >= 0 && (s.dir[e] > 0 ? ends(e)[1] : ends(e)[0]) === n; });
     }
 
+    // Is explosive gas carried to node n?
+    function nodeGas(p, s, n) {
+        return !!s.gasNode[n] || p.edges.some(function (e) { return s.gas[e] && ends(e).indexOf(n) >= 0 && (s.dir[e] > 0 ? ends(e)[1] : ends(e)[0]) === n; });
+    }
+
     // Check a trainee's controls against the rules and the problem's goals.
     function grade(p, placed) {
         placed = placed || {};
-        var s = solve(p, placed), start = solve(p, {}), errors = [], goals = [];
-        var unexplored = {}, used = {};
+        var s = solve(p, placed), start = p.unexplored && p.unexplored.length ? solve(p, {}) : null, errors = [], goals = [];
+        var unexplored = {}, used = {}, hot = {};
         (p.unexplored || []).forEach(function (e) { unexplored[e] = 1; });
+        (p.hot || []).forEach(function (e) { hot[e] = 1; });
         Object.keys(placed).forEach(function (e) {
             var kind = placed[e];
             if (TOGGLE[kind]) return;
             used[kind] = (used[kind] || 0) + 1;
+            if (hot[e]) errors.push('A control was built in the fire area. It is too hot to work there; build outby the fire instead.');
             if (unexplored[e]) errors.push('A control was built in an unexplored area. Teams build only where they have explored.');
             if (ends(e).indexOf(p.intake) >= 0 || ends(e).indexOf(p.exhaust) >= 0) errors.push('Nothing is built in the shafts. The main fan must keep running.');
             if (kind === 'brattice' && !s.bratticeOk[e]) errors.push('Line brattice must be hung at the mouth of a dead end, where air is moving past.');
@@ -247,6 +257,10 @@
         // Explosive gas must never be carried over a fire or hot spot.
         if ((p.fire || []).some(function (e) { return s.air[e] && s.gas[e] && (p.bad || {})[e] !== 'gas'; })) {
             errors.push('Methane is now being carried over the fire. Moving explosive gas over a fire or hot spot can cause an explosion.');
+        }
+        // Battery-powered equipment cannot be shut off at a power center, so it stays an ignition source.
+        if ((p.equipment || []).some(function (n) { return nodeGas(p, s, n); })) {
+            errors.push('Explosive gas is now being carried to the battery-powered equipment. Its batteries can still spark, so it is an ignition source.');
         }
 
         (p.goals || []).forEach(function (g) {
@@ -274,7 +288,7 @@
 
     var NAMES = { temp: 'temporary bulkhead', brattice: 'line brattice', regulator: 'regulator' };
 
-    var api = { solve: solve, grade: grade, key: key, ends: ends, names: NAMES, nodeDirty: nodeDirty, TOGGLE: TOGGLE, REACH: REACH, MOUTH: MOUTH };
+    var api = { solve: solve, grade: grade, key: key, ends: ends, names: NAMES, nodeDirty: nodeDirty, nodeGas: nodeGas, TOGGLE: TOGGLE, REACH: REACH, MOUTH: MOUTH };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.VentEngine = api;
 })(this);
