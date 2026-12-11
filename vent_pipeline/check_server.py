@@ -14,8 +14,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FILES = [
     ROOT / 'pages' / 'static' / 'pages' / 'ventilation' / 'engine.js',
-    ROOT / 'vent_pipeline' / 'calc_problems.js',
-    ROOT / 'vent_pipeline' / 'coal_calc_problems.js',
     ROOT / 'vent_pipeline' / 'coal_maps.js',
     ROOT / 'vent_pipeline' / 'build_worksheet.js',
 ]

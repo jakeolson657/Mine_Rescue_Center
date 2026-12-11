@@ -1,11 +1,10 @@
 /* Build pages/ventilation_data.json, the Ventilation Worksheet problems,
- * or with "coal", pages/ventilation_coal_data.json (problems in coal_maps.js
- * and coal_calc_problems.js).
+ * or with "coal", pages/ventilation_coal_data.json (problems in coal_maps.js).
  *
  *     node vent_pipeline/build_worksheet.js [coal] [show]
  *
- * Without Node, open any page that loads ventilation/engine.js and
- * calc_problems.js, run this file in the console, and save the text it
+ * Without Node, open any page that loads ventilation/engine.js (and, for
+ * coal, coal_maps.js), run this file in the console, and save the text it
  * returns (window.VENT_WORKSHEET) as pages/ventilation_data.json.
  *
  * Every map problem is checked with the same engine the page uses: the stored
@@ -268,8 +267,7 @@ maps.forEach(function (p, i) {
     say('#' + p.n + ' ok (' + p.min + ')');
 });
 
-var calcs = COAL ? (NODE ? require('./coal_calc_problems.js') : window.VENT_COAL_CALCS) : (NODE ? require('./calc_problems.js') : window.VENT_CALCS);
-var all = maps.concat(calcs);
+var all = maps;
 all.forEach(function (p, i) { p.n = i + 1; });
 var text = '[\n' + all.map(function (p) { return JSON.stringify(p); }).join(',\n') + '\n]\n';
 if (bad) say(bad + ' problem(s); not written');
