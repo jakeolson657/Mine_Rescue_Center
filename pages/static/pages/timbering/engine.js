@@ -294,6 +294,8 @@
             return best <= slack + EPS ? 0 : best;
         }
         res.miss = 0;
+        var shortOf = [];
+        function feetShort(d) { return d < 0.95 ? String(Math.max(0.1, Math.round(d * 10) / 10)) : 'about ' + Math.round(d); }
         (problem.through || []).forEach(function (t) {
             var ok = !!patches[g.patch(t.at)];
             res.goals.push({ label: 'Travel through to ' + t.label, ok: ok });
@@ -302,18 +304,31 @@
         (problem.patients || []).forEach(function (pt, k) {
             var name = pt.label || 'the patient', b = body(pt), gapTo, ok;
             if (pt.treat) {
-                gapTo = b.reduce(function (s, q) { return s + covered(q, 0.05); }, 0);
+                var parts = b.map(function (q) { return covered(q, 0.05); });
+                gapTo = parts.reduce(function (s, d) { return s + d; }, 0);
                 ok = gapTo === 0;
                 res.goals.push({ label: 'Support the roof over ' + name + ' from head to feet', ok: ok });
+                // Say which part is left out, when the green reaches the patient at all.
+                if (!ok && parts.some(function (d) { return d === 0; })) {
+                    var left = ['head', 'middle', 'feet'].filter(function (w, k) { return parts[k] > 0; });
+                    var short = Math.max.apply(null, parts);
+                    short = feetShort(short);
+                    shortOf.push('The green area does not cover ' + name + "'s " + (left.length === 1 ? left[0] : left.join(' and ')) +
+                        '. It stops ' + short + ' ft short, so the roof over ' + (left.length === 1 && left[0] === 'middle' ? 'it' : 'them') + ' is not supported yet.');
+                }
             } else {
                 gapTo = covered(b[0], REACH);
                 ok = gapTo === 0;
                 res.goals.push({ label: 'Reach ' + name, ok: ok });
+                if (!ok && res.cells.length && gapTo < 60) {
+                    shortOf.push('The green area does not reach ' + name + '. It has to come within 1 ft of the center of the head, and it is ' +
+                        feetShort(gapTo - REACH) + ' ft short.');
+                }
             }
             if (!ok) res.miss += 1 + Math.min(gapTo, 60);
         });
 
-        var done = res.goals.every(function (x) { return x.ok; }), narrow = n && !done ? tight() : [];
+        var done = res.goals.every(function (x) { return x.ok; }), narrow = n && !done ? tight() : [], cut = [];
         if (problem.budget && n > problem.budget) res.errors.push('You used ' + n + ' timbers and the budget is ' + problem.budget + '.');
         if (!done && n) {
             if (narrow.length) {
@@ -329,13 +344,26 @@
             for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
                 var dd = dist(P[i], P[j]), mid = lerp(P[i], P[j], 0.5);
                 if (!valid[i] || !valid[j]) continue;
-                if (dd > MAX + EPS && dd <= 7 && g.clear(P[i], P[j]) && !P.some(function (q, k) { return k !== i && k !== j && dist(q, mid) < dd / 2; })) {
+                var corners = near[i].filter(function (k) { return near[j].indexOf(k) >= 0; }).length;   // a box's diagonal can be longer
+                if (dd > MAX + EPS && dd <= 7 && corners < 2 && g.clear(P[i], P[j]) && !P.some(function (q, k) { return k !== i && k !== j && dist(q, mid) < dd / 2; })) {
                     res.notes.push('Timbers ' + (i + 1) + ' and ' + (j + 1) + ' are ' + ft(dd) + ' ft apart (5 ft is the most allowed).');
-                } else if (dd <= MAX + EPS && out[i] && out[j] && g.crosses(P[i], P[j]) && facing(P[i], P[j])) {
-                    res.notes.push('Timbers ' + (i + 1) + ' and ' + (j + 1) + ' are on opposite ends with nothing between them. A short area still needs one support under the unsafe roof.');
+                } else if (dd <= MAX + EPS && out[i] && out[j] && g.crosses(P[i], P[j])) {
+                    if (facing(P[i], P[j])) {
+                        res.notes.push('Timbers ' + (i + 1) + ' and ' + (j + 1) + ' are on opposite ends with nothing between them. A short area still needs one support under the unsafe roof.');
+                    } else if (!narrow.length) {
+                        res.bad[i] = res.bad[j] = 1;
+                        cut.push('The line between timbers ' + (i + 1) + ' and ' + (j + 1) + ' cuts across the corner of the unsafe area. That corner of unsafe roof is left outside your timbers with nothing under it, so the team cannot pass between them.');
+                    }
                 }
             }
-            if (sawEntry && !narrow.length) res.errors.push('The supported path (green) stops before it gets where the team needs to go.');
+            var pinch = narrow.length || cut.length ? [] : onEdge();
+            if (!pinch.length && !narrow.length && !cut.length) pinch = touching();
+            res.errors = res.errors.concat(cut, pinch);
+            if (sawEntry && !narrow.length && !cut.length && !pinch.length) {
+                res.errors = res.errors.concat(shortOf);
+                var lost = (problem.through || []).some(function (t) { return !patches[g.patch(t.at)]; });
+                if (lost || !shortOf.length) res.errors.push('The supported path (green) stops before it gets where the team needs to go.');
+            }
         }
         res.pass = done && !res.errors.length && n > 0;
 
@@ -379,6 +407,48 @@
                 var r = g.walls[s.rib], spot = same(s.b, r[0]) || same(s.b, r[1]) ? 'corner' : 'rib';
                 return 'Timber ' + (s.posts[0] + 1) + ' is only ' + w + ' ft from the ' + spot + '. The team needs at least 3 ft to get past it.';
             });
+        }
+        /* A timber in the green area that stands right on the edge of the
+           unsafe roof: it is not on safe ground, so the team cannot step off
+           the supported area beside it. */
+        function onEdge() {
+            var msgs = [], told = {};
+            cells.forEach(function (c, k) {
+                if (!seen[k]) return;
+                c.all.forEach(function (s) {
+                    s.posts.forEach(function (q) {
+                        if (told[q] || gap[q] > 0.05 || g.deep(P[q])) return;
+                        told[q] = 1;
+                        res.bad[q] = 1;
+                        msgs.push('Timber ' + (q + 1) + ' is right on the edge of the unsafe roof, not on safe ground past it. Set it just past the edge so the team can step off the supported area there.');
+                    });
+                });
+            });
+            return msgs.slice(0, 2);
+        }
+        /* A supported area the team never reaches that meets a reached one
+           only at a timber: the team would have to step past that timber
+           under roof that nothing holds up. */
+        function touching() {
+            var msgs = [], told = {};
+            function postsOf(c) { var o = {}; c.all.forEach(function (s) { s.posts.forEach(function (q) { o[q] = 1; }); }); return o; }
+            cells.forEach(function (c, k) {
+                if (seen[k]) return;
+                var mine = postsOf(c), keys = c.sides.map(function (s) { return s.key; });
+                cells.forEach(function (o, m) {
+                    if (!seen[m] || o.sides.some(function (t) { return keys.indexOf(t.key) >= 0; })) return;
+                    Object.keys(postsOf(o)).forEach(function (q) {
+                        if (!mine[q] || told[q]) return;
+                        told[q] = 1;
+                        res.bad[q] = 1;
+                        var ribs = function (x) { return x.all.filter(function (s) { return s.rib != null; }).map(function (s) { return s.rib; }); };
+                        var switched = ribs(c).length && ribs(o).length && !ribs(c).some(function (r) { return ribs(o).indexOf(r) >= 0; });
+                        msgs.push('The green area stops at timber ' + (+q + 1) + '. The next supported area only touches it at that timber, so the team would have to step past it under unsupported roof. The two areas need to share a whole side' +
+                            (switched ? ': to switch from one rib to the other, set two timbers with safe rib on both sides of them.' : '.'));
+                    });
+                });
+            });
+            return msgs.slice(0, 2);
         }
         // Two timbers on opposite edges of the unsafe area, not around one of its corners.
         function facing(a, b) {
