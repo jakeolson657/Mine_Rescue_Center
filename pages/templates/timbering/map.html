@@ -68,7 +68,7 @@
         <summary>How this works</summary>
         <ol>
             <li><b>Set the scale.</b> Drag the ends of the orange line to the two sides of one drift. Then type that drift's width. Many contest drifts are 10 feet wide.</li>
-            <li><b>Set your timbers.</b> Drag them onto the map. Lines show how far apart they are: green is 5 feet or less, red is too far.</li>
+            <li><b>Set your timbers.</b> Drag them onto the map. Once you let go, a timber is set, just like a real one, so place it with care. Tap a timber to see how far it is from the others. Lines show how far apart they are: green is 5 feet or less, red is too far.</li>
             <li><b>Check your work.</b> Open the packet to see how many timbers the team finds. If it has a solution, compare yours. These maps are not graded for you.</li>
         </ol>
         <p>Pinch or scroll to zoom. Drag an empty spot to move the map.</p>
@@ -80,14 +80,7 @@
     </div>
     <div class="mp-scroll" id="scroll"></div>
     <div class="mp-bar tm-dock">
-        <span class="mp-tray" id="tray" tabindex="0" role="button" aria-label="Add a timber"><i></i>Drag a timber</span>
-        <span class="tm-pad" id="pad" role="group" aria-label="Move the picked timber">
-                    <button type="button" data-d="-1,0" aria-label="Left">&#9664;&#xFE0E;</button>
-                    <button type="button" data-d="0,-1" aria-label="Up">&#9650;&#xFE0E;</button>
-                    <button type="button" data-d="0,1" aria-label="Down">&#9660;&#xFE0E;</button>
-                    <button type="button" data-d="1,0" aria-label="Right">&#9654;&#xFE0E;</button>
-                    <button type="button" id="undo" aria-label="Remove timber">&#10005;</button>
-        </span>
+        <span class="mp-tray" id="tray"><i></i>Drag a timber</span>
         <button type="button" class="tm-btn" id="clear">Clear</button>
         <button type="button" class="tm-btn" id="zout" aria-label="Zoom out">&minus;</button>
         <button type="button" class="tm-btn" id="zin" aria-label="Zoom in">+</button>
@@ -170,13 +163,12 @@
             el('circle', { cx: p[0], cy: p[1], r: 7 * unit, fill: '#fff', 'fill-opacity': 0.5, stroke: '#e07b00', 'stroke-width': 3 * unit }, g);
         });
         state.posts.forEach(function (p, i) {
-            var g = el('g', { class: 'mp-post' + (i === sel ? ' sel' : ''), 'data-i': i, tabindex: 0, role: 'button', 'aria-label': 'Timber ' + (i + 1) + '. Arrow keys move it. Delete removes it.', transform: 'translate(' + p[0] + ' ' + p[1] + ')' }, layer);
+            var g = el('g', { class: 'mp-post' + (i === sel ? ' sel' : ''), 'data-i': i, tabindex: 0, role: 'button', 'aria-label': 'Timber ' + (i + 1) + '. It is set and stays where it is.', transform: 'translate(' + p[0] + ' ' + p[1] + ')' }, layer);
             el('circle', { r: r, class: 'dot', 'stroke-width': 2 * unit }, g);
             el('text', { y: r * 0.4, 'font-size': r * 1.2, 'text-anchor': 'middle' }, g, i + 1);
         });
         $('count').textContent = state.posts.length + (state.posts.length === 1 ? ' timber set' : ' timbers set');
-        [].forEach.call($('pad').children, function (n) { n.disabled = sel == null; });
-        $('undo').disabled = $('clear').disabled = !state.posts.length;
+        $('clear').disabled = !state.posts.length;
         try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* storage off */ }
     }
     // Zoom 1 shows the whole map.
@@ -259,12 +251,6 @@
         }
     }
     function focusSel() { var n = layer.querySelector('[data-i="' + sel + '"]'); if (n) n.focus({ preventScroll: true }); }
-    function remove() {
-        if (sel == null) sel = state.posts.length - 1;
-        if (sel >= 0) state.posts.splice(sel, 1);
-        sel = null;
-        paint();
-    }
 
     function open(i) {
         page = i;
@@ -306,7 +292,11 @@
                 return;
             }
             e.preventDefault();
-            sel = n.list === state.posts ? n.i : null;
+            if (n.list === state.posts) {   // a set timber is only picked, never moved
+                if (sel !== n.i) { sel = n.i; paint(); focusSel(); }
+                return;
+            }
+            sel = null;
             drag = { id: e.pointerId, list: n.list, i: n.i, x: e.clientX, y: e.clientY, moved: false };
             svg.setPointerCapture(e.pointerId);
             // No repaint yet: removing the element under a finger ends the touch.
@@ -327,11 +317,8 @@
         svg.addEventListener('pointerup', function (e) {
             pan = null;
             if (!drag) return;
-            var isPost = drag.list === state.posts, off = drag.moved && !over(e);
             drag = null;
-            if (isPost && off) return remove();
             paint();
-            if (isPost) focusSel();
         });
         svg.addEventListener('pointercancel', function () { drag = pan = null; });
         // One finger moves the map or drags a timber; two fingers zoom.
@@ -351,20 +338,9 @@
         }, { passive: false });
         svg.addEventListener('touchend', function (e) { if (e.touches.length < 2) pinch = null; });
         svg.addEventListener('touchcancel', function () { pinch = null; });
-        svg.addEventListener('keydown', function (e) {
-            var n = e.target.closest('.mp-post');
-            if (!n) return;
-            sel = +n.dataset.i;
-            var s = perFoot() / 4, k = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key];
-            if (k) {
-                e.preventDefault();
-                state.posts[sel] = [state.posts[sel][0] + k[0], state.posts[sel][1] + k[1]];
-                paint();
-                focusSel();
-            } else if (e.key === 'Delete' || e.key === 'Backspace') {
-                e.preventDefault();
-                remove();
-            }
+        svg.addEventListener('focusin', function (e) {
+            var n = e.target.closest && e.target.closest('.mp-post');
+            if (n && +n.dataset.i !== sel) { sel = +n.dataset.i; paint(); focusSel(); }
         });
     }
     $('tray').addEventListener('pointerdown', function (e) {
@@ -392,8 +368,8 @@
                 paint();
             }
         }
-        function end(ev) {
-            if (!moved && ev.type === 'pointerup') addCenter();   // a tap
+        function end() {
+            if (idx != null) focusSel();   // let go: it is set
             ghost.remove();
             window.removeEventListener('pointermove', track);
             window.removeEventListener('pointerup', end);
@@ -403,24 +379,6 @@
         window.addEventListener('pointerup', end);
         window.addEventListener('pointercancel', end);
     });
-    function addCenter() {
-        var r = $('scroll').getBoundingClientRect(), p = at({ clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 });
-        state.posts.push(clamp(p));
-        sel = state.posts.length - 1;
-        paint();
-        focusSel();
-    }
-    $('tray').addEventListener('keydown', function (e) {
-        if (state && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); addCenter(); }
-    });
-    $('pad').addEventListener('click', function (e) {
-        var n = e.target.closest('[data-d]');
-        if (!n || sel == null) return;
-        var d = n.dataset.d.split(','), s = perFoot() / 4;
-        state.posts[sel] = [state.posts[sel][0] + d[0] * s, state.posts[sel][1] + d[1] * s];
-        paint();
-    });
-    $('undo').addEventListener('click', function () { if (state) remove(); });
     $('clear').addEventListener('click', function () { if (state) { state.posts.length = 0; sel = null; paint(); } });
     $('width').addEventListener('input', function () {
         var v = parseFloat(this.value);
