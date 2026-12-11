@@ -206,7 +206,7 @@ def bench_trainer(request, unit_slug):
 
 
 def timbering_tutorial(request):
-    return render(request, 'timbering/tutorial.html')
+    return render(request, 'timbering/tutorial.html', {'past_contests_open': not _past_contests_closed(request)})
 
 
 def timbering_worksheet(request):
@@ -225,7 +225,35 @@ def _timbering_archive():
     )
 
 
+# Past-contest maps stay closed to the public until the tutorials and
+# worksheets are finished. Staff (signed in through /admin/) can still open
+# them. Set True to open them to everyone.
+PAST_CONTESTS_OPEN = False
+
+
+def _past_contests_closed(request):
+    return not (PAST_CONTESTS_OPEN or request.user.is_staff)
+
+
+def _coming_soon(request, heading, anchor, tutorial, worksheet):
+    return render(request, 'coming_soon.html', {
+        'heading': heading, 'anchor': anchor, 'tutorial': tutorial, 'worksheet': worksheet,
+    })
+
+
+def _timbering_soon(request):
+    return _coming_soon(request, 'Timber Past Contests', 'timbering', 'timbering_tutorial', 'timbering_worksheet')
+
+
+def _ventilation_soon(request, v):
+    name = 'Coal' if v['coal'] else 'Metal and Nonmetal'
+    return _coming_soon(request, f'{name} Ventilation Past Contests', v['anchor'],
+                        v['urls']['tutorial'], v['urls']['worksheet'])
+
+
 def timbering_repository(request):
+    if _past_contests_closed(request):
+        return _timbering_soon(request)
     problems = sorted(
         _timbering_archive(),
         key=lambda p: (-(p.competition.year or 0), p.competition.name, p.title),
@@ -239,6 +267,8 @@ def timbering_repository(request):
 
 
 def timbering_map(request, pk):
+    if _past_contests_closed(request):
+        return _timbering_soon(request)
     problem = get_object_or_404(_timbering_archive(), pk=pk)
     docs = {d.pk: d for d in problem.documents.all() if d.file}
     pages = [page for page in repository_pages()[pk] if page['doc'] in docs]
@@ -263,13 +293,17 @@ def timbering_map(request, pk):
 def ventilation_tutorial(request, kind='mnm'):
     v = ventilation.SETS[kind]
     template = 'ventilation/coal_tutorial.html' if v['coal'] else 'ventilation/tutorial.html'
-    return render(request, template, {'v': v, 'worksheet_count': len(ventilation.worksheet_problems(kind))})
+    return render(request, template, {
+        'v': v, 'worksheet_count': len(ventilation.worksheet_problems(kind)),
+        'past_contests_open': not _past_contests_closed(request),
+    })
 
 
 def ventilation_worksheet(request, kind='mnm'):
     return render(request, 'ventilation/worksheet.html', {
         'v': ventilation.SETS[kind],
         'problems': ventilation.worksheet_problems(kind),
+        'past_contests_open': not _past_contests_closed(request),
     })
 
 
@@ -282,6 +316,8 @@ def _ventilation_archive(kind='mnm'):
 
 
 def ventilation_repository(request, kind='mnm'):
+    if _past_contests_closed(request):
+        return _ventilation_soon(request, ventilation.SETS[kind])
     problems = sorted(
         _ventilation_archive(kind),
         key=lambda p: (-(p.competition.year or 0), p.competition.name, p.title),
@@ -291,6 +327,8 @@ def ventilation_repository(request, kind='mnm'):
 
 def ventilation_map(request, pk, kind='mnm'):
     v = ventilation.SETS[kind]
+    if _past_contests_closed(request):
+        return _ventilation_soon(request, v)
     problem = get_object_or_404(_ventilation_archive(kind), pk=pk)
     docs = {d.pk: d for d in problem.documents.all() if d.file}
     pages = [page for page in ventilation.repository_pages(kind)[pk] if page['doc'] in docs]
@@ -333,6 +371,7 @@ def training_resources(request):
         'first_aid_resources': FirstAidResource.objects.all(),
         'rope_rescue_resources': RopeRescueResource.objects.all(),
         'benching_apparatus': benching_apparatus,
+        'past_contests_open': not _past_contests_closed(request),
         'timbering_map_count': _timbering_archive().count(),
         'timbering_worksheet_count': len(worksheet_problems()),
         'ventilation_map_count': _ventilation_archive().count(),

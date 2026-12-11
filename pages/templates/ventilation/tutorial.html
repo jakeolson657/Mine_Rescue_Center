@@ -130,7 +130,7 @@
 
     <h2>Now try it</h2>
     <p>The worksheet has {{ worksheet_count|default:"19" }} problems. Most are airflow problems that are graded for you. The rest are air measurement problems like the ones above. Then plan the air on maps from past Metal and Nonmetal contests.</p>
-    <div class="tm-btns" style="margin-top:16px"><a class="tm-btn primary" href="{% url 'ventilation_worksheet' %}">Start the worksheet</a><a class="tm-btn" href="{% url 'ventilation_repository' %}">Past contests</a></div>
+    <div class="tm-btns" style="margin-top:16px"><a class="tm-btn primary" href="{% url 'ventilation_worksheet' %}">Start the worksheet</a>{% if past_contests_open %}<a class="tm-btn" href="{% url 'ventilation_repository' %}">Past contests</a>{% endif %}</div>
 </article></div>
 {% endblock %}
 {% block scripts %}

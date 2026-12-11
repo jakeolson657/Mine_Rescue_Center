@@ -119,7 +119,7 @@
                 </ul>
             </div>
         </details>
-        <div class="tm-btns" style="margin-top:4px"><a class="tm-btn" href="{% url v.urls.tutorial %}">Read the tutorial</a><a class="tm-btn" href="{% url v.urls.repository %}">Past contests</a></div>
+        <div class="tm-btns" style="margin-top:4px"><a class="tm-btn" href="{% url v.urls.tutorial %}">Read the tutorial</a>{% if past_contests_open %}<a class="tm-btn" href="{% url v.urls.repository %}">Past contests</a>{% endif %}</div>
     </div>
 </div>
 {{ problems|json_script:"problems" }}

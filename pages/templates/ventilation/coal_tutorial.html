@@ -178,7 +178,7 @@
 
     <h2>Now try it</h2>
     <p>The worksheet has {{ worksheet_count }} problems. Most are airflow problems that are graded for you. The rest are air measurement and rule questions from the module. Then plan the air on maps from past coal contests.</p>
-    <div class="tm-btns" style="margin-top:16px"><a class="tm-btn primary" href="{% url 'coal_ventilation_worksheet' %}">Start the worksheet</a><a class="tm-btn" href="{% url 'coal_ventilation_repository' %}">Past contests</a></div>
+    <div class="tm-btns" style="margin-top:16px"><a class="tm-btn primary" href="{% url 'coal_ventilation_worksheet' %}">Start the worksheet</a>{% if past_contests_open %}<a class="tm-btn" href="{% url 'coal_ventilation_repository' %}">Past contests</a>{% endif %}</div>
 </article></div>
 {% endblock %}
 {% block scripts %}

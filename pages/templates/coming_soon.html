@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ heading }} - Coming Soon - Mine Rescue Center{% endblock %}
+{% block extra_head %}
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="{% static 'pages/timbering/timbering.css' %}">
+{% endblock %}
+{% block content %}
+<section class="tm-head"><div class="tm-head-inner">
+    <a class="tm-back" href="{% url 'training_resources' %}#{{ anchor }}">&larr; Back to Training Resources</a>
+    <h1>{{ heading }}</h1>
+    <p>Coming soon</p>
+</div></section>
+<div class="tm-wrap">
+    <p style="max-width:640px;margin:0 auto 18px;text-align:center">Maps from past contests are coming soon. For now, start with the tutorial and the worksheet.</p>
+    <div class="tm-btns" style="justify-content:center">
+        <a class="tm-btn primary" href="{% url tutorial %}">Tutorial</a>
+        <a class="tm-btn" href="{% url worksheet %}">Worksheet</a>
+    </div>
+</div>
+{% endblock %}

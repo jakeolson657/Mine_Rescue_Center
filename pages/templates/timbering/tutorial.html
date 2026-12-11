@@ -114,8 +114,8 @@
     <p>The spacing is also 5 feet, but the coal rules spell out the order of roof tests and timbers. You also cannot count timbers that were already set or that another team set. Read the coal rules before a coal contest.</p>
 
     <h2>Now try it</h2>
-    <p>The worksheet has 20 problems and checks your answers. You can also practice on maps from past contests.</p>
-    <div class="tm-btns" style="margin-top:16px"><a class="tm-btn primary" href="{% url 'timbering_worksheet' %}">Start the worksheet</a><a class="tm-btn" href="{% url 'timbering_repository' %}">Past contests</a></div>
+    <p>The worksheet has 20 problems and checks your answers.{% if past_contests_open %} You can also practice on maps from past contests.{% endif %}</p>
+    <div class="tm-btns" style="margin-top:16px"><a class="tm-btn primary" href="{% url 'timbering_worksheet' %}">Start the worksheet</a>{% if past_contests_open %}<a class="tm-btn" href="{% url 'timbering_repository' %}">Past contests</a>{% endif %}</div>
 </article></div>
 {% endblock %}
 {% block scripts %}

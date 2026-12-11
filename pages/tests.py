@@ -393,7 +393,35 @@ class PastProblemsPageTests(TestCase):
         self.assertContains(response, 'type="application/json"')
 
 
+class PastContestsGateTests(TestCase):
+    URLS = ('timbering_repository', 'ventilation_repository', 'coal_ventilation_repository')
+
+    def test_closed_to_the_public(self):
+        for name in self.URLS:
+            page = self.client.get(reverse(name))
+            self.assertContains(page, 'Coming soon', msg_prefix=name)
+            self.assertNotContains(page, 'id="list"', msg_prefix=name)
+        self.assertContains(self.client.get(reverse('timbering_map', args=[1])), 'Coming soon')
+        self.assertContains(self.client.get(reverse('coal_ventilation_map', args=[1])), 'Coming soon')
+        training = self.client.get(reverse('training_resources'))
+        self.assertContains(training, 'coming soon', count=3)
+        for name in self.URLS:
+            self.assertNotContains(training, reverse(name) + '"')
+
+    def test_staff_can_still_open_them(self):
+        from django.contrib.auth.models import User
+        self.client.force_login(User.objects.create_user('staff', is_staff=True))
+        for name in self.URLS:
+            self.assertNotContains(self.client.get(reverse(name)), 'Coming soon', msg_prefix=name)
+        self.assertContains(self.client.get(reverse('training_resources')), reverse('timbering_repository') + '"')
+
+
 class TimberingTests(TestCase):
+    def setUp(self):
+        # The past-contest pages are behind a staff-only gate for now.
+        from django.contrib.auth.models import User
+        self.client.force_login(User.objects.create_user('staff', is_staff=True))
+
     def test_pages_load(self):
         for name in ('training_resources', 'timbering_tutorial', 'timbering_worksheet',
                      'timbering_print', 'timbering_repository'):
@@ -423,6 +451,10 @@ class TimberingTests(TestCase):
 
 
 class VentilationTests(TestCase):
+    def setUp(self):
+        from django.contrib.auth.models import User
+        self.client.force_login(User.objects.create_user('staff', is_staff=True))
+
     def test_pages_load(self):
         for kind in ('', 'coal_'):
             for name in ('tutorial', 'worksheet', 'repository'):

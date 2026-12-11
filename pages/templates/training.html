@@ -248,6 +248,8 @@
     }
 
     .parts-tile:hover { border-color: var(--ink); border-left-color: var(--red); }
+    .parts-tile.is-soon { border-left-color: var(--line-2); color: var(--muted); cursor: default; }
+    .parts-tile.is-soon:hover { border-color: var(--line-2); }
 
     .parts-tile-title {
         font-family: var(--font-display);
@@ -488,10 +490,13 @@
                             <span class="parts-tile-title">2. Worksheet</span>
                             <span class="parts-tile-count">{{ timbering_worksheet_count }} problems</span>
                         </a>
-                        <a class="parts-tile" href="{% url 'timbering_repository' %}">
+                        {% if past_contests_open %}<a class="parts-tile" href="{% url 'timbering_repository' %}">
                             <span class="parts-tile-title">3. Past Contests</span>
                             <span class="parts-tile-count">{{ timbering_map_count }} problems</span>
-                        </a>
+                        </a>{% else %}<span class="parts-tile is-soon">
+                            <span class="parts-tile-title">3. Past Contests</span>
+                            <span class="parts-tile-count">coming soon</span>
+                        </span>{% endif %}
                     </div>
                 </div>
             </details>
@@ -511,10 +516,13 @@
                             <span class="parts-tile-title">2. Worksheet</span>
                             <span class="parts-tile-count">{{ ventilation_worksheet_count }} problems</span>
                         </a>
-                        <a class="parts-tile" href="{% url 'ventilation_repository' %}">
+                        {% if past_contests_open %}<a class="parts-tile" href="{% url 'ventilation_repository' %}">
                             <span class="parts-tile-title">3. Past Contests</span>
                             <span class="parts-tile-count">{{ ventilation_map_count }} problems</span>
-                        </a>
+                        </a>{% else %}<span class="parts-tile is-soon">
+                            <span class="parts-tile-title">3. Past Contests</span>
+                            <span class="parts-tile-count">coming soon</span>
+                        </span>{% endif %}
                     </div>
                 </div>
             </details>
@@ -534,10 +542,13 @@
                             <span class="parts-tile-title">2. Worksheet</span>
                             <span class="parts-tile-count">{{ coal_ventilation_worksheet_count }} problems</span>
                         </a>
-                        <a class="parts-tile" href="{% url 'coal_ventilation_repository' %}">
+                        {% if past_contests_open %}<a class="parts-tile" href="{% url 'coal_ventilation_repository' %}">
                             <span class="parts-tile-title">3. Past Contests</span>
                             <span class="parts-tile-count">{{ coal_ventilation_map_count }} problems</span>
-                        </a>
+                        </a>{% else %}<span class="parts-tile is-soon">
+                            <span class="parts-tile-title">3. Past Contests</span>
+                            <span class="parts-tile-count">coming soon</span>
+                        </span>{% endif %}
                     </div>
                 </div>
             </details>
