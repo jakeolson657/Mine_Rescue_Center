@@ -140,7 +140,8 @@
     var problems = JSON.parse(document.getElementById('problems').textContent);
     function $(id) { return document.getElementById(id); }
     var done = {}, cur = 0, board = null, KEY = 'timbering-done', work = {};
-    try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { /* storage off */ }
+    // Check marks last only for this visit; clear any saved by older versions.
+    try { localStorage.removeItem(KEY); } catch (e) { /* storage off */ }
 
     problems.forEach(function (p, i) {
         var b = document.createElement('button');
@@ -266,7 +267,6 @@
                 head += ' You saw the answer first, so it is not marked solved.';
             } else {
                 done[p.n] = 1;
-                try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) { /* storage off */ }
                 marks();
             }
             say('ok', head, []);
