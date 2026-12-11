@@ -91,7 +91,7 @@
         el('polygon', { points: pts(problem.outline), fill: '#fff' }, svg);
         problem.unsafe.forEach(function (u) { el('polygon', { points: pts(u), fill: '#fdeceb' }, svg); });
         el('polygon', { points: pts(problem.outline), fill: 'url(#' + id + 'g)' }, svg);
-        var layer = { cells: el('g', {}, svg) };
+        var layer = { cells: el('g', { 'data-grid': id + 'g' }, svg) };
         problem.unsafe.forEach(function (u) { el('polygon', { points: pts(u), class: 'tb-unsafe' }, svg); });
         G.hatch.forEach(function (q) { el('polygon', { points: pts(q), fill: 'url(#' + id + 'h)', class: 'tb-hatch' }, svg); });
         G.walls.forEach(function (w) { el('line', { x1: w[0][0], y1: w[0][1], x2: w[1][0], y2: w[1][1], class: 'tb-wall' }, svg); });
@@ -137,9 +137,17 @@
         return g;
     }
 
+    // The supported area is one even green: cells overlap, and some sit on
+    // the pink unsafe roof, so each is laid on white, the green goes on as
+    // one see-through layer, and the grid is drawn back over it.
     function cells(layer, list) {
         layer.textContent = '';
-        list.forEach(function (c) { el('polygon', { points: pts(c), class: 'tb-cell' }, layer); });
+        var base = el('g', {}, layer), green = el('g', { class: 'tb-cells' }, layer), grid = el('g', {}, layer);
+        list.forEach(function (c) {
+            el('polygon', { points: pts(c), fill: '#fff' }, base);
+            el('polygon', { points: pts(c), class: 'tb-cell' }, green);
+            el('polygon', { points: pts(c), fill: 'url(#' + layer.getAttribute('data-grid') + ')' }, grid);
+        });
     }
 
     /* A fixed picture. opts.cells shades the supported area. */

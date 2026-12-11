@@ -36,7 +36,8 @@
 .tb-post.is-extra .tb-dot { fill: #3f8f3f; stroke: #2a6b2a; }
 .tb-post.is-sel .tb-dot, .tb-post:focus-visible .tb-dot { stroke: #111; stroke-width: .28; }
 .tb-post.is-bad .tb-dot { fill: #e0241b; stroke: #8d130d; }
-.tb-cell { fill: #33a06a; fill-opacity: .25; stroke: none; }
+.tb-cells { opacity: .25; }
+.tb-cell { fill: #33a06a; stroke: none; }
 .tb-reach { fill: none; stroke: #36609c; stroke-width: .08; stroke-dasharray: .4 .3; pointer-events: none; }
 .tb-link { stroke-width: .12; pointer-events: none; }
 .tb-link.ok { stroke: #1f8a5b; }
