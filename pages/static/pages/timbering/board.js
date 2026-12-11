@@ -178,9 +178,12 @@
         }).forEach(function (f) { line(f.at, f.d); });
     }
 
-    /* The playable board. opts.onChange(board) runs after every change. */
+    /* The playable board. opts.onChange(board) runs after every change.
+       A timber is set the moment it is let go: like a real one holding up
+       unsafe roof, it is never moved or taken out again. Only a new timber
+       still being dragged from the tray can be put back. */
     function Board(host, problem, opts) {
-        var d = draw(problem, opts), svg = d.svg, posts = [], sel = null, drag = null, shown = null, self = {};
+        var d = draw(problem, opts), svg = d.svg, posts = [], sel = null, shown = null, self = {};
         host.textContent = '';
         host.appendChild(svg);
         svg.classList.add('is-live');
@@ -213,7 +216,7 @@
                 var n = post(d.layer.posts, p, i, (i === sel ? 'is-sel ' : '') + (shown && shown.bad[i] ? 'is-bad' : ''));
                 n.setAttribute('tabindex', '0');
                 n.setAttribute('role', 'button');
-                n.setAttribute('aria-label', 'Timber ' + (i + 1) + ' at ' + p[0] + ', ' + p[1] + ' feet. Arrow keys move it. Delete removes it.');
+                n.setAttribute('aria-label', 'Timber ' + (i + 1) + ' at ' + p[0] + ', ' + p[1] + ' feet. It is set and stays where it is.');
             });
             cells(d.layer.cells, shown ? shown.cells : []);
             links(d.layer.links, d.g, posts, sel);
@@ -227,10 +230,6 @@
         function move(i, p) { if (posts[i][0] !== p[0] || posts[i][1] !== p[1]) { posts[i] = p; changed(); } }
 
         self.posts = posts;
-        self.picked = function () { return sel != null; };
-        self.nudge = function (dx, dy) {
-            if (sel != null) move(sel, [posts[sel][0] + dx, posts[sel][1] + dy]);
-        };
         self.left = function () { return problem.budget - posts.length; };
         self.set = function (list) {
             posts.length = 0;
@@ -239,22 +238,6 @@
             changed();
         };
         self.check = function () { shown = Timber.grade(problem, posts); sel = null; paint(); return shown; };
-        self.remove = function () {
-            if (sel == null) sel = posts.length - 1;
-            if (sel < 0) { sel = null; return; }
-            posts.splice(sel, 1);
-            sel = null;
-            changed();
-        };
-        self.addAtStart = function () {
-            if (self.left() <= 0) return;
-            var p = [Math.round(problem.start[0] * 2) / 2, Math.round((problem.start[1] - 3) * 2) / 2];
-            while (posts.some(function (q) { return Timber.dist(p, q) < 1; })) p[0] += 1;
-            posts.push(p);
-            sel = posts.length - 1;
-            changed();
-            focusSel();
-        };
         // Drag a fresh timber out of the tray; called on the tray's pointerdown.
         self.fromTray = function (e) {
             if (self.left() <= 0 || e.button > 0) return;
@@ -280,8 +263,8 @@
                     changed();
                 }
             }
-            function end(ev) {
-                if (!moved && ev.type === 'pointerup') self.addAtStart();   // a tap
+            function end() {
+                if (idx != null) { paint(); focusSel(); }   // let go: it is set
                 ghost.remove();
                 window.removeEventListener('pointermove', track);
                 window.removeEventListener('pointerup', end);
@@ -291,48 +274,17 @@
             window.addEventListener('pointerup', end);
             window.addEventListener('pointercancel', end);
         };
+        // Tapping a set timber picks it, to show its distances. It does not move.
         svg.addEventListener('pointerdown', function (e) {
             if (e.button > 0) return;
             if (opts.onTouch) opts.onTouch();
             var i = nearest(e.clientX, e.clientY, e.pointerType === 'touch');
-            if (i < 0) { if (sel != null) { sel = null; paint(); } return; }
-            e.preventDefault();
-            sel = i;
-            drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
-            svg.setPointerCapture(e.pointerId);
-            // No repaint yet: removing the element under a finger ends the touch.
+            i = i < 0 ? null : i;
+            if (i !== sel) { sel = i; paint(); }
         });
-        svg.addEventListener('pointermove', function (e) {
-            if (!drag || e.pointerId !== drag.id) return;
-            if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return;
-            drag.moved = true;
-            move(sel, at(e));
-        });
-        svg.addEventListener('pointerup', function (e) {
-            if (!drag || e.pointerId !== drag.id) return;
-            var off = drag.moved && !onMap(e);
-            drag = null;
-            if (off) self.remove(); else { paint(); focusSel(); }
-        });
-        // Keep the page still while a finger is on a timber.
-        svg.addEventListener('touchstart', function (e) {
-            var t = e.changedTouches[0];
-            if (e.cancelable && nearest(t.clientX, t.clientY, true) >= 0) e.preventDefault();
-        }, { passive: false });
-        svg.addEventListener('pointercancel', function () { drag = null; });
-        svg.addEventListener('keydown', function (e) {
-            var n = e.target.closest('.tb-post');
-            if (!n) return;
-            sel = +n.getAttribute('data-i');
-            var k = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, -0.5], ArrowDown: [0, 0.5] }[e.key];
-            if (k) {
-                e.preventDefault();
-                move(sel, [posts[sel][0] + k[0], posts[sel][1] + k[1]]);
-                focusSel();
-            } else if (e.key === 'Delete' || e.key === 'Backspace') {
-                e.preventDefault();
-                self.remove();
-            }
+        svg.addEventListener('focusin', function (e) {
+            var n = e.target.closest && e.target.closest('.tb-post');
+            if (n && +n.getAttribute('data-i') !== sel) { sel = +n.getAttribute('data-i'); paint(); focusSel(); }
         });
         changed();
         return self;

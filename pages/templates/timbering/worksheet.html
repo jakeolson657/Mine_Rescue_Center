@@ -56,7 +56,7 @@
         .ws-timbers i:first-child { display: block; }
         .ws-timbers::after { content: attr(data-left); font-size: 14px; font-weight: 600; white-space: nowrap; }
         @media (max-width: 360px) { .ws-timbers { gap: 5px; } .ws-timbers i { width: 20px; height: 20px; } }
-        .ws-tray p, .ws-tray #add, #undo, .ws-move { display: none; }
+        .ws-tray p, .ws-move { display: none; }
         .ws-dock .ws-acts { flex-wrap: nowrap; align-items: stretch; }
         .ws-dock .ws-acts .tm-btn { flex: 1; white-space: nowrap; }
         .ws-result { position: absolute; left: 8px; right: 8px; top: 54px; z-index: 5; margin: 0; max-height: 34vh; overflow: auto; box-shadow: 0 4px 18px rgba(0,0,0,.2); }
@@ -111,11 +111,9 @@
             <div class="tm-btns ws-acts">
                 <div class="ws-tray" id="traybox">
                     <div class="ws-timbers" id="tray"></div>
-                    <p>Drag a timber onto the map. Drag it off to remove it.</p>
-                    <button type="button" class="tm-btn" id="add" style="margin-top:8px;padding:6px 12px">Add a timber</button>
+                    <p>Drag a timber onto the map. Once you let go it is set, just like a real one, so place it with care.</p>
                 </div>
                 <button type="button" class="tm-btn primary" id="check">Grade it</button>
-                <button type="button" class="tm-btn" id="undo">Remove timber</button>
                 <button type="button" class="tm-btn" id="reset">Start over</button>
             </div>
             <div id="result" aria-live="polite"></div>
@@ -166,8 +164,7 @@
         $('tray').textContent = '';
         for (var i = 0; i < b.left(); i++) $('tray').appendChild(document.createElement('i'));
         $('tray').dataset.left = b.left() + ' left';
-        $('add').disabled = b.left() <= 0;
-        $('undo').disabled = $('reset').disabled = !b.posts.length;
+        $('reset').disabled = !b.posts.length;
         work[cur] = b.posts.map(function (p) { return p.slice(); });
         hush();
     }
@@ -221,8 +218,6 @@
     }
     $('traybox').addEventListener('pointerdown', function (e) { if (!e.target.closest('button')) board.fromTray(e); });
     $('pick').addEventListener('change', function () { open(+this.value); });
-    $('add').addEventListener('click', function () { board.addAtStart(); });
-    $('undo').addEventListener('click', function () { board.remove(); });
     $('reset').addEventListener('click', function () { board.set([]); });
     // The answer, drawn small under the grade. Their own timbers stay on the board.
     var peeked = {};
