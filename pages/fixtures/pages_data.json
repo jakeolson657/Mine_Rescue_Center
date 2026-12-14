@@ -6766,6 +6766,26 @@
  }
 },
 {
+ "model": "pages.calendarevent",
+ "pk": 548,
+ "fields": {
+  "title": "2027 Illinois State Mine Rescue Contest",
+  "start_date": "2027-06-23",
+  "end_date": "2027-06-23",
+  "location": "Marion, IL",
+  "description": "Held during the Illinois Mining Institute 2027 Annual Meeting. Lock-up begins at 7:00 a.m., first team on the field at 8:00 a.m. Awards at the Pavilion (6:00 p.m., subject to change).",
+  "contact_info": "",
+  "resources": [
+   {
+    "label": "IMI Schedule of Events",
+    "url": "https://illinoismininginstitute.org/?page_id=4398"
+   }
+  ],
+  "created_at": "2026-12-14T22:20:54.531Z",
+  "updated_at": "2026-12-14T22:20:54.531Z"
+ }
+},
+{
  "model": "pages.competition",
  "pk": 1,
  "fields": {
