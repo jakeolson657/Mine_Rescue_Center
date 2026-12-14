@@ -33,7 +33,7 @@
     .ws-dock .tm-btns .tm-btn { flex: 1; white-space: nowrap; }
     .ws-dock .vt-tools { margin-bottom: 8px; }
     .ws-hint { font-size: 13px; color: var(--steel); margin: 0 0 8px; line-height: 1.4; }
-    .ws-result { position: absolute; left: 8px; right: 8px; top: 54px; z-index: 5; max-height: 40vh; overflow: auto; border-radius: 10px; padding: 12px 14px; font-size: 14.5px; line-height: 1.5; border: 1px solid; box-shadow: 0 4px 18px rgba(0,0,0,.2); }
+    .ws-result { position: absolute; left: 8px; right: 8px; top: 54px; z-index: 5; box-sizing: border-box; max-height: 40vh; overflow: auto; border-radius: 10px; padding: 12px 14px; font-size: 14.5px; line-height: 1.5; border: 1px solid; box-shadow: 0 4px 18px rgba(0,0,0,.2); }
     .ws-result.ok { background: #e2f2ea; border-color: var(--green); }
     .ws-result.no { background: var(--red-tint); border-color: var(--red-soft); }
     .ws-result ul, .ws-result ol { padding-left: 18px; margin: 4px 0 0; }
@@ -46,6 +46,7 @@
     .ws-move { display: none; }
     .ws-dock { position: static; }   /* the floating result hangs from the top of the panel, not the controls */
     .ws-dock.showing .ws-hint, .ws-dock.showing .ws-move { display: none; }   /* make room for a grade result */
+    .ws-dock.covering #mapctl { visibility: hidden; }   /* under a floating result: hidden, but holding its place */
     .ws-pick { display: flex; gap: 6px; align-items: center; flex: 1; min-width: 0; justify-content: flex-end; }
     .ws-pick select { font: inherit; font-size: 15px; padding: 8px; border: 1px solid #d8d2c8; border-radius: 8px; background: #fff; color: var(--ink); min-width: 0; flex: 1; text-overflow: ellipsis; }
     @media (min-width: 861px), (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
@@ -150,7 +151,7 @@
             $('pick').options[i].textContent = (done[p.n] ? '✓ ' : '') + p.n + '. ' + p.title;
         });
     }
-    function hush() { $('result').textContent = ''; $('result').className = ''; document.querySelector('.ws-dock').classList.remove('showing'); }
+    function hush() { $('result').textContent = ''; $('result').className = ''; document.querySelector('.ws-dock').classList.remove('showing', 'covering'); }
     function say(kind, head, list, ordered) {
         var r = $('result'), b = document.createElement('b');
         r.className = 'ws-result ' + kind;
@@ -347,12 +348,14 @@
     function fit() {
         var r = $('result'), dock = document.querySelector('.ws-dock'), svg = r.querySelector('.ws-answer svg');
         r.style.maxHeight = '';
+        r.style.height = '';
         if (svg) svg.style.width = svg.dataset.w || svg.style.width;
         if (!r.className) return;
         if (getComputedStyle(r).position === 'absolute') {
-            // It may cover the control picker too, down to the Grade it row.
-            var room = $('check').parentNode.getBoundingClientRect().top - r.getBoundingClientRect().top - 10;
-            if (room > 120) r.style.maxHeight = room + 'px';
+            // It fills the whole panel, covering the control picker, down to the Grade it row.
+            dock.classList.add('covering');
+            var room = $('check').parentNode.getBoundingClientRect().top - r.getBoundingClientRect().top - 8;
+            if (room > 120) { r.style.height = room + 'px'; r.style.maxHeight = 'none'; }
         } else {
             // In the side panel: everything under the problem title is free
             // while a result shows. Any change to the map clears the result.
