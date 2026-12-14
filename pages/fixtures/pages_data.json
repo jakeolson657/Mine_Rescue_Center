@@ -43523,6 +43523,21 @@
  }
 },
 {
+ "model": "pages.benchingresource",
+ "pk": 12,
+ "fields": {
+  "apparatus": 1,
+  "title": "Dräger BG4 Maintenance Manual (Dräger Training, Rev. 1, November 2016)",
+  "description": "The revision the BG-4 bench contest rules cite. Dräger Training's binder: the PSS BG 4 plus Instructions for Use (Edition 07) plus bench test flow charts, test procedures for the Test-it 6100, RZ 25, RZ 50e and RZ 7000, a BG4 test checklist, isolation testing, pneumatics, the Sentinel, part lists, and CO2 canister and battery information. Hosted by the Joseph A. Holmes Safety Association.",
+  "is_sds": false,
+  "file": "training/benching/bg4-maintenance-training-manual-rev1.pdf",
+  "source_url": "https://www.holmessafety.org/wp-content/uploads/BG4-Maint-Training-Manual-rev1-2019-.pdf",
+  "link_label": "Source",
+  "sort_order": 15,
+  "updated_at": "2026-12-14T17:29:51.866Z"
+ }
+},
+{
  "model": "pages.quiz",
  "pk": 5231,
  "fields": {
