@@ -83,26 +83,20 @@
     function add(a, v, k) { return [a[0] + v[0] * k, a[1] + v[1] * k]; }
 
     // Line brattice that works, as paths. Each dead end's curtain is fastened to
-    // the pillar corner on the downwind side of its mouth, runs across to the
-    // middle of the dead end and on up it to near the face. Intake air goes in on
-    // the upwind side of the curtain and comes back out on the downwind side.
-    // Returns [{ e, from, to, back }]: back is the return side, across the drift.
+    // a pillar corner on the outby side of its mouth, runs across to the middle
+    // of the dead end and on up it to near the face. The corner is the one that
+    // splits the air arriving at the mouth from the air leaving it, so all of it
+    // must go up one side of the curtain and back down the other: next to the
+    // side opening (left or right of the dead end) that carries the most air.
+    // Returns [{ e, path, from, to, back }]: back points across the drift to the
+    // side the air comes back out on.
     function curtains(p, s) {
         var byMouth = {}, out = [], w = W / 2;
         Object.keys(s.brattice).forEach(function (e) { (byMouth[s.brattice[e]] = byMouth[s.brattice[e]] || []).push(e); });
         Object.keys(byMouth).forEach(function (m) {
             var list = byMouth[m], M = p.nodes[m];
-            // Which way the air is travelling as it passes the mouth.
-            var v = [0, 0];
-            p.edges.forEach(function (g) {
-                var n = V.ends(g), i = n.indexOf(m);
-                if (i < 0 || s.mouths[g] != null || !s.air[g]) return;
-                var other = p.nodes[n[1 - i]], down = s.dir[g] > 0 ? n[1] : n[0];
-                var u = down === m ? unit(other, M) : unit(M, other);
-                v = add(v, u, s.share[g]);
-            });
             // Walk the dead end out from the mouth.
-            var near = {}, seen = {}, queue = [m], hand = 1;
+            var near = {}, seen = {}, queue = [m];
             seen[m] = 1;
             while (queue.length) {
                 var x = queue.shift();
@@ -112,19 +106,30 @@
                     seen[n[1 - i]] = 1; near[e] = x; queue.push(n[1 - i]);
                 });
             }
-            list.forEach(function (e) {
-                if (near[e] !== m) return;
-                var d = unit(M, p.nodes[V.ends(e)[0] === m ? V.ends(e)[1] : V.ends(e)[0]]);
-                hand = d[0] * v[1] - d[1] * v[0] >= 0 ? 1 : -1;
+            var mouthEdge = list.filter(function (e) { return near[e] === m; })[0];
+            if (!mouthEdge) return;
+            var k = V.ends(mouthEdge), D = unit(M, p.nodes[k[0] === m ? k[1] : k[0]]), S = [-D[1], D[0]];
+            // Air into the mouth (+) or out of it (-) through the openings on each side.
+            var side = { 1: 0, '-1': 0 };
+            p.edges.forEach(function (g) {
+                var n = V.ends(g), i = n.indexOf(m);
+                if (i < 0 || s.mouths[g] != null || !s.air[g]) return;
+                var u = unit(M, p.nodes[n[1 - i]]), across = u[0] * S[0] + u[1] * S[1];
+                if (Math.abs(across) < 0.7) return;
+                var down = s.dir[g] > 0 ? n[1] : n[0];
+                side[across > 0 ? 1 : -1] += (down === m ? 1 : -1) * s.share[g];
             });
+            var sig = Math.abs(side[1]) >= Math.abs(side[-1]) ? 1 : -1;
+            // Air leaving through the anchored side comes back down that side of the curtain.
+            var hand = side[sig] < 0 ? sig : -sig;
             list.forEach(function (e) {
                 if (near[e] == null) return;
                 var n = V.ends(e), a = near[e], b = n[0] === a ? n[1] : n[0], A = p.nodes[a], B = p.nodes[b];
-                var d = unit(A, B), back = [-d[1] * hand, d[0] * hand];
+                var d = unit(A, B), back = [-d[1] * hand, d[0] * hand], anchor = [-d[1] * sig, d[0] * sig];
                 var leaf = !list.some(function (f) { return near[f] === b; });
                 var from = a === m ? add(A, d, w) : A, to = leaf ? add(B, d, -0.4) : B;
                 var path = [from, to];
-                if (a === m) path.unshift(add(add(A, back, w), d, -w));
+                if (a === m) path.unshift(add(add(A, anchor, w), d, -w));
                 out.push({ e: e, path: path, from: from, to: to, back: back });
             });
         });
@@ -173,7 +178,7 @@
         // Labels for smoke, gas and the unexplored area.
         Object.keys(p.bad || {}).forEach(function (e) {
             var q = ends(p, e), m = mid(q[0], q[1]), flat = Math.abs(q[0][1] - q[1][1]) < 0.01;
-            var word = p.bad[e] === 'gas' ? (COAL ? 'METHANE' : 'GAS') : 'SMOKE';
+            var word = p.bad[e] === 'gas' ? 'GAS' : 'SMOKE';
             el('text', { x: m[0] + (flat ? 0 : 0.5), y: m[1] + (flat ? -0.48 : 0.12), class: 'vb-tag is-' + p.bad[e], 'text-anchor': flat ? 'middle' : 'start' }, svg, word);
         });
         if (p.unexplored && p.unexplored.length) {
