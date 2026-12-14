@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ test.name }} {% if every %}Statements of Fact{% else %}Practice Written Test{% endif %} - Mine Rescue Center{% endblock %}
+
+{% block extra_css %}
+    {% include 'partials/quiz_styles.html' %}
+
+    /* Parts questions show their diagram: beside the choices on wide
+       screens, above them on phones (as on the parts practice pages). */
+    .quiz-head-inner, .quiz-wrap { max-width: 1080px; }
+    .quiz-figure img { max-height: max(300px, calc(100vh - 330px)); }
+
+    @media (min-width: 820px) {
+        .quiz-qblock:has(.quiz-figure:not([hidden])) {
+            display: grid;
+            grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+            grid-template-areas: "question question" "figure choices";
+            column-gap: 22px;
+            align-items: center;
+        }
+        .quiz-qblock:has(.quiz-figure:not([hidden])) .quiz-question { grid-area: question; margin-bottom: 14px; }
+        .quiz-qblock:has(.quiz-figure:not([hidden])) .quiz-figure { grid-area: figure; margin: 0; }
+        .quiz-qblock:has(.quiz-figure:not([hidden])) .quiz-choices { grid-area: choices; }
+    }
+{% endblock %}
+
+{% block content %}
+<section class="quiz-head">
+    <div class="quiz-head-inner">
+        <a class="quiz-back" href="{{ back_url }}">&larr; Back to Training Resources</a>
+        <h1>{{ test.name }} {% if every %}Statements of Fact{% else %}Practice Written Test{% endif %}</h1>
+        <div class="comp-name">
+            {% if every %}
+                All {{ question_count }} statements, in random order
+            {% elif has_parts %}
+                {{ question_count }} questions like the contest's: {{ test.count }} Statements of Fact, then {{ quiz_data.iop.count }} Identification of Parts
+            {% else %}
+                {{ question_count }} Statements of Fact questions like the contest's
+            {% endif %}
+            &middot; {{ test.rules }}
+        </div>
+    </div>
+</section>
+
+<div class="quiz-wrap">
+    <div class="quiz-card">
+        {{ quiz_data|json_script:"quiz-data" }}
+        {% include 'partials/quiz_panels.html' with quiz_data=test.statements|slice:question_count back_label='Back to Training Resources' figure_link=True %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Laid out like the contest's written test, fresh on every attempt:
+    //  - Statements of Fact: a statement from the rules with its key word(s)
+    //    blanked (one line per word, never more than two in a row) and three
+    //    choices: one of the statement's blanks, two of its wrong answers.
+    //  - Identification of Parts (bench tests): parts from two or three of
+    //    the rules' diagrams, in part-number order, one word of the part's
+    //    name blanked ("Part 2: Demand ______ Tube") and three words to
+    //    choose from (pages/iop_data.json, from sof_pipeline/build_iop.py).
+    window.quizBuildQuestions = function (data) {
+        function shuffle(list) {
+            for (var i = list.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+            }
+            return list;
+        }
+        function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+        function blank(words) { return words.split(/\s+/).map(function () { return '______'; }).join(' '); }
+
+        var statements = shuffle(data.sof.statements.slice());
+        if (data.sof.count) statements = statements.slice(0, data.sof.count);
+
+        var questions = statements.map(function (st) {
+            var b = pick(st.blanks);
+            var text = b.parts[0];
+            b.answer.forEach(function (word, i) { text += blank(word) + b.parts[i + 1]; });
+
+            var options = [b.answer].concat(shuffle(b.wrong.slice()).slice(0, 2));
+            var right = b.answer.join(' / ');
+            return {
+                text: text,
+                note: 'Statement ' + st.n + (st.ref ? ' · ' + st.ref : ''),
+                choices: shuffle(options).map(function (o) {
+                    var label = o.join(' / ');
+                    return { text: label, is_correct: label === right };
+                }),
+            };
+        });
+
+        if (data.iop) questions = questions.concat(partsQuestions(data.iop));
+        return questions;
+
+        function partsQuestions(iop) {
+            // Recent tests split their ten parts over two or three diagrams.
+            var usable = shuffle(iop.assemblies.slice());
+            var sizes = pick([[5, 5], [4, 3, 3], [3, 4, 3], [3, 3, 4]]);
+            var chosen = [], total = 0;
+            sizes.forEach(function (size) {
+                var i = usable.findIndex(function (a) { return a.parts.length >= size; });
+                if (i < 0) return;
+                chosen.push({ assembly: usable.splice(i, 1)[0], size: size });
+                total += size;
+            });
+            // Top up from the diagrams picked (or another) if one ran short.
+            chosen.forEach(function (c) {
+                var add = Math.min(c.assembly.parts.length - c.size, iop.count - total);
+                if (add > 0) { c.size += add; total += add; }
+            });
+            while (total < iop.count && usable.length) {
+                var extra = usable.shift();
+                var n = Math.min(extra.parts.length, iop.count - total);
+                chosen.push({ assembly: extra, size: n });
+                total += n;
+            }
+
+            var out = [];
+            chosen.forEach(function (c) {
+                var a = c.assembly;
+                var indexes = shuffle(a.parts.map(function (_, i) { return i; }))
+                    .slice(0, c.size).sort(function (x, y) { return x - y; });
+                indexes.forEach(function (i) {
+                    var part = a.parts[i];
+                    // One word of the name blanked, as the contest tests do;
+                    // prefer blanks with hand-picked or past-test wrong answers.
+                    var good = part.blanks.filter(function (b) { return b.good; });
+                    var b = pick(good.length ? good : part.blanks);
+                    var wrong = shuffle(b.wrong.slice(0, 3)).slice(0, 2);
+                    out.push({
+                        text: 'Part ' + part.number + ': ' + b.parts[0] + '______' + b.parts[1],
+                        image: a.image,
+                        note: 'Identification of Parts \u00b7 ' + a.title,
+                        choices: shuffle([b.answer].concat(wrong)).map(function (w) {
+                            return { text: w, is_correct: w === b.answer };
+                        }),
+                    });
+                });
+            });
+            return out;
+        }
+    };
+</script>
+{% include 'partials/quiz_engine.html' %}
+{% endblock %}

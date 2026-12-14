@@ -1,0 +1,2755 @@
+{
+ "biopak-240r": {
+  "2": [
+   {
+    "answer": [
+     "fresh"
+    ],
+    "wrong": [
+     [
+      "ambient"
+     ],
+     [
+      "zero"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "5": [
+   {
+    "answer": [
+     "medically"
+    ],
+    "wrong": [
+     [
+      "mentally"
+     ],
+     [
+      "physically"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "6": [
+   {
+    "answer": [
+     "with care"
+    ],
+    "wrong": [
+     [
+      "in containers"
+     ],
+     [
+      "as required"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "7": [
+   {
+    "answer": [
+     "sparks"
+    ],
+    "wrong": [
+     [
+      "oil"
+     ],
+     [
+      "low"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "9": [
+   {
+    "answer": [
+     "ignite"
+    ],
+    "wrong": [
+     [
+      "burn"
+     ],
+     [
+      "flare"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "not",
+     "ignite"
+    ],
+    "wrong": [
+     [
+      "always",
+      "ignite"
+     ],
+     [
+      "sometimes",
+      "burn"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "10": [
+   {
+    "answer": [
+     "user"
+    ],
+    "wrong": [
+     [
+      "wearer"
+     ],
+     [
+      "person"
+     ]
+    ],
+    "seen": 2
+   },
+   {
+    "answer": [
+     "SCBA"
+    ],
+    "wrong": [
+     [
+      "240R"
+     ],
+     [
+      "BioPak"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "12": [
+   {
+    "answer": [
+     "medical",
+     "3000"
+    ],
+    "wrong": [
+     [
+      "construction",
+      "3010"
+     ],
+     [
+      "medical",
+      "2660"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "13": [
+   {
+    "answer": [
+     "pressure"
+    ],
+    "wrong": [
+     [
+      "size"
+     ],
+     [
+      "weight"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "cool"
+    ],
+    "wrong": [
+     [
+      "stabilize"
+     ],
+     [
+      "settle"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "14": [
+   {
+    "answer": [
+     "corrosion"
+    ],
+    "wrong": [
+     [
+      "deterioration"
+     ],
+     [
+      "failure"
+     ]
+    ],
+    "seen": 2
+   },
+   {
+    "answer": [
+     "gas"
+    ],
+    "wrong": [
+     [
+      "body"
+     ],
+     [
+      "object"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "foreign"
+    ],
+    "wrong": [
+     [
+      "Inert"
+     ],
+     [
+      "explosive"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "15": [
+   {
+    "answer": [
+     "check",
+     "hydrostatic"
+    ],
+    "wrong": [
+     [
+      "look",
+      "manufacturers"
+     ],
+     [
+      "check",
+      "manufacturers"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "16": [
+   {
+    "answer": [
+     "5"
+    ],
+    "wrong": [
+     [
+      "2"
+     ],
+     [
+      "10"
+     ],
+     [
+      "15"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "17": [
+   {
+    "answer": [
+     "facepiece"
+    ],
+    "wrong": [
+     [
+      "Hose set"
+     ],
+     [
+      "Test/Tool Kit"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "18": [
+   {
+    "answer": [
+     "facepiece"
+    ],
+    "wrong": [
+     [
+      "Vent Valve"
+     ],
+     [
+      "Hose Adapter"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "full protection"
+    ],
+    "wrong": [
+     [
+      "sufficient oxygen"
+     ],
+     [
+      "reduced leakage"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "19": [
+   {
+    "answer": [
+     "use"
+    ],
+    "wrong": [
+     [
+      "Care"
+     ],
+     [
+      "Washing"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "20": [
+   {
+    "answer": [
+     "200 hours"
+    ],
+    "wrong": [
+     [
+      "100, hours"
+     ],
+     [
+      "200, days"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "22": [
+   {
+    "answer": [
+     "connected"
+    ],
+    "wrong": [
+     [
+      "attached"
+     ],
+     [
+      "assembled"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "25": [
+   {
+    "answer": [
+     "Immediately"
+    ],
+    "wrong": [
+     [
+      "soon"
+     ],
+     [
+      "shortly"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "26": [
+   {
+    "answer": [
+     "Alarm"
+    ],
+    "wrong": [
+     [
+      "RMS"
+     ],
+     [
+      "Biopak"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "34": [
+   {
+    "answer": [
+     "optional"
+    ],
+    "wrong": [
+     [
+      "required"
+     ],
+     [
+      "moisture"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "both"
+    ],
+    "wrong": [
+     [
+      "one"
+     ],
+     [
+      "inside"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "35": [
+   {
+    "answer": [
+     "minimum"
+    ],
+    "wrong": [
+     [
+      "maximum"
+     ],
+     [
+      "specific"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "37": [
+   {
+    "answer": [
+     "prevent"
+    ],
+    "wrong": [
+     [
+      "limit"
+     ],
+     [
+      "prohibit"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "39": [
+   {
+    "answer": [
+     "apparatus"
+    ],
+    "wrong": [
+     [
+      "containers"
+     ],
+     [
+      "boxes"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "41": [
+   {
+    "answer": [
+     "dry"
+    ],
+    "wrong": [
+     [
+      "wet"
+     ],
+     [
+      "damp"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "installed"
+    ],
+    "wrong": [
+     [
+      "placed"
+     ],
+     [
+      "positioned"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "44": [
+   {
+    "answer": [
+     "versions"
+    ],
+    "wrong": [
+     [
+      "containers"
+     ],
+     [
+      "types"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "47": [
+   {
+    "answer": [
+     "1500"
+    ],
+    "wrong": [
+     [
+      "2600"
+     ],
+     [
+      "3000"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "49": [
+   {
+    "answer": [
+     "inspected"
+    ],
+    "wrong": [
+     [
+      "checked"
+     ],
+     [
+      "tested"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "54": [
+   {
+    "answer": [
+     "pick"
+    ],
+    "wrong": [
+     [
+      "Correct"
+     ],
+     [
+      "Small"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "screwdriver"
+    ],
+    "wrong": [
+     [
+      "wrench"
+     ],
+     [
+      "pry-bar"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "55": [
+   {
+    "answer": [
+     "lubricants"
+    ],
+    "wrong": [
+     [
+      "chemicals"
+     ],
+     [
+      "pastes"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "58": [
+   {
+    "answer": [
+     "15"
+    ],
+    "wrong": [
+     [
+      "10"
+     ],
+     [
+      "5"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "59": [
+   {
+    "answer": [
+     "replacement"
+    ],
+    "wrong": [
+     [
+      "servicing"
+     ],
+     [
+      "attention"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "61": [
+   {
+    "answer": [
+     "duration"
+    ],
+    "wrong": [
+     [
+      "Visibility"
+     ],
+     [
+      "Comfort"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "62": [
+   {
+    "answer": [
+     "dangerous"
+    ],
+    "wrong": [
+     [
+      "IDLH"
+     ],
+     [
+      "Methane"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "64": [
+   {
+    "answer": [
+     "maintaining"
+    ],
+    "wrong": [
+     [
+      "Donning"
+     ],
+     [
+      "Washing"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "71": [
+   {
+    "answer": [
+     "6"
+    ],
+    "wrong": [
+     [
+      "4"
+     ],
+     [
+      "5"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "Tidal"
+    ],
+    "wrong": [
+     [
+      "Total"
+     ],
+     [
+      "Pressure"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "75": [
+   {
+    "answer": [
+     "34"
+    ],
+    "wrong": [
+     [
+      "33"
+     ],
+     [
+      "35"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "78": [
+   {
+    "answer": [
+     "650-1000"
+    ],
+    "wrong": [
+     [
+      "550-1000"
+     ],
+     [
+      "750-1000"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "85": [
+   {
+    "answer": [
+     "could limit"
+    ],
+    "wrong": [
+     [
+      "will stop"
+     ],
+     [
+      "should stop"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "anxiety"
+    ],
+    "wrong": [
+     [
+      "Hypertension"
+     ],
+     [
+      "Anxiousness"
+     ]
+    ],
+    "seen": 1
+   }
+  ]
+ },
+ "first-aid": {
+  "2": [
+   {
+    "answer": [
+     "tuberculosis"
+    ],
+    "wrong": [
+     [
+      "hepatitis"
+     ],
+     [
+      "herpes"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "Hepa"
+    ],
+    "wrong": [
+     [
+      "Bag"
+     ],
+     [
+      "Pocket"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "6": [
+   {
+    "answer": [
+     "found"
+    ],
+    "wrong": [
+     [
+      "located"
+     ],
+     [
+      "situated"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "kidneys"
+    ],
+    "wrong": [
+     [
+      "liver"
+     ],
+     [
+      "spleen"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "7": [
+   {
+    "answer": [
+     "mechanics"
+    ],
+    "wrong": [
+     [
+      "posture"
+     ],
+     [
+      "position"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "facilitate"
+    ],
+    "wrong": [
+     [
+      "coordinate"
+     ],
+     [
+      "conduct"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "8": [
+   {
+    "answer": [
+     "lifting"
+    ],
+    "wrong": [
+     [
+      "handling"
+     ],
+     [
+      "moving"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "9": [
+   {
+    "answer": [
+     "obtain"
+    ],
+    "wrong": [
+     [
+      "request"
+     ],
+     [
+      "call for"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "restraining"
+    ],
+    "wrong": [
+     [
+      "treating"
+     ],
+     [
+      "controlling"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "10": [
+   {
+    "answer": [
+     "recommended"
+    ],
+    "wrong": [
+     [
+      "correct"
+     ],
+     [
+      "proper"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "12": [
+   {
+    "answer": [
+     "rescue breathing"
+    ],
+    "wrong": [
+     [
+      "rescue breaths"
+     ],
+     [
+      "artificial ventilation"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "13": [
+   {
+    "answer": [
+     "bag mask"
+    ],
+    "wrong": [
+     [
+      "bag valve mask"
+     ],
+     [
+      "rescue breathing"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "17": [
+   {
+    "answer": [
+     "sternum"
+    ],
+    "wrong": [
+     [
+      "Chest"
+     ],
+     [
+      "Ziphoid process"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "adult"
+    ],
+    "wrong": [
+     [
+      "victim"
+     ],
+     [
+      "patient"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "18": [
+   {
+    "answer": [
+     "radial"
+    ],
+    "wrong": [
+     [
+      "Carotid"
+     ],
+     [
+      "Femoral"
+     ]
+    ],
+    "seen": 2
+   },
+   {
+    "answer": [
+     "responsive"
+    ],
+    "wrong": [
+     [
+      "unconscious"
+     ],
+     [
+      "unresponsive"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "19": [
+   {
+    "answer": [
+     "skin"
+    ],
+    "wrong": [
+     [
+      "Neurologic"
+     ],
+     [
+      "Oxygen"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "five"
+    ],
+    "wrong": [
+     [
+      "four"
+     ],
+     [
+      "most"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "21": [
+   {
+    "answer": [
+     "central"
+    ],
+    "wrong": [
+     [
+      "Peripheral"
+     ],
+     [
+      "Temporal"
+     ],
+     [
+      "main"
+     ],
+     [
+      "preferred"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "22": [
+   {
+    "answer": [
+     "bluish"
+    ],
+    "wrong": [
+     [
+      "red"
+     ],
+     [
+      "pale"
+     ],
+     [
+      "reddish"
+     ],
+     [
+      "blue"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "23": [
+   {
+    "answer": [
+     "10"
+    ],
+    "wrong": [
+     [
+      "8"
+     ],
+     [
+      "12"
+     ],
+     [
+      "15"
+     ],
+     [
+      "5"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "24": [
+   {
+    "answer": [
+     "defined"
+    ],
+    "wrong": [
+     [
+      "regarded"
+     ],
+     [
+      "known"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "25": [
+   {
+    "answer": [
+     "scenario"
+    ],
+    "wrong": [
+     [
+      "event"
+     ],
+     [
+      "situation"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "patient"
+    ],
+    "wrong": [
+     [
+      "victim"
+     ],
+     [
+      "person"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "26": [
+   {
+    "answer": [
+     "transport"
+    ],
+    "wrong": [
+     [
+      "Treatment"
+     ],
+     [
+      "Documentation"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "primary"
+    ],
+    "wrong": [
+     [
+      "initial"
+     ],
+     [
+      "overall"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "27": [
+   {
+    "answer": [
+     "stable"
+    ],
+    "wrong": [
+     [
+      "traumatic"
+     ],
+     [
+      "normal"
+     ],
+     [
+      "Green"
+     ],
+     [
+      "Alive"
+     ],
+     [
+      "minor"
+     ],
+     [
+      "delayed"
+     ]
+    ],
+    "seen": 3
+   }
+  ],
+  "30": [
+   {
+    "answer": [
+     "Angina pectoris"
+    ],
+    "wrong": [
+     [
+      "stroke"
+     ],
+     [
+      "heart attack"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "31": [
+   {
+    "answer": [
+     "Heart attack"
+    ],
+    "wrong": [
+     [
+      "stroke"
+     ],
+     [
+      "cardiac arrest"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "33": [
+   {
+    "answer": [
+     "30"
+    ],
+    "wrong": [
+     [
+      "20"
+     ],
+     [
+      "15"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "hypoxia"
+    ],
+    "wrong": [
+     [
+      "bronchitis"
+     ],
+     [
+      "asthma"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "35": [
+   {
+    "answer": [
+     "lower"
+    ],
+    "wrong": [
+     [
+      "Upper"
+     ],
+     [
+      "Middle"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "36": [
+   {
+    "answer": [
+     "recovery position"
+    ],
+    "wrong": [
+     [
+      "Prone position"
+     ],
+     [
+      "Supine position"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "37": [
+   {
+    "answer": [
+     "ensure"
+    ],
+    "wrong": [
+     [
+      "make sure"
+     ],
+     [
+      "consider"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "40": [
+   {
+    "answer": [
+     "arterial"
+    ],
+    "wrong": [
+     [
+      "life threatening"
+     ],
+     [
+      "serious"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "41": [
+   {
+    "answer": [
+     "abrasion"
+    ],
+    "wrong": [
+     [
+      "contusion"
+     ],
+     [
+      "laceration"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "43": [
+   {
+    "answer": [
+     "partial"
+    ],
+    "wrong": [
+     [
+      "Full"
+     ],
+     [
+      "Half"
+     ],
+     [
+      "superficial"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "45": [
+   {
+    "answer": [
+     "Hemorrhagic"
+    ],
+    "wrong": [
+     [
+      "Hypovolemic"
+     ],
+     [
+      "Cardiogenic"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "46": [
+   {
+    "answer": [
+     "signs"
+    ],
+    "wrong": [
+     [
+      "symptoms"
+     ],
+     [
+      "evidence"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "48": [
+   {
+    "answer": [
+     "check"
+    ],
+    "wrong": [
+     [
+      "recheck"
+     ],
+     [
+      "assess"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "49": [
+   {
+    "answer": [
+     "sprain"
+    ],
+    "wrong": [
+     [
+      "Strain"
+     ],
+     [
+      "Dislocation"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "51": [
+   {
+    "answer": [
+     "distal pulse"
+    ],
+    "wrong": [
+     [
+      "Radial pulse"
+     ],
+     [
+      "Carotid pulse"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "53": [
+   {
+    "answer": [
+     "function"
+    ],
+    "wrong": [
+     [
+      "Comfort"
+     ],
+     [
+      "Operation"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "splinting"
+    ],
+    "wrong": [
+     [
+      "treatment"
+     ],
+     [
+      "assessment"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "54": [
+   {
+    "answer": [
+     "recheck"
+    ],
+    "wrong": [
+     [
+      "check"
+     ],
+     [
+      "assess"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "57": [
+   {
+    "answer": [
+     "prone",
+     "supine"
+    ],
+    "wrong": [
+     [
+      "Supine",
+      "prone"
+     ],
+     [
+      "Recumbent",
+      "supine"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "60": [
+   {
+    "answer": [
+     "bubbling"
+    ],
+    "wrong": [
+     [
+      "Bleeding"
+     ],
+     [
+      "Burping"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "61": [
+   {
+    "answer": [
+     "allow"
+    ],
+    "wrong": [
+     [
+      "prevent"
+     ],
+     [
+      "assist"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "partially"
+    ],
+    "wrong": [
+     [
+      "Fully"
+     ],
+     [
+      "Temporarily"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "62": [
+   {
+    "answer": [
+     "shallow"
+    ],
+    "wrong": [
+     [
+      "slow"
+     ],
+     [
+      "weak"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "63": [
+   {
+    "answer": [
+     "abdominal"
+    ],
+    "wrong": [
+     [
+      "Chest"
+     ],
+     [
+      "Head"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "moist"
+    ],
+    "wrong": [
+     [
+      "clean"
+     ],
+     [
+      "dry"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "65": [
+   {
+    "answer": [
+     "vaginal"
+    ],
+    "wrong": [
+     [
+      "Anal"
+     ],
+     [
+      "Birthing"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "67": [
+   {
+    "answer": [
+     "management"
+    ],
+    "wrong": [
+     [
+      "Communication"
+     ],
+     [
+      "Assessment"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "69": [
+   {
+    "answer": [
+     "perfusion"
+    ],
+    "wrong": [
+     [
+      "Circulation"
+     ],
+     [
+      "Response"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "70": [
+   {
+    "answer": [
+     "immediate"
+    ],
+    "wrong": [
+     [
+      "Delayed"
+     ],
+     [
+      "Green"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "71": [
+   {
+    "answer": [
+     "30"
+    ],
+    "wrong": [
+     [
+      "15"
+     ],
+     [
+      "20"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "72": [
+   {
+    "answer": [
+     "adult"
+    ],
+    "wrong": [
+     [
+      "patient"
+     ],
+     [
+      "mannequin"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "73": [
+   {
+    "answer": [
+     "2"
+    ],
+    "wrong": [
+     [
+      "5"
+     ],
+     [
+      "3"
+     ],
+     [
+      "4"
+     ],
+     [
+      "6"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "79": [
+   {
+    "answer": [
+     "dynamic"
+    ],
+    "wrong": [
+     [
+      "Participation"
+     ],
+     [
+      "Communication"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "81": [
+   {
+    "answer": [
+     "incorrect"
+    ],
+    "wrong": [
+     [
+      "Attitude"
+     ],
+     [
+      "Behavior"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "83": [
+   {
+    "answer": [
+     "hydrocodone"
+    ],
+    "wrong": [
+     [
+      "oxycodone"
+     ],
+     [
+      "methadone"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "84": [
+   {
+    "answer": [
+     "opioid"
+    ],
+    "wrong": [
+     [
+      "Drugs"
+     ],
+     [
+      "Alcohol"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "brain"
+    ],
+    "wrong": [
+     [
+      "Heart"
+     ],
+     [
+      "Lungs"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "85": [
+   {
+    "answer": [
+     "Scene assessment"
+    ],
+    "wrong": [
+     [
+      "Patient response"
+     ],
+     [
+      "Patient assessment"
+     ],
+     [
+      "Initial assessment"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "87": [
+   {
+    "answer": [
+     "recognition"
+    ],
+    "wrong": [
+     [
+      "detection"
+     ],
+     [
+      "consideration"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "key"
+    ],
+    "wrong": [
+     [
+      "way"
+     ],
+     [
+      "path"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "88": [
+   {
+    "answer": [
+     "Foreign bodies"
+    ],
+    "wrong": [
+     [
+      "Violent coughing"
+     ],
+     [
+      "Breathing passages"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "93": [
+   {
+    "answer": [
+     "maintain"
+    ],
+    "wrong": [
+     [
+      "regulate"
+     ],
+     [
+      "control"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "Shock"
+    ],
+    "wrong": [
+     [
+      "stroke"
+     ],
+     [
+      "asthma"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "94": [
+   {
+    "answer": [
+     "Chest recoil"
+    ],
+    "wrong": [
+     [
+      "Rib Recoil"
+     ],
+     [
+      "Abdominal Recoil"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "95": [
+   {
+    "answer": [
+     "providing"
+    ],
+    "wrong": [
+     [
+      "delivering"
+     ],
+     [
+      "performing"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "100": [
+   {
+    "answer": [
+     "normal breathing"
+    ],
+    "wrong": [
+     [
+      "Shallow Breathing"
+     ],
+     [
+      "Abnormal breathing"
+     ]
+    ],
+    "seen": 1
+   }
+  ]
+ },
+ "bg4": {
+  "1": [
+   {
+    "answer": [
+     "positive"
+    ],
+    "wrong": [
+     [
+      "Negative"
+     ],
+     [
+      "Low"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "2": [
+   {
+    "answer": [
+     "6"
+    ],
+    "wrong": [
+     [
+      "4"
+     ],
+     [
+      "3"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "6": [
+   {
+    "answer": [
+     "Test adapter"
+    ],
+    "wrong": [
+     [
+      "Valve seat"
+     ],
+     [
+      "Breathing hose"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "8": [
+   {
+    "answer": [
+     "mbar"
+    ],
+    "wrong": [
+     [
+      "psi"
+     ],
+     [
+      "volume"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "9": [
+   {
+    "answer": [
+     "EPDM"
+    ],
+    "wrong": [
+     [
+      "EDM"
+     ],
+     [
+      "DMP"
+     ],
+     [
+      "EMP"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "11": [
+   {
+    "answer": [
+     "lower"
+    ],
+    "wrong": [
+     [
+      "Equal to"
+     ],
+     [
+      "Greater"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "pressure change"
+    ],
+    "wrong": [
+     [
+      "Barometric pressure"
+     ],
+     [
+      "Absolute pressure"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "14": [
+   {
+    "answer": [
+     "positive"
+    ],
+    "wrong": [
+     [
+      "negative"
+     ],
+     [
+      "neutral"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "positive pressure"
+    ],
+    "wrong": [
+     [
+      "Check valve"
+     ],
+     [
+      "Large spring"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "ambient"
+    ],
+    "wrong": [
+     [
+      "contaminated"
+     ],
+     [
+      "mine"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "15": [
+   {
+    "answer": [
+     "cartridge"
+    ],
+    "wrong": [
+     [
+      "housing"
+     ],
+     [
+      "container"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "17": [
+   {
+    "answer": [
+     "3135"
+    ],
+    "wrong": [
+     [
+      "2850"
+     ],
+     [
+      "2600"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "18": [
+   {
+    "answer": [
+     "1.5",
+     "1.9"
+    ],
+    "wrong": [
+     [
+      "1.5",
+      "1.8"
+     ],
+     [
+      "1.4",
+      "1.9"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "dosage"
+    ],
+    "wrong": [
+     [
+      "Flow"
+     ],
+     [
+      "Metering"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "1.9 L"
+    ],
+    "wrong": [
+     [
+      "1.7 L"
+     ],
+     [
+      "1.8 L"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "19": [
+   {
+    "answer": [
+     "10"
+    ],
+    "wrong": [
+     [
+      "18"
+     ],
+     [
+      "-10"
+     ],
+     [
+      "20"
+     ],
+     [
+      "15"
+     ]
+    ],
+    "seen": 2
+   },
+   {
+    "answer": [
+     "should not"
+    ],
+    "wrong": [
+     [
+      "Should always"
+     ],
+     [
+      "May not"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "23": [
+   {
+    "answer": [
+     "15"
+    ],
+    "wrong": [
+     [
+      "33"
+     ],
+     [
+      "58"
+     ],
+     [
+      "64"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "25": [
+   {
+    "answer": [
+     "capped"
+    ],
+    "wrong": [
+     [
+      "Open"
+     ],
+     [
+      "Removed"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "27": [
+   {
+    "answer": [
+     "80 L"
+    ],
+    "wrong": [
+     [
+      "50 L"
+     ],
+     [
+      "60 L"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "34": [
+   {
+    "answer": [
+     "contaminated"
+    ],
+    "wrong": [
+     [
+      "Lubricated"
+     ],
+     [
+      "Treated"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "36": [
+   {
+    "answer": [
+     "radiation"
+    ],
+    "wrong": [
+     [
+      "heat"
+     ],
+     [
+      "chemicals"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "38": [
+   {
+    "answer": [
+     "approximately 700"
+    ],
+    "wrong": [
+     [
+      "Exactly 680"
+     ],
+     [
+      "Nearly 500"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "39": [
+   {
+    "answer": [
+     "75"
+    ],
+    "wrong": [
+     [
+      "95"
+     ],
+     [
+      "99.5"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "40": [
+   {
+    "answer": [
+     "145"
+    ],
+    "wrong": [
+     [
+      "700"
+     ],
+     [
+      "58"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "44": [
+   {
+    "answer": [
+     "30"
+    ],
+    "wrong": [
+     [
+      "15"
+     ],
+     [
+      "60"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "46": [
+   {
+    "answer": [
+     "58",
+     "64"
+    ],
+    "wrong": [
+     [
+      "20",
+      "50"
+     ],
+     [
+      "145",
+      "700"
+     ]
+    ],
+    "seen": 2
+   },
+   {
+    "answer": [
+     "58"
+    ],
+    "wrong": [
+     [
+      "52"
+     ],
+     [
+      "56"
+     ]
+    ],
+    "seen": 1
+   },
+   {
+    "answer": [
+     "Medium"
+    ],
+    "wrong": [
+     [
+      "Low"
+     ],
+     [
+      "High"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "48": [
+   {
+    "answer": [
+     "10"
+    ],
+    "wrong": [
+     [
+      "2.5"
+     ],
+     [
+      "5"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "50": [
+   {
+    "answer": [
+     "Tally Key"
+    ],
+    "wrong": [
+     [
+      "Bypass Button"
+     ],
+     [
+      "Sealing Cap"
+     ]
+    ],
+    "seen": 2
+   },
+   {
+    "answer": [
+     "activate"
+    ],
+    "wrong": [
+     [
+      "Operate"
+     ],
+     [
+      "Deactivate"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "51": [
+   {
+    "answer": [
+     "exhaled air"
+    ],
+    "wrong": [
+     [
+      "Body fluids"
+     ],
+     [
+      "Contaminated water"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "52": [
+   {
+    "answer": [
+     "disinfectant"
+    ],
+    "wrong": [
+     [
+      "cleaner"
+     ],
+     [
+      "solvent"
+     ]
+    ],
+    "seen": 2
+   }
+  ],
+  "57": [
+   {
+    "answer": [
+     "60"
+    ],
+    "wrong": [
+     [
+      "90"
+     ],
+     [
+      "70"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "61": [
+   {
+    "answer": [
+     "3 years"
+    ],
+    "wrong": [
+     [
+      "5 years"
+     ],
+     [
+      "2 years"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "64": [
+   {
+    "answer": [
+     "approved"
+    ],
+    "wrong": [
+     [
+      "Suitable"
+     ],
+     [
+      "Warranted"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "66": [
+   {
+    "answer": [
+     "99.5"
+    ],
+    "wrong": [
+     [
+      "95.9"
+     ],
+     [
+      "21"
+     ],
+     [
+      "20"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "69": [
+   {
+    "answer": [
+     "4 hours"
+    ],
+    "wrong": [
+     [
+      "8 hours"
+     ],
+     [
+      "6 hours"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "70": [
+   {
+    "answer": [
+     "battery warning"
+    ],
+    "wrong": [
+     [
+      "Voltage alarm"
+     ],
+     [
+      "Pressure indicator"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "73": [
+   {
+    "answer": [
+     "Bypass output"
+    ],
+    "wrong": [
+     [
+      "Flow pressure"
+     ],
+     [
+      "Medium pressure"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "75": [
+   {
+    "answer": [
+     "4,450"
+    ],
+    "wrong": [
+     [
+      "4,440"
+     ],
+     [
+      "4,250"
+     ],
+     [
+      "4,200"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "76": [
+   {
+    "answer": [
+     "Refillable"
+    ],
+    "wrong": [
+     [
+      "Disposable"
+     ],
+     [
+      "Drägersorb"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "78": [
+   {
+    "answer": [
+     "Plexiglas"
+    ],
+    "wrong": [
+     [
+      "Carbonate"
+     ],
+     [
+      "Flexible"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "82": [
+   {
+    "answer": [
+     "speech diaphragm"
+    ],
+    "wrong": [
+     [
+      "Lens frame"
+     ],
+     [
+      "Nose cup"
+     ]
+    ],
+    "seen": 1
+   }
+  ]
+ },
+ "bg-proair": {
+  "13": [
+   {
+    "answer": [
+     "cartridge"
+    ],
+    "wrong": [
+     [
+      "canister"
+     ],
+     [
+      "regencanister"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "14": [
+   {
+    "answer": [
+     "circuit"
+    ],
+    "wrong": [
+     [
+      "loop"
+     ],
+     [
+      "bag"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "16": [
+   {
+    "answer": [
+     "sensor unit"
+    ],
+    "wrong": [
+     [
+      "detector unt"
+     ],
+     [
+      "sensor element"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "18": [
+   {
+    "answer": [
+     "filled"
+    ],
+    "wrong": [
+     [
+      "charged"
+     ],
+     [
+      "operational"
+     ]
+    ],
+    "seen": 1
+   }
+  ],
+  "19": [
+   {
+    "answer": [
+     "final value"
+    ],
+    "wrong": [
+     [
+      "final measurement"
+     ],
+     [
+      "measurement value"
+     ]
+    ],
+    "seen": 1
+   }
+  ]
+ }
+}

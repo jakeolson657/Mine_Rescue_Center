@@ -1,0 +1,1127 @@
+# Hand-written blanks for the Statements of Fact practice.
+#
+# Each [test n] block adds blanks to that statement, on top of any blanks
+# harvested from past written tests (harvested.json):
+#
+#   answer => wrong | wrong | wrong       add a blank (or more wrong answers
+#                                         to a harvested blank with that answer)
+#   !answer => wrong | wrong              replace a harvested blank's wrong answers
+#   -answer                               drop a harvested blank
+#   a / b => w1 / w2 | w3 / w4            two blanks in one question
+#   word@2 => ...                         blank the second time the word appears
+#
+# The answer is the exact word(s) in the statement: one key word, or two back
+# to back, as the rules allow. Wrong answers must read as clearly wrong for
+# that statement, never a synonym or something another statement says is
+# also true. Statements identical between the BG4 and BG-ProAir lists share
+# their blanks automatically.
+
+[biopak-240r 1]
+exact => similar | approved | standard
+manufacturer => benchman | supplier | user
+configuration => order | assembly | location
+
+[biopak-240r 2]
+fresh => ambient | zero | open
+battery => cylinder | scrubber | regulator
+
+[biopak-240r 3]
+Energizer => Rayovac | Panasonic | Varta
+Duracell => Rayovac | Panasonic | Varta
+9-Volt => 6-Volt | 12-Volt | 3-Volt
+
+[biopak-240r 4]
+Never => Always | Rarely | Occasionally
+omit => order | inspect | clean
+substitute => clean | inspect | lubricate
+
+[biopak-240r 5]
+medically => mentally | physically | emotionally
+user => benchman | trainer | captain
+
+[biopak-240r 6]
+damage => leaks | injury | corrosion
+
+[biopak-240r 7]
+-sparks
+radiant => direct | ambient | latent
+sparks => oil | smoke | water
+
+[biopak-240r 8]
+enhance => reduce | prevent | slow
+vigorously => slowly | quietly | safely
+higher => lower | constant | normal
+combustion => corrosion | cooling | absorption
+
+[biopak-240r 9]
+
+[biopak-240r 10]
+workload => weight | heat | duration
+
+[biopak-240r 11]
+oxygen deficient => oxygen rich | methane rich | smoke filled
+escape => recovery | exploration | rescue
+respiratory => thermal | hearing | fall
+
+[biopak-240r 12]
+3000 => 2600 | 3300 | 2216
+aviation => industrial | welding | breathing
+fully => partially | nearly | half
+
+[biopak-240r 13]
+filling => testing | use | transport
+
+[biopak-240r 15]
+hydrostatic => manufacture | inspection | service
+current => previous | original | expired
+
+[biopak-240r 16]
+aluminum => steel | composite | titanium
+carbon fiber => fiberglass | Kevlar | steel
+DOT => MSHA | NIOSH | OSHA
+
+[biopak-240r 17]
+compromise => improve | maintain | extend
+unapproved => approved | original | certified
+
+[biopak-240r 18]
+seal => lens | strap | valve
+
+[biopak-240r 19]
+facial => head | long | body
+MSHA/NIOSH => OSHA/DOT | DOT/NFPA | OSHA/NFPA
+
+[biopak-240r 20]
+-200 hours
+200 => 100 | 150 | 250
+6 => 3 | 12 | 9
+low battery => low pressure | low oxygen | ice reminder
+
+[biopak-240r 21]
+manifold => valve | junction | mounting
+monitoring => alarm | breathing | sensor
+
+[biopak-240r 22]
+remote => pressure | alarm | main
+
+[biopak-240r 23]
+Turn-Around => Long-Term | Monthly | Annual
+possible => needed | required | practical
+
+[biopak-240r 24]
+acceptable => necessary | required | unacceptable
+washing => drying | testing | inspecting
+
+[biopak-240r 25]
+CO2 => oxygen | ice | coolant
+canisters => pads | sponges | filters
+
+[biopak-240r 26]
+submerge => clean | inspect | test
+
+[biopak-240r 27]
+input => output | bypass | test
+pressure regulator => demand valve | breathing chamber | flow restrictor
+
+[biopak-240r 28]
+Biomarine => MSHA | NIOSH | Dräger
+cleaners => towels | brushes | sponges
+
+[biopak-240r 29]
+minimum => maximum | later | moment
+discard => replace | clean | inspect
+moisture pad => ice canister | freeze form | flow restrictor
+
+[biopak-240r 30]
+outlet tube => inlet tube | flow tube | feed tube
+install => remove | clean | lubricate
+
+[biopak-240r 31]
+clean => warm | hot | soapy
+disinfectant => soap | lubricant | debris
+
+[biopak-240r 32]
+could limit => will stop | should stop | must stop
+Pulmonary => Cardiac | Kidney | Liver
+
+[biopak-240r 33]
+8 => 4 | 6 | 12
+10 => 0 | 20 | 32
+level => clean | dry | cold
+
+[biopak-240r 34]
+chamois => cloth | sponge | foam
+water => alcohol | disinfectant | anti-fog
+
+[biopak-240r 35]
+recommended => optional | advanced | alternate
+
+[biopak-240r 36]
+violate => maintain | extend | improve
+void => extend | renew | transfer
+warranty => manual | instructions | guidelines
+
+[biopak-240r 37]
+mold => rust | corrosion | algae
+foam => cotton | felt | rubber
+
+[biopak-240r 38]
+32 => 0 | 40 | 50
+pre-pack => clean | charge | test
+
+[biopak-240r 39]
+1-year => 2-year | 3-year | 6-month
+
+[biopak-240r 40]
+serial number => lot number | part number | batch number
+maintenance => service | storage | inventory
+
+[biopak-240r 41]
+dry => wet | damp | frozen
+
+[biopak-240r 42]
+air-tight => loosely | partially | openly
+humidity => pressure | altitude | light
+storage => operating | shipping | ambient
+
+[biopak-240r 43]
+flooding => drying | freezing | clogging
+elevated => reduced | normal | low
+inhalation => exhalation | ambient | cylinder
+
+[biopak-240r 44]
+Orbsorb => Sodasorb | Drägersorb | Sofnolime
+
+[biopak-240r 45]
+two => three | four | one
+aligned => tightened | lubricated | sealed
+seated => tightened | locked | sealed
+
+[biopak-240r 46]
+200 => 100 | 300 | 500
+6 => 3 | 12 | 9
+horn => buzzer | bell | whistle
+
+[biopak-240r 47]
+1500 => 2600 | 3000 | 2000
+high-pressure => low-pressure | positive-pressure | negative-pressure
+
+[biopak-240r 48]
+O-ring => washer | gasket | spring
+roll => slide | fall | break
+gland => seat | housing | fitting
+
+[biopak-240r 49]
+outer wrapping => inner liner | valve stem | neck threads
+regularly => annually | monthly | occasionally
+
+[biopak-240r 50]
+prominent => hidden | secure | dry
+Turn-Around => Long-Term | Monthly | Daily
+
+[biopak-240r 51]
+monthly => weekly | yearly | quarterly
+visually => manually | electronically | flow
+
+[biopak-240r 52]
+6 => 3 | 12 | 9
+
+[biopak-240r 53]
+25 => 50 | 10 | 100
+cease => flash | begin | change
+
+[biopak-240r 54]
+hand => tweezers | pliers | magnet
+
+[biopak-240r 55]
+Cristo-Lube => Krytox | Vaseline | Silicone
+Dow-111 => Dow-112 | Dow-200 | Dow-4
+
+[biopak-240r 56]
+outlet tube => inlet tube | demand valve | flow restrictor
+Never => Always | Lightly | Sparingly
+
+[biopak-240r 57]
+national => manufacturer | state | local
+cleaned => painted | lubricated | stamped
+
+[biopak-240r 58]
+15 => 10 | 5 | 20
+manufacture => purchase | inspection | service
+
+[biopak-240r 59]
+housing => lens | battery | horn
+
+[biopak-240r 60]
+flow restrictor => demand valve | pressure regulator | manifold block
+Bench => User | Service | Field
+
+[biopak-240r 61]
+seal => lens | strap | valve
+
+[biopak-240r 62]
+temperament => fitness | certification | equipment
+
+[biopak-240r 63]
+clean-shaven => bearded | mustached | sideburned
+significantly => slightly | rarely | not
+adequate => partial | minimal | loose
+
+[biopak-240r 64]
+reliability => weight | comfort | appearance
+user's => manufacturer's | benchman's | captain's
+
+[biopak-240r 65]
+methane-air => hydrogen-air | propane-air | oxygen-air
+intrinsic => explosion | fire | heat
+
+[biopak-240r 66]
+fresh => ambient | zero | open
+hazardous => open | ventilated | dry
+
+[biopak-240r 67]
+4-hour => 2-hour | 3-hour | 6-hour
+Closed => Open | Demand | Positive
+Escape => Rescue | Recovery | Exploration
+
+[biopak-240r 68]
+1.8 => 1.5 | 2.0 | 2.4
+average => minimum | maximum | total
+
+[biopak-240r 69]
+80 => 60 | 50 | 100
+minimum => maximum | average | constant
+
+[biopak-240r 70]
+440 => 414 | 400 | 480
+3000 => 2216 | 4500 | 2000
+
+[biopak-240r 72]
+140 => 120 | 100 | 160
+15 => 30 | 10 | 45
+ice => gel | water | air
+human => apparatus | oxygen | scrubber
+
+[biopak-240r 73]
+80 => 60 | 50 | 100
+emergency => constant | standard | metered
+
+[biopak-240r 74]
+100 => 95 | 80 | 90
+humidity => pressure | temperature | altitude
+
+[biopak-240r 75]
+34 => 33 | 35 | 30
+
+[biopak-240r 76]
+re-use => discard | dispose | store
+
+[biopak-240r 77]
+1.8-2.4 => 1.5-1.9 | 1.6-2.2 | 2.0-2.6
+1500-2000 => 1000-1500 | 2000-2500 | 2500-3000
+0-5280 => 0-3000 | 0-10000 | 5280-10000
+
+[biopak-240r 78]
+650-1000 => 550-1000 | 750-1000 | 650-900
+
+[biopak-240r 79]
+ignition => corrosion | contamination | leakage
+oil => water | dust | soap
+
+[biopak-240r 80]
+red => blue | green | yellow
+horn => buzzer | vibration | bell
+
+[biopak-240r 81]
+blue => green | yellow | red
+Ice Reminder => Low Battery | Low Oxygen | Service Due
+
+[biopak-240r 82]
+manual => automatic | spring | check
+sudden => gradual | slow | partial
+pressure => exterior | oxygen | remote
+
+[biopak-240r 83]
+could limit => will stop | should stop | must stop
+Cardiac => Skin | Dental | Vision
+
+[biopak-240r 84]
+could limit => will stop | should stop | must stop
+Breathing => Hearing | Vision | Sleeping
+
+[biopak-240r 85]
+could limit => must stop
+
+[biopak-240r 86]
+accredited => online | informal | basic
+replace => supplement | require | include
+
+[biopak-240r 87]
+could limit => will stop | should stop | must stop
+Pneumonia => Fracture | Arthritis | Scoliosis
+X-Ray => MRI | CT | Ultrasound
+
+[biopak-240r 88]
+could limit => will stop | should stop | must stop
+Petit => Minor | Partial | Simple
+
+[biopak-240r 89]
+1/4 => 3/8 | 1/2 | 3/16
+hex => Phillips | flat | Torx
+
+# ---------------------------------------------------------------- BG4
+
+[bg4 1]
+device => breathing | testing | cooling
+
+[bg4 2]
+6 => 4 | 3 | 12
+
+[bg4 3]
+111 => 112 | 55 | 4
+O-rings => hoses | valves | lenses
+
+[bg4 4]
+relief => drain | minimum | bypass
+circuit => bag | hose | cooler
+
+[bg4 5]
+zero => set | reference | starting
+adjust => remove | record | ignore
+
+[bg4 6]
+connect => calibrate | clean | pressurize
+
+[bg4 7]
+defective => clean | new | lubricated
+leaky => noisy | frozen | sticking
+
+[bg4 8]
+-10 => +10 | -5 | -1
+exhalation => inhalation | drain | relief
+
+[bg4 9]
+Bayonet => Retaining | Snap | Lock
+
+[bg4 10]
++10 => -10 | +5 | +1
+inhalation => exhalation | drain | relief
+
+[bg4 11]
+minute => second | hour | half-minute
+
+[bg4 12]
+DRAGERSORB => Sodasorb | Orbsorb | Sofnolime
+400 => 200 | 300 | 500
+refillable => factory | disposable | prepacked
+
+[bg4 13]
+4 => 2.5 | 3 | 5
+factory => refillable | field | hand
+
+[bg4 16]
+sensor => pressure | alarm | test
+switchbox => transmitter | battery | tester
+monitoring => warning | breathing | cooling
+
+[bg4 17]
+3135 => 3000
+steel => composite | aluminum | carbon
+
+[bg4 19]
+!10 => 18 | -10 | 20 | 5
+
+[bg4 20]
+440 => 414 | 400 | 480
+medical => industrial | aviation | compressed
+
+[bg4 21]
+2% => 1% | 5% | 10%
+final => initial | average | maximum
+
+[bg4 22]
+explosive => ventilated | humid | cold
+
+[bg4 23]
+33 => 30 | 35 | 37
+
+[bg4 24]
+15 => 30 | 10 | 5
+approximately => exactly | precisely | minimum
+
+[bg4 25]
+red => blue | green | yellow
+inflated => deflated | removed | plugged
+
+[bg4 26]
+1.5 / 1.9 => 1.4 / 1.8 | 1.6 / 2.0 | 1.5 / 2.5
+automatically => manually | gradually | quickly
+
+[bg4 27]
+80 L => 100 L
+minimum => drain | relief | bypass
+
+[bg4 28]
+5.5 => 6 | 5 | 4.5
+
+[bg4 29]
+spanner => wrench | screwdriver | pliers
+speech => inhalation | exhalation | valve
+retainer => locking | snap | clamp
+
+[bg4 30]
+mold => rust | odor | corrosion
+dried => cleaned | inspected | lubricated
+
+[bg4 31]
+6 => 10 | 5 | 3
+
+[bg4 32]
+failed => successful | passed | pending
+self-check => leak-test | battery-check | pressure-check
+
+[bg4 33]
+digital => analog | audible | visual
+sensor => reducer | gauge | regulator
+
+[bg4 34]
+grease => dust | water | soap
+
+[bg4 35]
+Three => Two | Four | Six
+hexagon => Phillips | slotted | Torx
+
+[bg4 36]
+Rubber => Metal | Plastic | Steel
+
+[bg4 37]
+solvents => detergents | disinfectants | soaps
+silicone => metal | plastic | glass
+
+[bg4 38]
+-approximately 700
+700 => 650 | 500 | 145
+first => last | final | second
+
+[bg4 39]
+75 => 50
+first => last | final | second
+
+[bg4 40]
+145 => 150
+last => first | second | initial
+
+[bg4 41]
+700 => 650 | 500 | 1000
+4-hour => 2-hour | 3-hour | 6-hour
+
+[bg4 42]
+95 => 75 | 90 | 99
+last => first | second | initial
+
+[bg4 43]
+Yellow => Red | Green | Blue
+main => low | battery | test
+
+[bg4 44]
+30 => 45
+red => green | yellow | blue
+constantly => slowly | once | briefly
+
+[bg4 45]
+red => green | yellow | blue
+last => first | initial | second
+
+[bg4 47]
+Medium => High | Low | Positive
+minimum => drain | relief | exhalation
+
+[bg4 48]
+10 => 20
+drain => relief | minimum | bypass
+
+[bg4 49]
+ice => water | gel | coolant
+inhaled => exhaled | ambient | cylinder
+
+[bg4 51]
+thoroughly => partially | lightly | quickly
+disinfected => lubricated | inspected | dried
+
+[bg4 52]
+-disinfectant
+disinfectant@2 => cleaner | solvent | detergent
+immersing => spraying | wiping | rinsing
+
+[bg4 53]
+plug => tape | cap | clamp
+washing => testing | drying | storing
+
+[bg4 54]
+pin / mark => spring / lever | cap / washer | notch / arrow
+
+[bg4 55]
+running => standing | warm | distilled
+thoroughly => briefly | lightly | partially
+
+[bg4 56]
+expiration => manufacture | purchase | inspection
+
+[bg4 57]
+60 => 50
+140 => 120 | 160 | 180
+maximum => minimum | average | ideal
+
+[bg4 58]
+yearly => monthly | quarterly | biannually
+high-pressure => low-pressure | medium-pressure | positive-pressure
+
+[bg4 59]
+5 => 3 | 10 | 7
+Transportation => Labor | Energy | Commerce
+
+[bg4 60]
+year => month | week | decade
+plug-in => quick | bayonet | threaded
+
+[bg4 61]
+3 years => 4 years
+
+[bg4 62]
+speech diaphragm => inhalation valve | exhalation valve | minimum valve
+111 => 112 | 55 | 4
+
+[bg4 63]
+5 => 3 | 10 | 7
+retested => refilled | repainted | inspected
+
+[bg4 64]
+-5 => -6 | -10 | 0
+
+[bg4 65]
+needed => yearly | monthly | weekly
+
+[bg4 66]
+medical => industrial | welding | commercial
+
+[bg4 67]
+0 => 10 | -5 | 20
+required => prohibited | optional | possible
+
+[bg4 68]
+fire => corrosion | leaks | freezing
+Pressurized => Liquid | Gaseous | Ambient
+
+[bg4 69]
+4 hours => 2 hours
+1 => 2 | 3 | 0
+
+[bg4 70]
+2 => 1 | 3 | 0
+
+[bg4 71]
+pressure reducer => minimum valve | relief valve | drain valve
+
+[bg4 72]
+green => red | blue | yellow
+flashes => glows | dims | beeps
+
+[bg4 73]
+50 => 80 | 60 | 100
+
+[bg4 74]
+6 => 4 | 8 | 10
+87 => 58 | 116 | 72
+
+[bg4 75]
+307 => 300 | 270 | 350
+
+[bg4 77]
+90% => 80% | 75% | 95%
+peripheral => total | forward | night
+
+[bg4 78]
+Polycarbonate => Glass | Tempered | Laminated
+
+[bg4 79]
+2600 => 2175 | 2200 | 3000
+high => low | medium | positive
+
+[bg4 80]
+15 => 25 | 5 | 30
+
+[bg4 81]
+2 => 1 | 3 | 4
+16 => 12 | 24 | 8
+8 => 4 | 12 | 6
+
+[bg4 82]
+deformed => dirty | wet | discolored
+
+[bg4 83]
+briefly => firmly | twice | repeatedly
+
+[bg4 84]
+right-hand => left-hand | center | top
+temperature => battery | time | date
+
+[bg4 85]
+Factory => Refillable | Spare | Cleaned
+
+[bg4 86]
+anti-crush => anti-kink | anti-twist | anti-static
+
+[bg4 87]
++7 / +10 => +5 / +10 | +7 / +7.5 | +2 / +5
+1 => 2 | 0.5 | 1.5
+
+[bg4 88]
+Panasonic => Duracell | Varta | Kodak
+Rayovac => Duracell | Varta | Kodak
+
+# ---------------------------------------------------------------- BG-ProAir
+# (Statements worded the same as the BG4's share its blanks.)
+
+[bg-proair 2]
+electronics => sensor | switch | alarm
+
+[bg-proair 4]
+relief => drain | minimum | bypass
+circuit => bag | hose | cooler
+
+[bg-proair 6]
+Test adapter => Valve seat | Breathing hose | Sealing cap
+connect => calibrate | clean | pressurize
+
+[bg-proair 12]
+DRAGERSORB => Sodasorb | Orbsorb | Sofnolime
+400 => 200 | 300 | 500
+
+[bg-proair 13]
+-cartridge
+2.5 => 4 | 3 | 2
+factory => refillable | field | hand
+
+[bg-proair 15]
+absorber => housing | container | canister
+
+[bg-proair 16]
+!sensor unit => detector unit | sensor element | pressure unit
+electronics => battery | switch | alarm
+
+[bg-proair 17]
+10 / 25 => 2 / 5 | 5 / 15 | 15 / 30
+
+[bg-proair 18]
+414 => 440 | 400 | 480
+
+[bg-proair 19]
+150 => 72 | 100 | 200
+3000 => 2000 | 4500 | 2175
+
+[bg-proair 20]
+72 => 150 | 50 | 100
+580 => 650 | 3000 | 150
+
+[bg-proair 22]
+16.9 => 15 | 18.2 | 14.5
+37.3 => 33 | 40.1 | 35.5
+
+[bg-proair 23]
+15 => 30 | 10 | 5
+approximately => exactly | precisely | minimum
+
+[bg-proair 25]
+6 => 5.5 | 5 | 4.5
+
+[bg-proair 28]
+10 => 6 | 5 | 8
+hoses => cylinders | sensors | gauges
+
+[bg-proair 29]
+digital => analog | audible | visual
+sensor => reducer | gauge | regulator
+
+[bg-proair 31]
+Two => Three | Four | Six
+TX10 => TX20 | TX15 | TX8
+
+[bg-proair 34]
+650 => 700 | 500 | 145
+first => last | final | second
+
+[bg-proair 36]
+150 => 145 | 650 | 58
+last => first | second | initial
+
+[bg-proair 37]
+650 => 700 | 500 | 1000
+4-hour => 2-hour | 3-hour | 6-hour
+
+[bg-proair 39]
+Yellow => Red | Green | Blue
+main => low | battery | test
+
+[bg-proair 40]
+intermittently => continuously | once | silently
+first => last | final | second
+
+[bg-proair 43]
+10 / 25 => 2 / 5 | 5 / 15 | 15 / 30
+drain => relief | minimum | bypass
+
+[bg-proair 44]
+phase change => dry ice | gel pack | cold water
+inhaled => exhaled | ambient | cylinder
+
+[bg-proair 48]
+Slide => Screw | Clamp | Twist
+slot => clip | port | bracket
+
+[bg-proair 66]
+Refillable => Disposable | Drägersorb | Factory
+
+[bg-proair 54]
+-6 => -5 | -10 | 0
+approved => suitable | warranted | rated
+
+[bg-proair 56]
+medical => industrial | welding | commercial
+
+[bg-proair 57]
+0 => 10 | -5 | 20
+
+[bg-proair 59]
+yellow => red | green | blue
+4 hours => 8 hours | 6 hours | 2 hours
+1 => 2 | 3 | 0
+
+[bg-proair 60]
+red => yellow | green | blue
+
+[bg-proair 61]
+bypass => reducer | cylinder | sensor
+
+[bg-proair 62]
+blue => green | red | yellow
+
+[bg-proair 63]
+80 => 50 | 60 | 100
+
+[bg-proair 64]
+4-8 => 6 | 2-4 | 8-12
+58-116 => 87 | 29-58 | 116-174
+
+[bg-proair 69]
+2175 => 2600 | 2000 | 3000
+
+[bg-proair 70]
+10 / 25 => 2 / 5 | 5 / 15 | 15 / 30
+
+[bg-proair 71]
+24 => 16 | 12 | 48
+-16 => -15 | -20 | -10
+
+[bg-proair 73]
+briefly => firmly | twice | repeatedly
+
+[bg-proair 75]
+Factory => Refillable | Spare | Cleaned
+
+[bg-proair 76]
++7 / +7.5 => +7 / +10 | +5 / +7.5 | +2 / +5
+
+[bg-proair 77]
+Energizer => Duracell | Rayovac | Panasonic
+L91 => L92 | E91 | 522
+
+# ---------------------------------------------------------------- First Aid
+
+[first-aid 1]
+hepatitis => tuberculosis | malaria | herpes
+tetanus => herpes | HIV | malaria
+
+[first-aid 3]
+ill => elderly | infected | combative
+isolation => infection | protection | control
+
+[first-aid 4]
+lower => upper | middle | outer
+alveoli => pharynx | larynx | epiglottis
+
+[first-aid 5]
+abdominal => thoracic | pelvic | cranial
+liver => heart | lungs | kidneys
+
+[first-aid 6]
+behind => below | above | inside
+
+[first-aid 8]
+shoulder => hip | arm | knee
+
+[first-aid 9]
+combative => unresponsive | injured | elderly
+
+[first-aid 10]
+jaw-thrust => head-tilt | chin-lift | tongue-jaw
+
+[first-aid 11]
+pocket => simple | oxygen | surgical
+minimizing => increasing | allowing | requiring
+
+[first-aid 12]
+skin color => pupil size | pulse rate | blood pressure
+airflow => heartbeat | wheezing | pulse
+
+[first-aid 13]
+oropharyngeal => nasogastric | esophageal
+
+[first-aid 14]
+bluish => reddish | flushed | yellow
+Poor => Full | Normal | Equal
+
+[first-aid 15]
+tongue => epiglottis | uvula | jaw
+unresponsive => responsive | conscious | combative
+
+[first-aid 16]
+immediately => later | slowly | eventually
+chest compressions => rescue breathing | pulse check | airway assessment
+
+[first-aid 17]
+lower => upper | middle
+
+[first-aid 20]
+abdomen => neck | shoulders | back
+watching => listening | counting | timing
+
+[first-aid 21]
+femoral => radial | brachial | pedal
+
+[first-aid 22]
+!bluish => red | pale | yellow
+cyanotic => jaundiced | flushed | pale
+
+[first-aid 23]
+!10 => 12 | 15 | 20
+
+[first-aid 25]
+mechanism => nature | cause | type
+
+[first-aid 27]
+!stable => critical | unstable | traumatic
+
+[first-aid 28]
+BP-DOC => SAMPLE | OPQRST | AVPU
+traumatic => medical | cardiac | respiratory
+
+[first-aid 29]
+secondary => primary | initial | rapid
+
+[first-aid 30]
+compromise => arrest | output | rhythm
+
+[first-aid 31]
+leading => rare | minor | secondary
+
+[first-aid 32]
+apneic => tachycardic | hypertensive | diaphoretic
+chest compressions => rescue breaths | oxygen therapy | recovery position
+
+[first-aid 33]
+cyanosis => redness | swelling | dryness
+
+[first-aid 34]
+Bronchitis => Asthma | Emphysema | Pneumonia
+bronchioles => alveoli | trachea | larynx
+productive => dry | nonproductive | barking
+
+[first-aid 35]
+Asthma => Bronchitis | Emphysema | Pneumonia
+allergies => infections | smoking | dehydration
+
+[first-aid 36]
+seizure@2 => stroke | fainting | diabetic
+
+[first-aid 38]
+Stroke => Seizure | Syncope | Angina
+brain => heart | lungs | kidneys
+
+[first-aid 39]
+hypothermia => hyperthermia | dehydration | heatstroke
+
+[first-aid 40]
+!arterial => venous | capillary | internal
+
+[first-aid 41]
+abrasion => avulsion
+
+[first-aid 42]
+direct => indirect | gentle | intermittent
+
+[first-aid 44]
+gauze => towel | plastic | foil
+ice => heat | water | dry ice
+
+[first-aid 45]
+!Hemorrhagic => Cardiogenic | Neurogenic | Anaphylactic
+
+[first-aid 46]
+Immediate => Delayed | Careful | Gentle
+shock => hypothermia | stroke | seizure
+
+[first-aid 47]
+open => closed | greenstick | stress
+broken => bruised | swollen | discolored
+
+[first-aid 48]
+musculoskeletal => head | chest | abdominal
+motor => cardiac | respiratory | cognitive
+
+[first-aid 49]
+ligaments => muscles | bones | nerves
+
+[first-aid 50]
+highest => lowest | secondary | last
+open => closed | small | minor
+
+[first-aid 51]
+anatomical => recovery | prone | lateral
+
+[first-aid 52]
+sling => splint | swathe | tourniquet
+triangular => square | rectangular | circular
+elbow => wrist | shoulder | knee
+
+[first-aid 54]
+splint => bandage | tourniquet | sling
+
+[first-aid 55]
+hip => knee | ankle | shoulder
+shortened => lengthened | swollen | bruised
+
+[first-aid 56]
+manually => mechanically | partially | gently
+head => back | shoulders | chest
+
+[first-aid 57]
+log-roll => blanket-drag | shoulder-drag | firefighter-carry
+ladder => roof | scaffold | stairs
+
+[first-aid 58]
+main => secondary | final | lowest
+head => chest | spinal | abdominal
+
+[first-aid 59]
+slow => increase | worsen | start
+skull => chest | abdominal | eye
+
+[first-aid 60]
+occlusive => bulky | pressure | gauze
+
+[first-aid 62]
+rib => sternum | clavicle | scapula
+Hypoxia => Hypotension | Hyperthermia | Hypoglycemia
+
+[first-aid 64]
+liver => spleen | kidney | stomach
+right / upper => left / upper | right / lower | left / lower
+
+[first-aid 65]
+!vaginal => cervical | uterine | pelvic
+first => second | third | final
+
+[first-aid 66]
+gentle => firm | no | strong
+support => pull | turn | rotate
+
+[first-aid 67]
+large-scale => small-scale | single-patient | routine
+multiple => single | local | federal
+
+[first-aid 68]
+immediate => delayed | minimal | no
+triage => trauma | dispatch | transport
+
+[first-aid 69]
+START => SALT | SMART | SORT
+
+[first-aid 71]
+2 => 1 | 3 | 5
+
+[first-aid 72]
+100 / 120 => 80 / 100 | 120 / 140 | 60 / 80
+2 => 1 | 1.5 | 3
+
+[first-aid 73]
+fatigue => injury | confusion | errors
+
+[first-aid 74]
+Jaw Thrust => Head Tilt | Chin Lift | Recovery Position
+
+[first-aid 75]
+Fraction => Ratio | Rate | Depth
+
+[first-aid 76]
+bare => clothed | upper | left
+universal => optional | final | first
+
+[first-aid 77]
+pacemaker => stent | port | catheter
+
+[first-aid 78]
+clear => behind | beside | ahead
+
+[first-aid 79]
+high-quality => basic | advanced | rapid
+communication => equipment | leadership | training
+
+[first-aid 80]
+three => two | four | five
+debriefing => training | leadership | equipment
+
+[first-aid 82]
+closed-loop => open-loop | two-way | direct
+repeat => write | read | hand
+
+[first-aid 83]
+pain => sleep | anxiety | infection
+morphine => insulin | aspirin | penicillin
+
+[first-aid 86]
+constricted => dilated | unequal | reactive
+slow => rapid | deep | noisy
+
+[first-aid 89]
+throat => chest | head | stomach
+universal => international | silent | emergency
+
+[first-aid 90]
+infants => adolescents | seniors | toddlers
+abdominal => chest | back | side
+
+[first-aid 91]
+several => two | three | five
+
+[first-aid 92]
+one-way => two-way | open | pressure
+Pocket => Bag | Oxygen | Surgical
+
+[first-aid 93]
+blood => air | oxygen | lymph
+
+[first-aid 94]
+normal => compressed | lowered | raised
+
+[first-aid 96]
+Jaw thrust => Chin lift | Head tilt | Recovery position
+
+[first-aid 97]
+severe => mild | partial | no
+
+[first-aid 98]
+blockage => rupture | leak | tear
+muscle => valves | arteries | chambers
+
+[first-aid 99]
+underarm => facial | leg | arm

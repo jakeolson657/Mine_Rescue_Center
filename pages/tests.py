@@ -7,6 +7,8 @@ from django.urls import reverse
 from . import geo, ventilation
 from .search import search_events, state_name
 from .timbering import worksheet_problems
+from .parts import parts_units
+from .sof import iop_units, sof_tests
 from .calendar_export import (
     build_event_ics, google_calendar_url, outlook_calendar_url,
 )
@@ -599,3 +601,61 @@ class BenchTrainerTests(TestCase):
             if 'bypass' in ids:
                 self.assertEqual(ids.index('bypass'), ids.index('minimum') + 1)
                 self.assertGreater(ids.index('altrelief'), ids.index('bypass'))
+
+
+class StatementsOfFactTests(TestCase):
+    def test_every_statement_has_a_well_formed_blank(self):
+        tests = {t['slug']: t for t in sof_tests()}
+        self.assertEqual(
+            {slug: len(t['statements']) for slug, t in tests.items()},
+            {'biopak-240r': 89, 'bg4': 88, 'bg-proair': 77, 'first-aid': 100},
+        )
+        for test in tests.values():
+            for st in test['statements']:
+                self.assertTrue(st['blanks'], f"{test['slug']} {st['n']}")
+                for b in st['blanks']:
+                    where = f"{test['slug']} {st['n']} {b['answer']}"
+                    self.assertEqual(len(b['parts']), len(b['answer']) + 1, where)
+                    self.assertTrue(all(len(a.split()) <= 2 for a in b['answer']), where)
+                    self.assertGreaterEqual(len(b['wrong']), 2, where)
+                    right = ' / '.join(b['answer']).lower()
+                    self.assertNotIn(right, [' / '.join(w).lower() for w in b['wrong']], where)
+
+    def test_parts_questions_are_well_formed(self):
+        parts = {u['slug']: u for u in parts_units()}
+        for unit in iop_units():
+            names = {a['slug']: {p['number']: p['name'] for p in a['parts']}
+                     for a in parts[unit['slug']]['assemblies']}
+            for a in unit['assemblies']:
+                self.assertTrue(a['parts'], a['slug'])
+                for part in a['parts']:
+                    where = f"{unit['slug']} {a['slug']} {part['number']}"
+                    for b in part['blanks']:
+                        # Filling the blank gives the part's name back.
+                        self.assertEqual(b['parts'][0] + b['answer'] + b['parts'][1],
+                                         names[a['slug']][part['number']], where)
+                        self.assertGreaterEqual(len(b['wrong']), 2, where)
+                        self.assertNotIn(b['answer'].lower(), [w.lower() for w in b['wrong']], where)
+
+    def test_written_test_pages(self):
+        # Bench tests: 10 Statements of Fact + 10 Identification of Parts
+        # (with their diagrams); First Aid: 15 Statements of Fact.
+        for slug, count in [('biopak-240r', 20), ('bg4', 20), ('bg-proair', 20), ('first-aid', 15)]:
+            response = self.client.get(reverse('written_test_practice', args=[slug]))
+            self.assertContains(response, f'Question 1 of {count}')
+            self.assertEqual(bool(response.context['quiz_data']['iop']), slug != 'first-aid')
+        self.assertEqual(self.client.get(reverse('written_test_practice', args=['nope'])).status_code, 404)
+
+    def test_all_statements_pages(self):
+        response = self.client.get(reverse('sof_practice', args=['first-aid']))
+        self.assertContains(response, 'Question 1 of 100')
+        self.assertIsNone(response.context['quiz_data']['iop'])
+        self.assertEqual(self.client.get(reverse('sof_practice', args=['nope'])).status_code, 404)
+
+    def test_training_page_has_first_aid_written_test_study(self):
+        # (The bench units' dropdowns need apparatus records, which the
+        # test database doesn't have.)
+        response = self.client.get(reverse('training_resources'))
+        self.assertContains(response, 'Written Test Study')
+        self.assertContains(response, reverse('written_test_practice', args=['first-aid']))
+        self.assertContains(response, reverse('sof_practice', args=['first-aid']))

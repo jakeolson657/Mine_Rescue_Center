@@ -223,7 +223,7 @@
     .year-drop-count { flex-shrink: 0; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
 
     /* Linked to from the parts practice pages; clear the sticky header. */
-    #benching, #underground, #timbering, #ventilation, #coal-ventilation, [id^="parts-"] { scroll-margin-top: 84px; }
+    #benching, #underground, #timbering, #ventilation, #coal-ventilation, [id^="parts-"], [id^="sof-"], [id^="written-"] { scroll-margin-top: 84px; }
 
     /* Identification of Parts: one practice tile per assembly */
     .parts-grid {
@@ -583,6 +583,27 @@
                     <p class="no-documents">First aid resources are being added — check back soon.</p>
                 {% endfor %}
             </div>
+            {% if first_aid_sof %}
+                <details class="scorecards-drop" id="written-{{ first_aid_sof.slug }}">
+                    <summary>
+                        <span class="chev"><svg width="14" height="14"><use href="#i-chev"/></svg></span>
+                        <span class="scorecards-drop-title">Written Test Study</span>
+                    </summary>
+                    <div class="scorecards-drop-body">
+                        <p class="scorecards-drop-note">The First Aid written test is {{ first_aid_sof.count }} Statements of Fact questions: a statement from the contest rules with a key word blanked out and three choices. Take a practice test, or work through every statement. Every attempt draws new questions and wrong answers.</p>
+                        <div class="parts-grid">
+                            <a class="parts-tile" href="{% url 'written_test_practice' first_aid_sof.slug %}">
+                                <span class="parts-tile-title">Practice Written Test</span>
+                                <span class="parts-tile-count">{{ first_aid_sof.count }} questions</span>
+                            </a>
+                            <a class="parts-tile" href="{% url 'sof_practice' first_aid_sof.slug %}">
+                                <span class="parts-tile-title">All Statements</span>
+                                <span class="parts-tile-count">{{ first_aid_sof.statements|length }} questions</span>
+                            </a>
+                        </div>
+                    </div>
+                </details>
+            {% endif %}
         </div>
     </details>
 
@@ -635,21 +656,55 @@
 
                         {% if unit.parts %}
                             {# First thing in the dropdown when the unit has no manuals yet. #}
-                            <details class="scorecards-drop" id="parts-{{ unit.parts.slug }}"{% if not unit.manual_resources %} style="margin-top: 0"{% endif %}>
+                            <details class="scorecards-drop" id="written-{{ unit.parts.slug }}"{% if not unit.manual_resources %} style="margin-top: 0"{% endif %}>
                                 <summary>
                                     <span class="chev"><svg width="14" height="14"><use href="#i-chev"/></svg></span>
-                                    <span class="scorecards-drop-title">Identification of Parts</span>
+                                    <span class="scorecards-drop-title">Written Test Study</span>
                                 </summary>
                                 <div class="scorecards-drop-body">
-                                    <p class="scorecards-drop-note">Practice naming every numbered part on each assembly diagram from the contest rules' Identification of Parts section.</p>
-                                    <div class="parts-grid">
-                                        {% for assembly in unit.parts.assemblies %}
-                                            <a class="parts-tile" href="{% url 'parts_practice' unit.parts.slug assembly.slug %}">
-                                                <span class="parts-tile-title">{{ assembly.title }}</span>
-                                                <span class="parts-tile-count">{{ assembly.parts|length }} parts</span>
+                                    {% if unit.sof %}
+                                        <p class="scorecards-drop-note">Take a practice written test laid out like the contest's: {{ unit.sof.count }} Statements of Fact questions, then 10 Identification of Parts. Every attempt draws new questions. Or study each half below.</p>
+                                        <div class="parts-grid">
+                                            <a class="parts-tile" href="{% url 'written_test_practice' unit.sof.slug %}">
+                                                <span class="parts-tile-title">Practice Written Test</span>
+                                                <span class="parts-tile-count">{{ unit.sof.count|add:10 }} questions</span>
                                             </a>
-                                        {% endfor %}
-                                    </div>
+                                        </div>
+
+                                        <details class="scorecards-drop" id="sof-{{ unit.sof.slug }}">
+                                            <summary>
+                                                <span class="chev"><svg width="14" height="14"><use href="#i-chev"/></svg></span>
+                                                <span class="scorecards-drop-title">Statements of Fact</span>
+                                            </summary>
+                                            <div class="scorecards-drop-body">
+                                                <p class="scorecards-drop-note">Every Statement of Fact in the contest rules, in random order: a key word blanked out and three choices, with new wrong answers each attempt.</p>
+                                                <div class="parts-grid">
+                                                    <a class="parts-tile" href="{% url 'sof_practice' unit.sof.slug %}">
+                                                        <span class="parts-tile-title">All Statements</span>
+                                                        <span class="parts-tile-count">{{ unit.sof.statements|length }} questions</span>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </details>
+                                    {% endif %}
+
+                                    <details class="scorecards-drop" id="parts-{{ unit.parts.slug }}"{% if not unit.sof %} style="margin-top: 0"{% endif %}>
+                                        <summary>
+                                            <span class="chev"><svg width="14" height="14"><use href="#i-chev"/></svg></span>
+                                            <span class="scorecards-drop-title">Identification of Parts</span>
+                                        </summary>
+                                        <div class="scorecards-drop-body">
+                                            <p class="scorecards-drop-note">Practice naming every numbered part on each assembly diagram from the contest rules' Identification of Parts section.</p>
+                                        <div class="parts-grid">
+                                            {% for assembly in unit.parts.assemblies %}
+                                                <a class="parts-tile" href="{% url 'parts_practice' unit.parts.slug assembly.slug %}">
+                                                    <span class="parts-tile-title">{{ assembly.title }}</span>
+                                                    <span class="parts-tile-count">{{ assembly.parts|length }} parts</span>
+                                                </a>
+                                            {% endfor %}
+                                        </div>
+                                        </div>
+                                    </details>
                                 </div>
                             </details>
                         {% endif %}

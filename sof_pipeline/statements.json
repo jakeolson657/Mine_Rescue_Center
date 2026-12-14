@@ -1,0 +1,1780 @@
+{
+ "biopak-240r": [
+  {
+   "n": 1,
+   "text": "Use only exact replacement parts in the configuration as specified by the manufacturer.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 2,
+   "text": "The battery is to be changed in fresh air only.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 3,
+   "text": "MSHA approved for use with one of the following 9-Volt batteries only: Energizer 522 and Duracell MN 1604.",
+   "ref": "Remote Monitoring System MSHA Electronic Approval Page"
+  },
+  {
+   "n": 4,
+   "text": "Never substitute, modify, add, or omit parts.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 5,
+   "text": "Prior to using the BioPak 240 Revolution it must be determined that the user is medically fit.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 6,
+   "text": "Always handle oxygen cylinders with care to prevent damage.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 7,
+   "text": "Do not open the cylinder valve in the presence of open flame, sparks, or high radiant heat.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 8,
+   "text": "Oxygen will enhance the combustion of other materials so that materials that normally will not burn in air may burn in oxygen-rich atmospheres; and materials that do burn in air will burn more vigorously and at a higher temperature in oxygen-rich atmospheres.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 9,
+   "text": "Oxygen will not cause materials to ignite without the presence of an ignition source.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 10,
+   "text": "The use of an SCBA will add to the workload and stress of the user.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 11,
+   "text": "The BioPak 240 Revolution is suitable for respiratory protection entry into and escape from oxygen deficient atmospheres with a temperature as low as -5 degrees F (-5F) (-20C).",
+   "ref": "Users/Benchman: Cautions and Limitations or Critical User's Instructions"
+  },
+  {
+   "n": 12,
+   "text": "The BioPak 240 Revolution is approved when the oxygen cylinder is fully charged with compressed medical or aviation grade oxygen at 3000 psi.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 13,
+   "text": "Allow the oxygen cylinder to cool after filling to determine the correct pressure.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 14,
+   "text": "A foreign gas may cause cylinder corrosion.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 15,
+   "text": "Always check for a current hydrostatic test date.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 16,
+   "text": "DOT requires carbon fiber wrapped aluminum cylinders be tested by an approved facility on a 5-year cycle from the date of manufacture.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 17,
+   "text": "An unapproved facepiece will compromise the protection provided to the user by the SCBA.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 18,
+   "text": "A good facepiece seal is important to achieving full protection and proper SCBA duration.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 19,
+   "text": "Users should conform to MSHA/NIOSH guidelines concerning facial hair and the use of facemasks.",
+   "ref": "Users/Benchman: Cautions and Limitations or Critical User's Instructions"
+  },
+  {
+   "n": 20,
+   "text": "Replace the battery when the low battery alarm has activated, after 200 hours of use or every 6 months whichever comes first.",
+   "ref": "Benchman: Section 3.4"
+  },
+  {
+   "n": 21,
+   "text": "The connectors of the monitoring device may only be connected to a Biomarine BioPak 240R breathing Apparatus oxygen regulator, manifold block and breathing chamber.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 22,
+   "text": "The fiber optic cable may only be connected to the BioPak 240R remote gauge assembly.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 23,
+   "text": "Turn-Around maintenance procedures should be performed as soon as possible after each use.",
+   "ref": "Benchman: Section 1.3"
+  },
+  {
+   "n": 24,
+   "text": "It is acceptable to leave the oxygen cylinder in place until after washing and disinfecting has been completed.",
+   "ref": "Benchman Section 1.2"
+  },
+  {
+   "n": 25,
+   "text": "Immediately after completion of BioPak use, remove the used CO2 scrubber canisters.",
+   "ref": "Benchman: Section 1.2"
+  },
+  {
+   "n": 26,
+   "text": "DO NOT submerge the Alarm Module during turn-around maintenance.",
+   "ref": "Benchman: Section 1.3"
+  },
+  {
+   "n": 27,
+   "text": "Do not allow any fluids to contact the input port of the pressure regulator.",
+   "ref": "Benchman: Section 1.3"
+  },
+  {
+   "n": 28,
+   "text": "Use only cleaners and disinfectants that are approved by Biomarine.",
+   "ref": "Benchman: Section 1.3"
+  },
+  {
+   "n": 29,
+   "text": "If Cleaning is not immediately possible after each use, at a minimum remove and discard the CO2 scrubber and moisture pad.",
+   "ref": "Benchman: Section 1.3"
+  },
+  {
+   "n": 30,
+   "text": "Remove the oxygen cylinder making sure the seal washer or outlet tube O-ring remains in place and install the regulator cover.",
+   "ref": "Benchman: Section 1.2"
+  },
+  {
+   "n": 31,
+   "text": "Thoroughly rinse all components in clean water to remove all disinfectant solution.",
+   "ref": "Benchman: Section 1.3"
+  },
+  {
+   "n": 32,
+   "text": "Chronic Obstructive Pulmonary Disease could limit or prevent the use of the BioPak 240 Revolution.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 33,
+   "text": "Place freeze forms onto a level surface in a freezer for a minimum of 8-hour period at a temperature of 10 degrees F or less.",
+   "ref": "Benchman: Section 1.4"
+  },
+  {
+   "n": 34,
+   "text": "If the optional magnetic wiper is utilized soak both chamois surfaces of the wiper pieces with water.",
+   "ref": "User: Section 3.2"
+  },
+  {
+   "n": 35,
+   "text": "The manual(s) are the minimum recommended procedures for maintaining the BioPak 240R.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 36,
+   "text": "Failure to follow the minimum procedures presented in the manual(s) may violate government or agency approvals as well as void the manufacturer's warranty.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 37,
+   "text": "To prevent mold growth, remove the moisture control foam pads after each use.",
+   "ref": "Benchman: Section 1.3"
+  },
+  {
+   "n": 38,
+   "text": "Do not pre-pack any BioPak that will be stored at temperatures at or below 32 degrees F.",
+   "ref": "Benchman: Section 1.12"
+  },
+  {
+   "n": 39,
+   "text": "Pre-packed carbon dioxide scrubbers may only be stored in the apparatus for a maximum period of 1-year.",
+   "ref": "Benchman: Section 1.12"
+  },
+  {
+   "n": 40,
+   "text": "Record the Carbon Dioxide scrubber serial number and use by date on to the maintenance tag or affix the scrubber label to back of tag.",
+   "ref": "USER Section 3.5"
+  },
+  {
+   "n": 41,
+   "text": "Moisture control sponges must be installed dry when pre-packing the BioPak.",
+   "ref": "Benchman: Section 1.12"
+  },
+  {
+   "n": 42,
+   "text": "Apparatus that are pre-packed with the carbon dioxide scrubber shall be stored within the specific storage temperature and humidity levels and must be sealed air-tight in the apparatus.",
+   "ref": "Benchman: Section 1.12"
+  },
+  {
+   "n": 43,
+   "text": "Failure to install the moisture pad will result in scrubber flooding and cause elevated carbon dioxide levels in the inhalation gas.",
+   "ref": "Benchman: Section 1.12"
+  },
+  {
+   "n": 44,
+   "text": "Users are not permitted to mix versions of the Orbsorb within a BioPak.",
+   "ref": "Benchman: Section 1.12"
+  },
+  {
+   "n": 45,
+   "text": "Install two carbon dioxide scrubber canisters into the breathing chamber making sure that they are properly aligned and fully seated.",
+   "ref": "Benchman: Section 1.12"
+  },
+  {
+   "n": 46,
+   "text": "The alarm system battery shall be replaced after 200 hours of use, every 6 months or after the alarm system low battery alarm flashes with corresponding horn sounding.",
+   "ref": "Benchman: Section 3.4"
+  },
+  {
+   "n": 47,
+   "text": "The oxygen cylinder must be fully charged to above 1500 psi to perform a high-pressure leak test.",
+   "ref": "Benchman: Section 2.6"
+  },
+  {
+   "n": 48,
+   "text": "Use caution when installing the flow restrictor to ensure that the O-ring does not roll out of its gland.",
+   "ref": "Benchman: Section 3.5"
+  },
+  {
+   "n": 49,
+   "text": "The Cylinder should be inspected regularly for signs of damage to the outer wrapping.",
+   "ref": "Benchman: Section 3.3"
+  },
+  {
+   "n": 50,
+   "text": "The Turn-Around Maintenance Tag should be attached to the apparatus in a prominent location to show completion of all maintenance steps.",
+   "ref": "Benchman: Section 1.1"
+  },
+  {
+   "n": 51,
+   "text": "In addition to normal Turn-Around Maintenance, the SCBA shall be visually inspected, and pressure tested on a monthly basis if the apparatus is being used at least once a month or is placed in long term storage.",
+   "ref": "Benchman: Section 2"
+  },
+  {
+   "n": 52,
+   "text": "BioPak's that have been placed in long-term storage should have the Long-Term Maintenance Procedure conducted every-6 months.",
+   "ref": "Benchman: Section 2"
+  },
+  {
+   "n": 53,
+   "text": "The LED indication will cease when the pressure gauge reads less than 25 psi.",
+   "ref": "Benchman: Section 1.10"
+  },
+  {
+   "n": 54,
+   "text": "Never pry an O-ring from its glands with a screwdriver. Remove O-rings by hand or with the pick tool provided in the service kit.",
+   "ref": "Benchman: Section 3.2"
+  },
+  {
+   "n": 55,
+   "text": "Cristo-Lube and Dow-111 are the only lubricants approved for use in the apparatus.",
+   "ref": "Benchman: Section 3.2"
+  },
+  {
+   "n": 56,
+   "text": "Never lubricate the outlet tube O-ring or the seal that sits between the oxygen cylinder and the pressure regulator.",
+   "ref": "Benchman: Section 3.3"
+  },
+  {
+   "n": 57,
+   "text": "Cylinders that have been hydro-static tested shall be cleaned for high-pressure oxygen service per national standards.",
+   "ref": "Benchman: Section 3.3"
+  },
+  {
+   "n": 58,
+   "text": "Cylinders are to be retired from service 15 years after the date of manufacture.",
+   "ref": "Benchman: Section 3.3"
+  },
+  {
+   "n": 59,
+   "text": "The Alarm module will require replacement if any damage to the housing is discovered.",
+   "ref": "Benchman: Section 3.4"
+  },
+  {
+   "n": 60,
+   "text": "If the flow does not meet the requirements of the table in the Bench Manual the flow restrictor will need replacement.",
+   "ref": "Benchman: Section 1.8"
+  },
+  {
+   "n": 61,
+   "text": "A good facemask seal is important to achieving full protection and duration.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 62,
+   "text": "Personnel who intend to use protective breathing equipment in a dangerous atmosphere must have the proper training, temperament, and experience.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 63,
+   "text": "A clean-shaven user will significantly increase the chances of achieving an adequate face seal.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 64,
+   "text": "The ongoing effectiveness and reliability of any protective breathing equipment is dependent upon the user's standard of care in maintaining the equipment.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 65,
+   "text": "The BioPak has been tested for intrinsic safety in methane-air mixtures only.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 66,
+   "text": "The battery is to be changed in fresh air only. Do not change in hazardous areas.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 67,
+   "text": "The BioPak is a Self-Contained Closed Circuit Pressure Demand type certified as Entry and Escape with a 4-hour duration.",
+   "ref": "Benchman: Section 6"
+  },
+  {
+   "n": 68,
+   "text": "The constant Add is 1.8 liters average.",
+   "ref": "Benchman: Section 6"
+  },
+  {
+   "n": 69,
+   "text": "The Demand Add flow is a minimum 80 liters per minute.",
+   "ref": "Benchman: Section 6"
+  },
+  {
+   "n": 70,
+   "text": "The oxygen cylinder has a volume of 440 liters at 3000 psi.",
+   "ref": "Benchman: Section 6"
+  },
+  {
+   "n": 71,
+   "text": "The BioPak breathing chamber has a Tidal Volume greater than 6 liters.",
+   "ref": "Benchman: Section 6"
+  },
+  {
+   "n": 72,
+   "text": "For extreme temperature ranges, the BioPak should be configured with ice coolers. When ambient temperatures are greater than 140 degrees F the recommended duration is no more than 15 minutes and is limited by human endurance.",
+   "ref": "Benchman: Section 6"
+  },
+  {
+   "n": 73,
+   "text": "The emergency Add has a minimum flow rate of 80 liters per minute.",
+   "ref": "Benchman: Section 6"
+  },
+  {
+   "n": 74,
+   "text": "The BioPak operational conditions as it relates to relative humidity is 0 to 100%.",
+   "ref": "Benchman: Section 6"
+  },
+  {
+   "n": 75,
+   "text": "BioPak weight fully charged is 34 pounds.",
+   "ref": "Benchman: Section 6"
+  },
+  {
+   "n": 76,
+   "text": "Do not re-use CO2 scrubber chemical.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 77,
+   "text": "The flow test results at 0-5280 feet at a cylinder pressure of 1500-2000 shall be 1.8-2.4 liters per minute.",
+   "ref": "Benchman: Section 1.8"
+  },
+  {
+   "n": 78,
+   "text": "During an alarm test the LED indication should turn to a flashing red with a horn sounding when the pressure gauge reads between 650-1000 psi.",
+   "ref": "Benchman: Section 1.10"
+  },
+  {
+   "n": 79,
+   "text": "Do not allow oil, grease, or other foreign materials to come in contact with cylinder, cylinder valve or cylinder pressure regulator to prevent possible ignition.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 80,
+   "text": "The end of service life or low Oxygen alarm is a flashing red light and horn sounding.",
+   "ref": "User: Section 2.7"
+  },
+  {
+   "n": 81,
+   "text": "The flashing blue light indicates an Ice Reminder.",
+   "ref": "User: Section 2.7"
+  },
+  {
+   "n": 82,
+   "text": "The pressure gauge is protected against sudden loss of oxygen in the event of a gauge line severing by a manual disconnect located at the gauge pass through point of the housing.",
+   "ref": "User: Section 2.7"
+  },
+  {
+   "n": 83,
+   "text": "A Pacemaker or other Cardiac Condition could limit or prevent the use of the BioPak 240 Revolution.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 84,
+   "text": "Breathing difficulties could limit or prevent the use of the BioPak 240 Revolution.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 85,
+   "text": "Claustrophobia or anxiety when wearing a SCBA could limit or prevent the use of the BioPak 240 Revolution.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 86,
+   "text": "The instructions provided by the USER and BENCHMAN manuals cannot replace accredited training provided by qualified instructors in the proper and safe use of Biomarine breathing apparatus.",
+   "ref": "User: Section 1.3"
+  },
+  {
+   "n": 87,
+   "text": "X-Ray evidence of Pneumonia could limit or prevent the use of the BioPak 240 Revolution.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instruction"
+  },
+  {
+   "n": 88,
+   "text": "Epilepsy-Grand Mal or Petit Mal could limit or prevent the use of the BioPak 240 Revolution.",
+   "ref": "User/Benchman: Cautions and Limitations, Special or Critical User's Instructions"
+  },
+  {
+   "n": 89,
+   "text": "Use the 1/4 inch hex driver from the service Kit to remove the flow restrictor.",
+   "ref": "Benchman Section 3.5"
+  }
+ ],
+ "bg4": [
+  {
+   "n": 1,
+   "text": "A positive pressure leak could be caused by a leakage in or at device components.",
+   "ref": ""
+  },
+  {
+   "n": 2,
+   "text": "The battery in the Sentinel should be replaced every 6 months.",
+   "ref": ""
+  },
+  {
+   "n": 3,
+   "text": "Dow Corning 111 is to be used to lubricate O-rings.",
+   "ref": ""
+  },
+  {
+   "n": 4,
+   "text": "The pressure relief valve is designed to open when the pressure within the breathing circuit is between +20 and +50 millimeters (+2 mbar and +5 mbar) of pressure measured on the water gage.",
+   "ref": ""
+  },
+  {
+   "n": 5,
+   "text": "To prepare for testing adjust zero point of the RZ-25 tester.",
+   "ref": ""
+  },
+  {
+   "n": 6,
+   "text": "Test adapter is used to connect the BG-4 apparatus to the RZ-25 tester.",
+   "ref": ""
+  },
+  {
+   "n": 7,
+   "text": "A leaky exhalation or inhalation valve could be caused by a defective valve seat or valve disc.",
+   "ref": ""
+  },
+  {
+   "n": 8,
+   "text": "During the exhalation valve test, if valve is operating properly, -10 mbar is indicated on the pressure gauge.",
+   "ref": ""
+  },
+  {
+   "n": 9,
+   "text": "The EPDM breathing hoses use Bayonet Rings.",
+   "ref": ""
+  },
+  {
+   "n": 10,
+   "text": "During testing of the inhalation valve, if valve is operating properly, +10 mbar is indicated on the pressure gauge.",
+   "ref": ""
+  },
+  {
+   "n": 11,
+   "text": "During the positive pressure leak test, the pressure change within 1 minute must be lower than 1 mbar.",
+   "ref": ""
+  },
+  {
+   "n": 12,
+   "text": "Only DRAGERSORB 400 is to be used to fill the refillable cartridge.",
+   "ref": ""
+  },
+  {
+   "n": 13,
+   "text": "The factory packed cartridge is good for 4 years from the manufacture date.",
+   "ref": ""
+  },
+  {
+   "n": 14,
+   "text": "A positive pressure in the breathing circuit prevents ambient air from entering the system.",
+   "ref": ""
+  },
+  {
+   "n": 15,
+   "text": "The BG-4 is approved with a factory/refillable cartridge.",
+   "ref": ""
+  },
+  {
+   "n": 16,
+   "text": "The Sentinel monitoring system comprises a sensor unit, switchbox, and Sentinel.",
+   "ref": ""
+  },
+  {
+   "n": 17,
+   "text": "A steel cylinder is full at 3135 psi when a + is stamped at hydro test.",
+   "ref": ""
+  },
+  {
+   "n": 18,
+   "text": "The BG-4 constant dosage must be 1.5 to 1.9 L/min.",
+   "ref": ""
+  },
+  {
+   "n": 19,
+   "text": "The drain valve should not open at less than 10 mbar.",
+   "ref": ""
+  },
+  {
+   "n": 20,
+   "text": "A fully filled oxygen cylinder holds 440 liters of medical oxygen.",
+   "ref": ""
+  },
+  {
+   "n": 21,
+   "text": "The accuracy of the Sentinel pressure measurement is +or- 2% of the final value.",
+   "ref": ""
+  },
+  {
+   "n": 22,
+   "text": "Never replace the battery in potentially explosive areas.",
+   "ref": ""
+  },
+  {
+   "n": 23,
+   "text": "The weight of a fully charged BG-4 apparatus is 15kg (33 lbs.).",
+   "ref": ""
+  },
+  {
+   "n": 24,
+   "text": "Check the supply of oxygen gas on the Sentinel at intervals of approximately 15 minutes.",
+   "ref": ""
+  },
+  {
+   "n": 25,
+   "text": "During the constant dosage test, the breathing bag is inflated, the RZ-25 tester is set to red dosage, and the pressure relief valve is capped.",
+   "ref": ""
+  },
+  {
+   "n": 26,
+   "text": "During the constant dosage test, the needle of the RZ-25 tester should automatically settle between 1.5 and 1.9 LPM.",
+   "ref": ""
+  },
+  {
+   "n": 27,
+   "text": "The minimum valve provides greater than 80 L/min flow.",
+   "ref": ""
+  },
+  {
+   "n": 28,
+   "text": "The breathing bag has a 5.5-liter volume.",
+   "ref": ""
+  },
+  {
+   "n": 29,
+   "text": "Insert speech diaphragm, install retainer ring and tighten with spanner.",
+   "ref": ""
+  },
+  {
+   "n": 30,
+   "text": "The belt and harness must be dried prior to storage, to prevent growth of mold and fungus.",
+   "ref": ""
+  },
+  {
+   "n": 31,
+   "text": "The pressure reducer must be replaced every 6 years.",
+   "ref": ""
+  },
+  {
+   "n": 32,
+   "text": "Symbol X with error code indicates a failed self-check.",
+   "ref": ""
+  },
+  {
+   "n": 33,
+   "text": "The pressure sensor converts pressure into digital signal.",
+   "ref": ""
+  },
+  {
+   "n": 34,
+   "text": "The cylinder connector and cylinder valve must not be contaminated with oil or grease.",
+   "ref": ""
+  },
+  {
+   "n": 35,
+   "text": "Three hexagon socket head screws are used in the battery cover of the Sentinel.",
+   "ref": ""
+  },
+  {
+   "n": 36,
+   "text": "Rubber parts must be particularly protected from direct exposure to radiation.",
+   "ref": ""
+  },
+  {
+   "n": 37,
+   "text": "Do not use any solvents, such as acetone, alcohol, benzene, white spirit, trichloroethylene, etc. for cleaning rubber and silicone parts.",
+   "ref": ""
+  },
+  {
+   "n": 38,
+   "text": "The first low pressure warning occurs when the pressure drops to approximately 700 psi.",
+   "ref": ""
+  },
+  {
+   "n": 39,
+   "text": "At the first low pressure warning approximately 75% of the oxygen has been used up.",
+   "ref": ""
+  },
+  {
+   "n": 40,
+   "text": "The last low-pressure warning occurs when the pressure drops to approximately 145 psi.",
+   "ref": ""
+  },
+  {
+   "n": 41,
+   "text": "During the low-pressure warning test, the alarm should activate at approximately 700 psi for a 4-hour apparatus.",
+   "ref": ""
+  },
+  {
+   "n": 42,
+   "text": "At the last low-pressure warning approximately 95% of the oxygen has been used up.",
+   "ref": ""
+  },
+  {
+   "n": 43,
+   "text": "To start the main alarm, press the Yellow panic button in center of the Sentinel.",
+   "ref": ""
+  },
+  {
+   "n": 44,
+   "text": "When the first low pressure warning occurs, the alarm sounds intermittently for approximately 30 seconds and the red LED flashes constantly.",
+   "ref": ""
+  },
+  {
+   "n": 45,
+   "text": "When the last low-pressure warning occurs, the alarm sounds intermittently without stopping and the red LED flashes constantly.",
+   "ref": ""
+  },
+  {
+   "n": 46,
+   "text": "Medium pressure in the BG-4 is between 58 psi and 64 psi.",
+   "ref": ""
+  },
+  {
+   "n": 47,
+   "text": "Medium pressure is delivered to the minimum valve.",
+   "ref": ""
+  },
+  {
+   "n": 48,
+   "text": "The drain valve opens at more than 10 mbar.",
+   "ref": ""
+  },
+  {
+   "n": 49,
+   "text": "The BG-4 breathing circuit is designed with an air cooler that can be filled with ice to reduce the temperature of the inhaled breath.",
+   "ref": ""
+  },
+  {
+   "n": 50,
+   "text": "Remove the Tally Key to activate the motion sensor.",
+   "ref": ""
+  },
+  {
+   "n": 51,
+   "text": "All parts which come in contact with the exhaled air must be thoroughly cleaned and disinfected after use.",
+   "ref": ""
+  },
+  {
+   "n": 52,
+   "text": "Disinfect parts by immersing them in a disinfectant bath using an approved disinfectant.",
+   "ref": ""
+  },
+  {
+   "n": 53,
+   "text": "Before washing the minimum valve, it is necessary to isolate the minimum valve with plug.",
+   "ref": ""
+  },
+  {
+   "n": 54,
+   "text": "Attach minimum valve to breathing bag so that the pin of the minimum valve and the mark on the breathing bag line up.",
+   "ref": ""
+  },
+  {
+   "n": 55,
+   "text": "All parts which have been disinfected should be rinsed thoroughly under running water.",
+   "ref": ""
+  },
+  {
+   "n": 56,
+   "text": "CO2 absorber is not approved for use after indicated expiration date.",
+   "ref": ""
+  },
+  {
+   "n": 57,
+   "text": "The maximum temperature of the air used to dry parts should not go above 60 degree C (140-degree F).",
+   "ref": ""
+  },
+  {
+   "n": 58,
+   "text": "Replace the high-pressure O-ring located on the pressure reducer yearly for units which are in constant use.",
+   "ref": ""
+  },
+  {
+   "n": 59,
+   "text": "U.S. Department of Transportation requires hydro tests on composite cylinders every 5 years.",
+   "ref": ""
+  },
+  {
+   "n": 60,
+   "text": "Replace the O-ring at the plug-in coupling at least once every year for units which are in constant use.",
+   "ref": ""
+  },
+  {
+   "n": 61,
+   "text": "The inhalation/exhalation valve should be replaced every 3 years for units which are in constant use.",
+   "ref": ""
+  },
+  {
+   "n": 62,
+   "text": "The O-ring under the speech diaphragm should be lubricated with Dow Corning 111.",
+   "ref": ""
+  },
+  {
+   "n": 63,
+   "text": "A steel oxygen cylinder must be retested by a certified testing facility every 5 years.",
+   "ref": ""
+  },
+  {
+   "n": 64,
+   "text": "The BG-4 is approved for use at temperatures above -5 degree C (23-degree F)",
+   "ref": ""
+  },
+  {
+   "n": 65,
+   "text": "A defective pressure reducer should be replaced as needed.",
+   "ref": ""
+  },
+  {
+   "n": 66,
+   "text": "Only oxygen (medical grade or better) with > 99.5% purity is to be used to fill the BG-4 oxygen cylinders.",
+   "ref": ""
+  },
+  {
+   "n": 67,
+   "text": "The use of ice in the cooling system is only required at ambient temperature above 0 degree C (32-degree F).",
+   "ref": ""
+  },
+  {
+   "n": 68,
+   "text": "Pressurized oxygen in contact with oil, grease, or other contamination can result in fire or explosion.",
+   "ref": ""
+  },
+  {
+   "n": 69,
+   "text": "It is safe to use the BG 4 for up to 4 hours with a battery warning 1 Icon.",
+   "ref": ""
+  },
+  {
+   "n": 70,
+   "text": "The battery must be replaced if battery warning 2 Icon is indicated.",
+   "ref": ""
+  },
+  {
+   "n": 71,
+   "text": "A defective pressure reducer is the probable cause if the manual by-pass valve does not blow-off.",
+   "ref": ""
+  },
+  {
+   "n": 72,
+   "text": "The green LED flashes to indicate that the Sentinel is operating normally.",
+   "ref": ""
+  },
+  {
+   "n": 73,
+   "text": "Bypass output is > 50 L/min.",
+   "ref": ""
+  },
+  {
+   "n": 74,
+   "text": "Relief valve activation is 6 bar or (87 psi).",
+   "ref": ""
+  },
+  {
+   "n": 75,
+   "text": "The oxygen cylinder burst disc ruptures at 4,450 psi (307 bar).",
+   "ref": ""
+  },
+  {
+   "n": 76,
+   "text": "Refillable cartridge concerns are over packing and under packing.",
+   "ref": ""
+  },
+  {
+   "n": 77,
+   "text": "The FPS 7000 masks allow 90% peripheral vision.",
+   "ref": ""
+  },
+  {
+   "n": 78,
+   "text": "Polycarbonate or Plexiglas lenses can be used in the mask.",
+   "ref": ""
+  },
+  {
+   "n": 79,
+   "text": "A minimum of 2600 psi is needed for a Sentinel to perform a proper high pressure leak test.",
+   "ref": ""
+  },
+  {
+   "n": 80,
+   "text": "The drain valve opens at approximately 15 mbar and is therefore out of the RZ reading range.",
+   "ref": ""
+  },
+  {
+   "n": 81,
+   "text": "To prepare the ice pack, fill the ice receptacle with water up to 2 inches from rim, freeze at least 16 hours at -15 degree C (5-degree F), fill to rim with water, and freeze again for another 8 hours.",
+   "ref": ""
+  },
+  {
+   "n": 82,
+   "text": "If the speech diaphragm is deformed or shows signs of damage, it must be replaced.",
+   "ref": ""
+  },
+  {
+   "n": 83,
+   "text": "The BG-4 Sentinel lights up when the button is briefly pressed.",
+   "ref": ""
+  },
+  {
+   "n": 84,
+   "text": "Press then release the right-hand button to display temperature.",
+   "ref": ""
+  },
+  {
+   "n": 85,
+   "text": "Do not re-use Factory cartridges.",
+   "ref": ""
+  },
+  {
+   "n": 86,
+   "text": "The breathing hoses are equipped with anti-crush rings.",
+   "ref": ""
+  },
+  {
+   "n": 87,
+   "text": "When conducting component checks use a test pressure between +7 mbar and +10 mbar with a max pressure loss of 1 mbar/min.",
+   "ref": ""
+  },
+  {
+   "n": 88,
+   "text": "Only the following batteries are approved for use in the Sentinel: Rayovac, Eveready, Panasonic, and Ultra-life Lithium.",
+   "ref": ""
+  }
+ ],
+ "bg-proair": [
+  {
+   "n": 1,
+   "text": "A positive pressure leak could be caused by a leakage in or at device components.",
+   "ref": ""
+  },
+  {
+   "n": 2,
+   "text": "The batteries in the electronics assembly should be replaced as necessary.",
+   "ref": ""
+  },
+  {
+   "n": 3,
+   "text": "Dow Corning 111 is to be used to lubricate O-rings.",
+   "ref": ""
+  },
+  {
+   "n": 4,
+   "text": "The pressure relief valve is designed to open when the pressure within the breathing circuit is between +40 and +80 millimeters (+4 mbar and +8 mbar) of pressure measured on the water gage.",
+   "ref": ""
+  },
+  {
+   "n": 5,
+   "text": "To prepare for testing adjust zero point of the RZ-25 tester.",
+   "ref": ""
+  },
+  {
+   "n": 6,
+   "text": "Test adapter is used to connect the BG-ProAir apparatus to the RZ-25 tester.",
+   "ref": ""
+  },
+  {
+   "n": 7,
+   "text": "A leaky exhalation or inhalation valve could be caused by a defective valve seat or valve disc.",
+   "ref": ""
+  },
+  {
+   "n": 8,
+   "text": "During the exhalation valve test, if valve is operating properly, -10 mbar is indicated on the pressure gauge.",
+   "ref": ""
+  },
+  {
+   "n": 9,
+   "text": "The EPDM breathing hoses use Bayonet Rings.",
+   "ref": ""
+  },
+  {
+   "n": 10,
+   "text": "During testing of the inhalation valve, if valve is operating properly, +10 mbar is indicated on the pressure gauge.",
+   "ref": ""
+  },
+  {
+   "n": 11,
+   "text": "During the positive pressure leak test, the pressure change within 1 minute must be lower than 1 mbar.",
+   "ref": ""
+  },
+  {
+   "n": 12,
+   "text": "Only DRAGERSORB 400 is to be used to fill the refillable absorber.",
+   "ref": ""
+  },
+  {
+   "n": 13,
+   "text": "The factory packed cartridge is good for 2.5 years from the manufacture date.",
+   "ref": ""
+  },
+  {
+   "n": 14,
+   "text": "A positive pressure in the breathing circuit prevents ambient air from entering the system.",
+   "ref": ""
+  },
+  {
+   "n": 15,
+   "text": "The BG-ProAir is approved with a factory/refillable absorber.",
+   "ref": ""
+  },
+  {
+   "n": 16,
+   "text": "The Connect ECU monitoring system comprises a sensor unit, electronics assembly, and Connect ECU.",
+   "ref": ""
+  },
+  {
+   "n": 17,
+   "text": "The drain valve should not open at less than 10 mbar or more than 25 mbar.",
+   "ref": ""
+  },
+  {
+   "n": 18,
+   "text": "A fully filled oxygen cylinder holds 414 liters of medical oxygen.",
+   "ref": ""
+  },
+  {
+   "n": 19,
+   "text": "The accuracy of the Connect ECU pressure measurement is +or- 150 psi of the final value at 3000 psi.",
+   "ref": ""
+  },
+  {
+   "n": 20,
+   "text": "The accuracy of the Connect ECU pressure measurement is +0 or- 72 psi of the final value at 580 psi.",
+   "ref": ""
+  },
+  {
+   "n": 21,
+   "text": "Never replace the battery in potentially explosive areas.",
+   "ref": ""
+  },
+  {
+   "n": 22,
+   "text": "The weight of a fully charged BG-ProAir apparatus is 16.9kg (37.3 lbs.).",
+   "ref": ""
+  },
+  {
+   "n": 23,
+   "text": "Check the supply of oxygen gas on the Connect ECU at intervals of approximately 15 minutes.",
+   "ref": ""
+  },
+  {
+   "n": 24,
+   "text": "The minimum valve provides greater than 80 L/min flow.",
+   "ref": ""
+  },
+  {
+   "n": 25,
+   "text": "The breathing bag has a 6-liter volume.",
+   "ref": ""
+  },
+  {
+   "n": 26,
+   "text": "Insert speech diaphragm, install retainer ring and tighten with spanner.",
+   "ref": ""
+  },
+  {
+   "n": 27,
+   "text": "The belt and harness must be dried prior to storage, to prevent growth of mold and fungus.",
+   "ref": ""
+  },
+  {
+   "n": 28,
+   "text": "The pressure reducer, minimum valve, and oxygen hoses must be replaced every 10 years.",
+   "ref": ""
+  },
+  {
+   "n": 29,
+   "text": "The Connect ECU pressure sensor converts pressure into digital signal.",
+   "ref": ""
+  },
+  {
+   "n": 30,
+   "text": "The cylinder connector and cylinder valve must not be contaminated with oil or grease.",
+   "ref": ""
+  },
+  {
+   "n": 31,
+   "text": "Two TX10 screws are used in the battery cover of the electronics assembly.",
+   "ref": ""
+  },
+  {
+   "n": 32,
+   "text": "Rubber parts must be particularly protected from direct exposure to radiation.",
+   "ref": ""
+  },
+  {
+   "n": 33,
+   "text": "Do not use any solvents, such as acetone, alcohol, benzene, white spirit, trichloroethylene, etc. for cleaning rubber and silicone parts.",
+   "ref": ""
+  },
+  {
+   "n": 34,
+   "text": "The first low pressure warning occurs when the pressure drops to approximately 650 psi.",
+   "ref": ""
+  },
+  {
+   "n": 35,
+   "text": "At the first low pressure warning approximately 75% of the oxygen has been used up.",
+   "ref": ""
+  },
+  {
+   "n": 36,
+   "text": "The last low-pressure warning occurs when the pressure drops to approximately 150 psi.",
+   "ref": ""
+  },
+  {
+   "n": 37,
+   "text": "During the low-pressure warning test, the alarm should activate at approximately 650 psi for a 4-hour apparatus.",
+   "ref": ""
+  },
+  {
+   "n": 38,
+   "text": "At the last low-pressure warning approximately 95% of the oxygen has been used up.",
+   "ref": ""
+  },
+  {
+   "n": 39,
+   "text": "To start the main alarm, press the Yellow panic button in center of the Connect ECU.",
+   "ref": ""
+  },
+  {
+   "n": 40,
+   "text": "When the first low pressure warning occurs, the alarm sounds intermittently, the red LED flashes, and the screen of the Connect ECU turns red.",
+   "ref": ""
+  },
+  {
+   "n": 41,
+   "text": "When the last low-pressure warning occurs, the alarm sounds intermittently without stopping and the red LED flashes constantly.",
+   "ref": ""
+  },
+  {
+   "n": 42,
+   "text": "Medium pressure is delivered to the minimum valve.",
+   "ref": ""
+  },
+  {
+   "n": 43,
+   "text": "The drain valve opens at between 10 and 25 mbar.",
+   "ref": ""
+  },
+  {
+   "n": 44,
+   "text": "The BG-ProAir breathing circuit is designed with an air cooler that can be filled with ice packs or phase change material to reduce the temperature of the inhaled breath.",
+   "ref": ""
+  },
+  {
+   "n": 45,
+   "text": "Remove the Tally Key to activate the motion sensor.",
+   "ref": ""
+  },
+  {
+   "n": 46,
+   "text": "All parts which come in contact with the exhaled air must be thoroughly cleaned and disinfected after use.",
+   "ref": ""
+  },
+  {
+   "n": 47,
+   "text": "Disinfect parts by immersing them in a disinfectant bath using an approved disinfectant.",
+   "ref": ""
+  },
+  {
+   "n": 48,
+   "text": "Slide the minimum valve into the slot in the breathing bag.",
+   "ref": ""
+  },
+  {
+   "n": 49,
+   "text": "All parts which have been disinfected should be rinsed thoroughly under running water.",
+   "ref": ""
+  },
+  {
+   "n": 50,
+   "text": "CO2 absorber is not approved for use after indicated expiration date.",
+   "ref": ""
+  },
+  {
+   "n": 51,
+   "text": "The maximum temperature of the air used to dry parts should not go above 60 degree C (140-degree F).",
+   "ref": ""
+  },
+  {
+   "n": 52,
+   "text": "U.S. Department of Transportation requires hydro tests on composite cylinders every 5 years.",
+   "ref": ""
+  },
+  {
+   "n": 53,
+   "text": "The O-ring under the speech diaphragm should be lubricated with Dow Corning 111.",
+   "ref": ""
+  },
+  {
+   "n": 54,
+   "text": "The BG-ProAir is approved for use at temperatures above -6 degree C (21-degree F)",
+   "ref": ""
+  },
+  {
+   "n": 55,
+   "text": "A defective pressure reducer should be replaced as needed.",
+   "ref": ""
+  },
+  {
+   "n": 56,
+   "text": "Only oxygen (medical grade or better) with > 99.5% purity is to be used to fill the BG-ProAir oxygen cylinders.",
+   "ref": ""
+  },
+  {
+   "n": 57,
+   "text": "Ice packs in the cooling system should only be used at ambient temperature above 0 degree C (32-degree F).",
+   "ref": ""
+  },
+  {
+   "n": 58,
+   "text": "Pressurized oxygen in contact with oil, grease, or other contamination can result in fire or explosion.",
+   "ref": ""
+  },
+  {
+   "n": 59,
+   "text": "It is safe to use the BG-ProAir for up to 4 hours with a yellow battery indicator with 1 bar.",
+   "ref": ""
+  },
+  {
+   "n": 60,
+   "text": "The battery must be replaced if a red battery warning is indicated.",
+   "ref": ""
+  },
+  {
+   "n": 61,
+   "text": "A defective bypass is the probable cause if the manual by-pass valve does not blow-off.",
+   "ref": ""
+  },
+  {
+   "n": 62,
+   "text": "The blue LED pulses to indicate that the Connect ECU is operating normally.",
+   "ref": ""
+  },
+  {
+   "n": 63,
+   "text": "Bypass output is > 80 L/min.",
+   "ref": ""
+  },
+  {
+   "n": 64,
+   "text": "Relief valve activation is 4-8 bar or (58-116 psi).",
+   "ref": ""
+  },
+  {
+   "n": 65,
+   "text": "The oxygen cylinder burst disc ruptures at 4,450 psi (307 bar).",
+   "ref": ""
+  },
+  {
+   "n": 66,
+   "text": "Refillable absorber concerns are over packing and under packing.",
+   "ref": ""
+  },
+  {
+   "n": 67,
+   "text": "The FPS 7000 masks allow 90% peripheral vision.",
+   "ref": ""
+  },
+  {
+   "n": 68,
+   "text": "Polycarbonate or Plexiglas lenses can be used in the mask.",
+   "ref": ""
+  },
+  {
+   "n": 69,
+   "text": "A minimum of 2175 psi is needed for a Connect ECU to perform a proper high pressure leak test.",
+   "ref": ""
+  },
+  {
+   "n": 70,
+   "text": "The drain valve opens between 10 and 25 mbar and is therefore out of the RZ reading range.",
+   "ref": ""
+  },
+  {
+   "n": 71,
+   "text": "To prepare the ice pack, insert ice packs into freezing aid, freeze at least 24 hours at -16 degree C (3-degree F), remove from freezing aid, and stack on top of each other.",
+   "ref": ""
+  },
+  {
+   "n": 72,
+   "text": "If the speech diaphragm is deformed or shows signs of damage, it must be replaced.",
+   "ref": ""
+  },
+  {
+   "n": 73,
+   "text": "The BG-ProAir Connect ECU lights up when the button is briefly pressed.",
+   "ref": ""
+  },
+  {
+   "n": 74,
+   "text": "Press then release the right-hand button to display temperature.",
+   "ref": ""
+  },
+  {
+   "n": 75,
+   "text": "Do not re-use Factory absorbers.",
+   "ref": ""
+  },
+  {
+   "n": 76,
+   "text": "When conducting component checks use a test pressure between +7 mbar and +7.5 mbar with a max pressure loss of 1 mbar/min.",
+   "ref": ""
+  },
+  {
+   "n": 77,
+   "text": "The only battery approved for use with the Connect ECU is the Energizer L91.",
+   "ref": ""
+  }
+ ],
+ "first-aid": [
+  {
+   "n": 1,
+   "text": "Covid-19, hepatitis, and tetanus are commonly recommended immunization for health care providers.",
+   "ref": "Ch. 3, pg. 39"
+  },
+  {
+   "n": 2,
+   "text": "Hepa mask would be the most important type of PPE to use when caring for a patient with tuberculosis.",
+   "ref": "Ch. 3, pg. 44 & 56"
+  },
+  {
+   "n": 3,
+   "text": "Proper body substance isolation (BSI) precautions should be taken for any ill or injured patient.",
+   "ref": "Ch. 3, pg. 40 & 56"
+  },
+  {
+   "n": 4,
+   "text": "The lower airway includes the following: Bronchi, alveoli, and trachea.",
+   "ref": "Ch. 4, pg. 69"
+  },
+  {
+   "n": 5,
+   "text": "The abdominal cavity contains the liver and most of the large intestine.",
+   "ref": "Ch. 4, pg. 64"
+  },
+  {
+   "n": 6,
+   "text": "The kidneys are found in an area behind the abdominal wall.",
+   "ref": "Ch. 4, pg. 66 & 92"
+  },
+  {
+   "n": 7,
+   "text": "Proper body mechanics are best defined as properly using your body to facilitate a lift or move.",
+   "ref": "Ch. 6, pg. 106 & 126"
+  },
+  {
+   "n": 8,
+   "text": "When lifting a patient, your feet should be placed shoulder-width apart.",
+   "ref": "Ch. 6, pg. 106"
+  },
+  {
+   "n": 9,
+   "text": "Before restraining a combative patient, the Emergency Medical Responder should obtain law enforcement assistance.",
+   "ref": "Ch. 6, pg. 122"
+  },
+  {
+   "n": 10,
+   "text": "The recommended method for opening the airway of a patient with possible neck or spinal injury is the jaw-thrust maneuver.",
+   "ref": "Ch. 9, pg. 157"
+  },
+  {
+   "n": 11,
+   "text": "A pocket face mask allows the rescuer to provide ventilations while minimizing direct contact with the patient's mouth and nose.",
+   "ref": "Ch. 9, pg. 158 & 190"
+  },
+  {
+   "n": 12,
+   "text": "During rescue breathing you should check for the effectiveness of ventilations by looking for chest rise / and fall, listening for airflow and observing skin color.",
+   "ref": "Ch. 9, pg. 159"
+  },
+  {
+   "n": 13,
+   "text": "Inserting an oropharyngeal airway improves ventilations delivered by way of a bag mask device.",
+   "ref": "Ch. 9, pg. 180"
+  },
+  {
+   "n": 14,
+   "text": "Poor chest rise, pale or bluish skin color or use of accessory muscles are signs of difficulty of breathing.",
+   "ref": "Ch. 9, pg. 155-156"
+  },
+  {
+   "n": 15,
+   "text": "When caring for an unresponsive patient, tilting his/her head back improves the airway by lifting his/her tongue from the back of his/her throat.",
+   "ref": "Ch. 9, pg. 157"
+  },
+  {
+   "n": 16,
+   "text": "You have just delivered a shock with an automated external defibrillator, you should begin chest compressions, immediately.",
+   "ref": "Ch. 11, pg. 219"
+  },
+  {
+   "n": 17,
+   "text": "On the lower half of the sternum is the most appropriate hand location for chest compressions on an adult.",
+   "ref": "Ch. 11, pg. 204"
+  },
+  {
+   "n": 18,
+   "text": "When assessing circulation for a responsive adult patient you should assess the radial pulse.",
+   "ref": "Ch. 12, pg. 234"
+  },
+  {
+   "n": 19,
+   "text": "The five common vital signs are pulse, respirations, blood pressure, pupils, and skin signs.",
+   "ref": "Ch. 12, pg. 230"
+  },
+  {
+   "n": 20,
+   "text": "Respiratory rate can be assessed by watching and feeling the chest and abdomen move during breathing.",
+   "ref": "Ch. 12, pg. 232 & 246"
+  },
+  {
+   "n": 21,
+   "text": "Carotid and femoral are the two pulse points that are referred to as central pulses.",
+   "ref": "Ch. 12, pg. 234"
+  },
+  {
+   "n": 22,
+   "text": "Skin that is bluish in color is called cyanotic.",
+   "ref": "Ch. 12, pg. 240"
+  },
+  {
+   "n": 23,
+   "text": "A respiratory rate that is lower than 10 for an adult should be considered inadequate.",
+   "ref": "Ch. 12, pg. 233"
+  },
+  {
+   "n": 24,
+   "text": "The term trending is best defined as the ability to record changes in a patient's condition over time.",
+   "ref": "Ch. 12, pg. 231"
+  },
+  {
+   "n": 25,
+   "text": "A patient has been involved in a rollover vehicle collision, in this scenario, the rollover is an example of the mechanism of injury.",
+   "ref": "Ch. 13, pg. 257"
+  },
+  {
+   "n": 26,
+   "text": "The steps of primary assessment include forming a general impression, assessing mental status, assessing ABCs, and determining priority for transport.",
+   "ref": "Ch. 13, pg. 259"
+  },
+  {
+   "n": 27,
+   "text": "A patient who presents with normal vital signs and shows no indications of life-threatening problems may be described as stable.",
+   "ref": "Ch. 13, pg. 252"
+  },
+  {
+   "n": 28,
+   "text": "When assessing a trauma patient who has a significant mechanism of injury, the BP-DOC, assessment tool is designed to look for signs of traumatic injury.",
+   "ref": "Ch. 13, pg. 267"
+  },
+  {
+   "n": 29,
+   "text": "The secondary assessment is designed to find and treat non-life-threatening injuries or conditions.",
+   "ref": "Ch. 13, pg. 265"
+  },
+  {
+   "n": 30,
+   "text": "Angina pectoris, myocardial infarction, and heart failure are all common causes of cardiac compromise.",
+   "ref": "Ch. 14, pg. 285"
+  },
+  {
+   "n": 31,
+   "text": "Heart attack is a leading cause of sudden cardiac arrest, describes the relationship between a heart attack and sudden cardiac arrest.",
+   "ref": "Ch. 14, pg. 287"
+  },
+  {
+   "n": 32,
+   "text": "You have arrived on the scene of an unresponsive patient whom you find to be pulseless and apneic, you should begin chest compressions.",
+   "ref": "Ch. 14, pg. 295"
+  },
+  {
+   "n": 33,
+   "text": "Your patient has been in respiratory distress for approximately 30 minutes, your assessment reveals pale skin and cyanosis of the lips, these are signs of hypoxia.",
+   "ref": "Ch. 15, pg. 299"
+  },
+  {
+   "n": 34,
+   "text": "Bronchitis is a medical condition that causes inflammation of the bronchioles, excess mucus production within the airways and chronic productive cough.",
+   "ref": "Ch. 15, pg. 303"
+  },
+  {
+   "n": 35,
+   "text": "Asthma is characterized by a narrowing of the lower airway, often associated with exercise or allergies.",
+   "ref": "Ch. 15"
+  },
+  {
+   "n": 36,
+   "text": "Protect the patient from injury and place him or her in the recovery position following the seizure is an example of appropriate care for a seizure patient.",
+   "ref": "Ch. 16"
+  },
+  {
+   "n": 37,
+   "text": "You have responded to a call for a possible overdose, you should first ensure that the scene is safe.",
+   "ref": "Ch. 16"
+  },
+  {
+   "n": 38,
+   "text": "Stroke is a medical emergency that is caused by a disruption of blood flow to the brain.",
+   "ref": "Ch. 16"
+  },
+  {
+   "n": 39,
+   "text": "Removing the patient from the cold environment, protecting him or her from further heat loss, and monitoring his or her vital signs are all appropriate steps in the management of a patient with hypothermia.",
+   "ref": "Ch. 17"
+  },
+  {
+   "n": 40,
+   "text": "Blood spurts from the wound, the color of the blood is bright red, and blood loss is often profuse in a short period of time are typical characteristics of arterial bleeding.",
+   "ref": "Ch. 18"
+  },
+  {
+   "n": 41,
+   "text": "A wound where the top layers of skin have been scraped off, commonly seen in falls, can best be described as an abrasion.",
+   "ref": "Ch. 18"
+  },
+  {
+   "n": 42,
+   "text": "You are caring for a patient with a severe soft tissue injury to the lower leg, you exposed the wound, and it is bleeding you should apply direct pressure.",
+   "ref": "Ch. 18"
+  },
+  {
+   "n": 43,
+   "text": "Your patient has burned his hand, the skin is red and blistered and the burn is extremely painful, this burn would be classified as partial thickness.",
+   "ref": "Ch. 18"
+  },
+  {
+   "n": 44,
+   "text": "The appropriate care for an amputated body part is wrap it with clean gauze and place it on ice.",
+   "ref": "Ch. 18"
+  },
+  {
+   "n": 45,
+   "text": "Hemorrhagic shock is the type of shock when the body sustains a significant loss of blood.",
+   "ref": "Ch. 19"
+  },
+  {
+   "n": 46,
+   "text": "Immediate transport is the most important to the survival of a patient showing signs of shock.",
+   "ref": "Ch. 19"
+  },
+  {
+   "n": 47,
+   "text": "An injury that is characterized by broken skin above the site of fracture is commonly described as an open fracture.",
+   "ref": "Ch. 20"
+  },
+  {
+   "n": 48,
+   "text": "When assessing a patient with a musculoskeletal injury, it is important to check circulation, sensation, and motor function.",
+   "ref": "Ch. 20"
+  },
+  {
+   "n": 49,
+   "text": "The partial or complete tearing of the ligaments and tendons that support a joint is called a sprain.",
+   "ref": "Ch. 20"
+  },
+  {
+   "n": 50,
+   "text": "You are caring for a patient who has an injury characterized by an open wound, severe deformity and bleeding, your highest priority should be controlling bleeding.",
+   "ref": "Ch. 20"
+  },
+  {
+   "n": 51,
+   "text": "When the distal pulse is absent is a situation where it would be appropriate to place an angulated extremity back into the anatomical position.",
+   "ref": "Ch. 20"
+  },
+  {
+   "n": 52,
+   "text": "A large triangular bandage or other cloth device used to immobilize the elbow and support the arm is called a sling.",
+   "ref": "Ch. 20"
+  },
+  {
+   "n": 53,
+   "text": "It is important to maintain the hand and foot of an injured extremity in a normal and comfortable position during splinting, this position is called the position of function.",
+   "ref": "Ch. 20"
+  },
+  {
+   "n": 54,
+   "text": "You have just finished applying a splint to a patient's leg, you should recheck circulation, sensation, and motor function.",
+   "ref": "Ch. 20"
+  },
+  {
+   "n": 55,
+   "text": "You are caring for a patient who has one leg that is shortened with the foot rotated to one side, these are likely signs of a possible dislocated hip.",
+   "ref": "Ch. 20"
+  },
+  {
+   "n": 56,
+   "text": "You are caring for a patient who you suspect has a spinal injury the first thing you should do is to manually stabilize the patient's head and neck.",
+   "ref": "Ch. 21"
+  },
+  {
+   "n": 57,
+   "text": "Your patient is unresponsive, lying prone on the floor after falling off a high ladder, the appropriate care for this patient would include using the log-roll maneuver to roll the patient into the supine position.",
+   "ref": "Ch. 21"
+  },
+  {
+   "n": 58,
+   "text": "Your main priority when caring for a patient with a suspected head injury is to, assess and manage airway, breathing and circulation.",
+   "ref": "Ch. 21"
+  },
+  {
+   "n": 59,
+   "text": "You are caring for a patient with a suspected open skull injury, when attempting to control the bleeding, you should use only enough pressure to slow or stop the bleeding.",
+   "ref": "Ch. 21"
+  },
+  {
+   "n": 60,
+   "text": "Your patient has an open wound to her chest. The wound is bubbling and making \"sucking\" noises as she breathes you should cover the wound with an occlusive dressing.",
+   "ref": "Ch. 22"
+  },
+  {
+   "n": 61,
+   "text": "You are caring for a patient with an open chest wound and have covered the wound with an occlusive dressing, the patient becomes increasingly short of breath, you should partially remove the dressing to allow air to escape.",
+   "ref": "Ch. 22"
+  },
+  {
+   "n": 62,
+   "text": "Hypoxia from shallow respirations is a potential complication from a patient who appears to have injured a rib without a flailed segment, and the patient is alert and oriented.",
+   "ref": "Ch. 22"
+  },
+  {
+   "n": 63,
+   "text": "The most appropriate care for an open abdominal injury is to cover the wound with a moist, sterile dressing.",
+   "ref": "Ch. 22"
+  },
+  {
+   "n": 64,
+   "text": "A patient has been shot in the right upper quadrant of the abdomen; you should assume that the liver is the organ injured.",
+   "ref": "Ch. 22"
+  },
+  {
+   "n": 65,
+   "text": "The first stage of labor begins at the onset of contractions and end when the baby enters the vaginal canal.",
+   "ref": "Ch. 23"
+  },
+  {
+   "n": 66,
+   "text": "You are assisting a woman in active labor. As the baby's head begins to deliver you should apply gentle pressure and support the head during delivery.",
+   "ref": "Ch. 23"
+  },
+  {
+   "n": 67,
+   "text": "An incident management system is a tool for the command, control, and coordination of resources at the scene of a large-scale emergency involving multiple agencies.",
+   "ref": "Ch. 27"
+  },
+  {
+   "n": 68,
+   "text": "The triage system was developed to assist in determining those victims who will likely benefit from immediate care.",
+   "ref": "Ch. 27"
+  },
+  {
+   "n": 69,
+   "text": "In the START triage system, patients are categorized based on an assessment of respirations, perfusion, and mental status.",
+   "ref": "Ch. 27"
+  },
+  {
+   "n": 70,
+   "text": "You are triaging an adult patient who presents as unresponsive and breathing at a rate of 24, the patient should be triaged as immediate.",
+   "ref": "Ch. 27"
+  },
+  {
+   "n": 71,
+   "text": "The ratio of chest compressions to breaths when providing CPR to an adult is 30 compressions to 2 breaths.",
+   "ref": ""
+  },
+  {
+   "n": 72,
+   "text": "A rate of 100 to 120 compressions per minute and a depth of at least 2 inches are the rate and depth for chest compressions on an adult.",
+   "ref": ""
+  },
+  {
+   "n": 73,
+   "text": "When more rescuers arrive on scene you should assign tasks to other rescuers and rotate compressors every 2 minutes or more frequently if needed to avoid fatigue.",
+   "ref": ""
+  },
+  {
+   "n": 74,
+   "text": "The preferred method for opening the airway when you suspect an unresponsive victim has head or neck trauma, is Jaw Thrust.",
+   "ref": ""
+  },
+  {
+   "n": 75,
+   "text": "Proportion of time that rescuers perform chest compressions during CPR is called Chest Compression Fraction.",
+   "ref": ""
+  },
+  {
+   "n": 76,
+   "text": "Placing the pads on the victim's bare chest is one of the universal steps for operating an AED.",
+   "ref": ""
+  },
+  {
+   "n": 77,
+   "text": "Avoid placing the AED pad directly over an implanted pacemaker or defibrillator.",
+   "ref": ""
+  },
+  {
+   "n": 78,
+   "text": "Stand clear of the victim while the AED is analyzing.",
+   "ref": ""
+  },
+  {
+   "n": 79,
+   "text": "A successful resuscitation attempt depends on high-quality resuscitation skills, good communication, and effective team dynamic.",
+   "ref": ""
+  },
+  {
+   "n": 80,
+   "text": "Team dynamics during a resuscitation attempt include three elements, roles and responsibilities, communication, and debriefing.",
+   "ref": ""
+  },
+  {
+   "n": 81,
+   "text": "Whether you are a team member or the Team Leader, there may be times when you need to point out another team member's incorrect or inappropriate actions.",
+   "ref": ""
+  },
+  {
+   "n": 82,
+   "text": "The appropriate action to demonstrate closed-loop communication when the Team leader assigns you a task is to repeat back to the Team Leader that task assigned to you.",
+   "ref": ""
+  },
+  {
+   "n": 83,
+   "text": "Opioids are medications used primarily for pain relief. Common examples are hydrocodone, morphine, and fentanyl.",
+   "ref": ""
+  },
+  {
+   "n": 84,
+   "text": "Too much opioid in the body can overwhelm the brain and depress the natural drive to breathe, this respiratory depression can result in respiratory arrest and cardiac arrest.",
+   "ref": ""
+  },
+  {
+   "n": 85,
+   "text": "Scene assessment is an important tool for identifying whether opioids may be involved in a life-threatening emergency.",
+   "ref": ""
+  },
+  {
+   "n": 86,
+   "text": "Signs of opioid overdose include slow, shallow or no breathing, choking, or gurgling sounds, drowsiness or loss of consciousness, small, constricted pupils, blue skin, lips, or nails.",
+   "ref": ""
+  },
+  {
+   "n": 87,
+   "text": "Early recognition of foreign body airway obstruction is the key to successful outcome.",
+   "ref": ""
+  },
+  {
+   "n": 88,
+   "text": "Foreign bodies may cause a range of signs from mild to severe airway obstruction.",
+   "ref": ""
+  },
+  {
+   "n": 89,
+   "text": "Clutching the throat with the thumb and fingers, making the universal choking sign indicates the need for help when a victim is choking.",
+   "ref": ""
+  },
+  {
+   "n": 90,
+   "text": "Use abdominal thrusts to relieve choking in a responsive adult or child only, not infants.",
+   "ref": ""
+  },
+  {
+   "n": 91,
+   "text": "Give each individual thrust with the intention of relieving the obstruction, it may be necessary to repeat the thrust several times to clear the airway.",
+   "ref": ""
+  },
+  {
+   "n": 92,
+   "text": "Pocket mask is a handheld device consisting of a face mask with a one-way valve, the rescuer places it over a victim's nose and mouth as a barrier device when giving rescue breaths during CPR.",
+   "ref": ""
+  },
+  {
+   "n": 93,
+   "text": "Shock is a life-threatening condition that occurs when the circulatory system can't maintain adequate blood flow.",
+   "ref": ""
+  },
+  {
+   "n": 94,
+   "text": "Chest recoil is described as when the chest re-expands and comes back up to its normal position after a chest compression.",
+   "ref": ""
+  },
+  {
+   "n": 95,
+   "text": "Head-tilt-chin lift is a maneuver used to open a victim's airway before providing rescue breaths during CPR.",
+   "ref": ""
+  },
+  {
+   "n": 96,
+   "text": "Jaw thrust is a maneuver used to open a victim's airway before providing rescue breaths during CPR; used when the victim may have a suspected spinal injury or when the head tilt-chin lift doesn't work.",
+   "ref": ""
+  },
+  {
+   "n": 97,
+   "text": "The first step in determining if a victim is choking is to ask, \"Are you choking\". If the victim nods yes and cannot talk, severe airway obstruction is present.",
+   "ref": ""
+  },
+  {
+   "n": 98,
+   "text": "Heart attack is when a blockage or spasm occurs in a blood vessel and severely restricts or cuts off the flow of blood and oxygen to the heart muscle.",
+   "ref": ""
+  },
+  {
+   "n": 99,
+   "text": "Adults and adolescents are anyone with visible signs of puberty (chest or underarm hair in males; any breast development in females) and older.",
+   "ref": ""
+  },
+  {
+   "n": 100,
+   "text": "Respiratory arrest is when a life-threatening emergency that occurs when normal breathing stops or when breathing is ineffective, if untreated, it will lead to cardiac arrest, or it can occur at the same time as cardiac arrest.",
+   "ref": ""
+  }
+ ]
+}

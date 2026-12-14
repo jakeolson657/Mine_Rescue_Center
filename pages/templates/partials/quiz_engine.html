@@ -148,6 +148,7 @@
                 if (!isCorrect) {
                     html += '<div class="quiz-review-row correct-answer"><span class="tag">Correct</span><span class="val">' + esc(q.choices[correctIdx].text) + '</span></div>';
                 }
+                if (q.note) html += '<div class="quiz-review-note">' + esc(q.note) + '</div>';
                 item.innerHTML = html;
                 review.appendChild(item);
             });

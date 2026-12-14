@@ -21,6 +21,7 @@ from .models import (
 from .forms import FeedbackForm, ProblemSubmissionForm
 from forum.models import Status, Thread, profile_for
 from .parts import find_assembly, unit_for_apparatus
+from .sof import iop_unit, sof_test
 from .bench_trainer import trainer_unit
 from .timbering import repository_pages, worksheet_problems
 from . import ventilation
@@ -188,6 +189,50 @@ def parts_practice(request, unit_slug, assembly_slug):
             'parts': assembly['parts'],
         },
         'back_url': reverse('training_resources') + f"#parts-{unit['slug']}",
+    })
+
+
+# How many Identification of Parts questions a bench written test asks.
+IOP_QUESTION_COUNT = 10
+
+
+def written_test_practice(request, test_slug):
+    """A practice written test laid out like the contest's: for a bench
+    apparatus 10 Statements of Fact then 10 Identification of Parts, for
+    First Aid 15 Statements of Fact. Questions are drawn fresh each attempt."""
+    test = sof_test(test_slug)
+    if test is None:
+        raise Http404('No written test for that')
+    iop = iop_unit(test_slug)
+    iop_data = None
+    if iop:
+        iop_data = {
+            'count': IOP_QUESTION_COUNT,
+            'assemblies': [{'title': a['title'], 'image': static(a['image']), 'parts': a['parts']}
+                           for a in iop['assemblies']],
+        }
+    return render(request, 'written_test.html', {
+        'test': test,
+        'every': False,
+        'has_parts': bool(iop),
+        'question_count': test['count'] + (IOP_QUESTION_COUNT if iop else 0),
+        'quiz_data': {'sof': {'count': test['count'], 'statements': test['statements']}, 'iop': iop_data},
+        'back_url': reverse('training_resources') + f"#written-{test['slug']}",
+    })
+
+
+def sof_practice(request, test_slug):
+    """Every Statement of Fact in the test's list, in random order."""
+    test = sof_test(test_slug)
+    if test is None:
+        raise Http404('No Statements of Fact for that test')
+    anchor = 'sof' if iop_unit(test_slug) else 'written'
+    return render(request, 'written_test.html', {
+        'test': test,
+        'every': True,
+        'question_count': len(test['statements']),
+        'quiz_data': {'sof': {'count': None, 'statements': test['statements']}, 'iop': None},
+        'back_url': reverse('training_resources') + f"#{anchor}-{test['slug']}",
     })
 
 
@@ -385,6 +430,7 @@ def training_resources(request):
         unit.sds_resources = [r for r in unit.resources.all() if r.is_sds]
         unit.parts = unit_for_apparatus(unit.name)
         unit.trainer = trainer_unit(unit.parts['slug']) if unit.parts else None
+        unit.sof = sof_test(unit.parts['slug']) if unit.parts else None
 
     return render(request, 'training.html', {
         'instruction_guides': InstructionGuide.objects.all(),
@@ -392,6 +438,7 @@ def training_resources(request):
         'scorecards': Scorecard.objects.all(),
         'past_rule_documents': PastRuleDocument.objects.all(),
         'first_aid_resources': FirstAidResource.objects.all(),
+        'first_aid_sof': sof_test('first-aid'),
         'rope_rescue_resources': RopeRescueResource.objects.all(),
         'benching_apparatus': benching_apparatus,
         'past_contests_open': not _past_contests_closed(request),
