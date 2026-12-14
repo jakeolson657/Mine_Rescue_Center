@@ -250,6 +250,10 @@
     .parts-tile:hover { border-color: var(--ink); border-left-color: var(--red); }
     /* The benching trainer's single button: sized to its one-line label. */
     .parts-tile.trainer-tile { display: inline-flex; white-space: nowrap; }
+    /* Written Test Study: wide enough that each title stays on one line. */
+    .parts-grid.study-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
+    .study-tile { flex-wrap: wrap; row-gap: 2px; }
+    .study-tile .parts-tile-title { white-space: nowrap; }
     .parts-tile.is-soon { border-left-color: var(--line-2); color: var(--muted); cursor: default; }
     .parts-tile.is-soon:hover { border-color: var(--line-2); }
 
@@ -591,12 +595,12 @@
                     </summary>
                     <div class="scorecards-drop-body">
                         <p class="scorecards-drop-note">The First Aid written test is {{ first_aid_sof.count }} Statements of Fact questions: a statement from the contest rules with a key word blanked out and three choices. Take a practice test, or work through every statement. Every attempt draws new questions and wrong answers.</p>
-                        <div class="parts-grid">
-                            <a class="parts-tile" href="{% url 'written_test_practice' first_aid_sof.slug %}">
+                        <div class="parts-grid study-grid">
+                            <a class="parts-tile study-tile" href="{% url 'written_test_practice' first_aid_sof.slug %}">
                                 <span class="parts-tile-title">Practice Written Test</span>
                                 <span class="parts-tile-count">{{ first_aid_sof.count }} questions</span>
                             </a>
-                            <a class="parts-tile" href="{% url 'sof_practice' first_aid_sof.slug %}">
+                            <a class="parts-tile study-tile" href="{% url 'sof_practice' first_aid_sof.slug %}">
                                 <span class="parts-tile-title">All Statements</span>
                                 <span class="parts-tile-count">{{ first_aid_sof.statements|length }} questions</span>
                             </a>
@@ -664,8 +668,8 @@
                                 <div class="scorecards-drop-body">
                                     {% if unit.sof %}
                                         <p class="scorecards-drop-note">Take a practice written test laid out like the contest's: {{ unit.sof.count }} Statements of Fact questions, then 10 Identification of Parts. Every attempt draws new questions. Or study each half below.</p>
-                                        <div class="parts-grid">
-                                            <a class="parts-tile" href="{% url 'written_test_practice' unit.sof.slug %}">
+                                        <div class="parts-grid study-grid">
+                                            <a class="parts-tile study-tile" href="{% url 'written_test_practice' unit.sof.slug %}">
                                                 <span class="parts-tile-title">Practice Written Test</span>
                                                 <span class="parts-tile-count">{{ unit.sof.count|add:10 }} questions</span>
                                             </a>
@@ -678,8 +682,8 @@
                                             </summary>
                                             <div class="scorecards-drop-body">
                                                 <p class="scorecards-drop-note">Every Statement of Fact in the contest rules, in random order: a key word blanked out and three choices, with new wrong answers each attempt.</p>
-                                                <div class="parts-grid">
-                                                    <a class="parts-tile" href="{% url 'sof_practice' unit.sof.slug %}">
+                                                <div class="parts-grid study-grid">
+                                                    <a class="parts-tile study-tile" href="{% url 'sof_practice' unit.sof.slug %}">
                                                         <span class="parts-tile-title">All Statements</span>
                                                         <span class="parts-tile-count">{{ unit.sof.statements|length }} questions</span>
                                                     </a>
