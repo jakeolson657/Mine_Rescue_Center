@@ -570,6 +570,7 @@
             </span>
         </summary>
         <div class="resource-body">
+            {% if first_aid_resources %}
             <div class="documents-list">
                 {% for doc in first_aid_resources %}
                     <div class="document-item">
@@ -583,12 +584,14 @@
                             </a>
                         </div>
                     </div>
-                {% empty %}
-                    <p class="no-documents">First aid resources are being added — check back soon.</p>
                 {% endfor %}
             </div>
+            {% elif not first_aid_sof %}
+                <p class="no-documents">First aid resources are being added — check back soon.</p>
+            {% endif %}
             {% if first_aid_sof %}
-                <details class="scorecards-drop" id="written-{{ first_aid_sof.slug }}">
+                {# First thing in the section until First Aid documents are added. #}
+                <details class="scorecards-drop" id="written-{{ first_aid_sof.slug }}"{% if not first_aid_resources %} style="margin-top: 0"{% endif %}>
                     <summary>
                         <span class="chev"><svg width="14" height="14"><use href="#i-chev"/></svg></span>
                         <span class="scorecards-drop-title">Written Test Study</span>
