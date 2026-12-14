@@ -19,12 +19,14 @@
 
 <div class="bt-wrap">
     <noscript><p class="bt-card">The trainer needs JavaScript turned on.</p></noscript>
+    {% csrf_token %}
     <div id="bt-app" aria-live="polite"></div>
     <details class="bt-sources">
         <summary>About this trainer</summary>
         <ul>
+            <li>Inspired by the NIOSH <a href="https://www.cdc.gov/niosh/publications/numbered/2015-189.html" target="_blank" rel="noopener">BG 4 Benching Trainer</a> software.</li>
             {% for line in unit.sources %}<li>{{ line }}</li>{% endfor %}
-            <li>Test behaviour (how far a flaw throws a reading off) is simulated for practice and is not taken from Dräger data. Follow the Instructions for Use on a real apparatus.</li>
+            <li>Test behaviour (how far a bug throws a reading off) is simulated for practice and is not taken from Dräger data. Follow the Instructions for Use on a real apparatus.</li>
         </ul>
     </details>
 </div>

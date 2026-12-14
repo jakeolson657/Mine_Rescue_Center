@@ -6,7 +6,7 @@ Unpack its installer with extract_niosh_bg4.py, then run, with UnityPy and numpy
     python bench_pipeline/build_bg4_models.py <path to the unpacked BG4_Data folder>
 
 Writes pages/static/pages/bench/bg4/3d/<model>.glb for each good part and
-<model>-<flaw id>.glb for each flaw the eye can see, plus the shared textures in 3d/tex/.
+<model>-<bug id>.glb for each bug the eye can see, plus the shared textures in 3d/tex/.
 Transforms are baked into the vertices and Unity's left-handed axes are mirrored into
 glTF's right-handed ones, so each file is a flat list of textured triangle meshes.
 """
@@ -25,7 +25,7 @@ OUT = Path(__file__).resolve().parent.parent / 'pages' / 'static' / 'pages' / 'b
 TEX_MAX = 1024
 VERTEX_BUDGET = 45000   # models above this are simplified by merging nearby vertices
 
-# trainer model name -> {flaw id ('' for the good part): NIOSH root object}
+# trainer model name -> {bug id ('' for the good part): NIOSH root object}
 MODELS = {
     'drain': {'': 'drainValve_Exploded', 'bent-spring': 'drainValve_bentSpring_Exploded',
               'broken-cap': 'drainValve_brokenCap_Exploded', 'missing-pin': 'drainValve_missingPin_Exploded'},
@@ -256,8 +256,12 @@ def simplify(prims, budget=VERTEX_BUDGET):
     return [cluster(p, hi) for p in prims]
 
 
-def write_glb(path, prims, mats):
-    """Mirror Unity's X axis into glTF space, reverse winding, and write a minimal .glb."""
+def write_glb(path, prims, mats, meshes=None):
+    """Mirror Unity's X axis into glTF space, reverse winding, and write a minimal .glb.
+
+    meshes, if given, splits the primitives into named meshes (one node each):
+    a list of (name, number of primitives), in order.
+    """
     bin_parts = []
     offset = 0
 
@@ -322,9 +326,16 @@ def write_glb(path, prims, mats):
 
     gltf = {'asset': {'version': '2.0', 'generator': 'mine-rescue-center build_bg4_models.py',
                       'copyright': 'Models from the NIOSH BG 4 Benching Trainer (DHHS (NIOSH) Pub. 2015-189), public domain'},
-            'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0}],
-            'meshes': [{'primitives': primitives}], 'materials': materials,
+            'scene': 0, 'materials': materials,
             'accessors': accessors, 'bufferViews': views, 'buffers': [{'byteLength': offset}]}
+    if meshes is None:
+        meshes = [(None, len(primitives))]
+    gltf['meshes'], gltf['nodes'], i = [], [], 0
+    for name, count in meshes:
+        gltf['meshes'].append({'primitives': primitives[i:i + count], **({'name': name} if name else {})})
+        gltf['nodes'].append({'mesh': len(gltf['meshes']) - 1, **({'name': name} if name else {})})
+        i += count
+    gltf['scenes'] = [{'nodes': list(range(len(gltf['nodes'])))}]
     if images:
         gltf['images'] = images
         gltf['textures'] = textures
@@ -348,15 +359,15 @@ def main():
     if not only:   # full rebuild: start from empty folders so stale files don't linger
         for old in list(OUT.glob('*.glb')) + list((OUT / 'tex').glob('*.*')):
             old.unlink()
-    for model, flaws in MODELS.items():
+    for model, bugs in MODELS.items():
         if only and model not in only:
             continue
-        for flaw, root in flaws.items():
+        for bug, root in bugs.items():
             if root not in roots:
                 raise SystemExit(f'missing NIOSH object {root}')
             prims, mats = collect(roots[root][1], textures)
             prims = simplify(prims)
-            name = model + ('-' + flaw if flaw else '') + '.glb'
+            name = model + ('-' + bug if bug else '') + '.glb'
             write_glb(OUT / name, prims, mats)
             nv = sum(len(np.unique(p['f'])) for p in prims)
             print(f'{name:32} {root:40} {len(prims):3} prims {nv:7} verts {(OUT / name).stat().st_size // 1024:6} KB')

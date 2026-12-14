@@ -248,6 +248,8 @@
     }
 
     .parts-tile:hover { border-color: var(--ink); border-left-color: var(--red); }
+    /* The benching trainer's single button: sized to its one-line label. */
+    .parts-tile.trainer-tile { display: inline-flex; white-space: nowrap; }
     .parts-tile.is-soon { border-left-color: var(--line-2); color: var(--muted); cursor: default; }
     .parts-tile.is-soon:hover { border-color: var(--line-2); }
 
@@ -623,13 +625,10 @@
                                     <span class="scorecards-drop-title">Benching Trainer</span>
                                 </summary>
                                 <div class="scorecards-drop-body">
-                                    <p class="scorecards-drop-note">Practice benching in your browser: inspect each part for flaws, assemble the {{ unit.trainer.short }}, and run the {{ unit.trainer.tester }} tests in order. Includes a tutorial, a flaw-free intro and random-flaw benches; scenarios from previous competitions' benching problems are coming soon.</p>
-                                    <div class="parts-grid">
-                                        <a class="parts-tile" href="{% url 'bench_trainer' unit.trainer.slug %}">
-                                            <span class="parts-tile-title">Open the {{ unit.trainer.short }} Benching Trainer</span>
-                                            <span class="parts-tile-count">{{ unit.trainer.parts|length }} parts &middot; {{ unit.trainer.tests|length }} tests</span>
-                                        </a>
-                                    </div>
+                                    <p class="scorecards-drop-note">Practice benching in your browser: inspect each part for bugs, assemble the {{ unit.trainer.short }}, and run the {{ unit.trainer.tester }} tests in order. Includes a tutorial, a bug-free intro and random-bug benches; the ability to practice past bench competitions is coming soon.</p>
+                                    <a class="parts-tile trainer-tile" href="{% url 'bench_trainer' unit.trainer.slug %}">
+                                        <span class="parts-tile-title">Open the {{ unit.trainer.short }} Benching Trainer</span>
+                                    </a>
                                 </div>
                             </details>
                         {% endif %}

@@ -1,7 +1,7 @@
 """Benching trainer data: one JSON file per apparatus (pages/bench_trainer_<slug>.json).
 
 Each file lists the parts in assembly order, with their inspection views,
-checklist and possible flaws, and the tester sequence. The trainer page runs
+checklist and possible bugs, and the tester sequence. The trainer page runs
 entirely in the browser from this data; images live in
 pages/static/<image_dir>, built by bench_pipeline/.
 """

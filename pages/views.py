@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.templatetags.static import static
-from django.http import Http404, HttpResponse
+from django.http import Http404, HttpResponse, JsonResponse
+from django.views.decorators.http import require_POST
 from django.urls import reverse
 from django.conf import settings
 from django.db.models import Count
@@ -18,7 +19,7 @@ from .models import (
     Quiz, BenchingApparatus, FirstAidResource, RopeRescueResource,
 )
 from .forms import FeedbackForm, ProblemSubmissionForm
-from forum.models import Status, Thread
+from forum.models import Status, Thread, profile_for
 from .parts import find_assembly, unit_for_apparatus
 from .bench_trainer import trainer_unit
 from .timbering import repository_pages, worksheet_problems
@@ -194,15 +195,37 @@ def bench_trainer(request, unit_slug):
     unit = trainer_unit(unit_slug)
     if unit is None:
         raise Http404('No trainer for that apparatus')
+    # Signed-in members keep their benchman name on their account; everyone
+    # else gets it remembered in the browser only.
+    account = None
+    if request.user.is_authenticated:
+        profile = profile_for(request.user)
+        account = {
+            'name': profile.bench_name or profile.display_name,
+            'save_url': reverse('bench_trainer_name'),
+        }
     return render(request, 'bench_trainer.html', {
         'unit': unit,
         'trainer_data': {
             **unit,
             'image_base': static(unit['image_dir']),
             'model_base': static(unit['model_dir']) if unit.get('model_dir') else None,
+            'account': account,
+            'signin_url': reverse('forum:signin') + '?next=' + request.path,
         },
         'back_url': reverse('training_resources') + f"#trainer-{unit['slug']}",
     })
+
+
+@require_POST
+def bench_trainer_name(request):
+    """Save the benchman name a signed-in member types into the trainer."""
+    if not request.user.is_authenticated:
+        return JsonResponse({'error': 'Sign in to save your name.'}, status=403)
+    profile = profile_for(request.user)
+    profile.bench_name = request.POST.get('name', '').strip()[:40]
+    profile.save(update_fields=['bench_name'])
+    return JsonResponse({'name': profile.bench_name})
 
 
 def timbering_tutorial(request):

@@ -497,7 +497,40 @@ class BenchTrainerTests(TestCase):
     def test_unknown_apparatus_is_404(self):
         self.assertEqual(self.client.get(reverse('bench_trainer', args=['nope'])).status_code, 404)
 
-    def test_every_view_and_flaw_has_an_image(self):
+    def test_benchman_name_saves_to_a_signed_in_account(self):
+        from django.contrib.auth import get_user_model
+        from forum.models import profile_for
+        url = reverse('bench_trainer_name')
+        self.assertEqual(self.client.post(url, {'name': 'Pat'}).status_code, 403)
+        user = get_user_model().objects.create_user('pat', 'pat@example.com')
+        profile = profile_for(user)
+        profile.display_name = 'Pat Forum'
+        profile.save()
+        self.client.force_login(user)
+        page = self.client.get(reverse('bench_trainer', args=['bg4']))
+        self.assertEqual(page.context['trainer_data']['account']['name'], 'Pat Forum')   # forum name until one is saved
+        self.assertEqual(self.client.post(url, {'name': '  Pat B.  '}).json(), {'name': 'Pat B.'})
+        page = self.client.get(reverse('bench_trainer', args=['bg4']))
+        self.assertEqual(page.context['trainer_data']['account']['name'], 'Pat B.')
+
+    def test_bench_scene_has_every_part(self):
+        import json
+        import struct
+        from pathlib import Path
+        from django.conf import settings
+        from .bench_trainer import UNITS, trainer_unit
+        static_root = Path(settings.BASE_DIR) / 'pages' / 'static'
+        for slug in UNITS:
+            unit = trainer_unit(slug)
+            if not unit.get('model_dir'):
+                continue
+            with open(static_root / unit['model_dir'] / 'scene.glb', 'rb') as f:
+                head = f.read(20)
+                names = {m.get('name') for m in json.loads(f.read(struct.unpack_from('<I', head, 12)[0]))['meshes']}
+            for part in unit['parts']:
+                self.assertIn(part['id'], names, f'{slug}: scene.glb has no {part["id"]}')
+
+    def test_every_view_and_bug_has_an_image(self):
         from pathlib import Path
         from django.conf import settings
         from .bench_trainer import UNITS, trainer_unit
@@ -509,23 +542,23 @@ class BenchTrainerTests(TestCase):
                 view_ids = {v['id'] for v in part['views']}
                 for view in view_ids:
                     self.assertTrue((folder / f'{view}.webp').exists(), f'{slug}: {view}.webp')
-                for flaw in part['flaws']:
-                    if flaw.get('test_only'):
-                        self.assertNotIn('view', flaw, f"{part['id']}/{flaw['id']}")
-                        self.assertTrue(flaw.get('effect'), f"{part['id']}/{flaw['id']} must show up in testing")
+                for bug in part['bugs']:
+                    if bug.get('test_only'):
+                        self.assertNotIn('view', bug, f"{part['id']}/{bug['id']}")
+                        self.assertTrue(bug.get('effect'), f"{part['id']}/{bug['id']} must show up in testing")
                         continue
-                    self.assertIn(flaw['view'], view_ids, f"{part['id']}/{flaw['id']}")
-                    name = f"{flaw['view']}-{flaw['id']}.webp"
+                    self.assertIn(bug['view'], view_ids, f"{part['id']}/{bug['id']}")
+                    name = f"{bug['view']}-{bug['id']}.webp"
                     self.assertTrue((folder / name).exists(), f'{slug}: {name}')
 
-    def test_flaw_ids_are_unique_within_a_part(self):
+    def test_bug_ids_are_unique_within_a_part(self):
         from .bench_trainer import UNITS, trainer_unit
         for slug in UNITS:
             for part in trainer_unit(slug)['parts']:
-                ids = [f['id'] for f in part['flaws']]
+                ids = [f['id'] for f in part['bugs']]
                 self.assertEqual(len(ids), len(set(ids)), part['id'])
 
-    def test_every_part_and_visible_flaw_has_a_3d_model(self):
+    def test_every_part_and_visible_bug_has_a_3d_model(self):
         from pathlib import Path
         from django.conf import settings
         from .bench_trainer import UNITS, trainer_unit
@@ -536,10 +569,33 @@ class BenchTrainerTests(TestCase):
                 continue
             folder = static_root / unit['model_dir']
             for part in unit['parts']:
-                # all or nothing per part, or the missing model would give the flaw away
+                # all or nothing per part, or the missing model would give the bug away
                 self.assertTrue(part.get('model'), f"{slug}: {part['id']} has no model")
                 self.assertTrue((folder / f"{part['model']}.glb").exists(), part['model'])
-                for flaw in part['flaws']:
-                    if flaw.get('view'):
-                        name = f"{part['model']}-{flaw['id']}.glb"
+                for bug in part['bugs']:
+                    if bug.get('view'):
+                        name = f"{part['model']}-{bug['id']}.glb"
                         self.assertTrue((folder / name).exists(), f'{slug}: {name}')
+
+    def test_connections_exams_and_tests_point_at_real_things(self):
+        from .bench_trainer import UNITS, trainer_unit
+        for slug in UNITS:
+            unit = trainer_unit(slug)
+            parts = {p['id']: p for p in unit['parts']}
+            for c in unit.get('connections', []):
+                self.assertTrue(c['part'] in parts or c['part'] in ('frame', 'tester'), c['id'])
+            examined = set()
+            for ex in unit.get('exams', []):
+                for pid in ex.get('parts', []):
+                    self.assertIn(pid, parts, ex['name'])
+                    examined.add(pid)
+                for pid, items in ex.get('items', {}).items():
+                    self.assertTrue(all(0 <= i < len(parts[pid]['checklist']) for i in items), ex['name'])
+            if unit.get('exams'):
+                self.assertEqual(examined, set(parts), f'{slug}: every part belongs to a visual examination')
+            ids = [t['id'] for t in unit['tests']]
+            self.assertEqual(len(ids), len(set(ids)))
+            # the contest order: bypass valve after the minimum valve, the optional alternate relief test after it
+            if 'bypass' in ids:
+                self.assertEqual(ids.index('bypass'), ids.index('minimum') + 1)
+                self.assertGreater(ids.index('altrelief'), ids.index('bypass'))

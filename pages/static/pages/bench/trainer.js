@@ -2,11 +2,13 @@
  *
  * Everything runs in the browser from the unit's JSON (pages/bench_trainer_<slug>.json,
  * passed in as #trainer-data). Modes follow the NIOSH BG 4 Benching Trainer:
- * Tutorial, Intro (no flaws), Quick Bench (random flaws) and instructor
- * Scenarios. Scoring is NIOSH's: +10 for each good part installed and each
- * tester test completed; -5 for a part left out, a flawed part left in, a
- * good part swapped, or a test not completed. Testing is on a simulated
- * Dräger RZ 7000 and Sentinel, in the order the Instructions for Use give.
+ * Tutorial, Intro (no bugs), Quick Bench (random bugs) and instructor Scenarios.
+ * As at a contest bench there are two apparatus: a disassembled one to examine
+ * and assemble (the visual apparatus) and an assembled one to test (the test
+ * apparatus), which may only be opened once it fails a test. Scoring follows the
+ * contest discount sheet, so the lower the total the better. Testing is on a
+ * simulated Dräger RZ 7000 and Sentinel, in the order the Instructions for Use
+ * and the contest rules give.
  */
 (function () {
     'use strict';
@@ -17,6 +19,11 @@
     var PART = {};
     PARTS.forEach(function (p) { PART[p.id] = p; });
     var TESTS = DATA.tests;
+    var TEST = {};
+    TESTS.forEach(function (t) { TEST[t.id] = t; });
+    var REQUIRED = TESTS.filter(function (t) { return !t.optional; });
+    var CONNS = DATA.connections || [];
+    var TIME_LIMIT = 30 * 60;   // seconds allowed for the problem
     var STORE = 'bt-' + DATA.slug + '-';
 
     // ------------------------------------------------------------ helpers
@@ -54,6 +61,8 @@
         }
         return list;
     }
+    function shortName(b) { return b.name.replace(/ \([^)]*\)$/, ""); }   // "Damaged ... disk (no visible sign)" in a log line
+    function lc(text) { return text.charAt(0).toLowerCase() + text.slice(1); }   // keeps O-ring and O₂
     function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
     function mmss(sec) {
         sec = Math.max(0, Math.round(sec));
@@ -65,17 +74,17 @@
         catch (e) { return dflt; }
     }
     function save(key, v) { try { localStorage.setItem(STORE + key, JSON.stringify(v)); } catch (e) { /* private mode */ } }
-    function flawOf(partId, flawId) {
+    function bugOf(partId, bugId) {
         var p = PART[partId];
-        for (var i = 0; i < p.flaws.length; i++) if (p.flaws[i].id === flawId) return p.flaws[i];
+        for (var i = 0; i < p.bugs.length; i++) if (p.bugs[i].id === bugId) return p.bugs[i];
         return null;
     }
-    function modelUrl(part, flaw) {
+    function modelUrl(part, bug) {
         if (!DATA.model_base || !part.model) return null;
-        return DATA.model_base + part.model + (flaw && flaw.view ? '-' + flaw.id : '') + '.glb';
+        return DATA.model_base + part.model + (bug && bug.view ? '-' + bug.id : '') + '.glb';
     }
-    function imageUrl(view, flaw) {
-        var name = view.id + (flaw && flaw.view === view.id ? '-' + flaw.id : '');
+    function imageUrl(view, bug) {
+        var name = view.id + (bug && bug.view === view.id ? '-' + bug.id : '');
         return DATA.image_base + name + '.webp';
     }
 
@@ -132,30 +141,42 @@
     var simId = null;
 
     function newSession(opts) {
-        var flaws = {};
-        PARTS.forEach(function (p) { flaws[p.id] = (opts.flaws && opts.flaws[p.id]) || null; });
+        var bugs = {}, testBugs = {};
+        var vis = (opts.bugs && opts.bugs.visual) || {}, tst = (opts.bugs && opts.bugs.test) || {};
+        PARTS.forEach(function (p) { bugs[p.id] = vis[p.id] || null; testBugs[p.id] = tst[p.id] || null; });
         S = {
             mode: opts.mode,
             title: opts.title,
-            player: load('player', '') || randomName(),
+            player: playerName() || randomName(),
             timed: opts.timed !== false,
+            limit: !!opts.limit,        // the contest's 30 minutes
+            warned: false,
             hideChecklist: !!opts.hideChecklist,
             hideSteps: !!opts.hideChecklist,
-            flaws: flaws,
-            initialFlaws: JSON.parse(JSON.stringify(flaws)),
+            bugs: bugs,                 // the visual (disassembled) apparatus
+            testBugs: testBugs,         // the test (assembled) apparatus
+            initialBugs: JSON.parse(JSON.stringify(bugs)),
+            initialTestBugs: JSON.parse(JSON.stringify(testBugs)),
             installed: {},
             inspected: {},
             checks: {},
+            calls: {},                  // connections called "connected or good"
+            charged: {},                // one-time discounts already given
             swaps: [],
+            needless: 0,                // good parts swapped: a warning, then discounts
             log: [],
             rzLog: [],
             tests: {},
             seqDiscount: 0,
+            continuing: [],
+            opened: false,              // the test apparatus may be opened once a test fails
+            everConnected: false,
+            ready: { mask: false, cover: false },
             phase: 'bench',
             t0: Date.now(),
             tEnd: null,
         };
-        PARTS.forEach(function (p) { S.installed[p.id] = !!opts.assembled; });
+        PARTS.forEach(function (p) { S.installed[p.id] = false; });
         SIM = null;
         startClock();
         renderBench();
@@ -163,38 +184,89 @@
     }
 
     function randomName() { return 'Benchman ' + (1000 + Math.floor(Math.random() * 9000)); }
+
+    // The benchman's name: on the member's account when signed in, else in this browser.
+    var ACCOUNT = DATA.account || null;
+    function playerName() { return ACCOUNT ? ACCOUNT.name : load('player', ''); }
+    function savePlayer(name) {
+        name = (name || '').trim().slice(0, 40);
+        if (!ACCOUNT) { save('player', name); return; }
+        if (name === ACCOUNT.name) return;
+        ACCOUNT.name = name;
+        var tok = document.querySelector('[name=csrfmiddlewaretoken]');
+        var body = new FormData();
+        body.append('name', name);
+        fetch(ACCOUNT.save_url, { method: 'POST', body: body, credentials: 'same-origin',
+            headers: { 'X-CSRFToken': tok ? tok.value : '' } }).catch(function () { /* offline: kept for this visit */ });
+    }
     function elapsed() { return ((S.tEnd || Date.now()) - S.t0) / 1000; }
     function startClock() {
         clearInterval(timerId);
         timerId = setInterval(function () {
-            var el = document.getElementById('bt-clock');
-            if (el && S && !S.tEnd) el.textContent = mmss(elapsed());
+            if (!S || S.tEnd) return;
+            var el = document.getElementById('bt-clock'), sec = elapsed();
+            if (el) { el.textContent = mmss(sec); el.classList.toggle('late', S.limit && sec >= TIME_LIMIT - 300); }
+            if (!S.limit) return;
+            if (!S.warned && sec >= TIME_LIMIT - 300) { S.warned = true; beep(2, 1500); notice('Five minutes remaining to work the problem.'); }
+            if (sec >= TIME_LIMIT) finish('Time is up: 30 minutes is the most allowed for the problem. Work after the clock stops is not counted.');
         }, 500);
+    }
+    var toast = null;
+    function notice(text) {
+        if (toast) { toast.remove(); toast = null; }
+        if (!text) return;
+        var el = toast = h('div', { class: 'bt-toast', role: 'status', text: text });
+        document.body.appendChild(el);
+        setTimeout(function () { el.remove(); if (toast === el) toast = null; }, 7000);
     }
     function logInstall(text, pts) { S.log.push({ t: elapsed(), text: text, pts: pts }); }
     function logRz(text, pts) { S.rzLog.push({ t: elapsed(), text: text, pts: pts }); }
     function partsToInstall() { return PARTS.filter(function (p) { return !S.installed[p.id]; }); }
+    function notPassed(t) { return !S.tests[t.id] || S.tests[t.id].status !== 'pass'; }
+    function testBugsLeft() { return PARTS.some(function (p) { return S.testBugs[p.id]; }); }
+    function seen(b) { return !b.test_only; }     // a bug the eye can find
+    function felt(b) { return !!b.effect; }       // a bug a test can find
+
+    // A connection the benchman calls "connected or good" as it is made.
+    function callButton(c) {
+        var tag = h('em', { text: S.calls[c.id] ? 'called' : 'call: connected or good' });
+        var b = h('button', { type: 'button', class: 'bt-call' + (S.calls[c.id] ? ' on' : ''), 'data-act': 'call', 'data-call': c.id,
+            onclick: function () {
+                if (S.calls[c.id]) return;
+                S.calls[c.id] = true;
+                b.classList.add('on'); tag.textContent = 'called';
+                (c.part === 'tester' ? logRz : logInstall)(c.name + ': connected or good', null);
+                coach.emit('call'); coach.emit('call:' + c.id);
+            } }, h('span', { text: c.name }), tag);
+        return b;
+    }
+    function chargeCall(c) {   // a connection made without calling it
+        if (S.calls[c.id] || S.charged['call:' + c.id]) return;
+        S.charged['call:' + c.id] = true;
+        (c.part === 'tester' ? logRz : logInstall)('Did not call ' + lc(c.name) + ' connected or good', -1);
+    }
 
     // ------------------------------------------------------------ menu
 
     var SCENARIOS_READY = false;   // the editor below is built; switch on when it is ready to ship
     var MODES = [
         { id: 'tutorial', name: 'Tutorial', text: 'Step-by-step introduction to the trainer: inspect and install one part, then run a tester test.' },
-        { id: 'intro', name: 'Intro to the ' + DATA.short, text: 'Bench an apparatus with no flaws. Learn every part, the checklists and the full ' + DATA.tester + ' sequence.' },
-        { id: 'quick', name: 'Quick Bench', text: 'Random flaws in random parts. Find them on the table or with the tester, swap them, and finish ready for use.' },
+        { id: 'intro', name: 'Intro to the ' + DATA.short, text: 'No bugs and no clock. Examine and assemble one apparatus, test the other on the ' + DATA.tester + ', and learn every part, checklist and test.' },
+        { id: 'quick', name: 'Quick Bench', text: 'Random bugs in both apparatus, 30 minutes on the clock and contest discounts. Find the bugs, swap them, and finish with both ready for use.' },
         { id: 'scenario', name: 'Scenarios', soon: !SCENARIOS_READY, text: SCENARIOS_READY
-            ? 'Run a scenario an instructor built, or (instructors) build one: pick the flaws, timer and checklist options.'
+            ? 'Run a scenario an instructor built, or (instructors) build one: pick the bugs in each apparatus, the clock and checklist options.'
             : 'Run bench problems from previous competitions.' },
     ];
 
     function renderMenu(note) {
         stopSim();
         coach.stop();
+        disposeScene();
         clearInterval(timerId);
         S = null;
         var shared = SCENARIOS_READY ? sharedScenario() : null;
-        var name = h('input', { type: 'text', value: load('player', ''), placeholder: 'Your name', maxlength: 40 });
-        name.addEventListener('change', function () { save('player', name.value.trim()); });
+        var name = h('input', { type: 'text', value: playerName(), placeholder: 'Your name', maxlength: 40 });
+        name.addEventListener('change', function () { savePlayer(name.value); });
 
         var modes = h('div', { class: 'bt-modes' }, MODES.map(function (m) {
             if (m.soon) return h('div', { class: 'bt-mode soon', 'aria-disabled': 'true' },
@@ -202,7 +274,7 @@
             return h('button', {
                 class: 'bt-mode', type: 'button',
                 onclick: function () {
-                    save('player', name.value.trim());
+                    savePlayer(name.value);
                     if (m.id === 'scenario') renderScenarios();
                     else startMode(m.id);
                 },
@@ -217,30 +289,35 @@
             h('div', null,
                 shared ? h('div', { class: 'bt-card' },
                     h('h2', { text: 'Scenario: ' + (shared.n || 'Untitled') }),
-                    h('p', { text: 'Your instructor shared this scenario. The flaws are hidden until the score sheet.' }),
-                    h('button', { class: 'bt-btn primary', type: 'button', onclick: function () { save('player', name.value.trim()); startScenario(shared); } }, 'Start scenario')) : null,
+                    h('p', { text: 'Your instructor shared this scenario. The bugs are hidden until the score sheet.' }),
+                    h('button', { class: 'bt-btn primary', type: 'button', onclick: function () { savePlayer(name.value); startScenario(shared); } }, 'Start scenario')) : null,
                 h('div', { class: 'bt-card' },
                     h('h2', { text: 'Main menu' }),
                     note ? h('p', { class: 'bt-note', text: note }) : null,
                     modes)),
             h('div', { class: 'bt-card' },
                 h('h3', { text: 'Options' }),
-                h('div', { class: 'bt-field' }, 'Player name (shown on the score sheet)', h('div', { class: 'bt-row' }, name,
-                    h('button', { class: 'bt-btn small', type: 'button', title: 'Random name', onclick: function () { name.value = randomName(); save('player', name.value); } }, 'Random'))),
+                h('div', { class: 'bt-field' }, ACCOUNT ? 'Benchman name (saved to your account)' : 'Benchman name (shown on the score sheet)',
+                    h('div', { class: 'bt-row' }, name,
+                        h('button', { class: 'bt-btn small', type: 'button', title: 'Random name', onclick: function () { name.value = randomName(); savePlayer(name.value); } }, 'Random')),
+                    ACCOUNT ? null : h('span', { class: 'bt-muted' }, h('a', { href: DATA.signin_url, text: 'Sign in' }), ' to keep your name on every device.')),
                 sound,
                 h('p', { class: 'bt-muted', style: 'margin-top:12px', text: 'Works best on a laptop or tablet. Hold the RZ 7000 pump dome to pump; tap it for a short stroke.' }))));
     }
 
     function startMode(mode) {
-        if (mode === 'tutorial') newSession({ mode: 'tutorial', title: 'Tutorial', flaws: {} });
-        else if (mode === 'intro') newSession({ mode: 'intro', title: 'Intro to the ' + DATA.short, flaws: {} });
-        else newSession({ mode: 'quick', title: 'Quick Bench', flaws: randomFlaws(), timed: true });
+        if (mode === 'tutorial') newSession({ mode: 'tutorial', title: 'Tutorial', timed: false });
+        else if (mode === 'intro') newSession({ mode: 'intro', title: 'Intro to the ' + DATA.short });
+        else newSession({ mode: 'quick', title: 'Quick Bench', bugs: randomBugs(), limit: true });
     }
 
-    function randomFlaws() {
-        var count = 3 + Math.floor(Math.random() * 3);
-        var out = {};
-        shuffle(PARTS).slice(0, count).forEach(function (p) { out[p.id] = pick(p.flaws).id; });
+    // Two or three bugs to see in the visual apparatus, one or two to find by testing the other.
+    function randomBugs() {
+        var out = { visual: {}, test: {} };
+        shuffle(PARTS.filter(function (p) { return p.bugs.some(seen); })).slice(0, 2 + Math.floor(Math.random() * 2))
+            .forEach(function (p) { out.visual[p.id] = pick(p.bugs.filter(seen)).id; });
+        shuffle(PARTS.filter(function (p) { return p.bugs.some(felt); })).slice(0, 1 + Math.floor(Math.random() * 2))
+            .forEach(function (p) { out.test[p.id] = pick(p.bugs.filter(felt)).id; });
         return out;
     }
 
@@ -268,10 +345,13 @@
         return location.origin + location.pathname + '?s=' + encode(sc);
     }
     function startScenario(sc) {
-        var flaws = {};
-        Object.keys(sc.f || {}).forEach(function (pid) { if (PART[pid] && flawOf(pid, sc.f[pid])) flaws[pid] = sc.f[pid]; });
-        newSession({ mode: 'scenario', title: 'Scenario: ' + (sc.n || 'Untitled'), flaws: flaws,
-            timed: sc.t !== false, assembled: !!sc.a, hideChecklist: !!sc.h });
+        function only(map, ok) {
+            var out = {};
+            Object.keys(map || {}).forEach(function (pid) { var b = PART[pid] && bugOf(pid, map[pid]); if (b && ok(b)) out[pid] = b.id; });
+            return out;
+        }
+        newSession({ mode: 'scenario', title: 'Scenario: ' + (sc.n || 'Untitled'), bugs: { visual: only(sc.f, seen), test: only(sc.x, felt) },
+            timed: sc.t !== false, limit: sc.t !== false, hideChecklist: !!sc.h });
     }
 
     function renderScenarios() {
@@ -290,7 +370,7 @@
         clear(APP).appendChild(h('div', { class: 'bt-menu' },
             h('div', { class: 'bt-card' },
                 h('h2', { text: 'Scenarios' }),
-                h('p', { class: 'bt-note', text: 'Trainees: start a scenario from the link your instructor sent, or below. Instructors: build one with New scenario. Opening a scenario in the editor shows its flaws, so keep trainees out of the editor.' }),
+                h('p', { class: 'bt-note', text: 'Trainees: start a scenario from the link your instructor sent, or below. Instructors: build one with New scenario. Opening a scenario in the editor shows its bugs, so keep trainees out of the editor.' }),
                 items,
                 h('div', { class: 'bt-row' },
                     h('button', { class: 'bt-btn primary', type: 'button', onclick: function () { renderEditor(null, -1); } }, 'New scenario'),
@@ -307,51 +387,59 @@
     }
 
     function renderEditor(sc, index) {
-        sc = sc ? JSON.parse(JSON.stringify(sc)) : { n: '', f: {}, t: true, a: false, h: false };
-        var selects = {};
-        var rows = PARTS.map(function (p) {
-            var sel = h('select', null, h('option', { value: '', text: 'No flaw' }), p.flaws.map(function (f) {
-                return h('option', { value: f.id, text: f.name + (f.test_only ? ' [found by testing]' : '') });
+        sc = sc ? JSON.parse(JSON.stringify(sc)) : { n: '', f: {}, x: {}, t: true, h: false };
+        sc.x = sc.x || {};
+        var selects = { f: {}, x: {} };
+        function select(p, key, ok, note) {
+            var sel = h('select', { 'aria-label': p.name + (key === 'f' ? ', visual apparatus' : ', test apparatus') },
+                h('option', { value: '', text: 'No bug' }), p.bugs.filter(ok).map(function (b) {
+                    return h('option', { value: b.id, text: b.name + (note && b.test_only ? ' [found by testing]' : '') });
+                }));
+            sel.value = sc[key][p.id] || '';
+            selects[key][p.id] = sel;
+            return sel;
+        }
+        var rows = [h('tr', null, h('th', { text: 'Part' }), h('th', { text: 'Visual apparatus' }), h('th', { text: 'Test apparatus' }))]
+            .concat(PARTS.map(function (p) {
+                return h('tr', null, h('td', { text: p.name }), h('td', null, select(p, 'f', seen)),
+                    h('td', null, p.bugs.some(felt) ? select(p, 'x', felt, true) : h('span', { class: 'bt-muted', text: 'Not found by testing' })));
             }));
-            sel.value = sc.f[p.id] || '';
-            selects[p.id] = sel;
-            return h('tr', null, h('td', { text: p.name }), h('td', null, sel));
-        });
         var nameIn = h('input', { type: 'text', value: sc.n, placeholder: 'e.g. Team 2, March practice' });
         var timed = h('input', { type: 'checkbox', checked: sc.t !== false });
-        var assembled = h('input', { type: 'checkbox', checked: !!sc.a });
         var hide = h('input', { type: 'checkbox', checked: !!sc.h });
         var linkBox = h('textarea', { class: 'bt-link-box', readonly: true, rows: 3 });
 
         function collect() {
-            var f = {};
-            PARTS.forEach(function (p) { if (selects[p.id].value) f[p.id] = selects[p.id].value; });
-            return { n: nameIn.value.trim() || 'Untitled', f: f, t: timed.checked, a: assembled.checked, h: hide.checked };
+            var out = { n: nameIn.value.trim() || 'Untitled', f: {}, x: {}, t: timed.checked, h: hide.checked };
+            ['f', 'x'].forEach(function (key) {
+                Object.keys(selects[key]).forEach(function (pid) { if (selects[key][pid].value) out[key][pid] = selects[key][pid].value; });
+            });
+            return out;
         }
+        function eachSelect(fn) { ['f', 'x'].forEach(function (key) { Object.keys(selects[key]).forEach(function (pid) { fn(key, pid, selects[key][pid]); }); }); }
         function refreshLink() { linkBox.value = scenarioLink(collect()); }
-        [nameIn, timed, assembled, hide].forEach(function (el) { el.addEventListener('input', refreshLink); el.addEventListener('change', refreshLink); });
-        Object.keys(selects).forEach(function (k) { selects[k].addEventListener('change', refreshLink); });
+        [nameIn, timed, hide].forEach(function (el) { el.addEventListener('input', refreshLink); el.addEventListener('change', refreshLink); });
+        eachSelect(function (key, pid, sel) { sel.addEventListener('change', refreshLink); });
 
         clear(APP).appendChild(h('div', { class: 'bt-editor' },
             h('div', { class: 'bt-card' },
                 h('h2', { text: index >= 0 ? 'Edit scenario' : 'New scenario' }),
                 h('div', { class: 'bt-field' }, 'Scenario name', nameIn),
-                h('table', { class: 'bt-flaw-table' }, h('tbody', null, rows)),
+                h('table', { class: 'bt-bug-table' }, h('tbody', null, rows)),
                 h('div', { class: 'bt-row', style: 'margin-top:12px' },
                     h('button', { class: 'bt-btn', type: 'button', onclick: function () {
-                        var r = randomFlaws();
-                        PARTS.forEach(function (p) { selects[p.id].value = r[p.id] || ''; });
+                        var r = randomBugs();
+                        eachSelect(function (key, pid, sel) { sel.value = (key === 'f' ? r.visual : r.test)[pid] || ''; });
                         refreshLink();
-                    } }, 'Random flaws'),
+                    } }, 'Random bugs'),
                     h('button', { class: 'bt-btn', type: 'button', onclick: function () {
-                        PARTS.forEach(function (p) { selects[p.id].value = ''; });
+                        eachSelect(function (key, pid, sel) { sel.value = ''; });
                         refreshLink();
                     } }, 'Clear all'))),
             h('div', null,
                 h('div', { class: 'bt-card' },
                     h('h3', { text: 'Options' }),
-                    h('label', { class: 'bt-check' }, timed, 'Timed benching'),
-                    h('label', { class: 'bt-check' }, assembled, DATA.short + ' starts assembled'),
+                    h('label', { class: 'bt-check' }, timed, 'Timed: 30 minutes, as at a contest'),
                     h('label', { class: 'bt-check' }, hide, 'Hide checklists'),
                     h('div', { class: 'bt-row', style: 'margin-top:12px' },
                         h('button', { class: 'bt-btn primary', type: 'button', onclick: function () {
@@ -364,7 +452,7 @@
                         h('button', { class: 'bt-btn', type: 'button', onclick: renderScenarios }, 'Cancel'))),
                 h('div', { class: 'bt-card' },
                     h('h3', { text: 'Share with trainees' }),
-                    h('p', { class: 'bt-muted', text: 'Send this link. It opens straight to a Start button and keeps the flaws out of sight (it is scrambled, not locked).' }),
+                    h('p', { class: 'bt-muted', text: 'Send this link. It opens straight to a Start button and keeps the bugs out of sight (it is scrambled, not locked).' }),
                     linkBox,
                     h('button', { class: 'bt-btn small', type: 'button', style: 'margin-top:8px', onclick: function () {
                         linkBox.select();
@@ -379,7 +467,7 @@
         return h('div', { class: 'bt-bar bt-noprint' },
             h('span', { class: 'bt-phase', text: phaseText }),
             h('span', { class: 'bt-stat' }, S.title),
-            h('span', { class: 'bt-stat' }, 'Player', h('b', { text: S.player })),
+            h('span', { class: 'bt-stat' }, 'Benchman', h('b', { text: S.player })),
             S.timed ? h('span', { class: 'bt-stat' }, 'Time', h('b', { id: 'bt-clock', text: mmss(elapsed()) })) : null,
             h('span', { class: 'bt-spacer' }),
             h('button', { class: 'bt-btn small', type: 'button', onclick: function () {
@@ -390,24 +478,103 @@
 
     function confirmFinish() {
         var missing = partsToInstall().length;
-        var untested = TESTS.filter(function (t) { return !S.tests[t.id] || S.tests[t.id].status !== 'pass'; }).length;
-        var msg = 'Finish benching and see your score sheet?';
-        if (missing || untested) msg += '\n\n' + (missing ? missing + ' part(s) not installed. ' : '') + (untested ? untested + ' test(s) not completed.' : '');
+        var untested = REQUIRED.filter(notPassed).length;
+        var notReady = (SIM && SIM.connected) || !S.ready.mask || !S.ready.cover;
+        var gaps = [];
+        if (missing) gaps.push('Visual apparatus: ' + missing + ' part(s) not installed.');
+        if (untested) gaps.push('Test apparatus: ' + untested + ' test(s) not passed.');
+        if (notReady) gaps.push('Test apparatus not ready for use (hoses to the face piece, back cover on).');
+        var msg = 'Stop the clock and see your score sheet?';
+        if (gaps.length) msg += '\n\n' + gaps.join('\n');
         if (confirm(msg)) finish();
+    }
+
+    // The bench: the case back lies open on the table with every part in it. A part that is
+    // not installed sits loose, lifted out of its seat; installing drops it into place.
+    var BENCH = { host: null, viewer: null, ready: false, failed: false, hover: null, glow: null, caption: null };
+    var LIFT = 0.055;   // metres a loose part sits above its seat
+
+    function ensureScene() {
+        if (BENCH.host || BENCH.failed) return;
+        if (!DATA.model_base || !window.BenchViewer3D || !BenchViewer3D.supported()) { BENCH.failed = true; return; }
+        BENCH.host = h('div', { class: 'bt-scene' }, h('div', { class: 'bt-3d-note', text: 'Laying out the bench…' }));
+        BENCH.caption = h('div', { class: 'bt-scene-caption' });
+        BENCH.host.appendChild(BENCH.caption);
+    }
+    function startScene() {   // once the host is on the page, so the viewer can match its background
+        if (BENCH.viewer || BENCH.failed || !BENCH.host) return;
+        var v = BenchViewer3D.createScene(BENCH.host, { focus: ['case', 'hoses'],
+            home: { yaw: 0, pitch: 0.92, distScale: 2.0 } });
+        if (!v) { BENCH.failed = true; BENCH.host = null; renderBench(); return; }
+        BENCH.viewer = v;
+        v.load(DATA.model_base + 'scene.glb').then(function (names) {
+            BENCH.ready = true;
+            BENCH.host.querySelector('.bt-3d-note').hidden = true;
+            ['table', 'case'].forEach(function (n) { v.setPickable(n, false); });
+            if (PARTS.some(function (p) { return names.indexOf(p.id) < 0; })) throw new Error('scene is missing a part');
+            poseParts(false);
+        }).catch(function () {
+            v.dispose(); BENCH.viewer = null; BENCH.host = null; BENCH.failed = true;
+            if (S && S.phase === 'bench') renderBench();
+        });
+        v.onPick(function (name) { if (name && PART[name] && S && S.phase === 'bench') inspect(name); });
+        v.onHover(function (name) { BENCH.hover = PART[name] ? name : null; tintParts(); });
+        v.onInteract(function () { coach.emit('turn-bench'); });
+    }
+    function disposeScene() {
+        if (BENCH.viewer) BENCH.viewer.dispose();
+        BENCH = { host: null, viewer: null, ready: false, failed: BENCH.failed, hover: null, glow: null, caption: null };
+    }
+    function loosePose(id) {
+        // lifted straight up out of its seat and turned a little about its own centre
+        var b = BENCH.viewer.bounds(id), c = [(b.lo[0] + b.hi[0]) / 2, 0, (b.lo[2] + b.hi[2]) / 2];
+        var i = PARTS.indexOf(PART[id]), a = (i % 2 ? 1 : -1) * (0.08 + 0.03 * (i % 3));
+        var cs = Math.cos(a), sn = Math.sin(a);
+        var lift = b.lo[1] < 0.005 ? 0 : LIFT;   // parts laid on the table itself stay on it
+        return [cs, 0, -sn, 0, 0, 1, 0, 0, sn, 0, cs, 0,
+            c[0] - cs * c[0] - sn * c[2], lift, c[2] + sn * c[0] - cs * c[2], 1];
+    }
+    function poseParts(animate) {
+        if (!BENCH.ready || !S) return;
+        PARTS.forEach(function (p) {
+            BENCH.viewer.setPose(p.id, S.installed[p.id] ? [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] : loosePose(p.id), animate ? 450 : 0);
+        });
+        tintParts();
+    }
+    function tintParts() {
+        if (!BENCH.ready || !S) return;
+        PARTS.forEach(function (p) {
+            var t = p.id === BENCH.hover ? [1, 1, 1, 0.28] : p.id === BENCH.glow ? [0.85, 0.16, 0.12, 0.38] : null;
+            BENCH.viewer.setTint(p.id, t);
+        });
+        if (BENCH.caption) {
+            var p = PART[BENCH.hover];
+            BENCH.caption.textContent = p ? p.name + (S.installed[p.id] ? ' · installed' : ' · not installed') + ' · click to inspect'
+                : 'Click a part to inspect it. Drag to walk around the bench; scroll to zoom.';
+        }
+        if (BENCH.host) BENCH.host.classList.toggle('over', !!BENCH.hover);
     }
 
     function renderBench() {
         stopSim();
         S.phase = 'bench';
+        ensureScene();
         var onTable = PARTS.filter(function (p) { return !S.installed[p.id]; });
-        var table = h('div', { class: 'bt-table' },
-            onTable.length ? h('div', { class: 'bt-table-grid' }, onTable.map(function (p) {
-                return h('button', { class: 'bt-tile' + (S.inspected[p.id] ? ' seen' : ''), type: 'button', 'data-part': p.id,
-                    onclick: function () { inspect(p.id); } },
-                h('img', { src: imageUrl(p.views[0], null), alt: '' }),
-                h('b', { text: p.name }),
-                h('span', { class: 'bt-tag', text: S.inspected[p.id] ? 'Inspected' : 'Not inspected' }));
-            })) : h('div', { class: 'bt-table-empty', text: 'Every part is on the apparatus. Run the tests next.' }));
+        var allIn = !onTable.length;
+
+        var table;
+        if (BENCH.host) {
+            table = BENCH.host;
+        } else {   // no 3D in this browser: the parts as pictures
+            table = h('div', { class: 'bt-table' },
+                onTable.length ? h('div', { class: 'bt-table-grid' }, onTable.map(function (p) {
+                    return h('button', { class: 'bt-tile' + (S.inspected[p.id] ? ' seen' : ''), type: 'button', 'data-part': p.id,
+                        onclick: function () { inspect(p.id); } },
+                    h('img', { src: imageUrl(p.views[0], null), alt: '' }),
+                    h('b', { text: p.name }),
+                    h('span', { class: 'bt-tag', text: S.inspected[p.id] ? 'Inspected' : 'Not inspected' }));
+                })) : h('div', { class: 'bt-table-empty', text: 'Every part is on the apparatus. Run the tests next.' }));
+        }
 
         var frameChecks = DATA.frame_checklist.map(function (item, i) {
             var key = 'frame';
@@ -416,146 +583,96 @@
                 onchange: function (e) { S.checks[key][i] = e.target.checked; coach.emit('check'); } }), item));
         });
 
-        var allIn = !onTable.length;
+        var frameCalls = CONNS.filter(function (c) { return c.part === 'frame'; }).map(callButton);
+
         var slots = h('ol', { class: 'bt-slots' }, PARTS.map(function (p) {
             var on = S.installed[p.id];
-            return h('li', { class: on ? 'in' : '' }, h('i', { class: 'bt-dot' }),
-                h('span', { text: p.name + (p.set_aside ? ' (set aside)' : '') }),
-                on ? h('button', { class: 'bt-btn small', type: 'button', onclick: function () { inspect(p.id); } }, 'Inspect') : null);
+            return h('li', { class: on ? 'in' : '' },
+                h('button', { type: 'button', class: 'bt-slot', 'data-part': p.id, onclick: function () { inspect(p.id); },
+                    onmouseenter: function () { BENCH.hover = p.id; tintParts(); },
+                    onmouseleave: function () { BENCH.hover = null; tintParts(); } },
+                    h('i', { class: 'bt-dot' }),
+                    h('span', { text: p.name + (p.set_aside ? ' (set aside)' : '') }),
+                    h('span', { class: 'bt-tag', text: on ? (p.set_aside ? 'Ready' : 'Installed') : S.inspected[p.id] ? 'Inspected' : '' })));
         }));
 
         clear(APP).appendChild(h('div', null,
-            statusBar('Visual examination and assembly'),
+            statusBar('Visual apparatus: examine and assemble'),
             h('div', { class: 'bt-bench' },
                 h('div', null,
                     h('div', { class: 'bt-card', style: 'padding:12px' },
-                        h('h3', { text: 'Bench table' }),
+                        h('h3', { text: 'Bench' }),
                         table),
-                    S.hideChecklist ? null : h('div', { class: 'bt-card' },
+                    h('div', { class: 'bt-card' },
                         h('h3', { text: 'Frame and harness' }),
-                        h('p', { class: 'bt-muted', text: 'Examine the frame and harness on the apparatus:' }),
-                        h('ul', { class: 'bt-checklist' }, frameChecks))),
+                        S.hideChecklist ? null : h('p', { class: 'bt-muted', text: 'Examine the frame and harness on the apparatus:' }),
+                        S.hideChecklist ? null : h('ul', { class: 'bt-checklist' }, frameChecks),
+                        frameCalls.length ? h('div', { class: 'bt-calls' }, frameCalls) : null)),
                 h('div', { class: 'bt-card bt-unit' },
-                    h('h3', { text: DATA.short + ' apparatus' }),
-                    h('p', { class: 'bt-muted', text: allIn ? 'Assembled and ready to test.' : 'Click a part on the table to inspect it, then install it.' }),
+                    h('h3', { text: 'Visual apparatus' }),
+                    h('p', { class: 'bt-muted', text: allIn ? 'Assembled and ready for use.' : 'Click a part in the case back, or here, to inspect it, then install it. Call each connection as you make it.' }),
                     slots,
-                    h('button', { class: 'bt-btn primary', type: 'button', id: 'bt-go-test', disabled: !allIn, style: 'width:100%',
-                        onclick: function () { renderTesting(); coach.emit('phase:test'); } }, 'Go to ' + DATA.tester + ' testing'),
-                    allIn ? null : h('p', { class: 'bt-muted', style: 'margin-top:8px', text: onTable.length + ' part(s) still on the table.' })))));
+                    allIn ? null : h('p', { class: 'bt-muted', style: 'margin:0 0 10px', text: onTable.length + ' part(s) not installed yet.' }),
+                    h('button', { class: 'bt-btn primary', type: 'button', id: 'bt-go-test', style: 'width:100%',
+                        onclick: function () { renderTesting(); coach.emit('phase:test'); } }, 'Go to the test apparatus'),
+                    h('p', { class: 'bt-muted', style: 'margin-top:8px', text: 'The second ' + DATA.short + ' is assembled, beside the ' + DATA.tester + '. Work the two apparatus in any order.' })))));
+        startScene();
+        poseParts(true);
     }
 
     // ------------------------------------------------------------ inspector
 
     function inspect(partId, fromTester) {
         var p = PART[partId];
-        var flaw = flawOf(partId, S.flaws[partId]);
-        S.inspected[partId] = true;
-        S.checks[partId] = S.checks[partId] || {};
+        var bug = bugOf(partId, (fromTester ? S.testBugs : S.bugs)[partId]);
+        var ck = fromTester ? 'test:' + partId : partId;
+        if (!fromTester) S.inspected[partId] = true;
+        S.checks[ck] = S.checks[ck] || {};
         coach.emit('inspect:' + partId);
-        var viewIx = 0, zoom = 1, tx = 0, ty = 0;
-
-        var img = h('img', { alt: p.name });
-        var stage = h('div', { class: 'bt-stage' }, img);
-        // NIOSH's 3D model of the part, if there is one: shown first, with the photos as the other views.
-        var model = window.BenchViewer3D && BenchViewer3D.supported() ? modelUrl(p, flaw) : null;
-        var host3d = model ? h('div', { class: 'bt-3d', hidden: true }) : null;
-        var note3d = model ? h('div', { class: 'bt-3d-note', text: 'Loading the 3D model\u2026' }) : null;
-        if (host3d) host3d.appendChild(note3d);
+        // The part is shown only as NIOSH's 3D model, to turn all the way around.
+        // A browser without WebGL gets one still picture instead.
+        var model = window.BenchViewer3D && BenchViewer3D.supported() ? modelUrl(p, bug) : null;
+        var host3d = h('div', { class: 'bt-3d' });
+        var note3d = h('div', { class: 'bt-3d-note', text: model ? 'Loading the 3D model\u2026' : '' });
+        host3d.appendChild(note3d);
         var viewer = null;
-        function show3d() {
-            stage.hidden = true; host3d.hidden = false;
-            Array.prototype.forEach.call(views.children, function (b, k) { b.classList.toggle('on', k === 0); });
-            if (viewer) return;
+        function still() {
+            note3d.hidden = true;
+            var fallbackView = bug && bug.view ? p.views.filter(function (v) { return v.id === bug.view; })[0] : p.views[0];
+            host3d.appendChild(h('img', { class: 'bt-still', src: imageUrl(fallbackView || p.views[0], bug), alt: p.name }));
+        }
+        var zoomBar = null;
+        function start3d() {   // once the dialog is on the page, so the viewer can match its background
+            if (!model) { still(); return; }
             viewer = BenchViewer3D.create(host3d);
-            if (!viewer) { note3d.textContent = 'This browser cannot show 3D. Use the photos below.'; return; }
+            if (!viewer) { still(); zoomBar.hidden = true; return; }
             viewer.onInteract(function () { coach.emit('zoom'); });
             viewer.load(model).then(function () { note3d.hidden = true; })
-                .catch(function () { note3d.textContent = 'The 3D model did not load. Use the photos below.'; });
+                .catch(function () { if (viewer) { viewer.dispose(); viewer = null; } still(); zoomBar.hidden = true; });
         }
-        function apply() { img.style.transform = 'translate(-50%, -50%) translate(' + tx + 'px,' + ty + 'px) scale(' + zoom + ')'; }
-        function setView(i) {
-            if (host3d) { host3d.hidden = true; stage.hidden = false; }
-            viewIx = i; zoom = 1; tx = 0; ty = 0;
-            img.src = imageUrl(p.views[i], flaw);
-            apply();
-            Array.prototype.forEach.call(views.children, function (b, k) { b.classList.toggle('on', k === i + (model ? 1 : 0)); });
-        }
-        function zoomBy(f, cx, cy) {
-            var nz = clamp(zoom * f, 1, 6);
-            if (cx != null) {
-                var r = stage.getBoundingClientRect();
-                var ox = cx - r.left - r.width / 2, oy = cy - r.top - r.height / 2;
-                tx = ox - (ox - tx) * nz / zoom;
-                ty = oy - (oy - ty) * nz / zoom;
-            } else { tx *= nz / zoom; ty *= nz / zoom; }
-            zoom = nz;
-            if (zoom === 1) { tx = 0; ty = 0; }
-            apply();
-            coach.emit('zoom');
-        }
-        stage.addEventListener('wheel', function (e) { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX, e.clientY); }, { passive: false });
-        stage.addEventListener('dblclick', function (e) { zoomBy(zoom > 1.5 ? 1 / zoom : 2.5, e.clientX, e.clientY); });
-        var pointers = {}, drag = null, pinch = null;
-        stage.addEventListener('pointerdown', function (e) {
-            try { stage.setPointerCapture(e.pointerId); } catch (err) { /* no active pointer */ }
-            pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
-            var ids = Object.keys(pointers);
-            if (ids.length === 1) drag = { x: e.clientX - tx, y: e.clientY - ty };
-            if (ids.length === 2) {
-                var a = pointers[ids[0]], b = pointers[ids[1]];
-                pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: zoom };
-                drag = null;
-            }
-            stage.classList.add('drag');
-        });
-        stage.addEventListener('pointermove', function (e) {
-            if (!pointers[e.pointerId]) return;
-            pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
-            var ids = Object.keys(pointers);
-            if (pinch && ids.length === 2) {
-                var a = pointers[ids[0]], b = pointers[ids[1]];
-                var nz = clamp(pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d, 1, 6);
-                zoomBy(nz / zoom, (a.x + b.x) / 2, (a.y + b.y) / 2);
-            } else if (drag && zoom > 1) {
-                tx = e.clientX - drag.x; ty = e.clientY - drag.y; apply();
-            }
-        });
-        function up(e) {
-            delete pointers[e.pointerId];
-            if (Object.keys(pointers).length < 2) pinch = null;
-            if (!Object.keys(pointers).length) { drag = null; stage.classList.remove('drag'); }
-        }
-        stage.addEventListener('pointerup', up);
-        stage.addEventListener('pointercancel', up);
-
-        var views = h('div', { class: 'bt-views' },
-            model ? h('button', { type: 'button', class: 'bt-view-3d', 'data-view': '3d', onclick: function () { show3d(); coach.emit('view'); } },
-                h('span', { class: 'bt-cube', 'aria-hidden': 'true', html: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="M4 7l8 4.2L20 7M12 11.2v10"/></svg>' }),
-                'Turn in 3D') : null,
-            p.views.map(function (v, i) {
-                return h('button', { type: 'button', onclick: function () { setView(i); coach.emit('view'); } },
-                    h('img', { src: imageUrl(v, flaw), alt: '' }), v.label);
-            }));
-        function on3d() { return viewer && host3d && !host3d.hidden; }
 
         var checklist = S.hideChecklist
             ? h('p', { class: 'bt-muted', text: 'Checklists are hidden in this scenario.' })
             : h('ul', { class: 'bt-checklist' }, p.checklist.map(function (item, i) {
-                return h('li', null, h('label', null, h('input', { type: 'checkbox', checked: !!S.checks[partId][i],
-                    onchange: function (e) { S.checks[partId][i] = e.target.checked; coach.emit('check'); } }), item));
+                return h('li', null, h('label', null, h('input', { type: 'checkbox', checked: !!S.checks[ck][i],
+                    onchange: function (e) { S.checks[ck][i] = e.target.checked; coach.emit('check'); } }), item));
             }));
+        var conns = fromTester ? [] : CONNS.filter(function (c) { return c.part === partId; });
+        var calls = conns.length ? [h('h3', { text: 'Connections' }),
+            h('p', { class: 'bt-muted', style: 'margin:0 0 6px', text: 'Call each one connected or good as you make it.' }),
+            h('div', { class: 'bt-calls' }, conns.map(callButton))] : null;
 
         var actions = h('div', { class: 'bt-actions' });
-        var installed = S.installed[partId];
+        var installed = fromTester ? true : S.installed[partId];
         function close() { if (viewer) viewer.dispose(); modal.remove(); document.removeEventListener('keydown', esc); }
         function esc(e) { if (e.key === 'Escape') { close(); after(); } }
         function after() { if (S.phase === 'bench') renderBench(); else refreshTesting(); }
 
         function swapConfirm() {
             clear(actions).appendChild(h('div', { class: 'bt-note' },
-                h('p', { style: 'margin:0 0 8px', text: 'Swap this ' + p.name.toLowerCase() + ' for a new one from spares? Swapping a part that was good costs 5 points.' }),
+                h('p', { style: 'margin:0 0 8px', text: 'Point out the bug and swap this ' + lc(p.name) + ' for a new one from spares? Swapping a good part is verbal elimination: a warning the first time, then a discount.' }),
                 h('div', { class: 'bt-row' },
-                    h('button', { class: 'bt-btn primary small', type: 'button', onclick: function () { swap(partId); close(); after(); } }, 'Yes, swap it'),
+                    h('button', { class: 'bt-btn primary small', type: 'button', onclick: function () { swap(partId, fromTester); close(); after(); } }, 'Yes, swap it'),
                     h('button', { class: 'bt-btn small', type: 'button', onclick: fillActions }, 'Cancel'))));
         }
         function fillActions() {
@@ -569,11 +686,12 @@
                     h('button', { class: 'bt-btn primary', type: 'button', 'data-act': 'install', onclick: function () {
                         S.installed[partId] = true;
                         logInstall((p.set_aside ? 'Set aside, ready: ' : 'Installed ') + p.name, null);
+                        conns.forEach(chargeCall);
                         coach.emit('install:' + partId);
                         close(); after();
                     } }, p.set_aside ? 'Ready: set aside' : 'Install'),
                     h('button', { class: 'bt-btn', type: 'button', onclick: swapConfirm }, 'Swap for a new part'),
-                    h('button', { class: 'bt-btn', type: 'button', onclick: function () { close(); after(); } }, 'Back to table')]);
+                    h('button', { class: 'bt-btn', type: 'button', onclick: function () { close(); after(); } }, 'Back to the bench')]);
             } else {
                 add(actions, [
                     h('button', { class: 'bt-btn primary', type: 'button', onclick: function () { close(); after(); } }, 'Keep installed'),
@@ -581,7 +699,7 @@
                         S.installed[partId] = false;
                         logInstall('Removed ' + p.name, null);
                         close(); after();
-                    } }, 'Remove to table'),
+                    } }, 'Take it back out'),
                     h('button', { class: 'bt-btn', type: 'button', onclick: swapConfirm }, 'Swap for a new part')]);
             }
         }
@@ -589,36 +707,37 @@
 
         var modal = h('div', { class: 'bt-modal', role: 'dialog', 'aria-label': p.name },
             h('div', { class: 'bt-dialog' },
-                h('div', { class: 'bt-viewer' }, h('div', { class: 'bt-pic' }, stage, host3d,
-                    h('div', { class: 'bt-zoom' },
-                        h('button', { type: 'button', title: 'Zoom in', onclick: function () { if (on3d()) { viewer.zoomBy(1.3); coach.emit('zoom'); } else zoomBy(1.4); } }, '+'),
-                        h('button', { type: 'button', title: 'Zoom out', onclick: function () { if (on3d()) viewer.zoomBy(1 / 1.3); else zoomBy(1 / 1.4); } }, '−'),
-                        h('button', { type: 'button', title: 'Reset view', onclick: function () { if (on3d()) viewer.reset(); else { zoom = 1; tx = 0; ty = 0; apply(); } } }, '↺'))),
-                    views),
+                h('div', { class: 'bt-viewer' }, h('div', { class: 'bt-pic' }, host3d,
+                    zoomBar = h('div', { class: 'bt-zoom', hidden: !model },
+                        h('button', { type: 'button', title: 'Zoom in', onclick: function () { if (viewer) { viewer.zoomBy(1.3); coach.emit('zoom'); } } }, '+'),
+                        h('button', { type: 'button', title: 'Zoom out', onclick: function () { if (viewer) viewer.zoomBy(1 / 1.3); } }, '−'),
+                        h('button', { type: 'button', title: 'Reset view', onclick: function () { if (viewer) viewer.reset(); } }, '↺')))),
                 h('div', { class: 'bt-side' },
                     h('h2', { text: p.name }),
-                    h('p', { class: 'bt-muted', style: 'margin:0', text: installed ? 'On the apparatus.' : (fromTester ? 'Spare parts are available for any part.' : 'On the bench table.') }),
+                    h('p', { class: 'bt-muted', style: 'margin:0', text: fromTester ? 'On the test apparatus. Spare parts are available for any part.' : installed ? 'On the visual apparatus.' : 'Loose in the case back.' }),
                     h('h3', { text: 'Checklist' }),
                     checklist,
-                    h('p', { class: 'bt-muted', text: (model ? 'Drag the 3D model to turn it all the way around; ' : 'Drag to look around; ') + 'zoom with the mouse wheel, a pinch or the + button. ' + (model || p.views.length > 1 ? 'Check every view below the picture.' : '') }),
+                    calls,
+                    model ? h('p', { class: 'bt-muted', text: 'Drag the part to turn it all the way around and check every side; zoom with the mouse wheel, a pinch or the + button.' }) : null,
                     actions)));
         modal.addEventListener('click', function (e) { if (e.target === modal) { close(); after(); } });
         document.addEventListener('keydown', esc);
         document.body.appendChild(modal);
-        setView(0);
-        if (model) show3d();
+        start3d();
     }
 
-    function swap(partId) {
-        var p = PART[partId];
-        var flaw = flawOf(partId, S.flaws[partId]);
-        if (flaw) {
-            S.swaps.push({ part: partId, flaw: flaw.id, good: false });
-            logInstall('Swapped ' + p.name + ' (' + flaw.name.toLowerCase() + ')', 0);
-            S.flaws[partId] = null;
+    function swap(partId, onTest) {
+        var p = PART[partId], map = onTest ? S.testBugs : S.bugs, log = onTest ? logRz : logInstall;
+        var bug = bugOf(partId, map[partId]);
+        if (bug) {
+            S.swaps.push({ part: partId, bug: bug.id, test: !!onTest });
+            log('Found and swapped the ' + lc(p.name) + ' (' + lc(shortName(bug)) + ')', null);
+            map[partId] = null;
         } else {
-            S.swaps.push({ part: partId, good: true });
-            logInstall('Swapped a good ' + p.name.toLowerCase(), -5);
+            S.needless++;
+            S.swaps.push({ part: partId, good: true, test: !!onTest });
+            log('Swapped a good ' + lc(p.name) + (S.needless === 1 ? ' (warning: verbal elimination)' : ' (verbal elimination)'),
+                S.needless === 1 ? null : -2);
         }
         coach.emit('swap:' + partId);
     }
@@ -642,7 +761,7 @@
             lpw_at: SIM.base.lpw, metering: SIM.base.metering, residual_at: SIM.base.residual,
             cylinder_psi: SIM.base.cyl, inhalation_bad: false, exhalation_bad: false, min_valve_stuck: false };
         PARTS.forEach(function (part) {
-            var f = flawOf(part.id, S.flaws[part.id]);
+            var f = bugOf(part.id, S.testBugs[part.id]);
             if (!f || !f.effect) return;
             Object.keys(f.effect).forEach(function (k) {
                 if (k === 'leak') p.leak += f.effect.leak;
@@ -660,6 +779,7 @@
                 cyl: 2950 + Math.round(Math.random() * 8) * 10,
             },
             t: 0, speed: 1,
+            zeroed: false, zeroOff: 0.3 + Math.random() * 0.3,   // the display reads a little off until zeroed
             V: 1.2, Pt: 0, iso: false,
             connected: false, mode: 'pos', pumping: false, pumpUntil: 0, venting: false,
             pinchInh: false, pinchExh: false, cap: false, cylOpen: false, bypassUntil: -1,
@@ -675,13 +795,14 @@
 
     function resetObs() {
         SIM.obs = { maxDisp: -99, lpwAt: null, inhMax: null, inhT: 0, exhMin: null, exhT: 0, drainAt: null, capMax: -99,
-            reliefAt: null, leak: null, hp: null, bypass: false, maxP: -99, minAt: null, minDrawn: 99, residualAt: null, battery: false };
+            reliefAt: null, leak: null, hp: null, bypass: false, bypassLeak: false, altReliefAt: null, maxP: -99, minAt: null, minDrawn: 99, residualAt: null, battery: false };
     }
 
     function display() {
-        if (!SIM.connected) return 0;
-        if (SIM.mode === 'flow') return SIM.flow;
-        return SIM.iso ? SIM.Pt : pressure(SIM.V);
+        var off = SIM.zeroed ? 0 : SIM.zeroOff;
+        if (SIM.mode === 'flow') return SIM.connected ? SIM.flow : 0;
+        if (!SIM.connected) return off;
+        return (SIM.iso ? SIM.Pt : pressure(SIM.V)) + off;
     }
 
     function tick(dt) {
@@ -729,7 +850,10 @@
         if (SIM.cylOpen) SIM.line = cylPsi;
         var gas = SIM.line > 150;
         if (gas) dV += p.metering / 60 * dt;
-        if (gas && SIM.t < SIM.bypassUntil) { dV += 0.6 * dt; o.bypass = true; }
+        if (gas && SIM.t < SIM.bypassUntil) {
+            dV += 0.6 * dt; o.bypass = true;
+            if (SIM.connected && SIM.mode === 'leak') o.bypassLeak = true;
+        }
         SIM.hiss.bypass = gas && SIM.t < SIM.bypassUntil;
 
         // Leaks, scaled to pressure (p.leak is mbar/min at 7.5 mbar).
@@ -745,6 +869,8 @@
         SIM.hiss.relief = SIM.hiss.drain = SIM.hiss.min = false;
         if (!SIM.cap && P >= p.relief_open) {
             if (o.reliefAt == null && SIM.connected && SIM.mode === 'pos' && dir > 0) o.reliefAt = display();
+            // the alternate test: the constant dosage alone opens it, tester on leak test
+            if (o.altReliefAt == null && SIM.connected && SIM.mode === 'leak' && gas && SIM.t >= SIM.bypassUntil) o.altReliefAt = display();
             P = p.relief_open; SIM.hiss.relief = true;
         }
         if (P >= p.drain_open) {
@@ -885,10 +1011,19 @@
         holdButton(T.pump, function () { SIM.pumping = true; SIM.pumpUntil = SIM.t + 0.35; coach.emit('pump'); }, function () { SIM.pumping = false; });
         T.vent = h('button', { class: 'rz-vent', type: 'button', id: 'bt-vent', title: 'Venting switch (hold)', 'aria-label': 'Venting switch' });
         holdButton(T.vent, function () { SIM.venting = true; }, function () { SIM.venting = false; });
-        T.ok = h('button', { class: 'rz-ok', type: 'button', id: 'bt-ok', title: 'OK: starts the leak-test timer', onclick: function () {
+        T.ok = h('button', { class: 'rz-ok', type: 'button', id: 'bt-ok', title: 'OK: zero the tester (nothing connected) or start the leak-test timer', onclick: function () {
             ctx();
-            if (!SIM.connected) { flash('Connect the apparatus first.'); return; }
-            if (SIM.mode !== 'leak') { flash('The OK button starts the leak-test timer: set the selector to leak test first.'); return; }
+            if (!SIM.connected) {
+                if (SIM.zeroed) { flash('The tester is already zeroed. Leave the zero alone for the rest of the tests.'); return; }
+                SIM.zeroed = true;
+                beep(1, 1800);
+                logRz('Zeroed the tester', null);
+                flash('Zero point set, with nothing connected.', 'good');
+                coach.emit('zero');
+                refreshDynamic();
+                return;
+            }
+            if (SIM.mode !== 'leak') { flash('With the hoses connected, OK starts the leak-test timer: set the selector to leak test first. Zero the tester only with nothing connected, before the hoses go on.'); return; }
             SIM.leak = { running: true, t: 60, p0: display(), done: null };
             beep(1, 1800);
         } }, 'OK');
@@ -899,6 +1034,11 @@
         }
         T.portLabel = h('span', { class: 'rz-port-label' });
         T.port = h('button', { type: 'button', id: 'bt-connect', class: 'rz-port', title: 'Connecting piece: fit it to the apparatus', onclick: function () {
+            if (!SIM.connected) {
+                S.ready.mask = false;
+                S.everConnected = true;
+                if (!SIM.zeroed && !S.charged.zero) { S.charged.zero = true; logRz('Connected the hoses without zeroing the tester first', -10); }
+            }
             SIM.connected = !SIM.connected;
             if (!SIM.connected) { SIM.iso = false; SIM.leak.running = false; }
             ctx();
@@ -919,7 +1059,11 @@
                 h('div', { class: 'rz-right' },
                     h('div', { class: 'rz-knob' }, h('span', { class: 'rz-arc' }), T.dial, T.knobBtns),
                     h('div', { class: 'rz-pump-well' }, T.pump))),
-            h('p', { class: 'rz-legend' }, 'Hold the silver dome to pump; hold the small black button to vent. Click a symbol (or the knob) to turn the selector.'),
+            h('p', { class: 'rz-legend' }, 'Hold the silver dome to pump; hold the small black button to vent. Click a symbol (or the knob) to turn the selector. With nothing connected, OK zeroes the tester.'),
+            T.adapter = (function () {
+                var c = CONNS.filter(function (x) { return x.part === 'tester'; })[0];
+                return c ? h('div', { class: 'bt-calls rz-adapter' }, callButton(c)) : h('span');
+            })(),
             h('div', { class: 'bt-row', style: 'margin-top:10px' },
                 T.speed = h('button', { class: 'bt-btn small', type: 'button', onclick: function () { SIM.speed = SIM.speed === 1 ? 5 : 1; refreshTesting(); } }),
                 h('span', { class: 'bt-muted', text: 'Speeds up waits (leak test, Sentinel).' })));
@@ -937,7 +1081,7 @@
         T.toggles = {
             pinchInh: toggle('Pinch inhalation hose', 'pinchInh', 'pinchInh'),
             pinchExh: toggle('Pinch exhalation hose', 'pinchExh', 'pinchExh'),
-            cap: toggle('Protective cap on relief valve', 'cap', 'cap'),
+            cap: toggle('Sealing cap on relief valve', 'cap', 'cap'),
             cylOpen: toggle('Cylinder valve', 'cylOpen', 'cyl'),
         };
         T.bypass = h('button', { class: 'bt-btn bypass', type: 'button' }, 'Bypass (red button)');
@@ -962,12 +1106,25 @@
                     coach.emit('battery');
                 } }, 'Hold both: switch off')));
         T.hear = h('div', { class: 'bt-hear' });
+        T.spares = h('button', { class: 'bt-btn', type: 'button', id: 'bt-spares', onclick: function () {
+            if (!S.opened) { flash('The test apparatus stays closed until it is connected to the tester and fails a test.'); return; }
+            openSpares();
+        } }, 'Open it: spare parts…');
+        T.readyMask = h('button', { class: 'bt-btn', type: 'button', id: 'bt-ready-mask', onclick: function () {
+            if (SIM.connected) { flash('Take the connecting piece off the tester first.'); return; }
+            S.ready.mask = !S.ready.mask; coach.emit('ready'); refreshTesting();
+        } });
+        T.readyCover = h('button', { class: 'bt-btn', type: 'button', id: 'bt-ready-cover', onclick: function () {
+            S.ready.cover = !S.ready.cover; coach.emit('ready'); refreshTesting();
+        } });
         var app = h('div', { class: 'bt-panel' },
-            h('h3', { text: DATA.short + ' apparatus' }),
-            h('div', { class: 'app-ctrls' }, T.toggles.pinchInh, T.toggles.pinchExh, T.toggles.cap, T.toggles.cylOpen, T.bypass,
-                h('button', { class: 'bt-btn', type: 'button', onclick: openSpares }, 'Spare parts…')),
+            h('h3', { text: 'Test apparatus' }),
+            h('div', { class: 'app-ctrls' }, T.toggles.pinchInh, T.toggles.pinchExh, T.toggles.cap, T.toggles.cylOpen, T.bypass, T.spares),
             T.sentinel,
-            T.hear);
+            T.hear,
+            h('h3', { style: 'margin-top:14px', text: 'Ready for use' }),
+            h('p', { class: 'bt-muted', style: 'margin:0 0 6px', text: 'When testing is done: hoses off the tester and onto the face piece, back cover on.' }),
+            h('div', { class: 'app-ctrls' }, T.readyMask, T.readyCover));
 
         // --- test record
         T.testList = h('ol', { class: 'bt-tests' });
@@ -975,15 +1132,12 @@
         T.msg = h('div', { class: 'bt-msg' });
         var record = h('div', { class: 'bt-panel bt-record' },
             h('h3', { text: 'Test record' }),
-            h('p', { class: 'bt-muted', style: 'margin:0 0 8px', text: 'Begin each test (that is saying it out loud), run it, then record pass or fail. Run them in order.' }),
+            h('p', { class: 'bt-muted', style: 'margin:0 0 8px', text: 'Zero the tester before connecting. Begin each test (that is saying it out loud), run it, then record pass or fail. Run them in order.' }),
             T.testList, T.current, T.msg,
-            h('button', { class: 'bt-btn', type: 'button', style: 'margin-top:12px;width:100%', onclick: function () {
-                if (SIM.connected) { flash('Disconnect the apparatus from the tester first.'); return; }
-                renderBench();
-            } }, 'Back to the bench table'));
+            h('button', { class: 'bt-btn', type: 'button', style: 'margin-top:12px;width:100%', onclick: function () { renderBench(); } }, 'Back to the visual apparatus'));
 
         clear(APP).appendChild(h('div', null,
-            statusBar('Testing'),
+            statusBar('Test apparatus: ' + DATA.tester + ' testing'),
             h('div', { class: 'bt-testing' }, app, rz, record)));
         refreshTesting();
         startSim();
@@ -1017,10 +1171,17 @@
         T.portLabel.textContent = SIM.connected ? 'Connected – remove' : 'Connect hoses';
         T.port.classList.toggle('on', SIM.connected);
         T.speed.textContent = SIM.speed === 1 ? 'Speed 1×' : 'Speed 5×';
+        T.adapter.style.display = SIM.connected ? '' : 'none';
+        T.spares.classList.toggle('locked', !S.opened);
+        T.spares.title = S.opened ? 'Point out the bug and swap the part' : 'Closed until the apparatus fails a test on the tester';
+        T.readyMask.textContent = 'Breathing hoses: ' + (S.ready.mask ? 'on the face piece' : SIM.connected ? 'on the tester' : 'loose');
+        T.readyMask.classList.toggle('on', S.ready.mask);
+        T.readyCover.textContent = 'Back cover: ' + (S.ready.cover ? 'on' : 'off');
+        T.readyCover.classList.toggle('on', S.ready.cover);
         Object.keys(T.toggles).forEach(function (key) {
             var b = T.toggles[key], on = SIM[key];
             b.classList.toggle('on', on);
-            var base = { pinchInh: 'Inhalation hose', pinchExh: 'Exhalation hose', cap: 'Relief valve cap', cylOpen: 'Cylinder valve' }[key];
+            var base = { pinchInh: 'Inhalation hose', pinchExh: 'Exhalation hose', cap: 'Sealing cap', cylOpen: 'Cylinder valve' }[key];
             var state = { pinchInh: on ? 'pinched' : 'open', pinchExh: on ? 'pinched' : 'open', cap: on ? 'on' : 'off', cylOpen: on ? 'open' : 'closed' }[key];
             b.textContent = base + ': ' + state;
         });
@@ -1032,7 +1193,7 @@
             var passed = st && st.status === 'pass';
             var failed = st && st.status === 'fail';
             T.testList.appendChild(h('li', { class: cur ? 'cur' : '' },
-                h('span', null, t.name, h('span', { class: 'lim', text: t.limit }),
+                h('span', null, t.name, t.optional ? h('span', { class: 'opt', text: 'optional' }) : null, h('span', { class: 'lim', text: t.limit }),
                     failed ? h('span', { class: 'st fail', text: 'FAIL ' + st.reading }) : null),
                 passed ? h('span', { class: 'st pass', text: 'PASS ' + st.reading })
                     : (cur ? h('span', { class: 'st', text: 'in progress' })
@@ -1041,7 +1202,7 @@
 
         clear(T.current);
         if (S.currentTest) {
-            var t = TESTS.filter(function (x) { return x.id === S.currentTest; })[0];
+            var t = TEST[S.currentTest];
             add(T.current, [
                 h('p', null, h('b', { text: testLabel(t) })),
                 S.hideSteps ? h('p', { class: 'bt-muted', text: 'Limit: ' + t.limit }) : h('p', { text: t.how + ' Limit: ' + t.limit + '.' }),
@@ -1106,6 +1267,16 @@
     // ------------------------------------------------------------ recording tests
 
     function beginTest(id) {
+        var t = TEST[id];
+        if (SIM.connected) CONNS.filter(function (c) { return c.part === 'tester'; }).forEach(chargeCall);
+        // Going on past a failed test while its bug is still in the apparatus.
+        if (!t.optional) {
+            var stuck = REQUIRED.slice(0, REQUIRED.indexOf(t)).filter(function (x) { return S.tests[x.id] && S.tests[x.id].status === 'fail'; })[0];
+            if (stuck && testBugsLeft() && !S.continuing.some(function (c) { return c.test === stuck.id && c.t >= S.tests[stuck.id].failAt; })) {
+                S.continuing.push({ test: stuck.id, t: elapsed() });
+                logRz('Continued to the ' + lc(testLabel(t)) + ' without correcting the problem the ' + lc(testLabel(stuck)) + ' found', -40);
+            }
+        }
         S.currentTest = id;
         resetObs();
         if (SIM.leak.done != null) SIM.leak.done = null;
@@ -1114,7 +1285,7 @@
         refreshTesting();
     }
 
-    function testLabel(t) { return /test$/i.test(t.name) ? t.name : t.name + ' test'; }
+    function testLabel(t) { return /\btest\b/i.test(t.name) ? t.name : t.name + ' test'; }
     function between(v, a, b) { return v >= a - 1e-9 && v <= b + 1e-9; }
     function mb(v) { return (v >= 0 ? '+' : '') + fixed(v, 1) + ' mbar'; }
 
@@ -1147,15 +1318,21 @@
             if (o.hp === 'low') return { ok: true, value: 'cylinder ' + Math.round(params().cylinder_psi) + ' psi', pass: false };
             return { ok: false, why: 'Selector on leak test. Open the cylinder; when the Sentinel shows Close cylinder valve, close it and wait for the result.' };
         case 'metering':
-            if (SIM.mode !== 'flow' || !SIM.cylOpen || !SIM.cap) return { ok: false, why: 'Cap on the relief valve, cylinder open, then read the flow with the selector on L/min.' };
-            if (!o.bypass) return { ok: false, why: 'Press the bypass (red button) and listen for oxygen flowing in.' };
-            if (o.maxP < 10) return { ok: false, why: 'Pump to at least +10 mbar before switching to L/min.' };
+            if (SIM.mode !== 'flow' || !SIM.cylOpen || !SIM.cap) return { ok: false, why: 'Cylinder open, bag inflated with the sealing cap on the relief valve, then read the flow with the selector on L/min.' };
+            if (o.maxP < 1) return { ok: false, why: 'Pump until the breathing bag is inflated before switching to L/min.' };
             if (SIM.flowT < 3) return { ok: false, why: 'Let the flow reading settle for a few seconds.' };
             return { ok: true, value: fixed(SIM.flow, 2) + ' L/min', pass: between(SIM.flow, 1.5, 1.9) };
         case 'minimum':
             if (o.minAt != null) return { ok: true, value: 'opened at ' + fixed(o.minAt, 1) + ' mbar', pass: between(o.minAt, 0.1, 2.5) };
             if (o.minDrawn <= -4 && SIM.line > 150) return { ok: true, value: 'did not open by ' + mb(o.minDrawn), pass: false };
             return { ok: false, why: 'Cylinder open and cap off the relief valve. Draw the bag down (selector on − and pump, or vent) until the minimum valve opens.' };
+        case 'bypass':
+            if (o.bypassLeak) return { ok: true, value: 'oxygen flowed in', pass: true };
+            if (!SIM.cylOpen) return { ok: false, why: 'Open the cylinder, set the selector to leak test and press the red bypass button.' };
+            return { ok: false, why: 'Selector on leak test, then press the red bypass button and listen for oxygen flowing in.' };
+        case 'altrelief':
+            if (o.altReliefAt != null) return { ok: true, value: 'opened at ' + mb(o.altReliefAt), pass: between(o.altReliefAt, 2, 5) };
+            return { ok: false, why: 'Selector on leak test, cylinder open, sealing cap off. Wait for the constant dosage to fill the circuit until the relief valve opens.' };
         case 'residual':
             if (o.residualAt != null) return { ok: true, value: o.residualAt + ' psi', pass: between(o.residualAt, 600, 800) };
             return { ok: false, why: 'Close the cylinder and watch the Sentinel until the residual pressure warning sounds.' };
@@ -1167,31 +1344,37 @@
     }
 
     function recordTest(verdict) {
-        var id = S.currentTest, t = TESTS.filter(function (x) { return x.id === id; })[0];
+        var id = S.currentTest, t = TEST[id];
         var m = measure(id);
         if (!m.ok) { flash('Not conducted yet: ' + m.why, 'bad'); return; }
         var said = verdict === 'pass';
         if (said !== m.pass) {
-            logRz('Recorded ' + t.name + ' as ' + verdict + ', reading was ' + m.value, -5);
-            flash('Recorded as ' + verdict + ', but the reading was ' + m.value + ' (limit: ' + t.limit + '). -5. Run the test again.', 'bad');
+            logRz('Improper ' + lc(testLabel(t)) + ': recorded ' + verdict + ', reading was ' + m.value, -2);
+            flash('Recorded as ' + verdict + ', but the reading was ' + m.value + ' (limit: ' + t.limit + '). That is an improper test (2). Run it again.', 'bad');
             S.currentTest = null;
             coach.emit('record:' + id);
             refreshTesting();
             return;
         }
         if (m.pass) {
-            var earlier = TESTS.slice(0, TESTS.indexOf(t)).filter(function (x) { return !S.tests[x.id] || S.tests[x.id].status !== 'pass'; });
+            // The bypass valve test must come before the alternate relief valve test.
+            var before = t.optional ? REQUIRED.slice(0, REQUIRED.indexOf(TEST.bypass) + 1) : REQUIRED.slice(0, REQUIRED.indexOf(t));
+            var earlier = before.filter(notPassed).filter(function (x) {   // already discounted for continuing
+                return !(S.tests[x.id] && S.tests[x.id].status === 'fail' && S.continuing.some(function (c) { return c.test === x.id; }));
+            });
             if (earlier.length && S.seqDiscount < 15) {
                 S.seqDiscount += 5;
                 logRz('Out of sequence: ' + t.name + ' before ' + earlier[0].name, -5);
             }
-            logRz('Completed ' + testLabel(t) + ' (' + m.value + ')', 10);
-            S.tests[id] = { status: 'pass', reading: m.value };
+            logRz('Completed ' + testLabel(t) + ' (' + m.value + ')', null);
+            S.tests[id] = { status: 'pass', reading: m.value, at: elapsed() };
             flash(t.name + ': pass, ' + m.value + '.', 'good');
         } else {
-            logRz(testLabel(t) + ' failed (' + m.value + ')', 0);
-            S.tests[id] = { status: 'fail', reading: m.value };
-            flash(t.name + ' failed: ' + m.value + '. Find the fault, swap the part from Spare parts, and run the test again.', 'bad');
+            logRz(testLabel(t) + ' failed (' + m.value + ')', null);
+            S.tests[id] = { status: 'fail', reading: m.value, failAt: elapsed() };
+            if (!S.opened) logRz('The test apparatus may now be opened', null);
+            S.opened = true;
+            flash(t.name + ' failed: ' + m.value + '. Now you may open the test apparatus: point out the bug (Open it: spare parts), swap the part and run the test again. Going on to later tests first costs 40.', 'bad');
         }
         S.currentTest = null;
         coach.emit('record:' + id);
@@ -1202,7 +1385,7 @@
         var modal = h('div', { class: 'bt-modal' },
             h('div', { class: 'bt-dialog narrow' },
                 h('h2', { style: 'font-family:var(--font-display);margin:0 0 8px', text: 'Spare parts' }),
-                h('p', { class: 'bt-muted', text: 'Once a test fails, point out the part at fault and swap it. Pick a part to look at it again.' }),
+                h('p', { class: 'bt-muted', text: 'Point out the part at fault on the test apparatus and swap it. Pick a part to look at it.' }),
                 h('ul', { class: 'bt-scen-list' }, PARTS.map(function (p) {
                     return h('li', null, h('span', { text: p.name }),
                         h('button', { class: 'bt-btn small', type: 'button', onclick: function () { modal.remove(); inspect(p.id, true); } }, 'Look / swap'));
@@ -1214,56 +1397,102 @@
 
     // ------------------------------------------------------------ score sheet
 
-    function finish() {
+    // Discounts follow the contest discount sheet: each is logged as a negative number.
+    function finish(note) {
+        if (!S || S.tEnd) return;
         stopSim();
         coach.stop();
+        notice(null);
+        document.querySelectorAll('.bt-modal').forEach(function (m) { m.remove(); });
         S.tEnd = Date.now();
-        var install = [], installPts = 0, installDem = 0;
-        S.log.forEach(function (e) { if (e.pts) { installDem += e.pts; } });
-        PARTS.forEach(function (p) {
-            var flaw = flawOf(p.id, S.flaws[p.id]);
-            if (!S.installed[p.id]) install.push({ t: null, text: 'Forgot to install ' + p.name.toLowerCase(), pts: -5 });
-            else if (flaw) install.push({ t: null, text: 'Finished with a flawed ' + p.name.toLowerCase() + ' (' + flaw.name.toLowerCase() + ')', pts: -5 });
-            else install.push({ t: null, text: p.name + ' installed and good', pts: 10 });
+        var vis = [], tst = [];
+
+        // Visual apparatus: each examination conducted, and conducted fully.
+        (DATA.exams || []).forEach(function (ex) {
+            var done, full;
+            if (ex.frame) {
+                var fc = S.checks.frame || {}, n = DATA.frame_checklist.filter(function (x, i) { return fc[i]; }).length;
+                done = S.hideChecklist || n > 0;
+                full = S.hideChecklist || n === DATA.frame_checklist.length;
+            } else {
+                done = ex.parts.every(function (id) { return S.inspected[id]; });
+                full = S.hideChecklist || ex.parts.every(function (id) {
+                    var c = S.checks[id] || {};
+                    var items = ex.items && ex.items[id] ? ex.items[id] : PART[id].checklist.map(function (x, i) { return i; });
+                    return items.every(function (i) { return c[i]; });
+                });
+            }
+            if (!done) vis.push({ text: 'Visual examination not conducted: ' + ex.name, pts: -5 });
+            else if (!full) vis.push({ text: 'Visual examination not complete (checklist items not called): ' + ex.name, pts: -2 });
         });
-        install.forEach(function (e) { if (e.pts > 0) installPts += e.pts; else installDem += e.pts; });
-        var rzPts = 0, rzDem = 0;
-        var untested = TESTS.filter(function (t) { return !S.tests[t.id] || S.tests[t.id].status !== 'pass'; });
-        untested.forEach(function (t) { S.rzLog.push({ t: null, text: 'Did not complete ' + testLabel(t), pts: -5 }); });
-        S.rzLog.forEach(function (e) { if (e.pts > 0) rzPts += e.pts; else if (e.pts < 0) rzDem += e.pts; });
-        var total = installPts + installDem + rzPts + rzDem;
-        var max = PARTS.length * 10 + TESTS.length * 10;
+        CONNS.forEach(function (c) {
+            if (S.calls[c.id] || S.charged['call:' + c.id]) return;
+            var made = c.part === 'frame' ? true : c.part === 'tester' ? S.everConnected : S.installed[c.part];
+            if (made) (c.part === 'tester' ? tst : vis).push({ text: 'Did not call ' + lc(c.name) + ' connected or good', pts: -1 });
+        });
+        var missing = partsToInstall();
+        if (missing.length) vis.push({ text: 'Visual apparatus not fully assembled (ready for use): ' + missing.map(function (p) { return lc(p.name); }).join(', ') + ' not installed', pts: -5 });
+
+        // A bug left in: not identified (5) and so not corrected (5).
+        function missed(map, list) {
+            PARTS.forEach(function (p) {
+                var b = bugOf(p.id, map[p.id]);
+                if (b) list.push({ text: 'Bug not identified or corrected: ' + lc(p.name) + ' (' + lc(shortName(b)) + ')', pts: -10 });
+            });
+        }
+        missed(S.bugs, vis);
+        missed(S.testBugs, tst);
+
+        // Test apparatus.
+        REQUIRED.forEach(function (t) { if (!S.tests[t.id]) tst.push({ text: 'Did not conduct the ' + lc(testLabel(t)), pts: -5 }); });
+        S.continuing.forEach(function (c) {
+            var ft = S.tests[c.test];
+            if (!ft || ft.status !== 'pass' || ft.at < c.t) return;
+            var rest = REQUIRED.slice(REQUIRED.indexOf(TEST[c.test]) + 1);
+            if (rest.every(function (x) { return S.tests[x.id] && S.tests[x.id].status === 'pass' && S.tests[x.id].at > ft.at; }))
+                tst.push({ text: 'Went back, corrected the problem and re-ran every remaining test: the continuing discount is removed', pts: 40 });
+        });
+        var why = [];
+        if (SIM && SIM.connected) why.push('still connected to the tester');
+        else if (!S.ready.mask) why.push('hoses not on the face piece');
+        if (!S.ready.cover) why.push('back cover off');
+        if (why.length) tst.push({ text: 'Test apparatus not fully assembled (ready for use): ' + why.join(', '), pts: -5 });
+
+        function sum(list) { return list.reduce(function (a, e) { return a + (e.pts || 0); }, 0); }
+        var visD = -(sum(S.log) + sum(vis)), tstD = -(sum(S.rzLog) + sum(tst)), total = visD + tstD;
 
         function rows(list) {
             return h('table', { class: 'bt-log' }, h('tbody', null, list.map(function (e) {
                 return h('tr', null, h('td', { text: e.t == null ? '' : mmss(e.t) }), h('td', { text: e.text }),
-                    h('td', { class: 'pts' + (e.pts > 0 ? ' pos' : e.pts < 0 ? ' neg' : ''), text: e.pts == null ? '' : (e.pts > 0 ? '+' : '') + e.pts }));
+                    h('td', { class: 'pts' + (e.pts > 0 ? ' pos' : e.pts < 0 ? ' neg' : ''), text: !e.pts ? '' : e.pts < 0 ? String(-e.pts) : '−' + e.pts }));
             })));
         }
-        var general = PARTS.filter(function (p) { return S.initialFlaws[p.id]; }).map(function (p) {
-            var f = flawOf(p.id, S.initialFlaws[p.id]);
-            var fixedIt = !S.flaws[p.id];
-            return { t: null, text: p.name + ': ' + f.name.toLowerCase() + (fixedIt ? ' – found and swapped' : ' – missed'), pts: null };
-        });
+        function bugRows(initial, now, where) {
+            return PARTS.filter(function (p) { return initial[p.id]; }).map(function (p) {
+                var b = bugOf(p.id, initial[p.id]);
+                return { t: null, text: where + ': ' + p.name + ', ' + lc(shortName(b)) + (now[p.id] ? ' (missed)' : ' (found and swapped)'), pts: null };
+            });
+        }
+        var general = bugRows(S.initialBugs, S.bugs, 'Visual apparatus').concat(bugRows(S.initialTestBugs, S.testBugs, 'Test apparatus'));
         var now = new Date();
         clear(APP).appendChild(h('div', { class: 'bt-card bt-sheet' },
             h('h2', { text: 'Benching complete' }),
-            h('p', { class: 'bt-muted', text: DATA.short + ' log · ' + S.title }),
-            h('p', null, 'Player: ', h('b', { text: S.player }), h('br'),
-                'Date: ' + now.toLocaleDateString() + ' · ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-                S.timed ? [h('br'), 'Time to complete: ' + mmss(elapsed())] : null),
+            h('p', { class: 'bt-muted', text: DATA.short + ' bench record · ' + S.title }),
+            note ? h('p', { class: 'bt-note bad', text: note }) : null,
+            h('p', null, 'Benchman: ', h('b', { text: S.player }), h('br'),
+                'Date: ' + now.toLocaleDateString() + ' · ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })),
             h('div', { class: 'bt-scores' },
-                h('div', { class: 'total' }, 'Total score', h('b', { text: total }), 'of ' + max + ' possible'),
-                h('div', null, 'Installation score', h('b', { text: installPts })),
-                h('div', null, 'Installation demerits', h('b', { text: installDem })),
-                h('div', null, 'Tester score', h('b', { text: rzPts })),
-                h('div', null, 'Tester demerits', h('b', { text: rzDem }))),
-            h('h3', { text: 'Installation log' }),
-            rows(S.log.concat(install)),
-            h('h3', { text: DATA.tester + ' log' }),
-            rows(S.rzLog),
-            h('h3', { text: 'General log: flaws in this session' }),
-            general.length ? rows(general) : h('p', { class: 'bt-muted', text: 'This apparatus had no flaws.' }),
+                h('div', { class: 'total' }, 'Total discounts', h('b', { text: total }), total === 0 ? 'A clean bench.' : 'Lower is better; a clean bench is 0.'),
+                h('div', null, 'Working time', h('b', { text: mmss(elapsed()) }), S.limit ? 'of 30:00' : ''),
+                h('div', null, 'Visual apparatus', h('b', { text: visD })),
+                h('div', null, DATA.tester + ' testing', h('b', { text: tstD }))),
+            h('p', { class: 'bt-muted', text: 'Discounts follow the contest discount sheet. Ties go to fewer bench discounts, then the written test, then time.' }),
+            h('h3', { text: 'Visual apparatus log' }),
+            rows(S.log.concat(vis)),
+            h('h3', { text: 'Test apparatus log' }),
+            rows(S.rzLog.concat(tst)),
+            h('h3', { text: 'Bugs in this session' }),
+            general.length ? rows(general) : h('p', { class: 'bt-muted', text: 'Neither apparatus had any bugs.' }),
             h('div', { class: 'bt-row bt-noprint', style: 'margin-top:14px' },
                 h('button', { class: 'bt-btn primary', type: 'button', onclick: function () { window.print(); } }, 'Print or save as PDF'),
                 h('button', { class: 'bt-btn', type: 'button', onclick: function () { renderMenu(); } }, 'Main menu'))));
@@ -1274,27 +1503,33 @@
 
     var coach = (function () {
         var steps = [
-            { text: 'Welcome. This is the bench table: every part of a disassembled ' + DATA.short + ' starts here. You inspect each part, install it, then test the apparatus on the ' + DATA.tester + '.', next: true },
-            { text: 'Click the Drain valve on the table to inspect it.', wait: 'inspect:drain', glow: '[data-part="drain"]' },
+            { text: 'Welcome. As at a contest there are two ' + DATA.short + 's: a disassembled one lying open on the table (the visual apparatus), which you examine and assemble, and an assembled one (the test apparatus), which you test on the ' + DATA.tester + '.', next: true },
+            { text: 'Click the Drain valve (glowing red in the case back, or in the parts list) to inspect it. You can drag the bench to walk around it first.', wait: 'inspect:drain', glow: '[data-part="drain"]', part: 'drain' },
             { text: 'This is the inspection view. Drag the part to turn it around, and zoom in with the mouse wheel, a pinch, or the + button.', wait: 'zoom' },
-            { text: 'Work down the checklist on the right as you look the part over. Tick an item.', wait: 'check' },
-            { text: 'This drain valve is good. Click Install to put it on the apparatus. (If you find a flaw, Swap for a new part instead. Swapping a good part costs points.)', wait: 'install:drain', glow: '[data-act="install"]' },
-            { text: 'In a full bench you inspect and install every part the same way. For the tutorial the rest are installed for you.', next: true, done: function () {
+            { text: 'Work down the checklist on the right as you look the part over. Tick an item: that is calling it out loud.', wait: 'check' },
+            { text: 'Every connection is called "connected or good" as you make it, or it costs 1. Click a connection under Connections.', wait: 'call', glow: '[data-act="call"]' },
+            { text: 'This drain valve is good. Click Install to put it on the apparatus. (If you find a bug, Swap for a new part instead. Swapping a good part is verbal elimination.)', wait: 'install:drain', glow: '[data-act="install"]' },
+            { text: 'In a full bench you inspect, install and call every part the same way. For the tutorial the rest are done for you.', next: true, done: function () {
                 PARTS.forEach(function (p) { if (!S.installed[p.id]) { S.installed[p.id] = true; S.inspected[p.id] = true; } });
+                CONNS.forEach(function (c) { if (c.part !== 'tester') S.calls[c.id] = true; });
                 renderBench();
             } },
-            { text: 'Click Go to ' + DATA.tester + ' testing.', wait: 'phase:test', glow: '#bt-go-test' },
-            { text: 'Connect the breathing hoses to the tester: click Connect hoses on the ' + DATA.tester + '.', wait: 'connect', glow: '#bt-connect' },
+            { text: 'Now the test apparatus. Click Go to the test apparatus.', wait: 'phase:test', glow: '#bt-go-test' },
+            { text: 'Zero the tester before anything is connected, or it costs 10: press OK on the ' + DATA.tester + '.', wait: 'zero', glow: '#bt-ok' },
+            { text: 'Connect the breathing hoses to the tester: click Connect hoses.', wait: 'connect', glow: '#bt-connect' },
+            { text: 'Call the hose adapter connected or good.', wait: 'call:adapter', glow: '[data-call="adapter"]' },
             { text: 'Tests are done in order. Click Begin next to Low pressure warning.', wait: 'begin:lpw', glow: '[data-test="lpw"]' },
             { text: 'Set the selector to + (positive pressure), then pump slowly: tap or hold the silver pump dome and watch the display and the Sentinel.', wait: 'lpw', glow: '#bt-pump' },
             { text: 'The Sentinel warned (Open cylinder valve) below 1.4 mbar. Click Record: Pass.', wait: 'record:lpw', glow: '[data-rec="pass"]' },
-            { text: 'That is the workflow: Begin a test, run it, record it. Carry on with the Inhalation valve test and the rest, or click Finish to see the score sheet.', next: true, last: true },
+            { text: 'That is the workflow: Begin a test, run it, record it. If a test fails you may open the test apparatus and swap the faulty part. When every test passes, take the hoses off the tester, put them on the face piece, fit the back cover, and click Finish.', next: true, last: true },
         ];
         var ix = -1, box = null, glowEl = null;
         function show() {
             if (box) box.remove();
             if (glowEl) glowEl.classList.remove('bt-glow');
             glowEl = null;
+            BENCH.glow = ix >= 0 && steps[ix] ? steps[ix].part || null : null;
+            tintParts();
             if (ix < 0 || ix >= steps.length) return;
             var st = steps[ix];
             box = h('div', { class: 'bt-coach' },

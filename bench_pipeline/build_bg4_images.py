@@ -1,15 +1,15 @@
 """Build the BG4 benching-trainer part images from the NIOSH instructor's guide.
 
 The NIOSH "BG 4 Benching Trainer Instructor's Guide" (DHHS (NIOSH) Publication
-No. 2015-189c, public domain) shows every flaw its trainer can introduce, as
+No. 2015-189c, public domain) shows every bug its trainer can introduce, as
 renders of the trainer's 3D parts: usually the good part on the left and the
-flawed part on the right, sometimes one render with a magnifier callout.
+faulty part on the right, sometimes one render with a magnifier callout.
 
 This script turns those figures into matched pairs of images for the trainer:
-for each view of a part, one clean image and one image per flaw that shows in
+for each view of a part, one clean image and one image per bug that shows in
 that view, all with the same framing so the frame itself gives nothing away.
 Callout circles and their leader lines are removed, and where NIOSH only drew
-the flawed part, the flaw is painted out (OpenCV inpainting) to make the good
+the faulty part, the bug is painted out (OpenCV inpainting) to make the good
 one.
 
 Needs PyMuPDF and Pillow (in the site venv) plus numpy and OpenCV, which the
@@ -165,7 +165,7 @@ def halves(img, split=None):
 
 def center_pair(left, right):
     """Shift `right` so its content box centre matches `left`'s; good for pairs
-    where the flawed part has a different outline (bent spring)."""
+    where the faulty part has a different outline (bent spring)."""
     lb, rb = content_box(left), content_box(right)
     dx = (lb[0] + lb[2]) // 2 - (rb[0] + rb[2]) // 2
     dy = lb[3] - rb[3]  # bottoms line up: parts sit on the same ground
@@ -243,21 +243,21 @@ def air_cooler():
 
 def co2_absorber():
     imgs = {}
-    for fig, flaw in ((13, 'missing-oring'), (14, 'missing-latch'), (15, 'missing-filter')):
+    for fig, bug in ((13, 'missing-oring'), (14, 'missing-latch'), (15, 'missing-filter')):
         good, bad = halves(figure(fig))
         if 'good' not in imgs:
             imgs['good'] = good
-        imgs[flaw] = align(bad, imgs['good'])
+        imgs[bug] = align(bad, imgs['good'])
     save('co2', imgs)
 
 
 def drain_valve():
     imgs = {}
-    for fig, flaw in ((16, 'bent-spring'), (17, 'broken-cap'), (18, 'missing-pin')):
+    for fig, bug in ((16, 'bent-spring'), (17, 'broken-cap'), (18, 'missing-pin')):
         good, bad = halves(figure(fig))
         if 'good' not in imgs:
             imgs['good'] = good
-        imgs[flaw] = align(bad, imgs['good'])
+        imgs[bug] = align(bad, imgs['good'])
     save('drain', imgs)
 
 
@@ -277,9 +277,9 @@ def breathing_hoses():
 
 
 def face_mask():
-    for fig, view, flaw in ((22, 'front', 'cracked-lens'), (23, 'side', 'missing-wiper'), (24, 'top', 'broken-strap')):
+    for fig, view, bug in ((22, 'front', 'cracked-lens'), (23, 'side', 'missing-wiper'), (24, 'top', 'broken-strap')):
         good, bad = halves(figure(fig))
-        save(f'mask-{view}', {'good': good, flaw: center_pair(good, bad)})
+        save(f'mask-{view}', {'good': good, bug: center_pair(good, bad)})
 
 
 def oxygen_cylinder():
@@ -354,11 +354,11 @@ def _repair_tube(img):
 
 def breathing_bag_springs():
     imgs = {}
-    for fig, flaw in ((31, 'bent'), (32, 'wrong-size'), (33, 'cut-short')):
+    for fig, bug in ((31, 'bent'), (32, 'wrong-size'), (33, 'cut-short')):
         good, bad = halves(figure(fig))
         if 'good' not in imgs:
             imgs['good'] = good
-        imgs[flaw] = center_pair(imgs['good'], bad)
+        imgs[bug] = center_pair(imgs['good'], bad)
     save('spring', imgs)
 
 
