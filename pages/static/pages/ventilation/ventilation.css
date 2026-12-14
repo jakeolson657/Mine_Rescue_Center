@@ -43,6 +43,11 @@
 .vb-equipt.is-hit { fill: #c8102e; }
 .vb-patient { fill: #fff; stroke: #1f8a5b; stroke-width: .07; }
 .vb-patient.is-hit { stroke: #c8102e; fill: #fde8e8; }
+.vb-tag.is-barricade { fill: #1f8a5b; }
+.vb-crew { fill: #fff; stroke: #1f8a5b; stroke-width: .06; }
+.vb-crew.is-hit { stroke: #c8102e; fill: #fde8e8; }
+.vb-crewt { font-size: .22px; font-weight: 800; text-anchor: middle; fill: #1f8a5b; }
+.vb-crewt.is-hit { fill: #c8102e; }
 .vb-patientt { font-size: .3px; font-weight: 800; text-anchor: middle; fill: #1f8a5b; }
 .vb-arrow .vb-shaft { stroke: #2a73c9; stroke-width: .07; }
 .vb-arrow .vb-head { fill: #2a73c9; }

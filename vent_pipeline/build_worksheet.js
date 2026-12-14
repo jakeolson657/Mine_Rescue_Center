@@ -103,7 +103,7 @@ function mnmMaps() {
 
 problem(merge(panel(4, 5), {
     level: 'Easy', title: 'Door left open',
-    text: 'The team finds the mine door between the B and C entries at row 2 standing open. You have reported it, and the command center orders you to close it. Tap the door to close it.',
+    text: 'Restore air to the face.',
     fixed: bulkheads(['B4-C4', 'B3-C3', 'B1-C1']), doors: { 'B2-C2': 'doorOpen' },
     fab: 'A1', tools: {},
     goals: [{ type: 'reach', edges: ['B5-C5'], label: 'Fresh air across the face crosscut (B5 to C5)' }],
@@ -113,46 +113,46 @@ problem(merge(panel(4, 5), {
 
 problem(merge(panel(4, 5), {
     level: 'Easy', title: 'Blown-out bulkhead',
-    text: 'The permanent bulkhead between the B and C entries at row 3 was blown out. Fresh air now short-circuits to the exhaust before it reaches the face. The command center orders you to restore air to the face crosscut.',
+    text: 'Restore air to the face.',
     fixed: merge(bulkheads(['B4-C4', 'B2-C2', 'B1-C1']), { 'B3-C3': 'blown' }),
     fab: 'A1', tools: { temp: 2 },
     goals: [{ type: 'reach', edges: ['B5-C5'], label: 'Fresh air across the face crosscut (B5 to C5)' }],
     solution: { 'B3-C3': 'temp' },
-    note: 'A temporary bulkhead where the permanent one was blown out puts the air back on its old course.'
+    note: 'A temporary bulkhead between B3 and C3, where the permanent one was blown out, puts the air back on its old course: up the A and B entries, across the face from B5 to C5, and down the C and D entries to the exhaust shaft.'
 }));
 
 var over = splitPanel(5);
 problem(merge(over, {
     level: 'Easy', title: 'Exhaust over the intake',
-    text: 'This mine has an exhaust entry on each side. The A entry\'s exhaust air crosses over the B and C intake entries on overcasts at B1 and C1 to reach the exhaust shaft. The bulkhead between A3 and B3 was blown out, so intake air cuts across to the A entry there and little reaches the face. Restore air to the face crosscut from B5 to A5.',
+    text: 'Restore air to the face.',
     fixed: merge(over.fixed, { 'A3-B3': 'blown' }),
     fab: 'B2', tools: { temp: 2 },
     goals: [{ type: 'reach', edges: ['A5-B5'], share: 0.3, label: 'Fresh air across the face to the A entry (B5 to A5)' }],
     solution: { 'A3-B3': 'temp' },
-    note: 'An overcast is a sealed bridge: the exhaust air passes over the intake at B1 and C1 without mixing with it. The bulkheads between intake and exhaust are what carry the air to the face.'
+    note: 'A temporary bulkhead between A3 and B3 closes the short circuit, so the intake air goes on up the B entry to B5 and across the face to A5. An overcast is a sealed bridge: the exhaust air coming down the A entry passes over the intake at B1 and C1 without mixing with it.'
 }));
 
 var dead = addNode(panel(4, 5), 'B6', [2, -2], 'B5');
 problem(merge(dead, {
     level: 'Easy', title: 'Gas in a dead end',
-    text: 'A short development drift runs north from B5. It has no air moving in it and gas has built up at the face. The command center orders you to flush it to the exhaust with line brattice.',
+    text: 'Flush out the gas.',
     fixed: bulkheads(['B4-C4', 'B3-C3', 'B2-C2', 'B1-C1']),
     bad: { 'B5-B6': 'gas' }, fab: 'A1', tools: { brattice: 1 },
-    goals: [{ type: 'flush', edges: ['B5-B6'], label: 'Air moving through the gas in the dead end' }],
+    goals: [{ type: 'flush', edges: ['B5-B6'], label: 'Air moving through the gas in the dead end (B5 to B6)' }],
     solution: { 'B5-B6': 'brattice' },
-    note: 'Hang line brattice from the mouth of the drift to the face. Air goes in on one side of it and comes back out on the other.'
+    note: 'Hang line brattice from the mouth of the drift at B5 up to near the face at B6. Air crossing the face crosscut from A5 goes up one side of it, through the gas, and comes back down the other side and on toward C5 and the exhaust.'
 }));
 
 var stope = addNode(panel(4, 5), 'W3', [-2, 4], 'A3');
 problem(merge(stope, {
     level: 'Easy', title: 'Survivor up a dead end',
-    text: 'A survivor is at the far end of a short dead-end drift that runs west from A3. No air is moving in it. The command center orders you to get fresh air to the survivor.',
+    text: 'Get fresh air to the survivor.',
     fixed: bulkheads(['B4-C4', 'B3-C3', 'B2-C2', 'B1-C1']),
     labels: { W3: 'the end of the dead end west of A3' },
     patients: ['W3'], fab: 'A1', tools: { brattice: 1, temp: 1 },
-    goals: [{ type: 'reach', nodes: ['W3'], label: 'Fresh air moving past the survivor' }],
+    goals: [{ type: 'reach', nodes: ['W3'], label: 'Fresh air moving past the survivor (west of A3)' }],
     solution: { 'A3-W3': 'brattice' },
-    note: 'Line brattice hung from the mouth carries fresh air all the way to the far end and back out. The intake air moving up the A entry past the mouth is what feeds it.'
+    note: 'Line brattice hung from the mouth at A3 carries fresh air all the way to the survivor at the far end and back out. The intake air moving up the A entry past A3 is what feeds it.'
 }));
 
 // ---------------------------------------------------------------- Medium
@@ -160,7 +160,7 @@ problem(merge(stope, {
 var overFire = fireIn(splitPanel(5), 'A1-B1o', 'F');
 problem(merge(overFire, {
     level: 'Medium', title: 'Fire by the overcast',
-    text: 'A fire (the red triangle) is burning in the exhaust airway between A1 and the overcast at B1. Exhaust air from the A entry is moving over it. The command center orders you to cut the air off the fire while keeping fresh air on the face. Which side of the fire you build on matters.',
+    text: 'Cut the air off the fire and keep fresh air on the face.',
     fab: 'B2', tools: { temp: 2 },
     goals: [
         { type: 'starve', fires: ['F'], label: 'No air moving over the fire' },
@@ -173,12 +173,12 @@ problem(merge(overFire, {
 var xcFire = fireIn(panel(4, 5), 'A4-B4', 'F');
 problem(merge(xcFire, {
     level: 'Medium', title: 'Fire in a crosscut',
-    text: 'A fire (the red triangle) is burning in the crosscut between A4 and B4, and intake air is moving over it. The command center orders you to cut the air off the fire while keeping air on the face. Which side of the fire you build on matters.',
+    text: 'Cut the air off the fire and keep fresh air on the face.',
     fixed: bulkheads(['B4-C4', 'B3-C3', 'B2-C2', 'B1-C1']),
     fab: 'A1', tools: { temp: 2 },
     goals: [
         { type: 'starve', fires: ['F'], label: 'No air moving over the fire' },
-        { type: 'reach', edges: ['B5-C5'], label: 'Fresh air across the face crosscut' }
+        { type: 'reach', edges: ['B5-C5'], label: 'Fresh air across the face crosscut (B5 to C5)' }
     ],
     solution: { 'A4-F': 'temp' },
     note: 'The air crosses from A4 to B4, so the A4 side is the fire\'s intake side. Build there: the fire is left in a dead end, starved, and the smoke that was going up the B entry to the face clears. Built on the B4 side, the bulkhead leaves the fire open to the intake air in the A entry, and its smoke rolls back into it.'
@@ -187,45 +187,45 @@ problem(merge(xcFire, {
 var unexp = panel(5, 5);
 problem(merge(unexp, {
     level: 'Medium', title: 'Leave the unexplored area alone',
-    text: 'The bulkhead between C3 and D3 was blown out. The E entry has not been explored yet. Restore fresh air to the face without changing the air going into the unexplored area.',
+    text: 'Restore air to the face without changing the air into the unexplored area.',
     fixed: merge(bulkheads(['C4-D4', 'C2-D2', 'C1-D1']), { 'C3-D3': 'blown' }),
     unexplored: ['D5-E5', 'E4-E5', 'D4-E4', 'E3-E4', 'D3-E3', 'E2-E3', 'D2-E2', 'E1-E2', 'D1-E1'],
     fab: 'A1', tools: { temp: 2 },
     goals: [{ type: 'reach', edges: ['C5-D5'], label: 'Most of the air across the face to the D entry (C5 to D5)' }],
     solution: { 'C3-D3': 'temp' },
-    note: 'Building in the D entry or any crosscut into E would change the air going into the unexplored area.'
+    note: 'A temporary bulkhead between C3 and D3, where the blown one was, sends the air on up to the face and across from C5 to D5. Building in the D entry or in any crosscut from D into the E entry would change the air going into the unexplored area.'
 }));
 
 problem(merge(panel(4, 5), {
     level: 'Medium', title: 'Smoke in the return',
-    text: 'Smoke is hanging in the crosscut between C3 and D3, on the return side, where the air barely moves. The command center wants most of the mine\'s air sent through that crosscut to clear it.',
+    text: 'Clear the smoke.',
     fixed: bulkheads(['B4-C4', 'B3-C3', 'B2-C2', 'B1-C1']),
     bad: { 'C3-D3': 'smoke' }, fab: 'A1', tools: { temp: 2 },
-    goals: [{ type: 'flush', edges: ['C3-D3'], share: 0.5, label: 'At least half the air through the smoke' }],
+    goals: [{ type: 'flush', edges: ['C3-D3'], share: 0.5, label: 'At least half the air through the smoke (C3 to D3)' }],
     solution: { 'C5-D5': 'temp', 'C2-C3': 'temp' },
-    note: 'Many pairs work. Here the face crosscut to D and the C entry south of the smoke are closed, so the air coming down C has to cross through the smoke.'
+    note: 'Many pairs work. Here a temporary bulkhead closes the face crosscut between C5 and D5, so all the air comes down the C entry, and a second closes the C entry between C2 and C3, below the smoke. The air coming down C then has to cross from C3 to D3, through the smoke, to reach the D entry and the exhaust shaft.'
 }));
 
 problem(merge(panel(4, 5), {
     level: 'Medium', title: 'Smoke behind a closed door',
-    text: 'Smoke is trapped in the crosscut between B3 and C3, behind a closed mine door, where no air moves. Everyone is out of the face area. The command center wants that smoke moved into the return.',
+    text: 'Move the smoke into the return.',
     fixed: bulkheads(['B4-C4', 'B2-C2', 'B1-C1']), doors: { 'B3-C3': 'door' },
     bad: { 'B3-C3': 'smoke' }, fab: 'A1', tools: { temp: 2 },
-    goals: [{ type: 'flush', edges: ['B3-C3'], label: 'Air moving through the smoke' }],
+    goals: [{ type: 'flush', edges: ['B3-C3'], label: 'Air moving through the smoke (B3 to C3)' }],
     solution: { 'B3-C3': 'doorOpen' },
-    note: 'Nothing needs to be built. Opening the door lets intake air through the crosscut, and it carries the smoke straight into the return. A door is a control like any other: open or close one only on orders from the command center.'
+    note: 'Nothing needs to be built. Opening the door between B3 and C3 lets intake air from the B entry through the crosscut, and it carries the smoke straight into the return. A door is a control like any other: open or close one only on orders from the command center.'
 }));
 
 var scoop = addNode(panel(4, 5), 'W3', [-2, 4], 'A3');
 problem(merge(scoop, {
     level: 'Medium', title: 'Battery scoop at the face',
-    text: 'Explosive gas has built up in a short dead end that runs west from A3. A battery-powered scoop is parked at A5, at the face. Cutting power at the power center does not shut off a battery, so treat the scoop as an ignition source. Sweep out the gas without carrying it to the scoop.',
+    text: 'Flush out the gas without carrying it to the scoop.',
     fixed: bulkheads(['B4-C4', 'B3-C3', 'B2-C2', 'B1-C1']),
     labels: { W3: 'the end of the dead end west of A3' },
     bad: { 'A3-W3': 'gas' }, equipment: ['A5'], fab: 'A1', tools: { brattice: 1, temp: 2 },
-    goals: [{ type: 'flush', edges: ['A3-W3'], label: 'Air moving through the gas in the dead end' }],
+    goals: [{ type: 'flush', edges: ['A3-W3'], label: 'Air moving through the gas in the dead end west of A3' }],
     solution: { 'A3-W3': 'brattice', 'A5-B5': 'temp' },
-    note: 'Brattice alone sends the gas up the A entry and past the scoop. A temporary bulkhead between A5 and B5 leaves no air moving at A5, so the gas crosses to the B entry lower down and goes to the face that way. One between A4 and A5 works too.'
+    note: 'Brattice at A3 alone sends the gas up the A entry and past the scoop at A5. A temporary bulkhead between A5 and B5 leaves no air moving at A5, so the gas crosses to the B entry at A4 to B4 and goes up B to the face instead. One between A4 and A5 works too.'
 }));
 
 // ---------------------------------------------------------------- Hard
@@ -233,20 +233,20 @@ problem(merge(scoop, {
 var reg = panel(4, 5);
 problem(merge(reg, {
     level: 'Hard', title: 'Share the air',
-    text: 'Two crews need air: one in the crosscut between B3 and C3, and one at the face. A full bulkhead in that crosscut would leave the first crew with no air. You have one regulator.',
+    text: 'Ventilate both crews.',
     fixed: bulkheads(['B4-C4', 'B2-C2', 'B1-C1']),
-    fab: 'A1', tools: { regulator: 1, temp: 1 },
+    crews: ['B3-C3', 'B5-C5'], fab: 'A1', tools: { regulator: 1, temp: 1 },
     goals: [
-        { type: 'reach', edges: ['B3-C3'], share: 0.1, label: 'Some fresh air (10% or more) in the crosscut B3 to C3' },
-        { type: 'reach', edges: ['B5-C5'], share: 0.6, label: 'Most of the air (60% or more) across the face crosscut' }
+        { type: 'reach', edges: ['B3-C3'], share: 0.1, label: 'Some fresh air (10% or more) for the crew in the crosscut B3 to C3' },
+        { type: 'reach', edges: ['B5-C5'], share: 0.6, label: 'Most of the air (60% or more) for the face crew (B5 to C5)' }
     ],
     solution: { 'B3-C3': 'regulator' },
-    note: 'A regulator is an adjustable opening. It lets some air through and sends the rest on to the face.'
+    note: 'Put the regulator in the crosscut between B3 and C3, where the crew is. A regulator is an adjustable opening: it lets a little air through for that crew and sends the rest on up the B entry to the face crew between B5 and C5.'
 }));
 
 problem(merge(panel(5, 5), {
     level: 'Hard', title: 'Survivor below the smoke',
-    text: 'Smoke from the face crosscut is drifting down the D entry toward a survivor at D3, who cannot be moved yet. Keep the smoke moving out through the return, but keep it away from the survivor.',
+    text: 'Keep the smoke moving out and away from the survivor.',
     fixed: bulkheads(['B4-C4', 'B3-C3', 'B2-C2', 'B1-C1']),
     bad: { 'C5-D5': 'smoke' }, patients: ['D3'], fab: 'A1', tools: { temp: 2 },
     goals: [
@@ -254,42 +254,42 @@ problem(merge(panel(5, 5), {
         { type: 'flush', edges: ['C5-D5'], share: 0.3, label: 'Air still moving through the smoke (30% or more)' }
     ],
     solution: { 'D3-D4': 'temp' },
-    note: 'A temporary bulkhead in the D entry above the survivor stops the smoky air coming down D. The survivor then gets clean air through the crosscut from C3, and the smoke still leaves through the return. One between D4 and D5 works too.'
+    note: 'A temporary bulkhead in the D entry between D3 and D4, just above the survivor, stops the smoky air coming down D. The survivor at D3 then gets clean air through the crosscut from C3, and the smoke goes down the C entry and out to the exhaust shaft. One between D4 and D5 works too.'
 }));
 
 var two = addNode(panel(4, 5), 'D6', [6, -2], 'D5');
 problem(merge(two, {
     level: 'Hard', title: 'Dead end in the return',
-    text: 'Gas has built up in the dead end north of D5. A blown bulkhead between B4 and C4 means little air reaches the face. Flush the gas.',
+    text: 'Flush out the gas.',
     fixed: merge(bulkheads(['B3-C3', 'B2-C2', 'B1-C1']), { 'B4-C4': 'blown' }),
     bad: { 'D5-D6': 'gas' }, fab: 'A1', tools: { temp: 1, brattice: 1 },
-    goals: [{ type: 'flush', edges: ['D5-D6'], label: 'Air moving through the gas in the dead end' }],
+    goals: [{ type: 'flush', edges: ['D5-D6'], label: 'Air moving through the gas in the dead end (D5 to D6)' }],
     solution: { 'B4-C4': 'temp', 'D5-D6': 'brattice' },
-    note: 'Brattice needs air moving past its mouth. First fix the short circuit so air reaches D5, then hang the brattice.'
+    note: 'Brattice needs air moving past its mouth. First build a temporary bulkhead between B4 and C4 to fix the short circuit, so the air goes on to the face and across from C5 to D5. Then hang the brattice from D5 up to D6.'
 }));
 
 problem(merge(panel(4, 5), {
     level: 'Hard', title: 'Methane and a battery locomotive',
-    text: 'This mine is gassy. The bulkhead between B3 and C3 was blown out, so little air reaches the face and methane has built up across the face crosscut. A battery locomotive is parked at D5, and the little air that does cross the face is already carrying methane past it. Sweep the methane from the face without carrying it to the locomotive.',
+    text: 'Sweep the methane from the face without carrying it to the locomotive.',
     fixed: merge(bulkheads(['B4-C4', 'B2-C2', 'B1-C1']), { 'B3-C3': 'blown' }),
     bad: { 'B5-C5': 'gas' }, equipment: ['D5'], fab: 'A1', tools: { temp: 3 },
-    goals: [{ type: 'flush', edges: ['B5-C5'], share: 0.5, label: 'At least half the air through the methane at the face' }],
+    goals: [{ type: 'flush', edges: ['B5-C5'], share: 0.5, label: 'At least half the air through the methane at the face (B5 to C5)' }],
     solution: { 'B3-C3': 'temp', 'C5-D5': 'temp' },
-    note: 'Rebuilding the bulkhead sweeps the methane, but across the face to D5. Closing the face crosscut from C5 to D5 leaves no air moving past the locomotive, so the methane goes down the C entry instead. Closing the D entry between D4 and D5 works too.'
+    note: 'Rebuilding the bulkhead between B3 and C3 sweeps the methane, but on across the face to the locomotive at D5. Closing the face crosscut from C5 to D5 leaves no air moving past the locomotive, so the methane goes down the C entry instead. Closing the D entry between D4 and D5 works too.'
 }));
 
 var gasFire = fireIn(addNode(panel(4, 5), 'D6', [6, -2], 'D5'), 'C3-D3', 'F');
 problem(merge(gasFire, {
     level: 'Hard', title: 'Methane in a dead end, fire in the return',
-    text: 'Methane has built up in the dead end north of D5. There is also a fire (the red triangle) in the return crosscut between C3 and D3. Sweep out the methane without carrying it over the fire.',
+    text: 'Flush out the methane without carrying it over the fire.',
     fixed: bulkheads(['B4-C4', 'B3-C3', 'B2-C2', 'B1-C1']),
     bad: { 'D5-D6': 'gas' }, fab: 'A1', tools: { temp: 2, brattice: 1 },
     goals: [
-        { type: 'flush', edges: ['D5-D6'], label: 'Air moving through the methane in the dead end' },
-        { type: 'starve', fires: ['F'], label: 'No air moving over the fire' }
+        { type: 'flush', edges: ['D5-D6'], label: 'Air moving through the methane in the dead end (D5 to D6)' },
+        { type: 'starve', fires: ['F'], label: 'No air moving over the fire (C3 to D3)' }
     ],
     solution: { 'D5-D6': 'brattice', 'C3-F': 'temp' },
-    note: 'Hung alone, the brattice sends the methane down the return, and some of it across the fire. The air crosses from C3 to D3, so close the C3 side of the fire: no air, and no methane, moves over it. Never move explosive gas over a fire.'
+    note: 'Hung alone, the brattice from D5 to D6 sends the methane down the D entry, and some of it crosses at row 3, over the fire. The air crosses from C3 to D3, so close the C3 side of the fire: no air, and no methane, moves over it. Never move explosive gas over a fire.'
 }));
 
 // ---------------------------------------------------------------- Challenge
@@ -297,22 +297,22 @@ problem(merge(gasFire, {
 var big = panel(5, 6);
 problem(merge(big, {
     level: 'Challenge', title: 'Smoke, survivors, unexplored',
-    text: 'Smoke fills the crosscut between B5 and C5. A survivor is at C3. The E entry is unexplored. Move the smoke to the exhaust without it reaching the survivor and without changing the air into the E entry.',
+    text: 'Clear the smoke without it reaching the survivor or changing the air into the unexplored area.',
     fixed: bulkheads(['C4-D4', 'C3-D3', 'C2-D2', 'C1-D1']),
     unexplored: ['D6-E6', 'E5-E6', 'D5-E5', 'E4-E5', 'D4-E4', 'E3-E4', 'D3-E3', 'E2-E3', 'D2-E2', 'E1-E2', 'D1-E1'],
     bad: { 'B5-C5': 'smoke' }, fab: 'A1', patients: ['C3'], tools: { temp: 3 },
     goals: [
-        { type: 'flush', edges: ['B5-C5'], share: 0.5, label: 'At least half the air through the smoke' },
+        { type: 'flush', edges: ['B5-C5'], share: 0.5, label: 'At least half the air through the smoke (B5 to C5)' },
         { type: 'clean', nodes: ['C3'], label: 'No smoke at the survivor (C3)' }
     ],
     solution: { 'C4-C5': 'temp' },
-    note: 'Closing the C entry between C4 and C5 stops the air coming up C from the south. The air from B then crosses through the smoke and leaves by D, away from the survivor. Anything built in D would change the air going into E.'
+    note: 'Closing the C entry between C4 and C5 stops the air coming up C from the south. The air from the B entry then crosses through the smoke from B5 to C5 and leaves down the D entry, away from the survivor at C3. Anything built in the D entry would change the air going into E.'
 }));
 
 var sealFire = fireIn(panel(4, 5), 'B3-B4', 'F');
 problem(merge(sealFire, {
     level: 'Challenge', title: 'Seal the fire',
-    text: 'A fire (the red triangle) is burning in the B entry between B3 and B4, and intake air is feeding it. The shaded area on each side of it is too hot to work in. A fire goes out only once it is sealed and starved of oxygen. The command center orders you to seal the fire area while keeping fresh air on the face.',
+    text: 'Seal the fire and keep fresh air on the face.',
     fixed: bulkheads(['B4-C4', 'B3-C3', 'B2-C2', 'B1-C1']),
     hot: ['B3-F', 'F-B4'], fab: 'A1', tools: { temp: 4 },
     goals: [
@@ -325,32 +325,32 @@ problem(merge(sealFire, {
 
 problem(merge(panel(4, 5), {
     level: 'Challenge', title: 'Three crews, one blown bulkhead',
-    text: 'Crews are working in the crosscuts between B4 and C4 and between B3 and C3, and a third crew is at the face. Each crosscut crew needs some fresh air, but a full bulkhead in either would leave its crew with none. The bulkhead between B2 and C2 has been blown out.',
+    text: 'Ventilate all three crews.',
     fixed: merge(bulkheads(['B1-C1']), { 'B2-C2': 'blown' }),
-    fab: 'A1', tools: { regulator: 2, temp: 2 },
+    crews: ['B3-C3', 'B4-C4', 'B5-C5'], fab: 'A1', tools: { regulator: 2, temp: 2 },
     goals: [
-        { type: 'reach', edges: ['B4-C4'], share: 0.08, label: 'Some fresh air (8% or more) in the crosscut B4 to C4' },
-        { type: 'reach', edges: ['B3-C3'], share: 0.08, label: 'Some fresh air (8% or more) in the crosscut B3 to C3' },
-        { type: 'reach', edges: ['B5-C5'], share: 0.5, label: 'At least half the air across the face crosscut' }
+        { type: 'reach', edges: ['B4-C4'], share: 0.08, label: 'Some fresh air (8% or more) for the crew in the crosscut B4 to C4' },
+        { type: 'reach', edges: ['B3-C3'], share: 0.08, label: 'Some fresh air (8% or more) for the crew in the crosscut B3 to C3' },
+        { type: 'reach', edges: ['B5-C5'], share: 0.5, label: 'At least half the air for the face crew (B5 to C5)' }
     ],
     solution: { 'B2-C2': 'temp', 'B3-C3': 'regulator', 'B4-C4': 'regulator' },
-    note: 'Rebuild the blown bulkhead first, then put a regulator in each crew\'s crosscut. Each one passes a little air for its crew and sends the rest on toward the face.'
+    note: 'Build a temporary bulkhead between B2 and C2 first, where the blown one was, so the air goes on up the B entry. Then put a regulator in each crew\'s crosscut, between B3 and C3 and between B4 and C4. Each passes a little air for its crew and sends the rest on to the face crew between B5 and C5.'
 }));
 
 var contest = fireIn(addNode(panel(4, 6), 'W5', [-2, 2], 'A5'), 'C5-D5', 'F');
 problem(merge(contest, {
     level: 'Challenge', title: 'Methane, a scoop, a fire and a blown bulkhead',
-    text: 'This mine is gassy. Methane has built up in a short dead end that runs west from A5. A battery-powered scoop is parked at A6. The bulkhead between B3 and C3 was blown out, so little air reaches the face. A fire (the red triangle) is burning in the return crosscut between C5 and D5. Sweep out the methane and get the air back across the face, without carrying methane to the scoop or over the fire.',
+    text: 'Flush out the methane and restore air to the face, without carrying methane to the scoop or over the fire.',
     fixed: merge(bulkheads(['B5-C5', 'B4-C4', 'B2-C2', 'B1-C1']), { 'B3-C3': 'blown' }),
     labels: { W5: 'the end of the dead end west of A5', F: 'the fire' },
     bad: { 'A5-W5': 'gas' }, equipment: ['A6'], fab: 'A1', tools: { temp: 4, brattice: 1 },
     goals: [
-        { type: 'flush', edges: ['A5-W5'], label: 'Air moving through the methane in the dead end' },
-        { type: 'flush', edges: ['B6-C6'], share: 0.5, label: 'At least half the air across the face crosscut' },
+        { type: 'flush', edges: ['A5-W5'], label: 'Air moving through the methane in the dead end west of A5' },
+        { type: 'flush', edges: ['B6-C6'], share: 0.5, label: 'At least half the air across the face crosscut (B6 to C6)' },
         { type: 'starve', fires: ['F'], label: 'No air moving over the fire' }
     ],
     solution: { 'B3-C3': 'temp', 'A5-W5': 'brattice', 'A6-B6': 'temp', 'C5-F': 'temp' },
-    note: 'Work it one hazard at a time. Rebuild the blown bulkhead so air reaches the face and the brattice has air moving past its mouth. Close off A6 so no air carries the methane past the scoop. Then close the fire crosscut on its intake side, between C5 and the fire, because the methane now goes down the return.'
+    note: 'Work it one hazard at a time. Build a temporary bulkhead between B3 and C3, where the blown one was, so air reaches the face and the brattice at A5 has air moving past its mouth. Close the crosscut between A6 and B6 so no air moves past the scoop at A6, and the methane goes over to the B entry at row 5 instead. Then close the fire crosscut on its intake side, between C5 and the fire, because the methane now goes down the return.'
 }));
 
 }

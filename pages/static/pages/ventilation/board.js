@@ -90,9 +90,16 @@
     // side opening (left or right of the dead end) that carries the most air.
     // Returns [{ e, path, from, to, back }]: back points across the drift to the
     // side the air comes back out on.
-    function curtains(p, s) {
+    // A curtain hung from a dead end's mouth is drawn fastened the same way even
+    // while it has no air to work with (say a stopping below is still out).
+    function curtains(p, s, placed) {
         var byMouth = {}, out = [], w = W / 2;
         Object.keys(s.brattice).forEach(function (e) { (byMouth[s.brattice[e]] = byMouth[s.brattice[e]] || []).push(e); });
+        Object.keys(placed || {}).forEach(function (e) {
+            var m = s.mouths[e];
+            if (placed[e] !== 'brattice' || s.brattice[e] || m == null || V.ends(e).indexOf(m) < 0 || byMouth[m]) return;
+            byMouth[m] = Object.keys(s.mouths).filter(function (f) { return s.mouths[f] === m; });
+        });
         Object.keys(byMouth).forEach(function (m) {
             var list = byMouth[m], M = p.nodes[m];
             // Walk the dead end out from the mouth.
@@ -113,7 +120,7 @@
             var side = { 1: 0, '-1': 0 };
             p.edges.forEach(function (g) {
                 var n = V.ends(g), i = n.indexOf(m);
-                if (i < 0 || s.mouths[g] != null || !s.air[g]) return;
+                if (i < 0 || s.mouths[g] != null || !s.share[g]) return;
                 var u = unit(M, p.nodes[n[1 - i]]), across = u[0] * S[0] + u[1] * S[1];
                 if (Math.abs(across) < 0.7) return;
                 var down = s.dir[g] > 0 ? n[1] : n[0];
@@ -225,7 +232,7 @@
         });
 
         // Line brattice: fastened to the pillar at the mouth and run up the dead end.
-        var hung = curtains(p, s), good = {};
+        var hung = curtains(p, s, placed), good = {};
         hung.forEach(function (h) {
             good[h.e] = 1;
             el('polyline', { points: h.path.map(function (pt) { return pt.join(','); }).join(' '), class: 'vb-brattice' }, svg);
@@ -259,6 +266,13 @@
             el('rect', { x: q[0] - 0.33, y: q[1] - 0.22, width: 0.66, height: 0.44, rx: 0.05, class: 'vb-equip' + (hit ? ' is-hit' : '') }, svg);
             el('text', { x: q[0], y: q[1] + 0.1, class: 'vb-equipt' + (hit ? ' is-hit' : '') }, svg, 'BAT');
         });
+        // Crews at work in a drift: a CREW tag near the far end of it, clear of the
+        // control and the air arrow at its middle.
+        (p.crews || []).forEach(function (e) {
+            var q = ends(p, e), m = mid(q[0], q[1], 0.8), hit = s.dirty[e] || !s.air[e];
+            el('rect', { x: m[0] - 0.36, y: m[1] - 0.2, width: 0.72, height: 0.4, rx: 0.05, class: 'vb-crew' + (hit ? ' is-hit' : '') }, svg);
+            el('text', { x: m[0], y: m[1] + 0.09, class: 'vb-crewt' + (hit ? ' is-hit' : '') }, svg, 'CREW');
+        });
         // Fires: a triangle at the exact spot, so it is clear which side a control is on.
         (p.fire || []).forEach(function (n) {
             var q = p.nodes[n], state = s.fires[n], flat = p.edges.some(function (e) {
@@ -272,6 +286,8 @@
             var q = p.nodes[n];
             el('circle', { cx: q[0], cy: q[1], r: 0.26, class: 'vb-patient' + (V.nodeDirty(p, s, n) ? ' is-hit' : '') }, svg);
             el('text', { x: q[0], y: q[1] + 0.1, class: 'vb-patientt' }, svg, 'S');
+            // Barricaded miners: the same survivor mark, named so it reads as a barricade.
+            if (p.barricade) el('text', { x: q[0] + 0.38, y: q[1] + 0.1, class: 'vb-tag is-barricade', 'text-anchor': 'start' }, svg, 'BARRICADE');
         });
 
         // Air.
