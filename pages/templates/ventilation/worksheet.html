@@ -52,7 +52,7 @@
         .tm-app-page .tm-app { grid-template-rows: auto minmax(0, 1fr) auto; }
         .tm-app-page .tm-app > .ws-board { grid-column: 1; grid-row: 1 / 4; border-width: 0 1px 0 0; }
         .ws-q { overflow: auto; }
-        .ws-result { left: auto; width: 334px; }
+        .ws-result { left: auto; right: 8px; width: 314px; box-sizing: border-box; }   /* inside the 330px side panel */
     }
     @media (min-width: 861px) and (min-height: 600px) {
         .ws-result { position: static; width: auto; margin-top: 10px; box-shadow: none; max-height: 42vh; }
