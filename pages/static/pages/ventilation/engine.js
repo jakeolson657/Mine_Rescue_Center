@@ -10,6 +10,15 @@
  * a box check lets a little air through, like a regulator. Battery-powered
  * equipment can still spark, so explosive gas must never be carried to it.
  *
+ * A fire (p.fire, a list of nodes) sits at one spot in a drift, which splits
+ * that drift in two. While air moves over it, it sends smoke downstream. Cut
+ * off on its intake side it is starved: the smoke stays in the dead end around
+ * it and the air downstream clears. Cut off only on its return side it is
+ * still open to the intake, and the smoke rolls back against the air into the
+ * intake. It goes out only once it is sealed: no open way from it to the mine.
+ * Overcasts and undercasts need nothing here: the two airways that cross are
+ * simply different nodes drawn at the same spot.
+ *
  * Works in the browser (window.VentEngine) and in Node (module.exports), so
  * the worksheet problems can be checked from the command line.
  */
@@ -51,9 +60,21 @@
 
     // Pressure at every node (intake 1, exhaust 0) by Gaussian elimination.
     function pressures(p, c) {
+        // Nodes with no open way to either shaft (a sealed area) are left out and pinned at 0.
+        var live = {}, stack = [p.intake, p.exhaust];
+        live[p.intake] = live[p.exhaust] = 1;
+        while (stack.length) {
+            var x = stack.pop();
+            p.edges.forEach(function (e) {
+                var m = ends(e), j = m.indexOf(x);
+                if (j < 0 || !conductance(p, e, c) || live[m[1 - j]]) return;
+                live[m[1 - j]] = 1;
+                stack.push(m[1 - j]);
+            });
+        }
         var names = Object.keys(p.nodes), idx = {}, free = [];
         names.forEach(function (n) {
-            if (n !== p.intake && n !== p.exhaust) { idx[n] = free.length; free.push(n); }
+            if (n !== p.intake && n !== p.exhaust && live[n]) { idx[n] = free.length; free.push(n); }
         });
         var N = free.length, A = [], b = [], P = {};
         for (var i = 0; i < N; i++) { A.push(new Array(N).fill(0)); b.push(0); }
@@ -89,6 +110,7 @@
             for (k = i + 1; k < N; k++) s -= A[i][k] * x[k];
             x[i] = s / A[i][i];
         }
+        names.forEach(function (n) { P[n] = 0; });
         free.forEach(function (n, j) { P[n] = x[j]; });
         P[p.intake] = 1;
         P[p.exhaust] = 0;
@@ -134,6 +156,32 @@
         return mouth;
     }
 
+    // Pressures with nothing built, to tell which side of a fire was its intake.
+    var START = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
+    function startP(p) {
+        var P = START && START.get(p);
+        if (!P) { P = pressures(p, controls(p, {})); if (START) START.set(p, P); }
+        return P;
+    }
+
+    // Open drifts reachable from node n without passing a control that stops air.
+    function component(p, c, n) {
+        var seen = {}, edges = {}, stack = [n];
+        seen[n] = 1;
+        while (stack.length) {
+            var x = stack.pop();
+            p.edges.forEach(function (e) {
+                if (BLOCKS[c[e]]) return;
+                var m = ends(e), i = m.indexOf(x);
+                if (i < 0) return;
+                edges[e] = 1;
+                var y = m[1 - i];
+                if (!seen[y]) { seen[y] = 1; stack.push(y); }
+            });
+        }
+        return { nodes: seen, edges: edges };
+    }
+
     function solve(p, placed) {
         placed = placed || {};
         var c = controls(p, placed), P = pressures(p, c), flow = {}, total = 0;
@@ -168,10 +216,33 @@
         // Brattice carries about half the air passing its mouth in and back out.
         Object.keys(brattice).forEach(function (e) { air[e] = true; share[e] = through[brattice[e]] / total / 2; });
 
+        // Each fire: fed (air moving over it), starved, rolling back, or sealed.
+        var fires = {}, pocket = {}, smokeFrom = {}, P0 = (p.fire || []).length ? startP(p) : null;
+        (p.fire || []).forEach(function (f) {
+            var near = p.edges.filter(function (e) { return ends(e).indexOf(f) >= 0; });
+            // Only a dead end or a seal cuts the air off a fire: with a way through,
+            // some air still reaches it even when the pressures nearly balance.
+            var comp = component(p, c, f);
+            if (!comp.nodes[p.intake] && !comp.nodes[p.exhaust]) {
+                fires[f] = 'sealed';
+                Object.keys(comp.edges).forEach(function (e) { pocket[e] = 'sealed'; });
+                return;
+            }
+            var dead = near.some(function (e) { return mouths[e] != null || BLOCKS[c[e]]; });
+            if (near.some(function (e) { return air[e]; }) || !dead) { fires[f] = 'fed'; smokeFrom[f] = 1; return; }
+            // Starved: smoke fills the dead end around the fire, out to its mouth.
+            var m = null;
+            near.forEach(function (e) { if (mouths[e] != null) m = mouths[e]; });
+            Object.keys(comp.edges).forEach(function (e) { if (mouths[e] === m) pocket[e] = 'smoke'; });
+            if (m != null && P0[m] > P0[f] + 1e-9) { fires[f] = 'rollback'; smokeFrom[m] = 1; }
+            else fires[f] = 'starved';
+        });
+
         // Follow smoke and gas downstream, from high pressure to low.
         var order = Object.keys(p.nodes).sort(function (a, b) { return P[b] - P[a]; });
-        function taint(bad) {
+        function taint(bad, from) {
             var dirty = {}, dirtyNode = {};
+            Object.keys(from || {}).forEach(function (n) { dirtyNode[n] = true; });
             Object.keys(brattice).forEach(function (e) { if (bad[e]) dirtyNode[brattice[e]] = true; });
             order.forEach(function (n) {
                 p.edges.forEach(function (e) {
@@ -190,10 +261,11 @@
             Object.keys(brattice).forEach(function (e) { if (bad[e] || dirtyNode[brattice[e]]) dirty[e] = true; });
             return { dirty: dirty, dirtyNode: dirtyNode };
         }
-        var all = taint(p.bad || {}), gasOnly = {};
+        var all = taint(p.bad || {}, smokeFrom), gasOnly = {};
+        Object.keys(pocket).forEach(function (e) { if (pocket[e] === 'smoke') all.dirty[e] = true; });
         Object.keys(p.bad || {}).forEach(function (e) { if (p.bad[e] === 'gas') gasOnly[e] = 'gas'; });
         var gasT = taint(gasOnly);
-        return { flow: flow, total: total, share: share, air: air, dir: dir, dirty: all.dirty, dirtyNode: all.dirtyNode, gas: gasT.dirty, gasNode: gasT.dirtyNode, brattice: brattice, bratticeOk: bratticeOk, mouths: mouths, controls: c, P: P };
+        return { flow: flow, total: total, share: share, air: air, dir: dir, dirty: all.dirty, dirtyNode: all.dirtyNode, gas: gasT.dirty, gasNode: gasT.dirtyNode, brattice: brattice, bratticeOk: bratticeOk, mouths: mouths, controls: c, P: P, fires: fires, pocket: pocket };
     }
 
     // Is drift f in the same dead end as mouth drift e (joined without passing the mouth)?
@@ -255,8 +327,11 @@
         if (p.fab && nodeDirty(p, s, p.fab)) errors.push('Smoke or gas now reaches the fresh air base.');
         if (p.fab && !nodeAir(p, s, p.fab)) errors.push('The fresh air base lost its fresh air.');
         // Explosive gas must never be carried over a fire or hot spot.
-        if ((p.fire || []).some(function (e) { return s.air[e] && s.gas[e] && (p.bad || {})[e] !== 'gas'; })) {
+        if ((p.fire || []).some(function (f) { return s.fires[f] === 'fed' && nodeGas(p, s, f); })) {
             errors.push('Methane is now being carried over the fire. Moving explosive gas over a fire or hot spot can cause an explosion.');
+        }
+        if ((p.fire || []).some(function (f) { return s.fires[f] === 'rollback'; })) {
+            errors.push('The fire is closed off only on its return side. It is still open to the intake air, and its smoke rolls back against the air into the intake. Close the intake side of the fire.');
         }
         // Battery-powered equipment cannot be shut off at a power center, so it stays an ignition source.
         if ((p.equipment || []).some(function (n) { return nodeGas(p, s, n); })) {
@@ -271,6 +346,10 @@
                 if (g.type === 'flush') ok = ok && s.air[e] && s.share[e] >= need;
                 if (g.type === 'still') ok = ok && !s.air[e];
                 if (g.type === 'clean') ok = ok && !s.dirty[e];
+            });
+            (g.fires || []).forEach(function (f) {
+                if (g.type === 'starve') ok = ok && (s.fires[f] === 'starved' || s.fires[f] === 'sealed');
+                if (g.type === 'seal') ok = ok && s.fires[f] === 'sealed';
             });
             (g.nodes || []).forEach(function (n) {
                 if (g.type === 'clean') ok = ok && !nodeDirty(p, s, n);

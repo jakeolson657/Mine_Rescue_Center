@@ -79,6 +79,58 @@
         el('path', { d: 'M' + 0.42 * k + ' 0 L' + 0.08 * k + ' ' + (-0.2 * k) + ' L' + 0.08 * k + ' ' + 0.2 * k + 'Z', class: 'vb-head' }, head);
     }
 
+    function unit(a, b) { var dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; }
+    function add(a, v, k) { return [a[0] + v[0] * k, a[1] + v[1] * k]; }
+
+    // Line brattice that works, as paths. Each dead end's curtain is fastened to
+    // the pillar corner on the downwind side of its mouth, runs across to the
+    // middle of the dead end and on up it to near the face. Intake air goes in on
+    // the upwind side of the curtain and comes back out on the downwind side.
+    // Returns [{ e, from, to, back }]: back is the return side, across the drift.
+    function curtains(p, s) {
+        var byMouth = {}, out = [], w = W / 2;
+        Object.keys(s.brattice).forEach(function (e) { (byMouth[s.brattice[e]] = byMouth[s.brattice[e]] || []).push(e); });
+        Object.keys(byMouth).forEach(function (m) {
+            var list = byMouth[m], M = p.nodes[m];
+            // Which way the air is travelling as it passes the mouth.
+            var v = [0, 0];
+            p.edges.forEach(function (g) {
+                var n = V.ends(g), i = n.indexOf(m);
+                if (i < 0 || s.mouths[g] != null || !s.air[g]) return;
+                var other = p.nodes[n[1 - i]], down = s.dir[g] > 0 ? n[1] : n[0];
+                var u = down === m ? unit(other, M) : unit(M, other);
+                v = add(v, u, s.share[g]);
+            });
+            // Walk the dead end out from the mouth.
+            var near = {}, seen = {}, queue = [m], hand = 1;
+            seen[m] = 1;
+            while (queue.length) {
+                var x = queue.shift();
+                list.forEach(function (e) {
+                    var n = V.ends(e), i = n.indexOf(x);
+                    if (i < 0 || seen[n[1 - i]]) return;
+                    seen[n[1 - i]] = 1; near[e] = x; queue.push(n[1 - i]);
+                });
+            }
+            list.forEach(function (e) {
+                if (near[e] !== m) return;
+                var d = unit(M, p.nodes[V.ends(e)[0] === m ? V.ends(e)[1] : V.ends(e)[0]]);
+                hand = d[0] * v[1] - d[1] * v[0] >= 0 ? 1 : -1;
+            });
+            list.forEach(function (e) {
+                if (near[e] == null) return;
+                var n = V.ends(e), a = near[e], b = n[0] === a ? n[1] : n[0], A = p.nodes[a], B = p.nodes[b];
+                var d = unit(A, B), back = [-d[1] * hand, d[0] * hand];
+                var leaf = !list.some(function (f) { return near[f] === b; });
+                var from = a === m ? add(A, d, w) : A, to = leaf ? add(B, d, -0.4) : B;
+                var path = [from, to];
+                if (a === m) path.unshift(add(add(A, back, w), d, -w));
+                out.push({ e: e, path: path, from: from, to: to, back: back });
+            });
+        });
+        return out;
+    }
+
     // Draw the mine. placed: the trainee's controls. opts: { air: true, picked, live }.
     function draw(host, p, placed, opts) {
         opts = opts || {};
@@ -86,10 +138,16 @@
         var s = V.solve(p, placed), b = bounds(p);
         host.textContent = '';
         var svg = el('svg', { viewBox: [b.x, b.y, b.w, b.h].join(' '), class: 'vb-svg' + (opts.live ? ' is-live' : ''), role: 'img', 'aria-label': p.title ? 'Mine map: ' + p.title : 'Mine map' }, host);
-        var unexplored = {}, fire = {}, hot = {};
+        var unexplored = {}, hot = {}, smoky = {};
         (p.unexplored || []).forEach(function (e) { unexplored[e] = 1; });
         (p.hot || []).forEach(function (e) { hot[e] = 1; });
-        (p.fire || []).forEach(function (e) { fire[e] = 1; });
+        // Smoke shown in the drift: trapped around a starved or sealed fire, or
+        // pouring off a fire that air is still moving over.
+        Object.keys(s.pocket).forEach(function (e) { smoky[e] = s.pocket[e] === 'sealed' ? 'sealed' : 'smoke'; });
+        (p.fire || []).forEach(function (f) {
+            if (s.fires[f] !== 'fed') return;
+            p.edges.forEach(function (e) { if (V.ends(e).indexOf(f) >= 0 && s.dirty[e]) smoky[e] = 'smoke'; });
+        });
 
         // Column letters and row numbers, so problems can name a spot.
         var cols = {}, rows = {};
@@ -109,14 +167,14 @@
         p.edges.forEach(function (e) {
             var q = ends(p, e), d = { x1: q[0][0], y1: q[0][1], x2: q[1][0], y2: q[1][1] };
             el('line', Object.assign({ class: 'vb-wall', 'stroke-width': W + 0.14 }, d), under);
-            var bad = (p.bad || {})[e];
+            var bad = (p.bad || {})[e] || smoky[e];
             el('line', Object.assign({ class: 'vb-floor' + (unexplored[e] ? ' is-unexplored' : '') + (hot[e] && !bad ? ' is-hot' : '') + (bad ? ' is-' + bad : ''), 'stroke-width': W }, d), fill);
         });
-        // Labels for smoke, gas, fire and the unexplored area.
+        // Labels for smoke, gas and the unexplored area.
         Object.keys(p.bad || {}).forEach(function (e) {
             var q = ends(p, e), m = mid(q[0], q[1]), flat = Math.abs(q[0][1] - q[1][1]) < 0.01;
-            var word = fire[e] ? 'FIRE' : p.bad[e] === 'gas' ? 'GAS' : 'SMOKE';
-            el('text', { x: m[0] + (flat ? 0 : 0.5), y: m[1] + (flat ? -0.48 : 0.12), class: 'vb-tag is-' + (fire[e] ? 'fire' : p.bad[e]), 'text-anchor': flat ? 'middle' : 'start' }, svg, word);
+            var word = p.bad[e] === 'gas' ? (COAL ? 'METHANE' : 'GAS') : 'SMOKE';
+            el('text', { x: m[0] + (flat ? 0 : 0.5), y: m[1] + (flat ? -0.48 : 0.12), class: 'vb-tag is-' + p.bad[e], 'text-anchor': flat ? 'middle' : 'start' }, svg, word);
         });
         if (p.unexplored && p.unexplored.length) {
             var ux = [], uy = [];
@@ -148,15 +206,29 @@
             el('text', { x: bm[0] + 0.42, y: bm[1] + 0.12, class: 'vb-tag is-belt', 'text-anchor': 'start' }, svg, 'BELT');
         }
 
-        // Line brattice: a dashed line down each dead end it ventilates.
-        var hung = {};
-        Object.keys(s.brattice).forEach(function (e) { hung[e] = 'ok'; });
-        Object.keys(placed).forEach(function (e) { if (placed[e] === 'brattice' && !hung[e]) hung[e] = 'bad'; });
-        Object.keys(hung).forEach(function (e) {
-            var q = ends(p, e), ox = 0, oy = 0;
-            var tip = s.mouths[e] === V.ends(e)[0] ? 1 : 0;
-            var end = mid(q[1 - tip], q[tip], 0.88);
-            el('line', { x1: q[1 - tip][0] + ox, y1: q[1 - tip][1] + oy, x2: end[0] + ox, y2: end[1] + oy, class: 'vb-brattice' + (hung[e] === 'bad' ? ' is-bad' : '') }, svg);
+        // Overcasts and undercasts (IG 7 Module 3 symbols), drawn along the airway that crosses.
+        (p.crossings || []).forEach(function (x) {
+            var q = p.nodes[x.at], along = 0;
+            p.edges.forEach(function (e) { var n = V.ends(e), i = n.indexOf(x.over); if (i >= 0) along = angle(q, p.nodes[n[1 - i]]); });
+            var g = el('g', { transform: 'translate(' + q[0] + ' ' + q[1] + ') rotate(' + along + ')', class: 'vb-cross' }, svg);
+            if (x.kind === 'undercast') {
+                el('circle', { cx: 0, cy: 0, r: 0.3, class: 'vb-crossf' }, g);
+                el('path', { d: 'M-0.21 -0.21 L0.21 0.21 M0.21 -0.21 L-0.21 0.21', class: 'vb-ink vb-thin' }, g);
+            } else {
+                el('path', { d: 'M-0.52 -0.27 L-0.52 0.27 L0 0 Z M0.52 -0.27 L0.52 0.27 L0 0 Z', class: 'vb-crossf' + (x.kind === 'damaged' ? ' is-damaged' : '') }, g);
+            }
+        });
+
+        // Line brattice: fastened to the pillar at the mouth and run up the dead end.
+        var hung = curtains(p, s), good = {};
+        hung.forEach(function (h) {
+            good[h.e] = 1;
+            el('polyline', { points: h.path.map(function (pt) { return pt.join(','); }).join(' '), class: 'vb-brattice' }, svg);
+        });
+        Object.keys(placed).forEach(function (e) {
+            if (placed[e] !== 'brattice' || good[e]) return;
+            var q = ends(p, e), m = mid(q[0], q[1], 0.15), end = mid(q[0], q[1], 0.85);
+            el('line', { x1: m[0], y1: m[1], x2: end[0], y2: end[1], class: 'vb-brattice is-bad' }, svg);
         });
 
         // Controls.
@@ -182,6 +254,15 @@
             el('rect', { x: q[0] - 0.33, y: q[1] - 0.22, width: 0.66, height: 0.44, rx: 0.05, class: 'vb-equip' + (hit ? ' is-hit' : '') }, svg);
             el('text', { x: q[0], y: q[1] + 0.1, class: 'vb-equipt' + (hit ? ' is-hit' : '') }, svg, 'BAT');
         });
+        // Fires: a triangle at the exact spot, so it is clear which side a control is on.
+        (p.fire || []).forEach(function (n) {
+            var q = p.nodes[n], state = s.fires[n], flat = p.edges.some(function (e) {
+                var k = V.ends(e), i = k.indexOf(n);
+                return i >= 0 && Math.abs(p.nodes[k[1 - i]][1] - q[1]) < 0.01;
+            });
+            el('path', { d: 'M' + q[0] + ' ' + (q[1] - 0.3) + ' L' + (q[0] + 0.29) + ' ' + (q[1] + 0.2) + ' L' + (q[0] - 0.29) + ' ' + (q[1] + 0.2) + ' Z', class: 'vb-fire' + (state === 'sealed' ? ' is-sealed' : '') }, svg);
+            el('text', { x: q[0] + (flat ? 0 : 0.45), y: q[1] + (flat ? -0.5 : 0.12), class: 'vb-tag is-fire', 'text-anchor': flat ? 'middle' : 'start' }, svg, state === 'sealed' ? 'SEALED' : 'FIRE');
+        });
         (p.patients || []).forEach(function (n) {
             var q = p.nodes[n];
             el('circle', { cx: q[0], cy: q[1], r: 0.26, class: 'vb-patient' + (V.nodeDirty(p, s, n) ? ' is-hit' : '') }, svg);
@@ -194,12 +275,17 @@
             p.edges.forEach(function (e) {
                 if (!s.air[e]) return;
                 var q = ends(p, e), cls = s.dirty[e] ? 'vb-arrow is-dirty' : 'vb-arrow';
+                // A leak through a damaged overcast has no length to draw along.
+                if (Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]) < 0.01) return;
                 var size = 0.55 + Math.min(1, s.share[e]) * 0.5;
                 if (s.brattice[e]) {
-                    var a = angle(q[0], q[1]) * Math.PI / 180, ox = -Math.sin(a) * 0.17, oy = Math.cos(a) * 0.17;
-                    var tip = s.mouths[e] === V.ends(e)[0] ? 1 : 0, from = q[1 - tip], to = q[tip];
-                    arrow(airG, [from[0] + ox, from[1] + oy], [to[0] + ox, to[1] + oy], 0.5, cls, 0.6);
-                    arrow(airG, [to[0] - ox, to[1] - oy], [from[0] - ox, from[1] - oy], 0.5, cls, 0.6);
+                    // In on the upwind side of the curtain, back out on the downwind side.
+                    hung.forEach(function (h) {
+                        if (h.e !== e) return;
+                        var k = 0.17;
+                        arrow(airG, add(h.from, h.back, -k), add(h.to, h.back, -k), 0.5, cls, 0.6);
+                        arrow(airG, add(h.to, h.back, k), add(h.from, h.back, k), 0.5, cls, 0.6);
+                    });
                     return;
                 }
                 var from = s.dir[e] > 0 ? q[0] : q[1], to = s.dir[e] > 0 ? q[1] : q[0];
@@ -225,7 +311,7 @@
     function name(p, n) { return (p.labels || {})[n] || n; }
     function label(p, e, c, placed) {
         var wall = COAL ? 'stopping' : 'bulkhead';
-        var n = V.ends(e), what = { temp: 'temporary ' + wall, permanent: 'permanent ' + wall, blown: 'blown-out ' + wall, door: 'closed mine door', doorOpen: 'open mine door', regulator: 'regulator', seal: 'seal', check: 'check curtain, hung', checkDown: 'check curtain, down', boxcheck: 'box check' }[c[e]];
+        var n = V.ends(e), what = { temp: 'temporary ' + wall, permanent: 'permanent ' + wall, blown: 'blown-out ' + wall, door: 'closed mine door', doorOpen: 'open mine door', regulator: 'regulator', seal: 'seal', check: 'check curtain, hung', checkDown: 'check curtain, down', boxcheck: 'box check', leak: 'damaged overcast, leaking' }[c[e]];
         if (placed[e] === 'brattice') what = 'line brattice';
         return WAY + ' ' + name(p, n[0]) + ' to ' + name(p, n[1]) + (what ? ', ' + what : ', open');
     }
@@ -279,6 +365,7 @@
 
     V.names.check = V.names.checkDown = 'check curtain';
     V.names.boxcheck = 'box check';
+    V.names.leak = 'damaged overcast';
 
     // Switch the words and symbols to coal (IG 7 Module 3).
     function coal() {
