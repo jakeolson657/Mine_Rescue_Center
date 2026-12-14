@@ -116,7 +116,7 @@
                     {% else %}<li>Bulkheads and closed doors stop air. A regulator lets a little through. A dead end gets no air until line brattice is hung at its mouth, and only if air is moving past the mouth.</li>
                     <li>Air that passes through smoke or gas carries it downstream. Brown dashed arrows show where it goes. Never carry explosive gas over a fire or to battery-powered equipment, which can still spark when the power is cut.</li>
                     {% endif %}<li>Every answer must keep the fresh air base in fresh air, build nothing in the shafts, unexplored areas or a shaded fire area, and leave the air going into unexplored areas as it was.</li>
-                    <li>The share of air in each {% if v.coal %}airway{% else %}drift{% endif %} is worked out by the site. Real mines have leaks and doors that change it. The goals are about the direction you send the air, not exact numbers.</li>
+                    <li>The share of air in each {% if v.coal %}airway{% else %}drift{% endif %} is worked out by the site. Real mines have leaks and doors that change it. Grading is about where you send the air, not exact amounts.</li>
                 </ul>
             </div>
         </details>
@@ -167,11 +167,8 @@
         list.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
         return ul;
     }
-    function pct(x) { return Math.round((x || 0) * 100) + '%'; }
     function goalText(g) {
-        var t = g.label;
-        if (g.got != null && (g.type === 'reach' || (g.type === 'flush' && g.need))) t += ' (now ' + pct(g.got) + ')';
-        return t;
+        return g.label;
     }
     function tools(p) {
         $('tools').textContent = '';
@@ -202,13 +199,8 @@
         });
     }
     function goals(p, r) {
+        // Nothing shows before grading: the team finds out how they did only then.
         $('goals').textContent = '';
-        (p.goals || []).forEach(function (g, i) {
-            var li = document.createElement('li');
-            li.textContent = r ? goalText(r.goals[i]) : g.label;
-            if (r && r.goals[i].ok) li.classList.add('ok');
-            $('goals').appendChild(li);
-        });
     }
     // The board fills its box; every map is drawn to one scale.
     var boxes = problems.filter(function (p) { return p.kind === 'map'; }).map(VentBoard.bounds);

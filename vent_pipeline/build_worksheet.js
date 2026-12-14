@@ -237,8 +237,8 @@ problem(merge(reg, {
     fixed: bulkheads(['B4-C4', 'B2-C2', 'B1-C1']),
     crews: ['B3-C3', 'B5-C5'], fab: 'A1', tools: { regulator: 1, temp: 1 },
     goals: [
-        { type: 'reach', edges: ['B3-C3'], share: 0.1, label: 'Some fresh air (10% or more) for the crew in the crosscut B3 to C3' },
-        { type: 'reach', edges: ['B5-C5'], share: 0.6, label: 'Most of the air (60% or more) for the face crew (B5 to C5)' }
+        { type: 'reach', edges: ['B3-C3'], share: 0, label: 'Some fresh air for the crew in the crosscut B3 to C3' },
+        { type: 'reach', edges: ['B5-C5'], share: 0.6, label: 'Most of the air for the face crew (B5 to C5)' }
     ],
     solution: { 'B3-C3': 'regulator' },
     note: 'Put the regulator in the crosscut between B3 and C3, where the crew is. A regulator is an adjustable opening: it lets a little air through for that crew and sends the rest on up the B entry to the face crew between B5 and C5.'
@@ -251,7 +251,7 @@ problem(merge(panel(5, 5), {
     bad: { 'C5-D5': 'smoke' }, patients: ['D3'], fab: 'A1', tools: { temp: 2 },
     goals: [
         { type: 'reach', nodes: ['D3'], label: 'Air with no smoke moving past the survivor (D3)' },
-        { type: 'flush', edges: ['C5-D5'], share: 0.3, label: 'Air still moving through the smoke (30% or more)' }
+        { type: 'flush', edges: ['C5-D5'], share: 0.3, label: 'Plenty of air still moving through the smoke' }
     ],
     solution: { 'D3-D4': 'temp' },
     note: 'A temporary bulkhead in the D entry between D3 and D4, just above the survivor, stops the smoky air coming down D. The survivor at D3 then gets clean air through the crosscut from C3, and the smoke goes down the C entry and out to the exhaust shaft. One between D4 and D5 works too.'
@@ -329,8 +329,8 @@ problem(merge(panel(4, 5), {
     fixed: merge(bulkheads(['B1-C1']), { 'B2-C2': 'blown' }),
     crews: ['B3-C3', 'B4-C4', 'B5-C5'], fab: 'A1', tools: { regulator: 2, temp: 2 },
     goals: [
-        { type: 'reach', edges: ['B4-C4'], share: 0.08, label: 'Some fresh air (8% or more) for the crew in the crosscut B4 to C4' },
-        { type: 'reach', edges: ['B3-C3'], share: 0.08, label: 'Some fresh air (8% or more) for the crew in the crosscut B3 to C3' },
+        { type: 'reach', edges: ['B4-C4'], share: 0, label: 'Some fresh air for the crew in the crosscut B4 to C4' },
+        { type: 'reach', edges: ['B3-C3'], share: 0, label: 'Some fresh air for the crew in the crosscut B3 to C3' },
         { type: 'reach', edges: ['B5-C5'], share: 0.5, label: 'At least half the air for the face crew (B5 to C5)' }
     ],
     solution: { 'B2-C2': 'temp', 'B3-C3': 'regulator', 'B4-C4': 'regulator' },

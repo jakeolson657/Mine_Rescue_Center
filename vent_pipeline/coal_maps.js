@@ -159,8 +159,8 @@ function coalMaps(h) {
         belt: ['B3-B4', 'B2-B3', 'B1-B2'],
         fab: 'A2', tools: { regulator: 1, temp: 1 },
         goals: [
-            { type: 'reach', edges: ['B2-B3'], share: 0.03, label: 'Some fresh air (3% or more) along the belt (B entry)' },
-            { type: 'reach', edges: ['A5-B5'], share: 0.7, label: 'Most of the air (70% or more) across the face (A5 to B5)' }
+            { type: 'reach', edges: ['B2-B3'], share: 0, label: 'Some fresh air along the belt (B entry)' },
+            { type: 'reach', edges: ['A5-B5'], share: 0.7, label: 'Most of the air across the face (A5 to B5)' }
         ],
         solution: { 'B4-C4': 'regulator' },
         note: 'Put the regulator between B4 and C4, where the old one was knocked out. A belt regulator is an opening in a stopping that lets a set amount of belt air into the C return. A full stopping there would leave the belt with no air at all.'
@@ -259,8 +259,8 @@ function coalMaps(h) {
         fixed: merge(stoppings(['B1-C1']), { 'B2-C2': 'blown' }),
         crews: ['B3-C3', 'B4-C4'], fab: 'A1', tools: { regulator: 2, temp: 2 },
         goals: [
-            { type: 'reach', edges: ['B4-C4'], share: 0.08, label: 'Some fresh air (8% or more) for the crew in the crosscut B4 to C4' },
-            { type: 'reach', edges: ['B3-C3'], share: 0.08, label: 'Some fresh air (8% or more) for the crew in the crosscut B3 to C3' },
+            { type: 'reach', edges: ['B4-C4'], share: 0, label: 'Some fresh air for the crew in the crosscut B4 to C4' },
+            { type: 'reach', edges: ['B3-C3'], share: 0, label: 'Some fresh air for the crew in the crosscut B3 to C3' },
             { type: 'reach', edges: ['B5-C5'], share: 0.5, label: 'At least half the air across the face crosscut (B5 to C5)' }
         ],
         solution: { 'B2-C2': 'temp', 'B3-C3': 'regulator', 'B4-C4': 'regulator' },

@@ -50,7 +50,7 @@
     <h3>Check curtains</h3>
     <p>A check curtain (or run-through check) is a curtain hung across a passage, fastened only at the top, that lets people and equipment through and falls closed behind them. It turns intake air into a working area. If your team finds one pulled down, leave it and report it. The command center decides what to change.</p>
     <h3>Line brattice, and auxiliary fans and tubing</h3>
-    <p>A dead end has no way through, so air will not go into it on its own. <b>Line brattice</b> is cloth or plastic hung along the drift to split it: air goes in on one side and comes back out on the other. It is extended as the drift advances. Teams also use it to flush a small area. In drilling and blasting areas, an <b>auxiliary fan and tubing</b> (vent bag or fanline) can force air in or exhaust it out.</p>
+    <p>A dead end has no way through, so air will not go into it on its own. <b>Line brattice</b> is cloth or plastic hung along the drift to split it: air goes in on one side and comes back out on the other. It is extended as the drift advances. Brattice works only if air is moving past the mouth of the dead end. Fasten it to the pillar corner that catches the air going past and turns it in, so all of that air has to go up one side of the brattice and back down the other. Teams also use it to flush a small area. In drilling and blasting areas, an <b>auxiliary fan and tubing</b> (vent bag or fanline) can force air in or exhaust it out.</p>
     <div class="tu-pair"><figure><div data-fig="deadNo"></div><figcaption>No brattice: the gas in the dead end does not move.</figcaption></figure>
         <figure><div data-fig="deadYes"></div><figcaption>Brattice at the mouth carries air to the face and the gas out to the exhaust.</figcaption></figure></div>
     <h3>Overcasts and undercasts</h3>
@@ -76,6 +76,7 @@
         <figure><div data-fig="fireYes"></div><figcaption>A temporary bulkhead on the intake side of the fire (between A2 and the triangle) leaves it in a dead end, starved. The smoke stays with it and the face clears.</figcaption></figure>
         <figure><div data-fig="fireBack"></div><figcaption>Built on the fire's return side instead, it leaves the fire open to the intake air in the A entry, and the smoke rolls back into it.</figcaption></figure></div>
     <p>A red triangle marks a fire. Which side of it you build on matters. Build on the intake side, the side the air comes from: cut off there, the fire is starved, the air downstream clears and the fresh air reaches farther. A fire goes out only once it is <b>sealed</b>, with every way into the fire area closed, and starved of oxygen. Until it can be sealed, closing its intake side keeps it from growing and keeps its smoke out of the rest of the mine.</p>
+    <p>Battery-powered equipment (marked BAT on the map) is an ignition source even after the power is cut at the power center, because nothing there shuts off a battery. Never carry explosive gas to it.</p>
 
     <h2>Measuring airflow</h2>
     <p>You may be asked for the direction and velocity of the air in part of the mine. You report your readings, and the command center works out the quantity and compares it with the mine's normal readings.</p>
@@ -192,7 +193,7 @@
     var dead = panel(3, 3, { fixed: bh(['B2-C2', 'B1-C1']), bad: { 'A3-A4': 'gas' } });
     dead.nodes.A4 = [0, -2];
     dead.edges.push('A3-A4');
-    var reg = panel(3, 3, { fixed: bh(['B1-C1']) });
+    var reg = panel(3, 3, { fixed: bh(['B1-C1']), crews: ['B2-C2', 'B3-C3'] });
     var fire = fireIn(panel(3, 3, { fixed: bh(['B2-C2', 'B1-C1']) }), 'A2-B2');
     var over = crossing('overcast');
     var figs = {

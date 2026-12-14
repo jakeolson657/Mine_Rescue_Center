@@ -78,13 +78,14 @@
     <div class="tu-pair"><figure><div data-fig="checkNo"></div><figcaption>The check curtain between B1 and C1 is down. The air cuts across there.</figcaption></figure>
         <figure><div data-fig="checkYes"></div><figcaption>Hung again, it turns the air up to the face.</figcaption></figure></div>
     <h3>Line brattice</h3>
-    <p><b>Line brattice</b> (line curtain) is brattice cloth or plastic hung from the end of a check curtain to within ten feet of the working face, to carry intake air from the last open crosscut to the face. It is extended as mining advances. Teams use it to sweep out or ventilate a room or area, or to split an air current as they advance ventilation.</p>
+    <p><b>Line brattice</b> (line curtain) is brattice cloth or plastic hung from the end of a check curtain to within ten feet of the working face, to carry intake air from the last open crosscut to the face. It is extended as mining advances. Line brattice works only if air is moving past the mouth of the entry or room. Fasten it to the pillar corner that catches the air going past and turns it in, so all of that air has to go up one side of the curtain and back down the other. Teams use it to sweep out or ventilate a room or area, or to split an air current as they advance ventilation.</p>
     <div class="tu-pair"><figure><div data-fig="deadNo"></div><figcaption>No brattice: the methane at the face does not move.</figcaption></figure>
         <figure><div data-fig="deadYes"></div><figcaption>Brattice from the last open crosscut carries air to the face and the methane out to the return.</figcaption></figure></div>
     <h3>Auxiliary fans and tubing</h3>
     <p>Where continuous miners make a lot of dust, an <b>auxiliary fan and tubing</b> can blow air to the face or exhaust it away, instead of line brattice that would be in the miner's way. Exhausting systems use rigid tubing and blowing systems use collapsible tubing.</p>
     <h3>Overcasts and undercasts</h3>
     <p>Where intake and return cross, an <b>overcast</b> carries one over the other like an enclosed bridge above the roof line, usually block walls with a roof of pre-stressed concrete, rail ties or steel beams. Overcasts often carry air over a belt so it does not mix with the belt air. Some are pipes running from one stopping to another. An <b>undercast</b> is a tunnel under the floor; they are rare because they fill with water and debris.</p>
+    <p>A roof fall or explosion can damage an overcast so it leaks intake air straight into the return. A team cannot rebuild an overcast, so the leak has to be handled with the controls around it.</p>
     <div class="tu-pair"><figure><div data-fig="over"></div><figcaption>The A return crosses over the B and C intake entries on overcasts at B1 and C1 to reach the fan. The two air currents do not mix.</figcaption></figure></div>
     <h3>Mine doors and air locks</h3>
     <p>Mine doors are used where traffic is heavy, such as haulageways. They are usually hung in pairs to form an <b>air lock</b>, so the ventilation does not change when one is opened: open and close them one at a time. They are hung so air pressure pushes them closed, but always close a door behind you. If the air is reversed, the pressure no longer holds them shut.</p>
@@ -114,6 +115,7 @@
         <figure><div data-fig="fireYes"></div><figcaption>A temporary stopping on the intake side of the fire (between A2 and the triangle) leaves it in a dead end, starved. The smoke stays with it and the face clears.</figcaption></figure>
         <figure><div data-fig="fireBack"></div><figcaption>Built on the fire's return side instead, it leaves the fire open to the intake air in the A entry, and the smoke rolls back into it.</figcaption></figure></div>
     <p>A red triangle marks a fire. Which side of it you build on matters. Build on the intake side, the side the air comes from: cut off there, the fire is starved, the air downstream clears and the fresh air reaches farther. A fire goes out only once it is <b>sealed</b>, with every way into the fire area closed, and starved of oxygen. Until it can be sealed, closing its intake side keeps it from growing and keeps its smoke out of the rest of the mine.</p>
+    <p>Battery-powered equipment (marked BAT on the map) is an ignition source even when the section is de-energized, because that does not shut off a battery. Never carry methane to it.</p>
     <p>Worse still is sweeping methane over a fire. Here the face crosscut is full of methane and a fire burns in the return:</p>
     <div class="tu-pair"><figure><div data-fig="gasNo"></div><figcaption>Rebuilding the blown stopping alone sweeps the methane down the return and across the fire.</figcaption></figure>
         <figure><div data-fig="gasYes"></div><figcaption>Closing the fire crosscut on its intake side (C3) too keeps air and methane off the fire.</figcaption></figure></div>
@@ -241,7 +243,7 @@
     var dead = panel(3, 3, { fixed: st(['B2-C2', 'B1-C1']), bad: { 'A3-A4': 'gas' } });
     dead.nodes.A4 = [0, -2];
     dead.edges.push('A3-A4');
-    var reg = panel(3, 3, { fixed: st(['B1-C1']) });
+    var reg = panel(3, 3, { fixed: st(['B1-C1']), crews: ['B2-C2', 'B3-C3'] });
     var fire = fireIn(panel(3, 3, { fixed: st(['B2-C2', 'B1-C1']) }), 'A2-B2');
     var over = crossing('overcast');
     var check = panel(3, 3, { fixed: st(['B2-C2']), doors: { 'B1-C1': 'checkDown' } });
