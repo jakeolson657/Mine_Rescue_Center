@@ -236,7 +236,21 @@ def sof_practice(request, test_slug):
     })
 
 
+# The benching trainer is still in development: only these accounts can see
+# it (its link on /training/ and the trainer page itself). Everyone else gets
+# a 404, as if it didn't exist. To open it to everyone, make
+# can_see_bench_trainer return True.
+BENCH_TRAINER_EMAILS = {'info@minerescuecenter.com', 'jakeolson44557@gmail.com'}
+
+
+def can_see_bench_trainer(request):
+    user = request.user
+    return user.is_authenticated and (user.email or '').strip().lower() in BENCH_TRAINER_EMAILS
+
+
 def bench_trainer(request, unit_slug):
+    if not can_see_bench_trainer(request):
+        raise Http404('No trainer for that apparatus')
     unit = trainer_unit(unit_slug)
     if unit is None:
         raise Http404('No trainer for that apparatus')
@@ -429,7 +443,7 @@ def training_resources(request):
         unit.manual_resources = [r for r in unit.resources.all() if not r.is_sds]
         unit.sds_resources = [r for r in unit.resources.all() if r.is_sds]
         unit.parts = unit_for_apparatus(unit.name)
-        unit.trainer = trainer_unit(unit.parts['slug']) if unit.parts else None
+        unit.trainer = trainer_unit(unit.parts['slug']) if unit.parts and can_see_bench_trainer(request) else None
         unit.sof = sof_test(unit.parts['slug']) if unit.parts else None
 
     return render(request, 'training.html', {

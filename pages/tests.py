@@ -490,21 +490,40 @@ class VentilationTests(TestCase):
 
 
 class BenchTrainerTests(TestCase):
+    def _sign_in_allowed(self, email='info@minerescuecenter.com'):
+        from django.contrib.auth import get_user_model
+        user = get_user_model().objects.create_user('allowed', email)
+        self.client.force_login(user)
+        return user
+
     def test_trainer_page_renders_with_its_data(self):
+        self._sign_in_allowed()
         response = self.client.get(reverse('bench_trainer', args=['bg4']))
         self.assertContains(response, 'BG4 Benching Trainer')
         self.assertContains(response, 'id="trainer-data"')
         self.assertContains(response, 'pages/bench/trainer.js')
 
     def test_unknown_apparatus_is_404(self):
+        self._sign_in_allowed()
         self.assertEqual(self.client.get(reverse('bench_trainer', args=['nope'])).status_code, 404)
+
+    def test_trainer_hidden_from_everyone_else(self):
+        from django.contrib.auth import get_user_model
+        url = reverse('bench_trainer', args=['bg4'])
+        self.assertEqual(self.client.get(url).status_code, 404)   # signed out
+        self.assertNotContains(self.client.get(reverse('training_resources')), url)
+        self.client.force_login(get_user_model().objects.create_user('other', 'other@example.com', is_staff=True))
+        self.assertEqual(self.client.get(url).status_code, 404)   # staff isn't enough
+        self.client.logout()
+        self._sign_in_allowed('JakeOlson44557@Gmail.com')         # email match ignores case
+        self.assertEqual(self.client.get(url).status_code, 200)
 
     def test_benchman_name_saves_to_a_signed_in_account(self):
         from django.contrib.auth import get_user_model
         from forum.models import profile_for
         url = reverse('bench_trainer_name')
         self.assertEqual(self.client.post(url, {'name': 'Pat'}).status_code, 403)
-        user = get_user_model().objects.create_user('pat', 'pat@example.com')
+        user = get_user_model().objects.create_user('pat', 'info@minerescuecenter.com')
         profile = profile_for(user)
         profile.display_name = 'Pat Forum'
         profile.save()
