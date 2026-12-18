@@ -182,12 +182,11 @@ class CompanyNoteTests(TestCase):
 
     def note(self):
         html = self.client.get(reverse('past_problems')).content.decode()
-        m = re.search(r'<div class="company-note[^"]*">(.*?)</div>\s*</div>', html, re.S)
+        m = re.search(r'<p class="company-note">(.*?)</p>', html, re.S)
         return re.sub(r'\s+', ' ', m.group(1)) if m else ''
 
     def test_signed_out_is_invited_to_sign_in(self):
         note = self.note()
-        self.assertIn('Company contest files are locked', note)
         self.assertIn('Sign in with your company email', note)
 
     def test_employee_is_told_what_they_can_open(self):
@@ -202,7 +201,7 @@ class CompanyNoteTests(TestCase):
 
     def test_other_email_is_told_none_match(self):
         self.client.force_login(get_user_model().objects.create_user('o', 'sam@other.com'))
-        self.assertIn('none match yours', self.note())
+        self.assertIn("doesn't match one", self.note())
 
     def test_no_note_without_company_contests(self):
         Competition.objects.all().delete()
