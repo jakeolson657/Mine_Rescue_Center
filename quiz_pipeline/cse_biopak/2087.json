@@ -1,0 +1,356 @@
+{
+ "source_pk": 2087,
+ "title": "BioPak 240R Written Test",
+ "questions": [
+  {
+   "text": "The manual(s) are the minimum recommended __________ for maintaining the BioPak 240R",
+   "choices": [
+    {
+     "text": "guidelines",
+     "is_correct": false
+    },
+    {
+     "text": "procedures",
+     "is_correct": true
+    },
+    {
+     "text": "suggestions",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Failure to follow the minimum procedures presented in the manual(s) may violate government or agency approvals as well as void the manufacturer’s __________",
+   "choices": [
+    {
+     "text": "certification",
+     "is_correct": false
+    },
+    {
+     "text": "agreement",
+     "is_correct": false
+    },
+    {
+     "text": "warranty",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Apparatus that are pre-packed with the carbon dioxide scrubber shall be stored within the specific storage temperature and humidity levels and must be sealed __________ in the apparatus",
+   "choices": [
+    {
+     "text": "tightly",
+     "is_correct": false
+    },
+    {
+     "text": "air-tight",
+     "is_correct": true
+    },
+    {
+     "text": "securely",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Failure to install the moisture pad will result in scrubber flooding and cause elevated carbon dioxide levels in the __________ gas",
+   "choices": [
+    {
+     "text": "inhalation",
+     "is_correct": true
+    },
+    {
+     "text": "exhalation",
+     "is_correct": false
+    },
+    {
+     "text": "oxygen",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Install two carbon dioxide scrubber canisters into the breathing chamber making sure that they are properly aligned and fully __________",
+   "choices": [
+    {
+     "text": "secured",
+     "is_correct": false
+    },
+    {
+     "text": "inserted",
+     "is_correct": false
+    },
+    {
+     "text": "seated",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The alarm system battery shall be replaced after 200-hours of use, every 6-months or after the alarm system low battery alarm __________ with corresponding horn sounding",
+   "choices": [
+    {
+     "text": "activates",
+     "is_correct": false
+    },
+    {
+     "text": "flashes",
+     "is_correct": true
+    },
+    {
+     "text": "appears",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The Cylinder should be inspected regularly for signs of damage to the outer __________",
+   "choices": [
+    {
+     "text": "shell",
+     "is_correct": false
+    },
+    {
+     "text": "surface",
+     "is_correct": false
+    },
+    {
+     "text": "wrapping",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "BioPak’s that have been placed in long term storage should have the Long-Term Maintenance Procedure conducted every-__________ months",
+   "choices": [
+    {
+     "text": "3",
+     "is_correct": false
+    },
+    {
+     "text": "6",
+     "is_correct": true
+    },
+    {
+     "text": "12",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Never pry an O-ring from its glands with a __________",
+   "choices": [
+    {
+     "text": "wrench",
+     "is_correct": false
+    },
+    {
+     "text": "screwdriver",
+     "is_correct": true
+    },
+    {
+     "text": "pick",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Cristo-Lube and Dow-111 are the only __________ approved for use in the apparatus",
+   "choices": [
+    {
+     "text": "lubricants",
+     "is_correct": true
+    },
+    {
+     "text": "cleaners",
+     "is_correct": false
+    },
+    {
+     "text": "sealants",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Part 2: Demand ______ Tube",
+   "choices": [
+    {
+     "text": "Feed",
+     "is_correct": true
+    },
+    {
+     "text": "Line",
+     "is_correct": false
+    },
+    {
+     "text": "Hose",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_post11_written_tests_2026_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 6: ______ Add Fitting",
+   "choices": [
+    {
+     "text": "Demand",
+     "is_correct": false
+    },
+    {
+     "text": "Constant",
+     "is_correct": true
+    },
+    {
+     "text": "Flow",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_post11_written_tests_2026_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 9: ______ Add Fitting",
+   "choices": [
+    {
+     "text": "Demand",
+     "is_correct": true
+    },
+    {
+     "text": "Flow",
+     "is_correct": false
+    },
+    {
+     "text": "Constant",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_post11_written_tests_2026_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 11: Demand Valve ______",
+   "choices": [
+    {
+     "text": "Bushing",
+     "is_correct": false
+    },
+    {
+     "text": "Hose",
+     "is_correct": false
+    },
+    {
+     "text": "Gasket",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_post11_written_tests_2026_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 14: ______ Diaphragm",
+   "choices": [
+    {
+     "text": "Pliable",
+     "is_correct": false
+    },
+    {
+     "text": "Flexible",
+     "is_correct": true
+    },
+    {
+     "text": "Breathing",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_post11_written_tests_2026_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 1: Manifold Block w/ ______ Switch",
+   "choices": [
+    {
+     "text": "Pressure",
+     "is_correct": true
+    },
+    {
+     "text": "Flow",
+     "is_correct": false
+    },
+    {
+     "text": "Add",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_post11_written_tests_2026_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 2: Constant ______ Flow Restrictor Assembly",
+   "choices": [
+    {
+     "text": "Pressure",
+     "is_correct": false
+    },
+    {
+     "text": "Flow",
+     "is_correct": false
+    },
+    {
+     "text": "Add",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_post11_written_tests_2026_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 3: ______ Elbow Fitting",
+   "choices": [
+    {
+     "text": "Angle",
+     "is_correct": false
+    },
+    {
+     "text": "Swivel",
+     "is_correct": true
+    },
+    {
+     "text": "Connection",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_post11_written_tests_2026_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 3: Valve ______",
+   "choices": [
+    {
+     "text": "Collar",
+     "is_correct": true
+    },
+    {
+     "text": "Stem",
+     "is_correct": false
+    },
+    {
+     "text": "Connector",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_post11_written_tests_2026_biopak_240r_written_test_p5.png"
+  },
+  {
+   "text": "Part 4: ______ O-Ring",
+   "choices": [
+    {
+     "text": "External",
+     "is_correct": false
+    },
+    {
+     "text": "Inner",
+     "is_correct": false
+    },
+    {
+     "text": "Interior",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_post11_written_tests_2026_biopak_240r_written_test_p5.png"
+  }
+ ]
+}

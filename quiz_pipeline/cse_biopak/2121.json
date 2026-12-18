@@ -1,0 +1,356 @@
+{
+ "source_pk": 2121,
+ "title": "BioPak 240R Written Test",
+ "questions": [
+  {
+   "text": "Use only exact ____________________ parts in the configuration as specified by the manufacturer",
+   "choices": [
+    {
+     "text": "replacement",
+     "is_correct": true
+    },
+    {
+     "text": "substitute",
+     "is_correct": false
+    },
+    {
+     "text": "spare",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The battery is to be changed in ____________________ air only",
+   "choices": [
+    {
+     "text": "compressed",
+     "is_correct": false
+    },
+    {
+     "text": "fresh",
+     "is_correct": true
+    },
+    {
+     "text": "filtered",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Do not open the cylinder valve in the presence of open flame, ____________________, or high radiant heat",
+   "choices": [
+    {
+     "text": "sparks",
+     "is_correct": true
+    },
+    {
+     "text": "explosive",
+     "is_correct": false
+    },
+    {
+     "text": "ignition",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The use of an SCBA will add to the ____________________ and stress of the user",
+   "choices": [
+    {
+     "text": "workload",
+     "is_correct": true
+    },
+    {
+     "text": "duration",
+     "is_correct": false
+    },
+    {
+     "text": "pressure",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The BioPak 240 Revolution is approved when the oxygen cylinder is fully charged with compressed medical or aviation grade oxygen at ____________________ psi",
+   "choices": [
+    {
+     "text": "1500",
+     "is_correct": false
+    },
+    {
+     "text": "2800",
+     "is_correct": false
+    },
+    {
+     "text": "3000",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Always check for a current ____________________ test date",
+   "choices": [
+    {
+     "text": "hydrostatic",
+     "is_correct": true
+    },
+    {
+     "text": "pressure",
+     "is_correct": false
+    },
+    {
+     "text": "safety",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A good ____________________ seal is important to achieving full protection and proper SCBA duration",
+   "choices": [
+    {
+     "text": "cylinder",
+     "is_correct": false
+    },
+    {
+     "text": "facepiece",
+     "is_correct": true
+    },
+    {
+     "text": "facemask",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Turn-Around maintenance procedures should be performed as soon as possible after each ____________________",
+   "choices": [
+    {
+     "text": "inspection",
+     "is_correct": false
+    },
+    {
+     "text": "use",
+     "is_correct": true
+    },
+    {
+     "text": "cleaning",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "DO NOT ____________________ the Alarm Module during turn-around maintenance",
+   "choices": [
+    {
+     "text": "remove",
+     "is_correct": false
+    },
+    {
+     "text": "submerge",
+     "is_correct": true
+    },
+    {
+     "text": "connect",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Do not allow oil, grease, or other ___________________ materials to come in contact with cylinder, cylinder valve or cylinder pressure regulator to prevent possible ignition",
+   "choices": [
+    {
+     "text": "abrasive",
+     "is_correct": false
+    },
+    {
+     "text": "hazardous",
+     "is_correct": false
+    },
+    {
+     "text": "foreign",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Part 1: Coolant ______",
+   "choices": [
+    {
+     "text": "Assembly",
+     "is_correct": false
+    },
+    {
+     "text": "Ice",
+     "is_correct": false
+    },
+    {
+     "text": "Lid",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_wkmi_written_tests_2026_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 2: Center Section ______",
+   "choices": [
+    {
+     "text": "Cover",
+     "is_correct": false
+    },
+    {
+     "text": "Lid",
+     "is_correct": true
+    },
+    {
+     "text": "Assembly",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_wkmi_written_tests_2026_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 2: ______ O-Ring",
+   "choices": [
+    {
+     "text": "Interior",
+     "is_correct": false
+    },
+    {
+     "text": "Exterior",
+     "is_correct": true
+    },
+    {
+     "text": "Internal",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_wkmi_written_tests_2026_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 3: Valve ______",
+   "choices": [
+    {
+     "text": "Sleeve",
+     "is_correct": false
+    },
+    {
+     "text": "Seat",
+     "is_correct": false
+    },
+    {
+     "text": "Collar",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_wkmi_written_tests_2026_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 4: ______ O-Ring",
+   "choices": [
+    {
+     "text": "Interior",
+     "is_correct": true
+    },
+    {
+     "text": "Exterior",
+     "is_correct": false
+    },
+    {
+     "text": "Internal",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_wkmi_written_tests_2026_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 5: Valve ______",
+   "choices": [
+    {
+     "text": "Housing",
+     "is_correct": false
+    },
+    {
+     "text": "Assembly",
+     "is_correct": true
+    },
+    {
+     "text": "Body",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_wkmi_written_tests_2026_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 1: ______ Assembly",
+   "choices": [
+    {
+     "text": "Canister",
+     "is_correct": false
+    },
+    {
+     "text": "Form",
+     "is_correct": false
+    },
+    {
+     "text": "Base",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_wkmi_written_tests_2026_biopak_240r_written_test_p5.png"
+  },
+  {
+   "text": "Part 2: Freeze ______",
+   "choices": [
+    {
+     "text": "Form",
+     "is_correct": false
+    },
+    {
+     "text": "Tube",
+     "is_correct": true
+    },
+    {
+     "text": "Container",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_wkmi_written_tests_2026_biopak_240r_written_test_p5.png"
+  },
+  {
+   "text": "Part 3: Top ______",
+   "choices": [
+    {
+     "text": "Cover",
+     "is_correct": false
+    },
+    {
+     "text": "Lid",
+     "is_correct": false
+    },
+    {
+     "text": "Plate",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_wkmi_written_tests_2026_biopak_240r_written_test_p5.png"
+  },
+  {
+   "text": "Part 4: Wing ______",
+   "choices": [
+    {
+     "text": "Nut",
+     "is_correct": true
+    },
+    {
+     "text": "Screw",
+     "is_correct": false
+    },
+    {
+     "text": "Cap",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_wkmi_written_tests_2026_biopak_240r_written_test_p5.png"
+  }
+ ]
+}

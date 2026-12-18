@@ -1,0 +1,356 @@
+{
+ "source_pk": 2167,
+ "title": "BioPak 240R Written Test",
+ "questions": [
+  {
+   "text": "Always handle oxygen cylinders with care to _______  _______",
+   "choices": [
+    {
+     "text": "prevent accident",
+     "is_correct": false
+    },
+    {
+     "text": "prevent damage",
+     "is_correct": true
+    },
+    {
+     "text": "prevent leaks",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The battery is to be changed in _______ air only",
+   "choices": [
+    {
+     "text": "fresh",
+     "is_correct": true
+    },
+    {
+     "text": "ambient",
+     "is_correct": false
+    },
+    {
+     "text": "zero",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "If the optional magnetic wiper is utilized soak _______ chamois surfaces of the wiper pieces with water",
+   "choices": [
+    {
+     "text": "one",
+     "is_correct": false
+    },
+    {
+     "text": "inside",
+     "is_correct": false
+    },
+    {
+     "text": "both",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The BioPak breathing chamber has a _______ Volume greater than 6 liters",
+   "choices": [
+    {
+     "text": "Total",
+     "is_correct": false
+    },
+    {
+     "text": "Pressure",
+     "is_correct": false
+    },
+    {
+     "text": "Tidal",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The use of an ________ will add to the workload and stress of the user",
+   "choices": [
+    {
+     "text": "240R",
+     "is_correct": false
+    },
+    {
+     "text": "BioPak",
+     "is_correct": false
+    },
+    {
+     "text": "SCBA",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "During an alarm test the LED indication should turn to a flashing red with a horn sounding when the pressure gauge reads between ________ psi",
+   "choices": [
+    {
+     "text": "550-1000",
+     "is_correct": false
+    },
+    {
+     "text": "650-1000",
+     "is_correct": true
+    },
+    {
+     "text": "750-1000",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Claustrophobia or _______ when wearing a SCBA could limit or prevent the use of the BioPak 240 Revolution",
+   "choices": [
+    {
+     "text": "Hypertension",
+     "is_correct": false
+    },
+    {
+     "text": "Anxiety",
+     "is_correct": true
+    },
+    {
+     "text": "Anxiousness",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The _______ gauge is protected against sudden loss of oxygen in the event of the gauge line severing by a manual disconnect located at the gauge pass through point of the housing",
+   "choices": [
+    {
+     "text": "pressure",
+     "is_correct": true
+    },
+    {
+     "text": "exterior",
+     "is_correct": false
+    },
+    {
+     "text": "oxygen",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A foreign gas may cause cylinder _______",
+   "choices": [
+    {
+     "text": "corrosion",
+     "is_correct": true
+    },
+    {
+     "text": "deterioration",
+     "is_correct": false
+    },
+    {
+     "text": "failure",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Cylinders that have been hydro-static tested shall be cleaned for high-pressure oxygen service per _______  _______",
+   "choices": [
+    {
+     "text": "manufacturer Standards",
+     "is_correct": false
+    },
+    {
+     "text": "Industry Standards",
+     "is_correct": false
+    },
+    {
+     "text": "national standards",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Part 1: Coolant ______",
+   "choices": [
+    {
+     "text": "Assembly",
+     "is_correct": false
+    },
+    {
+     "text": "Ice",
+     "is_correct": false
+    },
+    {
+     "text": "Lid",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2025_wkmi_written_tests_2025_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 2: Center Section ______",
+   "choices": [
+    {
+     "text": "Cover",
+     "is_correct": false
+    },
+    {
+     "text": "Lid",
+     "is_correct": true
+    },
+    {
+     "text": "Assembly",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2025_wkmi_written_tests_2025_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 2: ______ O-Ring",
+   "choices": [
+    {
+     "text": "Interior",
+     "is_correct": false
+    },
+    {
+     "text": "Exterior",
+     "is_correct": true
+    },
+    {
+     "text": "Internal",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2025_wkmi_written_tests_2025_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 3: Valve ______",
+   "choices": [
+    {
+     "text": "Sleeve",
+     "is_correct": false
+    },
+    {
+     "text": "Seat",
+     "is_correct": false
+    },
+    {
+     "text": "Collar",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2025_wkmi_written_tests_2025_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 4: ______ O-Ring",
+   "choices": [
+    {
+     "text": "Interior",
+     "is_correct": true
+    },
+    {
+     "text": "Exterior",
+     "is_correct": false
+    },
+    {
+     "text": "Internal",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2025_wkmi_written_tests_2025_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 5: Valve ______",
+   "choices": [
+    {
+     "text": "Housing",
+     "is_correct": false
+    },
+    {
+     "text": "Assembly",
+     "is_correct": true
+    },
+    {
+     "text": "Body",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2025_wkmi_written_tests_2025_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 1: ______ Assembly",
+   "choices": [
+    {
+     "text": "Canister",
+     "is_correct": false
+    },
+    {
+     "text": "Form",
+     "is_correct": false
+    },
+    {
+     "text": "Base",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2025_wkmi_written_tests_2025_biopak_240r_written_test_p5.png"
+  },
+  {
+   "text": "Part 2: Freeze ______",
+   "choices": [
+    {
+     "text": "Form",
+     "is_correct": false
+    },
+    {
+     "text": "Tube",
+     "is_correct": true
+    },
+    {
+     "text": "Container",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2025_wkmi_written_tests_2025_biopak_240r_written_test_p5.png"
+  },
+  {
+   "text": "Part 3: Top ______",
+   "choices": [
+    {
+     "text": "Cover",
+     "is_correct": false
+    },
+    {
+     "text": "Lid",
+     "is_correct": false
+    },
+    {
+     "text": "Plate",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2025_wkmi_written_tests_2025_biopak_240r_written_test_p5.png"
+  },
+  {
+   "text": "Part 4: Wing ______",
+   "choices": [
+    {
+     "text": "Nut",
+     "is_correct": true
+    },
+    {
+     "text": "Screw",
+     "is_correct": false
+    },
+    {
+     "text": "Cap",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2025_wkmi_written_tests_2025_biopak_240r_written_test_p5.png"
+  }
+ ]
+}

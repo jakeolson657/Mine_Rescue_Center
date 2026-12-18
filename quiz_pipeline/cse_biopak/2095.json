@@ -1,0 +1,356 @@
+{
+ "source_pk": 2095,
+ "title": "BioPak 240R Written Test",
+ "questions": [
+  {
+   "text": "Replace the battery when the low battery alarm has activated, after ____________________ hours of use or every 6 months whichever comes first",
+   "choices": [
+    {
+     "text": "100",
+     "is_correct": false
+    },
+    {
+     "text": "200",
+     "is_correct": true
+    },
+    {
+     "text": "300",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "It is acceptable to leave the oxygen cylinder in place until after ____________________ and disinfecting has been completed",
+   "choices": [
+    {
+     "text": "cleaning",
+     "is_correct": false
+    },
+    {
+     "text": "washing",
+     "is_correct": true
+    },
+    {
+     "text": "inspection",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Immediately after completion of BioPak use, remove the used ____________________ scrubber canisters",
+   "choices": [
+    {
+     "text": "0sorb",
+     "is_correct": false
+    },
+    {
+     "text": "CO2",
+     "is_correct": true
+    },
+    {
+     "text": "Carbon Manoxide",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Do not allow any fluids to contact the input port of the pressure ___________",
+   "choices": [
+    {
+     "text": "regulator",
+     "is_correct": true
+    },
+    {
+     "text": "valve",
+     "is_correct": false
+    },
+    {
+     "text": "gauge",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Use only cleaners and disinfectants that are ____________________ by Biomarine",
+   "choices": [
+    {
+     "text": "approved",
+     "is_correct": true
+    },
+    {
+     "text": "recommended",
+     "is_correct": false
+    },
+    {
+     "text": "required",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Thoroughly rinse all components in clean water to remove all ____________________ solution",
+   "choices": [
+    {
+     "text": "cleaning",
+     "is_correct": false
+    },
+    {
+     "text": "disinfectant",
+     "is_correct": true
+    },
+    {
+     "text": "portionpak",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Chronic Obstructive Pulmonary Disease could _________________ or prevent the use of the BioPak 240 Revolution",
+   "choices": [
+    {
+     "text": "reduce",
+     "is_correct": false
+    },
+    {
+     "text": "limit",
+     "is_correct": true
+    },
+    {
+     "text": "restrict",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Place freeze forms onto a level surface in a freezer for a minimum of _________________- hour period at a temperature of 10 degrees F or less",
+   "choices": [
+    {
+     "text": "6",
+     "is_correct": false
+    },
+    {
+     "text": "8",
+     "is_correct": true
+    },
+    {
+     "text": "12",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "If the optional magnetic wiper is utilized soak both ____________________ surfaces of the wiper pieces with water",
+   "choices": [
+    {
+     "text": "rubber",
+     "is_correct": false
+    },
+    {
+     "text": "chamois",
+     "is_correct": true
+    },
+    {
+     "text": "foam",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The manual(s) are the ____________________ recommended procedures for maintaining the BioPak 240R",
+   "choices": [
+    {
+     "text": "minimum",
+     "is_correct": true
+    },
+    {
+     "text": "approved",
+     "is_correct": false
+    },
+    {
+     "text": "maximum",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Part 3: ______ Feed Tube",
+   "choices": [
+    {
+     "text": "Bypass",
+     "is_correct": false
+    },
+    {
+     "text": "Return",
+     "is_correct": false
+    },
+    {
+     "text": "Oxygen",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_kmi_written_tests_2026_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 6: ______ Push Button",
+   "choices": [
+    {
+     "text": "Relief Valve",
+     "is_correct": false
+    },
+    {
+     "text": "Bypass Valve",
+     "is_correct": true
+    },
+    {
+     "text": "Minimum Valve",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_kmi_written_tests_2026_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 7: ______ Valve",
+   "choices": [
+    {
+     "text": "Relief",
+     "is_correct": false
+    },
+    {
+     "text": "Bypass",
+     "is_correct": true
+    },
+    {
+     "text": "Minimum",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_kmi_written_tests_2026_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 9: Oxygen ______ Assembly",
+   "choices": [
+    {
+     "text": "Regulator",
+     "is_correct": true
+    },
+    {
+     "text": "Distributor",
+     "is_correct": false
+    },
+    {
+     "text": "Sensor",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_kmi_written_tests_2026_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 11: Remote Gauge ______",
+   "choices": [
+    {
+     "text": "Unit",
+     "is_correct": false
+    },
+    {
+     "text": "Display",
+     "is_correct": false
+    },
+    {
+     "text": "Assembly",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_kmi_written_tests_2026_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 2: ______ Springs",
+   "choices": [
+    {
+     "text": "Air Bag",
+     "is_correct": false
+    },
+    {
+     "text": "Housing",
+     "is_correct": false
+    },
+    {
+     "text": "Diaphragm",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_kmi_written_tests_2026_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 3: External Oxygen ______",
+   "choices": [
+    {
+     "text": "Knob",
+     "is_correct": true
+    },
+    {
+     "text": "Cap",
+     "is_correct": false
+    },
+    {
+     "text": "Adjustment",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_kmi_written_tests_2026_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 7: ______ Spacer",
+   "choices": [
+    {
+     "text": "Drain",
+     "is_correct": false
+    },
+    {
+     "text": "Shell",
+     "is_correct": false
+    },
+    {
+     "text": "Vent",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_kmi_written_tests_2026_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 12: Latch ______ Pad",
+   "choices": [
+    {
+     "text": "Rubber",
+     "is_correct": false
+    },
+    {
+     "text": "Foam",
+     "is_correct": true
+    },
+    {
+     "text": "Cushion",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_kmi_written_tests_2026_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 16: Oxygen ______ Hold-Down Strap",
+   "choices": [
+    {
+     "text": "Cylinder",
+     "is_correct": true
+    },
+    {
+     "text": "Bottle",
+     "is_correct": false
+    },
+    {
+     "text": "Canister",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_kmi_written_tests_2026_biopak_240r_written_test_p4.png"
+  }
+ ]
+}

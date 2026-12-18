@@ -1,0 +1,356 @@
+{
+ "source_pk": 2145,
+ "title": "BioPak 240R Written Test",
+ "questions": [
+  {
+   "text": "The BioPak weight fully charged is _______ pounds",
+   "choices": [
+    {
+     "text": "32",
+     "is_correct": false
+    },
+    {
+     "text": "33",
+     "is_correct": false
+    },
+    {
+     "text": "34",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "For extreme temperature ranges, the BioPak should be configured with ice coolers. When ambient temperatures are greater than _______ degrees F the recommended duration is no more than 15 minutes and is limited by human endurance",
+   "choices": [
+    {
+     "text": "110",
+     "is_correct": false
+    },
+    {
+     "text": "125",
+     "is_correct": false
+    },
+    {
+     "text": "140",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "If the optional magnetic wiper is utilized soak _______ chamois surfaces of the wiper pieces with water",
+   "choices": [
+    {
+     "text": "one",
+     "is_correct": false
+    },
+    {
+     "text": "inside",
+     "is_correct": false
+    },
+    {
+     "text": "both",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The flow test results at ________ feet at a cylinder pressure of 1500-2000 shall be 1.8-2.4 liters per minute",
+   "choices": [
+    {
+     "text": "0-5200",
+     "is_correct": false
+    },
+    {
+     "text": "0-5280",
+     "is_correct": true
+    },
+    {
+     "text": "0-5320",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Do not re-use CO2 ________  _______",
+   "choices": [
+    {
+     "text": "scrubber cartridge",
+     "is_correct": false
+    },
+    {
+     "text": "cartridge chemical",
+     "is_correct": false
+    },
+    {
+     "text": "scrubber chemical",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "During an alarm test the LED indication should turn to a flashing red with a horn sounding when the pressure gauge reads between ________ psi",
+   "choices": [
+    {
+     "text": "550-1000",
+     "is_correct": false
+    },
+    {
+     "text": "650-1000",
+     "is_correct": true
+    },
+    {
+     "text": "750-1000",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Claustrophobia or _______ when wearing a SCBA could limit or prevent the use of the BioPak 240 Revolution",
+   "choices": [
+    {
+     "text": "Hypertension",
+     "is_correct": false
+    },
+    {
+     "text": "Anxiety",
+     "is_correct": true
+    },
+    {
+     "text": "Anxiousness",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The _______ gauge is protected against sudden loss of oxygen in the event of the gauge line severing by a manual disconnect located at the gauge pass through point of the housing",
+   "choices": [
+    {
+     "text": "pressure",
+     "is_correct": true
+    },
+    {
+     "text": "exterior",
+     "is_correct": false
+    },
+    {
+     "text": "oxygen",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A foreign gas may cause cylinder _______",
+   "choices": [
+    {
+     "text": "corrosion",
+     "is_correct": true
+    },
+    {
+     "text": "deterioration",
+     "is_correct": false
+    },
+    {
+     "text": "failure",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Cylinders that have been hydro-static tested shall be cleaned for high-pressure oxygen service per _______  _______",
+   "choices": [
+    {
+     "text": "manufacturer Standards",
+     "is_correct": false
+    },
+    {
+     "text": "Industry Standards",
+     "is_correct": false
+    },
+    {
+     "text": "national standards",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Part 3: ______ Feed Tube",
+   "choices": [
+    {
+     "text": "Bypass",
+     "is_correct": false
+    },
+    {
+     "text": "Return",
+     "is_correct": false
+    },
+    {
+     "text": "Oxygen",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2024_nationals_written_tests_2024_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 6: ______ Push Button",
+   "choices": [
+    {
+     "text": "Relief Valve",
+     "is_correct": false
+    },
+    {
+     "text": "Bypass Valve",
+     "is_correct": true
+    },
+    {
+     "text": "Minimum Valve",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2024_nationals_written_tests_2024_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 7: ______ Valve",
+   "choices": [
+    {
+     "text": "Relief",
+     "is_correct": false
+    },
+    {
+     "text": "Bypass",
+     "is_correct": true
+    },
+    {
+     "text": "Minimum",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2024_nationals_written_tests_2024_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 9: Oxygen ______ Assembly",
+   "choices": [
+    {
+     "text": "Regulator",
+     "is_correct": true
+    },
+    {
+     "text": "Distributor",
+     "is_correct": false
+    },
+    {
+     "text": "Sensor",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2024_nationals_written_tests_2024_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 11: Remote Gauge ______",
+   "choices": [
+    {
+     "text": "Unit",
+     "is_correct": false
+    },
+    {
+     "text": "Display",
+     "is_correct": false
+    },
+    {
+     "text": "Assembly",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2024_nationals_written_tests_2024_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 2: ______ Springs",
+   "choices": [
+    {
+     "text": "Air Bag",
+     "is_correct": false
+    },
+    {
+     "text": "Housing",
+     "is_correct": false
+    },
+    {
+     "text": "Diaphragm",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2024_nationals_written_tests_2024_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 3: External Oxygen ______",
+   "choices": [
+    {
+     "text": "Knob",
+     "is_correct": true
+    },
+    {
+     "text": "Cap",
+     "is_correct": false
+    },
+    {
+     "text": "Adjustment",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2024_nationals_written_tests_2024_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 7: ______ Spacer",
+   "choices": [
+    {
+     "text": "Drain",
+     "is_correct": false
+    },
+    {
+     "text": "Shell",
+     "is_correct": false
+    },
+    {
+     "text": "Vent",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2024_nationals_written_tests_2024_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 12: Latch ______ Pad",
+   "choices": [
+    {
+     "text": "Rubber",
+     "is_correct": false
+    },
+    {
+     "text": "Foam",
+     "is_correct": true
+    },
+    {
+     "text": "Cushion",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2024_nationals_written_tests_2024_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 16: Oxygen ______ Hold-Down Strap",
+   "choices": [
+    {
+     "text": "Cylinder",
+     "is_correct": true
+    },
+    {
+     "text": "Bottle",
+     "is_correct": false
+    },
+    {
+     "text": "Canister",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2024_nationals_written_tests_2024_biopak_240r_written_test_p4.png"
+  }
+ ]
+}

@@ -1,0 +1,356 @@
+{
+ "source_pk": 2091,
+ "title": "BioPak 240R Written Test",
+ "questions": [
+  {
+   "text": "The BioPak can be used in temperatures as low as __________ °F",
+   "choices": [
+    {
+     "text": "0",
+     "is_correct": false
+    },
+    {
+     "text": "-5",
+     "is_correct": true
+    },
+    {
+     "text": "32",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A foreign gas may cause cylinder __________",
+   "choices": [
+    {
+     "text": "expansion",
+     "is_correct": false
+    },
+    {
+     "text": "corrosion",
+     "is_correct": true
+    },
+    {
+     "text": "cooling",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Do not open the cylinder valve in the presence of __________",
+   "choices": [
+    {
+     "text": "loud noise",
+     "is_correct": false
+    },
+    {
+     "text": "open flame",
+     "is_correct": true
+    },
+    {
+     "text": "low pressure",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Replace the battery after 200 hours of use or every __________ months",
+   "choices": [
+    {
+     "text": "3",
+     "is_correct": false
+    },
+    {
+     "text": "12",
+     "is_correct": false
+    },
+    {
+     "text": "6",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Turn-around maintenance should be performed __________ after each use",
+   "choices": [
+    {
+     "text": "immediately",
+     "is_correct": true
+    },
+    {
+     "text": "weekly",
+     "is_correct": false
+    },
+    {
+     "text": "monthly",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Oxygen will not cause ignition without an __________ source",
+   "choices": [
+    {
+     "text": "ignition",
+     "is_correct": true
+    },
+    {
+     "text": "oxygen",
+     "is_correct": false
+    },
+    {
+     "text": "fuel",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Cylinders must be hydrostatically tested every __________ years",
+   "choices": [
+    {
+     "text": "10",
+     "is_correct": false
+    },
+    {
+     "text": "2",
+     "is_correct": false
+    },
+    {
+     "text": "5",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Do not allow fluids to contact the __________ regulator input port",
+   "choices": [
+    {
+     "text": "air",
+     "is_correct": false
+    },
+    {
+     "text": "pressure",
+     "is_correct": true
+    },
+    {
+     "text": "oxygen",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A clean-shaven user improves the facepiece __________",
+   "choices": [
+    {
+     "text": "durability",
+     "is_correct": false
+    },
+    {
+     "text": "seal",
+     "is_correct": true
+    },
+    {
+     "text": "weight",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The oxygen cylinder contains __________ liters at 3000 psi",
+   "choices": [
+    {
+     "text": "300",
+     "is_correct": false
+    },
+    {
+     "text": "440",
+     "is_correct": true
+    },
+    {
+     "text": "600",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Part 2: Upper Housing ______",
+   "choices": [
+    {
+     "text": "Cover",
+     "is_correct": false
+    },
+    {
+     "text": "Assembly",
+     "is_correct": true
+    },
+    {
+     "text": "Shell",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_smokeaters_written_tests_2026_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 15: Ice Canister Freeze ______",
+   "choices": [
+    {
+     "text": "Sleeve",
+     "is_correct": false
+    },
+    {
+     "text": "Tube",
+     "is_correct": false
+    },
+    {
+     "text": "Form",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_smokeaters_written_tests_2026_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 21: PCM ______ Exchanger",
+   "choices": [
+    {
+     "text": "Cooler",
+     "is_correct": false
+    },
+    {
+     "text": "Ice",
+     "is_correct": false
+    },
+    {
+     "text": "Heat",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_smokeaters_written_tests_2026_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 22: Moisture Absorbent Pad ______",
+   "choices": [
+    {
+     "text": "System",
+     "is_correct": false
+    },
+    {
+     "text": "Assembly",
+     "is_correct": false
+    },
+    {
+     "text": "Set",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_smokeaters_written_tests_2026_biopak_240r_written_test_p3.png"
+  },
+  {
+   "text": "Part 1: Lower Housing ______",
+   "choices": [
+    {
+     "text": "Frame",
+     "is_correct": false
+    },
+    {
+     "text": "Shell",
+     "is_correct": true
+    },
+    {
+     "text": "Assembly",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_smokeaters_written_tests_2026_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 3: External Oxygen ______",
+   "choices": [
+    {
+     "text": "On/Off",
+     "is_correct": false
+    },
+    {
+     "text": "Knob",
+     "is_correct": true
+    },
+    {
+     "text": "Latch",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_smokeaters_written_tests_2026_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 7: Vent ______",
+   "choices": [
+    {
+     "text": "Valve",
+     "is_correct": false
+    },
+    {
+     "text": "Spacer",
+     "is_correct": true
+    },
+    {
+     "text": "Block",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_smokeaters_written_tests_2026_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 12: Latch Foam ______",
+   "choices": [
+    {
+     "text": "Spacer",
+     "is_correct": false
+    },
+    {
+     "text": "Bumper",
+     "is_correct": false
+    },
+    {
+     "text": "Pad",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_smokeaters_written_tests_2026_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 16: Oxygen Cylinder Hold-Down ______",
+   "choices": [
+    {
+     "text": "Belt",
+     "is_correct": false
+    },
+    {
+     "text": "Strap",
+     "is_correct": true
+    },
+    {
+     "text": "Assy",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_smokeaters_written_tests_2026_biopak_240r_written_test_p4.png"
+  },
+  {
+   "text": "Part 18: ______ Handle",
+   "choices": [
+    {
+     "text": "Top",
+     "is_correct": false
+    },
+    {
+     "text": "Holding",
+     "is_correct": false
+    },
+    {
+     "text": "Carrying",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/cse_2026_smokeaters_written_tests_2026_biopak_240r_written_test_p4.png"
+  }
+ ]
+}
