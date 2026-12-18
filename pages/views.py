@@ -1,10 +1,14 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.templatetags.static import static
-from django.http import Http404, HttpResponse, JsonResponse
+from django.http import FileResponse, Http404, HttpResponse, JsonResponse
 from django.views.decorators.http import require_POST
 from django.urls import reverse
 from django.conf import settings
-from django.db.models import Count
+from django.db.models import Count, Q
+from django.core.files.storage import default_storage
+from urllib.parse import urlencode
+import mimetypes
+import os
 from django.core.mail import EmailMessage
 from django.utils.text import slugify
 from django.views.generic import ListView, DetailView
@@ -17,7 +21,9 @@ from .models import (
     WRITTEN_TEST_SUBJECTS, written_test_subjects,
     InstructionGuide, CompetitionRuleDocument, PastRuleDocument, Scorecard,
     Quiz, BenchingApparatus, FirstAidResource, RopeRescueResource,
+    ProblemDocument,
 )
+from .company_access import MAP_NAME, practice_map_url, user_can_open, visible_problems
 from .forms import FeedbackForm, ProblemSubmissionForm
 from forum.models import Status, Thread, profile_for
 from .parts import find_assembly, unit_for_apparatus
@@ -110,6 +116,8 @@ def past_problems(request):
     # client when a problem is opened, so the full archive page stays light.
     for competition in competitions:
         competition.state_name = state_name(competition.location)
+        competition.locked = not user_can_open(request.user, competition)
+        unlock_url = _company_signin_url(request, competition)
         for problem in competition.problems.all():
             categories = categorize_problem(problem.title, competition.name)
             problem.category_csv = ' '.join(categories)
@@ -117,6 +125,15 @@ def past_problems(request):
             quiz_by_doc_id = {
                 q.source_document_id: q.pk for q in problem.quizzes.all() if q.source_document_id
             }
+            if competition.locked:
+                # Titles only: no file, key or quiz address leaves the server.
+                problem.docs_data = [
+                    {'title': d.title, 'locked': True, 'unlock_url': unlock_url,
+                     'tests': written_test_subjects(d.title) if is_written else []}
+                    for d in problem.documents.all()
+                ]
+                problem.docs_script_id = f'docs-{problem.pk}'
+                continue
             problem.docs_data = [
                 {
                     'title': d.title, 'url': d.file.url, 'kind': d.preview_kind,
@@ -158,10 +175,53 @@ def past_problems(request):
     })
 
 
+def _company_signin_url(request, competition):
+    """Sign-in page that comes back to this contest on the archive."""
+    if not competition.company_only:
+        return ''
+    back = reverse('past_problems') + f'#comp-{competition.pk}'
+    return reverse('forum:signin') + '?' + urlencode({'next': back})
+
+
+def _company_locked(request, competition):
+    """The page shown in place of a company contest's file or quiz."""
+    if not request.user.is_authenticated:
+        return redirect(reverse('forum:signin') + '?' + urlencode({'next': request.get_full_path()}))
+    return render(request, 'company_locked.html', {
+        'competition': competition,
+        'back_url': reverse('past_problems') + f'#comp-{competition.pk}',
+    }, status=403)
+
+
+def protected_file(request, name):
+    """Serve a company contest's file to the people allowed to open it."""
+    stored = 'private/' + name
+    docs = ProblemDocument.objects.select_related('problem__competition')
+    map_image = MAP_NAME.match(name)
+    if map_image:  # a practice map rendered from one of the documents
+        doc = docs.filter(pk=int(map_image.group(1))).first()
+    else:
+        doc = docs.filter(Q(file=stored) | Q(answer_key=stored)).first()
+    if doc is None or not default_storage.exists(stored):
+        raise Http404
+    competition = doc.problem.competition
+    if not user_can_open(request.user, competition):
+        return _company_locked(request, competition)
+    response = FileResponse(
+        default_storage.open(stored, 'rb'),
+        filename=os.path.basename(name),
+        content_type=mimetypes.guess_type(name)[0] or 'application/octet-stream',
+    )
+    response['Cache-Control'] = 'private, no-store'
+    return response
+
+
 def quiz_detail(request, pk):
     quiz = get_object_or_404(
         Quiz.objects.select_related('problem__competition'), pk=pk
     )
+    if not user_can_open(request.user, quiz.problem.competition):
+        return _company_locked(request, quiz.problem.competition)
     quiz_data = [
         {
             'text': q.text,
@@ -299,11 +359,12 @@ def timbering_print(request):
     return render(request, 'timbering/print.html', {'problems': worksheet_problems()})
 
 
-def _timbering_archive():
-    return (
+def _timbering_archive(request):
+    return visible_problems(
         CompetitionProblem.objects
         .filter(pk__in=repository_pages())
-        .select_related('competition')
+        .select_related('competition'),
+        request.user,
     )
 
 
@@ -337,7 +398,7 @@ def timbering_repository(request):
     if _past_contests_closed(request):
         return _timbering_soon(request)
     problems = sorted(
-        _timbering_archive(),
+        _timbering_archive(request),
         key=lambda p: (-(p.competition.year or 0), p.competition.name, p.title),
     )
     for problem in problems:
@@ -351,13 +412,13 @@ def timbering_repository(request):
 def timbering_map(request, pk):
     if _past_contests_closed(request):
         return _timbering_soon(request)
-    problem = get_object_or_404(_timbering_archive(), pk=pk)
+    problem = get_object_or_404(_timbering_archive(request), pk=pk)
     docs = {d.pk: d for d in problem.documents.all() if d.file}
     pages = [page for page in repository_pages()[pk] if page['doc'] in docs]
     titles = [docs[page['doc']].title for page in pages]
     maps = [
         {
-            'url': f"{settings.MEDIA_URL}training/timbering/maps-hd/{page['doc']}-{page['page']}" + (f"-s{page['scrub']}" if page.get('scrub') else '') + ('-c' if page.get('clean') else '') + '.webp',
+            'url': practice_map_url(f"training/timbering/maps-hd/{page['doc']}-{page['page']}" + (f"-s{page['scrub']}" if page.get('scrub') else '') + ('-c' if page.get('clean') else '') + '.webp'),
             'label': title if titles.count(title) == 1 else f"{title}, page {page['page']}",
         }
         for page, title in zip(pages, titles)
@@ -368,7 +429,7 @@ def timbering_map(request, pk):
         'problem': problem,
         'docs': docs.values(),
         'map_data': {'id': pk, 'maps': maps},
-        'others': list(_timbering_archive().exclude(pk=pk).values_list('pk', flat=True)),
+        'others': list(_timbering_archive(request).exclude(pk=pk).values_list('pk', flat=True)),
     })
 
 
@@ -389,11 +450,12 @@ def ventilation_worksheet(request, kind='mnm'):
     })
 
 
-def _ventilation_archive(kind='mnm'):
-    return (
+def _ventilation_archive(request, kind='mnm'):
+    return visible_problems(
         CompetitionProblem.objects
         .filter(pk__in=ventilation.repository_pages(kind))
-        .select_related('competition')
+        .select_related('competition'),
+        request.user,
     )
 
 
@@ -401,7 +463,7 @@ def ventilation_repository(request, kind='mnm'):
     if _past_contests_closed(request):
         return _ventilation_soon(request, ventilation.SETS[kind])
     problems = sorted(
-        _ventilation_archive(kind),
+        _ventilation_archive(request, kind),
         key=lambda p: (-(p.competition.year or 0), p.competition.name, p.title),
     )
     return render(request, 'ventilation/repository.html', {'v': ventilation.SETS[kind], 'problems': problems})
@@ -411,13 +473,13 @@ def ventilation_map(request, pk, kind='mnm'):
     v = ventilation.SETS[kind]
     if _past_contests_closed(request):
         return _ventilation_soon(request, v)
-    problem = get_object_or_404(_ventilation_archive(kind), pk=pk)
+    problem = get_object_or_404(_ventilation_archive(request, kind), pk=pk)
     docs = {d.pk: d for d in problem.documents.all() if d.file}
     pages = [page for page in ventilation.repository_pages(kind)[pk] if page['doc'] in docs]
     titles = [docs[page['doc']].title for page in pages]
     maps = [
         {
-            'url': f"{settings.MEDIA_URL}training/{v['media']}/maps-hd/{page['doc']}-{page['page']}" + (f"-s{page['scrub']}" if page.get('scrub') else '') + ('-c' if page.get('clean') else '') + '.webp',
+            'url': practice_map_url(f"training/{v['media']}/maps-hd/{page['doc']}-{page['page']}" + (f"-s{page['scrub']}" if page.get('scrub') else '') + ('-c' if page.get('clean') else '') + '.webp'),
             'label': title if titles.count(title) == 1 else f"{title}, page {page['page']}",
         }
         for page, title in zip(pages, titles)
@@ -429,7 +491,7 @@ def ventilation_map(request, pk, kind='mnm'):
         'problem': problem,
         'docs': docs.values(),
         'map_data': {'id': pk, 'maps': maps, 'coal': v['coal'], 'key': v['map_key']},
-        'others': list(_ventilation_archive(kind).exclude(pk=pk).values_list('pk', flat=True)),
+        'others': list(_ventilation_archive(request, kind).exclude(pk=pk).values_list('pk', flat=True)),
     })
 
 
@@ -456,11 +518,11 @@ def training_resources(request):
         'rope_rescue_resources': RopeRescueResource.objects.all(),
         'benching_apparatus': benching_apparatus,
         'past_contests_open': not _past_contests_closed(request),
-        'timbering_map_count': _timbering_archive().count(),
+        'timbering_map_count': _timbering_archive(request).count(),
         'timbering_worksheet_count': len(worksheet_problems()),
-        'ventilation_map_count': _ventilation_archive().count(),
+        'ventilation_map_count': _ventilation_archive(request).count(),
         'ventilation_worksheet_count': len(ventilation.worksheet_problems()),
-        'coal_ventilation_map_count': _ventilation_archive('coal').count(),
+        'coal_ventilation_map_count': _ventilation_archive(request, 'coal').count(),
         'coal_ventilation_worksheet_count': len(ventilation.worksheet_problems('coal')),
     })
 

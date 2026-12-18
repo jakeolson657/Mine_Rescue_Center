@@ -138,6 +138,18 @@ class Competition(models.Model):
         help_text="Only used to order the past-problems list when there is no "
                   "calendar event (the real date isn't known). Never shown.",
     )
+    company_only = models.BooleanField(
+        "Company contest", default=False,
+        help_text="A company's own contest. Its files can only be opened by people "
+                  "signed in with an email at one of the company domains below, "
+                  "plus the site's moderator and admins. Everyone else sees the "
+                  "titles with a lock.",
+    )
+    company_domains = models.CharField(
+        max_length=255, blank=True,
+        help_text="Email domains that unlock this contest's files, separated by "
+                  "commas, e.g. acnrinc.com, foresight.com. Subdomains count.",
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -322,12 +334,23 @@ def preview_kind_for(filename):
     return ''
 
 
+def problem_upload_to(instance, filename):
+    """problems/<file>, or private/problems/<file> for a company contest so
+    an upload never sits on the public media path."""
+    name = f'problems/{filename}'
+    try:
+        private = instance.problem.competition.company_only
+    except (CompetitionProblem.DoesNotExist, Competition.DoesNotExist, AttributeError):
+        private = False
+    return f'private/{name}' if private else name
+
+
 class ProblemDocument(models.Model):
     problem = models.ForeignKey(CompetitionProblem, on_delete=models.CASCADE, related_name='documents')
     title = models.CharField(max_length=255, help_text="Document type or name, e.g. Problem, Layout, Vent Plan 1")
-    file = models.FileField(upload_to='problems/')
+    file = models.FileField(upload_to=problem_upload_to)
     answer_key = models.FileField(
-        upload_to='problems/', blank=True,
+        upload_to=problem_upload_to, blank=True,
         help_text="Answer key for a written test. Shown as a Key button on this "
                   "document's row instead of as a separate document.",
     )
@@ -351,6 +374,25 @@ class ProblemDocument(models.Model):
     @property
     def preview_kind(self):
         return preview_kind_for(self.file.name)
+
+
+@receiver(post_save, sender=ProblemDocument)
+def keep_document_files_in_place(sender, instance, raw=False, **kwargs):
+    """A document moved into (or out of) a company contest takes its files
+    to the private (or public) root. Fixture loads (raw) are left alone."""
+    if raw:
+        return
+    from .company_access import sync_document_files
+    sync_document_files(instance, instance.problem.competition.company_only)
+
+
+@receiver(post_save, sender=Competition)
+def keep_competition_files_in_place(sender, instance, raw=False, **kwargs):
+    """Marking a contest company-only (or not) moves all its files."""
+    if raw:
+        return
+    from .company_access import sync_competition_files
+    sync_competition_files(instance)
 
 
 @receiver(post_delete, sender=ProblemDocument)

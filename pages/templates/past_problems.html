@@ -103,6 +103,9 @@
     .badge-link { text-decoration: none; transition: border-color 0.15s, color 0.15s; }
     .badge-link:hover { border-color: var(--red); color: var(--red); }
     .badge-link:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+    /* Company contests: files open only to that company's email addresses. */
+    .badge-company { border-color: var(--steel); color: var(--steel); }
+    .lock-btn { display: inline-flex; align-items: center; gap: 6px; }
     .chip.active { background: var(--red); border-color: var(--red); color: var(--bg); }
 
     /* The Written Test chip opens a menu of test subjects. */
@@ -568,6 +571,9 @@
                                 {% if competition.short_location %}
                                     <span class="badge">{{ competition.short_location }}</span>
                                 {% endif %}
+                                {% if competition.company_only %}
+                                    <span class="badge badge-company" title="A company's own contest: files open to that company's email addresses">Company contest</span>
+                                {% endif %}
                                 <span class="badge count js-comp-count">{{ problems|length }} problem{{ problems|length|pluralize }}</span>
                             </summary>
                             <div class="competition-body">
@@ -1020,6 +1026,17 @@
 
         function rowHtml(doc) {
             var actions = '';
+            if (doc.locked) {
+                // Company contest the visitor can't open: title only.
+                return '<span class="document-title"><span class="doc-chip">PDF</span>' +
+                    esc(doc.title) + '</span><div class="document-actions">' +
+                    '<a href="' + esc(doc.unlock_url) + '" class="preview-btn lock-btn" ' +
+                    'title="Company contest: sign in with that company\'s email to open">' +
+                    '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+                    'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                    '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>' +
+                    'Company sign-in</a></div>';
+            }
             if (doc.quiz_url) {
                 actions += '<a href="' + esc(doc.quiz_url) + '" class="download-btn quiz-btn">' +
                     '<svg width="13" height="13"><use href="#i-quiz"/></svg>Take Test</a>';

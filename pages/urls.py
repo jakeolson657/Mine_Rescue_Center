@@ -7,6 +7,7 @@ urlpatterns = [
     path('', views.landing_page, name='landing'),
     path('problems/', views.past_problems, name='past_problems'),
     path('problems/quiz/<int:pk>/', views.quiz_detail, name='quiz_detail'),
+    path('problems/company-files/<path:name>', views.protected_file, name='protected_file'),
     path('training/', views.training_resources, name='training_resources'),
     path('training/parts/<slug:unit_slug>/<slug:assembly_slug>/', views.parts_practice, name='parts_practice'),
     path('training/written-test/<slug:test_slug>/', views.written_test_practice, name='written_test_practice'),

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Company contest files - Mine Rescue Center{% endblock %}
+{% block extra_head %}
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="{% static 'pages/timbering/timbering.css' %}">
+{% endblock %}
+{% block content %}
+<section class="tm-head"><div class="tm-head-inner">
+    <a class="tm-back" href="{{ back_url }}">&larr; Back to Past Problems</a>
+    <h1>{{ competition.name }}{% if competition.year %} ({{ competition.year }}){% endif %}</h1>
+    <p>Company contest</p>
+</div></section>
+<div class="tm-wrap">
+    <p style="max-width:640px;margin:0 auto 18px;text-align:center">
+        This was a company's own contest, so its files are only open to people signed in
+        with that company's email address. You're signed in as <strong>{{ request.user.email }}</strong>.
+    </p>
+    <div class="tm-btns" style="justify-content:center">
+        <form method="post" action="{% url 'forum:signout' %}" style="margin:0">{% csrf_token %}<button type="submit" class="tm-btn primary">Sign out to use another email</button></form>
+        <a class="tm-btn" href="{{ back_url }}">Back to Past Problems</a>
+    </div>
+</div>
+{% endblock %}

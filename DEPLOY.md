@@ -139,6 +139,17 @@ rsync -avz --progress media/ mine@SERVER_IP:/srv/mine-rescue/media/
 
 Then make sure the app user owns them: on the server, `chown -R mine:mine /srv/mine-rescue/media`.
 
+**Company-contest files live in `private_media/`, not `media/`.** A contest marked
+"Company contest" in the admin keeps its PDFs (and the practice-map images made from
+them) under `private_media/` (also gitignored). Caddy never serves that folder; the app
+hands the files out at `/problems/company-files/...` only to people signed in with an
+email at one of that contest's company domains, plus the addresses in
+`COMPANY_FILE_ACCESS_EMAILS` (config/settings.py) and superusers. Upload it the same
+way as `media/` (`rsync -avz private_media/ mine@SERVER_IP:/srv/mine-rescue/private_media/`)
+and `chown -R mine:mine /srv/mine-rescue/private_media`. Ticking or unticking the box in
+the admin moves the files between the two folders by itself. **Never point Caddy at
+`private_media/` or at `/srv/mine-rescue` as a whole.**
+
 ## 10. Run the app (systemd)
 
 ```bash

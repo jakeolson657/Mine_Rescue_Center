@@ -146,7 +146,9 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 STORAGES = {
     'default': {
-        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+        # Same as FileSystemStorage, plus names under private/ live in
+        # PRIVATE_MEDIA_ROOT (company-contest files, see pages/storage.py).
+        'BACKEND': 'pages.storage.SiteStorage',
     },
     'staticfiles': {
         # Hashed, compressed static files in production; plain storage in dev so
@@ -163,6 +165,18 @@ STORAGES = {
 # directly off disk by Caddy (see deploy/Caddyfile), not by Django.
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+# Company-contest files. Kept outside MEDIA_ROOT on purpose: the web server
+# serves MEDIA_ROOT directly, while these go through a view that checks the
+# signed-in email (pages/company_access.py).
+PRIVATE_MEDIA_ROOT = BASE_DIR / 'private_media'
+
+# Always allowed to open company-contest files, whatever the company: the
+# site's moderator and the people who run the site.
+COMPANY_FILE_ACCESS_EMAILS = {
+    'info@minerescuecenter.com',
+    'jakeolson44557@gmail.com',
+}
 
 
 # Email — used by the feedback form (pages.views.feedback). In development the
