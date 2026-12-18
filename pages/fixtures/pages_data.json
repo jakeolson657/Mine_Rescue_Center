@@ -6846,6 +6846,36 @@
  }
 },
 {
+ "model": "pages.calendarevent",
+ "pk": 553,
+ "fields": {
+  "title": "NMRA Post 1 Mine Rescue Contest",
+  "start_date": "2014-05-31",
+  "end_date": "2014-05-31",
+  "location": "Bluefield State College, Bluefield, West Virginia",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-18T19:38:27.893Z",
+  "updated_at": "2026-12-18T19:38:27.893Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 554,
+ "fields": {
+  "title": "MTTC Pennsylvania Mine Rescue Skills Contest Best of the Best",
+  "start_date": "2012-09-15",
+  "end_date": "2012-09-15",
+  "location": "MTTC, Prosperity, Pennsylvania",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-18T19:38:27.913Z",
+  "updated_at": "2026-12-18T19:38:27.913Z"
+ }
+},
+{
  "model": "pages.competition",
  "pk": 1,
  "fields": {
@@ -7871,7 +7901,7 @@
  "fields": {
   "name": "MTTC Pennsylvania Mine Rescue Skills Contest Best of the Best",
   "year": 2012,
-  "calendar_event": null,
+  "calendar_event": 554,
   "description": "Prosperity, Pennsylvania, September 15, 2012",
   "sort_date": "2012-09-15",
   "company_only": false,
@@ -8906,7 +8936,7 @@
  "fields": {
   "name": "NMRA Post 1 Mine Rescue Contest",
   "year": 2014,
-  "calendar_event": null,
+  "calendar_event": 553,
   "description": "Bluefield, West Virginia, May 2014",
   "sort_date": null,
   "company_only": false,
@@ -10106,7 +10136,7 @@
  "fields": {
   "name": "West Virginia State and NMRA Post 5 Mine Rescue Contest",
   "year": 2016,
-  "calendar_event": null,
+  "calendar_event": 108,
   "description": "Morgantown, West Virginia, August 2016",
   "sort_date": null,
   "company_only": false,
@@ -10616,7 +10646,7 @@
  "fields": {
   "name": "West Virginia State and NMRA Post 5 Mine Rescue Contest",
   "year": 2017,
-  "calendar_event": null,
+  "calendar_event": 133,
   "description": "Morgantown, West Virginia, August 2017",
   "sort_date": null,
   "company_only": false,
