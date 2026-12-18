@@ -12216,6 +12216,411 @@
  }
 },
 {
+ "model": "pages.competition",
+ "pk": 417,
+ "fields": {
+  "name": "NMRA Post 11 Contest",
+  "year": 2024,
+  "calendar_event": null,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:28.568Z",
+  "updated_at": "2026-12-18T18:26:28.568Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 418,
+ "fields": {
+  "name": "NMRA Post 2 Smokeaters Bench Contest",
+  "year": 2024,
+  "calendar_event": null,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:28.743Z",
+  "updated_at": "2026-12-18T18:26:28.743Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 419,
+ "fields": {
+  "name": "Western Kentucky Mine Institute Safety Days Mine Rescue Contest",
+  "year": 2024,
+  "calendar_event": 53,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:28.971Z",
+  "updated_at": "2026-12-18T18:26:28.971Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 420,
+ "fields": {
+  "name": "Indiana State Mine Rescue Contest",
+  "year": 2024,
+  "calendar_event": 55,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:29.422Z",
+  "updated_at": "2026-12-18T18:26:29.422Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 421,
+ "fields": {
+  "name": "Missouri Regional Skills Contest",
+  "year": 2024,
+  "calendar_event": null,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:29.795Z",
+  "updated_at": "2026-12-18T18:26:29.795Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 422,
+ "fields": {
+  "name": "Rocky Mountain Mine Rescue Contest (Price, Utah)",
+  "year": 2024,
+  "calendar_event": null,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:29.984Z",
+  "updated_at": "2026-12-18T18:26:29.985Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 423,
+ "fields": {
+  "name": "Illinois State Mine Rescue and Bench Contest",
+  "year": 2024,
+  "calendar_event": 62,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:30.471Z",
+  "updated_at": "2026-12-18T18:26:30.471Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 424,
+ "fields": {
+  "name": "Missouri Regional Mine Rescue Contest",
+  "year": 2024,
+  "calendar_event": 66,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:31.167Z",
+  "updated_at": "2026-12-18T18:26:31.167Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 425,
+ "fields": {
+  "name": "ACNR Company Mine Rescue Contest",
+  "year": 2024,
+  "calendar_event": null,
+  "description": "",
+  "sort_date": null,
+  "company_only": true,
+  "company_domains": "acnrinc.com, foresight.com",
+  "created_at": "2026-12-18T18:26:31.347Z",
+  "updated_at": "2026-12-18T18:26:31.347Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 426,
+ "fields": {
+  "name": "Colorado School of Mines Intercollegiate MERD Competition",
+  "year": 2025,
+  "calendar_event": null,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:33.874Z",
+  "updated_at": "2026-12-18T18:26:33.874Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 427,
+ "fields": {
+  "name": "Southeast Regional Mine Rescue Competition",
+  "year": 2025,
+  "calendar_event": 69,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:34.079Z",
+  "updated_at": "2026-12-18T18:26:34.079Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 428,
+ "fields": {
+  "name": "Southern Regional Mine Rescue Contest",
+  "year": 2025,
+  "calendar_event": 72,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:34.278Z",
+  "updated_at": "2026-12-18T18:26:34.278Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 429,
+ "fields": {
+  "name": "NMRA Post 11 Contest",
+  "year": 2025,
+  "calendar_event": null,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:34.441Z",
+  "updated_at": "2026-12-18T18:26:34.441Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 430,
+ "fields": {
+  "name": "Northern Mine Rescue Association Competition",
+  "year": 2025,
+  "calendar_event": null,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:34.618Z",
+  "updated_at": "2026-12-18T18:26:34.618Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 431,
+ "fields": {
+  "name": "NMRA Post 2 Smokeaters Bench Contest",
+  "year": 2025,
+  "calendar_event": null,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:34.778Z",
+  "updated_at": "2026-12-18T18:26:34.778Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 432,
+ "fields": {
+  "name": "Alabama State Mine Rescue Contest",
+  "year": 2025,
+  "calendar_event": 73,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:34.988Z",
+  "updated_at": "2026-12-18T18:26:34.988Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 433,
+ "fields": {
+  "name": "Western Kentucky Mine Institute Safety Days Mine Rescue Contest",
+  "year": 2025,
+  "calendar_event": 74,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:35.180Z",
+  "updated_at": "2026-12-18T18:26:35.180Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 434,
+ "fields": {
+  "name": "Indiana State Mine Rescue Contest",
+  "year": 2025,
+  "calendar_event": 76,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:35.348Z",
+  "updated_at": "2026-12-18T18:26:35.348Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 435,
+ "fields": {
+  "name": "49th Annual Rocky Mountain Mine Rescue Association Contest",
+  "year": 2025,
+  "calendar_event": 80,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:35.522Z",
+  "updated_at": "2026-12-18T18:26:35.522Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 436,
+ "fields": {
+  "name": "Harlan County Safety Days Competition",
+  "year": 2025,
+  "calendar_event": 82,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:35.714Z",
+  "updated_at": "2026-12-18T18:26:35.714Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 437,
+ "fields": {
+  "name": "NMRA Post 5 Mine Rescue Contest",
+  "year": 2025,
+  "calendar_event": null,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:35.978Z",
+  "updated_at": "2026-12-18T18:26:35.978Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 438,
+ "fields": {
+  "name": "Illinois State Mine Rescue and Bench Contest",
+  "year": 2025,
+  "calendar_event": null,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:36.150Z",
+  "updated_at": "2026-12-18T18:26:36.150Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 439,
+ "fields": {
+  "name": "Kansas Regional Mine Rescue Competition",
+  "year": 2025,
+  "calendar_event": 83,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:36.338Z",
+  "updated_at": "2026-12-18T18:26:36.338Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 440,
+ "fields": {
+  "name": "Colorado Regional Mine Rescue Contest",
+  "year": 2025,
+  "calendar_event": 84,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:36.548Z",
+  "updated_at": "2026-12-18T18:26:36.548Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 441,
+ "fields": {
+  "name": "Kentucky Mining Institute Mine Rescue Contest",
+  "year": 2025,
+  "calendar_event": 85,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:36.747Z",
+  "updated_at": "2026-12-18T18:26:36.747Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 442,
+ "fields": {
+  "name": "Missouri Regional Mine Rescue Contest",
+  "year": 2025,
+  "calendar_event": 86,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:26:37.101Z",
+  "updated_at": "2026-12-18T18:26:37.101Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 443,
+ "fields": {
+  "name": "Alliance Coal Mine Rescue Contest",
+  "year": 2025,
+  "calendar_event": null,
+  "description": "",
+  "sort_date": null,
+  "company_only": true,
+  "company_domains": "arlp.com",
+  "created_at": "2026-12-18T18:26:37.295Z",
+  "updated_at": "2026-12-18T18:26:37.295Z"
+ }
+},
+{
  "model": "pages.competitionproblem",
  "pk": 1,
  "fields": {
@@ -22488,6 +22893,726 @@
  }
 },
 {
+ "model": "pages.competitionproblem",
+ "pk": 1068,
+ "fields": {
+  "competition": 73,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 25,
+  "created_at": "2026-12-18T18:26:28.548Z",
+  "updated_at": "2026-12-18T18:26:28.548Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1069,
+ "fields": {
+  "competition": 417,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:28.658Z",
+  "updated_at": "2026-12-18T18:26:28.658Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1070,
+ "fields": {
+  "competition": 417,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:28.725Z",
+  "updated_at": "2026-12-18T18:26:28.725Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1071,
+ "fields": {
+  "competition": 418,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:28.850Z",
+  "updated_at": "2026-12-18T18:26:28.850Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1072,
+ "fields": {
+  "competition": 419,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:29.221Z",
+  "updated_at": "2026-12-18T18:26:29.221Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1073,
+ "fields": {
+  "competition": 419,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:29.396Z",
+  "updated_at": "2026-12-18T18:26:29.396Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1074,
+ "fields": {
+  "competition": 420,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:29.531Z",
+  "updated_at": "2026-12-18T18:26:29.531Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1075,
+ "fields": {
+  "competition": 420,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:29.591Z",
+  "updated_at": "2026-12-18T18:26:29.591Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1076,
+ "fields": {
+  "competition": 76,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 30,
+  "created_at": "2026-12-18T18:26:29.706Z",
+  "updated_at": "2026-12-18T18:26:29.706Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1077,
+ "fields": {
+  "competition": 76,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 25,
+  "created_at": "2026-12-18T18:26:29.776Z",
+  "updated_at": "2026-12-18T18:26:29.776Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1078,
+ "fields": {
+  "competition": 421,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:29.896Z",
+  "updated_at": "2026-12-18T18:26:29.896Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1079,
+ "fields": {
+  "competition": 421,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:29.964Z",
+  "updated_at": "2026-12-18T18:26:29.964Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1080,
+ "fields": {
+  "competition": 422,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:30.101Z",
+  "updated_at": "2026-12-18T18:26:30.101Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1081,
+ "fields": {
+  "competition": 422,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:30.157Z",
+  "updated_at": "2026-12-18T18:26:30.157Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1082,
+ "fields": {
+  "competition": 78,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 35,
+  "created_at": "2026-12-18T18:26:30.454Z",
+  "updated_at": "2026-12-18T18:26:30.454Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1083,
+ "fields": {
+  "competition": 423,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:30.565Z",
+  "updated_at": "2026-12-18T18:26:30.565Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1084,
+ "fields": {
+  "competition": 423,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:30.679Z",
+  "updated_at": "2026-12-18T18:26:30.679Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1085,
+ "fields": {
+  "competition": 69,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 45,
+  "created_at": "2026-12-18T18:26:31.002Z",
+  "updated_at": "2026-12-18T18:26:31.002Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1086,
+ "fields": {
+  "competition": 79,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 25,
+  "created_at": "2026-12-18T18:26:31.148Z",
+  "updated_at": "2026-12-18T18:26:31.148Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1087,
+ "fields": {
+  "competition": 424,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:31.277Z",
+  "updated_at": "2026-12-18T18:26:31.277Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1088,
+ "fields": {
+  "competition": 424,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:31.331Z",
+  "updated_at": "2026-12-18T18:26:31.331Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1089,
+ "fields": {
+  "competition": 425,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:31.450Z",
+  "updated_at": "2026-12-18T18:26:31.450Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1090,
+ "fields": {
+  "competition": 425,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:31.499Z",
+  "updated_at": "2026-12-18T18:26:31.499Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1091,
+ "fields": {
+  "competition": 426,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:34.007Z",
+  "updated_at": "2026-12-18T18:26:34.007Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1092,
+ "fields": {
+  "competition": 426,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:34.063Z",
+  "updated_at": "2026-12-18T18:26:34.063Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1093,
+ "fields": {
+  "competition": 427,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:34.202Z",
+  "updated_at": "2026-12-18T18:26:34.202Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1094,
+ "fields": {
+  "competition": 427,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:34.262Z",
+  "updated_at": "2026-12-18T18:26:34.262Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1095,
+ "fields": {
+  "competition": 428,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:34.371Z",
+  "updated_at": "2026-12-18T18:26:34.371Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1096,
+ "fields": {
+  "competition": 428,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:34.420Z",
+  "updated_at": "2026-12-18T18:26:34.420Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1097,
+ "fields": {
+  "competition": 429,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:34.549Z",
+  "updated_at": "2026-12-18T18:26:34.549Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1098,
+ "fields": {
+  "competition": 429,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:34.603Z",
+  "updated_at": "2026-12-18T18:26:34.603Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1099,
+ "fields": {
+  "competition": 430,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:34.712Z",
+  "updated_at": "2026-12-18T18:26:34.712Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1100,
+ "fields": {
+  "competition": 430,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:34.763Z",
+  "updated_at": "2026-12-18T18:26:34.763Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1101,
+ "fields": {
+  "competition": 431,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:34.888Z",
+  "updated_at": "2026-12-18T18:26:34.888Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1102,
+ "fields": {
+  "competition": 431,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:34.955Z",
+  "updated_at": "2026-12-18T18:26:34.955Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1103,
+ "fields": {
+  "competition": 432,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:35.109Z",
+  "updated_at": "2026-12-18T18:26:35.109Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1104,
+ "fields": {
+  "competition": 432,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:35.161Z",
+  "updated_at": "2026-12-18T18:26:35.161Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1105,
+ "fields": {
+  "competition": 433,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:35.279Z",
+  "updated_at": "2026-12-18T18:26:35.279Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1106,
+ "fields": {
+  "competition": 433,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:35.331Z",
+  "updated_at": "2026-12-18T18:26:35.331Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1107,
+ "fields": {
+  "competition": 434,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:35.456Z",
+  "updated_at": "2026-12-18T18:26:35.456Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1108,
+ "fields": {
+  "competition": 434,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:35.508Z",
+  "updated_at": "2026-12-18T18:26:35.508Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1109,
+ "fields": {
+  "competition": 435,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:35.627Z",
+  "updated_at": "2026-12-18T18:26:35.627Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1110,
+ "fields": {
+  "competition": 435,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:35.681Z",
+  "updated_at": "2026-12-18T18:26:35.681Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1111,
+ "fields": {
+  "competition": 436,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:35.830Z",
+  "updated_at": "2026-12-18T18:26:35.830Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1112,
+ "fields": {
+  "competition": 436,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:35.961Z",
+  "updated_at": "2026-12-18T18:26:35.961Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1113,
+ "fields": {
+  "competition": 437,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:36.071Z",
+  "updated_at": "2026-12-18T18:26:36.071Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1114,
+ "fields": {
+  "competition": 437,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:36.128Z",
+  "updated_at": "2026-12-18T18:26:36.128Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1115,
+ "fields": {
+  "competition": 438,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:36.257Z",
+  "updated_at": "2026-12-18T18:26:36.258Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1116,
+ "fields": {
+  "competition": 438,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:36.322Z",
+  "updated_at": "2026-12-18T18:26:36.322Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1117,
+ "fields": {
+  "competition": 439,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:36.461Z",
+  "updated_at": "2026-12-18T18:26:36.461Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1118,
+ "fields": {
+  "competition": 439,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:36.529Z",
+  "updated_at": "2026-12-18T18:26:36.529Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1119,
+ "fields": {
+  "competition": 440,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:36.675Z",
+  "updated_at": "2026-12-18T18:26:36.675Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1120,
+ "fields": {
+  "competition": 440,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:36.730Z",
+  "updated_at": "2026-12-18T18:26:36.730Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1121,
+ "fields": {
+  "competition": 441,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:36.855Z",
+  "updated_at": "2026-12-18T18:26:36.855Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1122,
+ "fields": {
+  "competition": 441,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:36.918Z",
+  "updated_at": "2026-12-18T18:26:36.918Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1123,
+ "fields": {
+  "competition": 406,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 30,
+  "created_at": "2026-12-18T18:26:37.029Z",
+  "updated_at": "2026-12-18T18:26:37.029Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1124,
+ "fields": {
+  "competition": 406,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 25,
+  "created_at": "2026-12-18T18:26:37.083Z",
+  "updated_at": "2026-12-18T18:26:37.083Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1125,
+ "fields": {
+  "competition": 442,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:37.202Z",
+  "updated_at": "2026-12-18T18:26:37.202Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1126,
+ "fields": {
+  "competition": 442,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:26:37.276Z",
+  "updated_at": "2026-12-18T18:26:37.276Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1127,
+ "fields": {
+  "competition": 443,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:26:37.345Z",
+  "updated_at": "2026-12-18T18:26:37.345Z"
+ }
+},
+{
  "model": "pages.problemdocument",
  "pk": 1,
  "fields": {
@@ -23257,24 +24382,12 @@
 },
 {
  "model": "pages.problemdocument",
- "pk": 67,
- "fields": {
-  "problem": 5,
-  "title": "BioPak 240R Judges' Checklist",
-  "file": "problems/2024_Loveland_Bench_2024_Colorado_BIO_checklist.pdf",
-  "answer_key": "",
-  "sort_order": 20,
-  "uploaded_at": "2026-06-11T22:12:51.761Z"
- }
-},
-{
- "model": "pages.problemdocument",
  "pk": 68,
  "fields": {
   "problem": 8,
   "title": "BioPak 240R Written Test",
-  "file": "problems/2024_Loveland_Bench_2024_Colorado_BIO_Test.pdf",
-  "answer_key": "problems/2024_Loveland_Bench_2024_Colorado_BIO_Key_Test.pdf",
+  "file": "problems/2024_Loveland_Written_Tests_2024_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2024_Loveland_Written_Tests_2024_BioPak_240R_Written_Test_Answer_Key.pdf",
   "sort_order": 30,
   "uploaded_at": "2026-06-11T22:12:51.768Z"
  }
@@ -43545,6 +44658,822 @@
   "answer_key": "problems/2026_WKMI_Written_Tests_2026_BioPak_240R_Written_Test_Answer_Key.pdf",
   "sort_order": 40,
   "uploaded_at": "2026-12-18T16:58:53.364Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2122,
+ "fields": {
+  "problem": 666,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2024_SERMRC_Written_Tests_2024_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2024_SERMRC_Written_Tests_2024_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 20,
+  "uploaded_at": "2026-12-18T18:26:28.490Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2123,
+ "fields": {
+  "problem": 1068,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2024_SERMRC_Bench_2024_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:28.556Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2124,
+ "fields": {
+  "problem": 1069,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2024_Post11_Written_Tests_2024_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2024_Post11_Written_Tests_2024_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:28.681Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2125,
+ "fields": {
+  "problem": 1070,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2024_Post11_Bench_2024_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:28.733Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2126,
+ "fields": {
+  "problem": 1071,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2024_Smokeaters_Written_Tests_2024_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2024_Smokeaters_Written_Tests_2024_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:28.858Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2127,
+ "fields": {
+  "problem": 663,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2024_KMI_Written_Tests_2024_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2024_KMI_Written_Tests_2024_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 20,
+  "uploaded_at": "2026-12-18T18:26:28.960Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2128,
+ "fields": {
+  "problem": 1072,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2024_WKMI_Written_Tests_2024_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2024_WKMI_Written_Tests_2024_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:29.320Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2129,
+ "fields": {
+  "problem": 1073,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2024_WKMI_Bench_2024_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:29.410Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2130,
+ "fields": {
+  "problem": 1074,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2024_Indiana_Written_Tests_2024_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2024_Indiana_Written_Tests_2024_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:29.541Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2131,
+ "fields": {
+  "problem": 1075,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2024_Indiana_Bench_2024_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:29.601Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2132,
+ "fields": {
+  "problem": 1076,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2024_Post6_Written_Tests_2024_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2024_Post6_Written_Tests_2024_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:29.730Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2133,
+ "fields": {
+  "problem": 1077,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2024_Post6_Bench_2024_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:29.785Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2134,
+ "fields": {
+  "problem": 1078,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2024_MOSkills_Written_Tests_2024_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2024_MOSkills_Written_Tests_2024_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:29.905Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2135,
+ "fields": {
+  "problem": 1079,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2024_MOSkills_Bench_2024_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:29.974Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2136,
+ "fields": {
+  "problem": 1080,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2024_RMMRA_Written_Tests_2024_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2024_RMMRA_Written_Tests_2024_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:30.110Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2137,
+ "fields": {
+  "problem": 1081,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2024_RMMRA_Bench_2024_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:30.166Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2138,
+ "fields": {
+  "problem": 116,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2024_Post7_Written_Tests_2024_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2024_Post7_Written_Tests_2024_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 40,
+  "uploaded_at": "2026-12-18T18:26:30.268Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2139,
+ "fields": {
+  "problem": 113,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2024_Post7_Bench_2024_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 20,
+  "uploaded_at": "2026-12-18T18:26:30.314Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2140,
+ "fields": {
+  "problem": 119,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2024_Harlan_Written_Tests_2024_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2024_Harlan_Written_Tests_2024_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 40,
+  "uploaded_at": "2026-12-18T18:26:30.415Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2141,
+ "fields": {
+  "problem": 1082,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2024_Harlan_Bench_2024_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:30.461Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2142,
+ "fields": {
+  "problem": 1083,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2024_Illinois_Written_Tests_2024_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2024_Illinois_Written_Tests_2024_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:30.591Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2143,
+ "fields": {
+  "problem": 1084,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2024_Illinois_Bench_2024_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:30.688Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2144,
+ "fields": {
+  "problem": 5,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2024_Loveland_Bench_2024_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 20,
+  "uploaded_at": "2026-12-18T18:26:30.829Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2145,
+ "fields": {
+  "problem": 658,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2024_Nationals_Written_Tests_2024_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2024_Nationals_Written_Tests_2024_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 20,
+  "uploaded_at": "2026-12-18T18:26:30.959Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2146,
+ "fields": {
+  "problem": 1085,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2024_Nationals_Bench_2024_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:31.010Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2147,
+ "fields": {
+  "problem": 664,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2024_FallenHeroes_Written_Tests_2024_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2024_FallenHeroes_Written_Tests_2024_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 20,
+  "uploaded_at": "2026-12-18T18:26:31.099Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2148,
+ "fields": {
+  "problem": 1086,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2024_FallenHeroes_Bench_2024_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:31.159Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2149,
+ "fields": {
+  "problem": 1087,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2024_Rolla_Written_Tests_2024_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2024_Rolla_Written_Tests_2024_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:31.287Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2150,
+ "fields": {
+  "problem": 1088,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2024_Rolla_Bench_2024_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:31.338Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2151,
+ "fields": {
+  "problem": 1089,
+  "title": "BioPak 240R Written Test",
+  "file": "private/problems/2024_ACNR_Written_Tests_2024_BioPak_240R_Written_Test.pdf",
+  "answer_key": "private/problems/2024_ACNR_Written_Tests_2024_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:31.459Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2152,
+ "fields": {
+  "problem": 1090,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "private/problems/2024_ACNR_Bench_2024_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:31.523Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2153,
+ "fields": {
+  "problem": 1091,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2025_CSM_Written_Tests_2025_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2025_CSM_Written_Tests_2025_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:34.014Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2154,
+ "fields": {
+  "problem": 1092,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2025_CSM_Bench_2025_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:34.071Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2155,
+ "fields": {
+  "problem": 1093,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2025_SERMRC_Written_Tests_2025_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2025_SERMRC_Written_Tests_2025_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:34.211Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2156,
+ "fields": {
+  "problem": 1094,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2025_SERMRC_Bench_2025_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:34.269Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2157,
+ "fields": {
+  "problem": 1095,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2025_Southern_Written_Tests_2025_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2025_Southern_Written_Tests_2025_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:34.381Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2158,
+ "fields": {
+  "problem": 1096,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2025_Southern_Bench_2025_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:34.430Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2159,
+ "fields": {
+  "problem": 1097,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2025_Post11_Written_Tests_2025_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2025_Post11_Written_Tests_2025_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:34.558Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2160,
+ "fields": {
+  "problem": 1098,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2025_Post11_Bench_2025_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:34.611Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2161,
+ "fields": {
+  "problem": 1099,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2025_Northern_Written_Tests_2025_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2025_Northern_Written_Tests_2025_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:34.720Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2162,
+ "fields": {
+  "problem": 1100,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2025_Northern_Bench_2025_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:34.770Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2163,
+ "fields": {
+  "problem": 1101,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2025_Smokeaters_Written_Tests_2025_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2025_Smokeaters_Written_Tests_2025_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:34.898Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2164,
+ "fields": {
+  "problem": 1102,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2025_Smokeaters_Bench_2025_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:34.978Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2165,
+ "fields": {
+  "problem": 1103,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2025_Alabama_Written_Tests_2025_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2025_Alabama_Written_Tests_2025_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:35.116Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2166,
+ "fields": {
+  "problem": 1104,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2025_Alabama_Bench_2025_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:35.172Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2167,
+ "fields": {
+  "problem": 1105,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2025_WKMI_Written_Tests_2025_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2025_WKMI_Written_Tests_2025_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:35.289Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2168,
+ "fields": {
+  "problem": 1106,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2025_WKMI_Bench_2025_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:35.340Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2169,
+ "fields": {
+  "problem": 1107,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2025_Indiana_Written_Tests_2025_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2025_Indiana_Written_Tests_2025_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:35.464Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2170,
+ "fields": {
+  "problem": 1108,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2025_Indiana_Bench_2025_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:35.515Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2171,
+ "fields": {
+  "problem": 1109,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2025_RMMRA_Written_Tests_2025_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2025_RMMRA_Written_Tests_2025_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:35.634Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2172,
+ "fields": {
+  "problem": 1110,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2025_RMMRA_Bench_2025_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:35.705Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2173,
+ "fields": {
+  "problem": 1111,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2025_Harlan_Written_Tests_2025_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2025_Harlan_Written_Tests_2025_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:35.857Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2174,
+ "fields": {
+  "problem": 1112,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2025_Harlan_Bench_2025_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:35.970Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2175,
+ "fields": {
+  "problem": 1113,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2025_Post5_Written_Tests_2025_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2025_Post5_Written_Tests_2025_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:36.079Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2176,
+ "fields": {
+  "problem": 1114,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2025_Post5_Bench_2025_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:36.138Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2177,
+ "fields": {
+  "problem": 1115,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2025_Illinois_Written_Tests_2025_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2025_Illinois_Written_Tests_2025_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:36.267Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2178,
+ "fields": {
+  "problem": 1116,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2025_Illinois_Bench_2025_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:36.329Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2179,
+ "fields": {
+  "problem": 1117,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2025_Kansas_Written_Tests_2025_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2025_Kansas_Written_Tests_2025_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:36.470Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2180,
+ "fields": {
+  "problem": 1118,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2025_Kansas_Bench_2025_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:36.539Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2181,
+ "fields": {
+  "problem": 1119,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2025_Loveland_Written_Tests_2025_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2025_Loveland_Written_Tests_2025_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:36.682Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2182,
+ "fields": {
+  "problem": 1120,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2025_Loveland_Bench_2025_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:36.738Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2183,
+ "fields": {
+  "problem": 1121,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2025_KMI_Written_Tests_2025_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2025_KMI_Written_Tests_2025_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:36.866Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2184,
+ "fields": {
+  "problem": 1122,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2025_KMI_Bench_2025_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:36.926Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2185,
+ "fields": {
+  "problem": 1123,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2025_FallenHeroes_Written_Tests_2025_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2025_FallenHeroes_Written_Tests_2025_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:37.037Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2186,
+ "fields": {
+  "problem": 1124,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2025_FallenHeroes_Bench_2025_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:37.091Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2187,
+ "fields": {
+  "problem": 1125,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2025_Rolla_Written_Tests_2025_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2025_Rolla_Written_Tests_2025_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:37.228Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2188,
+ "fields": {
+  "problem": 1126,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2025_Rolla_Bench_2025_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:37.285Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2189,
+ "fields": {
+  "problem": 1127,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "private/problems/2025_AllianceCoal_Bench_2025_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:26:37.352Z"
  }
 },
 {
