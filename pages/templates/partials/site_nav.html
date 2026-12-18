@@ -21,6 +21,28 @@
         <a href="{% url 'calendar' %}"{% if active == 'calendar' or active == 'event_detail' %} class="active"{% endif %}>Calendar</a>
         <a href="{% url 'forum:index' %}"{% if request.resolver_match.app_name == 'forum' %} class="active"{% endif %}>Community</a>
         <a href="{% url 'about' %}"{% if active == 'about' %} class="active"{% endif %}>About</a>
+        {% if user.is_authenticated %}
+            <details class="nav-account" id="nav-account">
+                {% with name=user.forum_profile.display_name|default:user.email %}
+                <summary aria-label="Your account">
+                    <span class="nav-avatar" aria-hidden="true">{{ name|first|upper }}</span>
+                    <span class="nav-account-name">{{ name|truncatechars:18 }}</span>
+                    <svg class="nav-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </summary>
+                {% endwith %}
+                <div class="nav-account-menu">
+                    <span class="nav-account-email">Signed in as<br><strong>{{ user.email }}</strong></span>
+                    <a href="{% url 'forum:profile' %}">Your profile</a>
+                    <form method="post" action="{% url 'signout' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{% if request.resolver_match.app_name == 'forum' %}{% url 'forum:index' %}{% else %}{{ request.get_full_path }}{% endif %}">
+                        <button type="submit">Sign out</button>
+                    </form>
+                </div>
+            </details>
+        {% elif active != 'signin' and active != 'signin_confirm' %}
+            <a class="nav-signin" href="{% url 'signin' %}?next={{ request.get_full_path|urlencode }}">Sign in</a>
+        {% endif %}
     </nav>
 </header>
 {% endwith %}
@@ -41,12 +63,18 @@
             toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
 
+        var account = document.getElementById('nav-account');
+
         document.addEventListener('click', function (event) {
             if (!header.contains(event.target)) { close(); }
+            if (account && !account.contains(event.target)) { account.open = false; }
         });
 
         document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape') { close(); }
+            if (event.key === 'Escape') {
+                close();
+                if (account) { account.open = false; }
+            }
         });
     })();
 </script>

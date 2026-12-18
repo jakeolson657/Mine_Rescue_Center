@@ -24,7 +24,7 @@ def send_signin_link(email, url):
     """Unlike the other emails this one must succeed, so the caller can tell
     the visitor when it didn't."""
     body = (
-        "Use this link to sign in to the Mine Rescue Center community:\n\n"
+        "Use this link to sign in to Mine Rescue Center:\n\n"
         f"{url}\n\n"
         "The link works once and expires in 30 minutes. If you didn't ask to "
         "sign in, you can ignore this email.\n"

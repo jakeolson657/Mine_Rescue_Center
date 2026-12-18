@@ -1,12 +1,13 @@
 {% extends 'forum/base.html' %}
 
-{% block page_title %}Sign in - Community{% endblock %}
+{% block page_title %}Sign in{% endblock %}
 
-{% block crumbs %}<span class="sep">/</span><span>Sign in</span>{% endblock %}
+{# One sign-in for the whole site, so no Community breadcrumb. #}
+{% block topbar %}<div class="fm-topbar"></div>{% endblock %}
 
 {% block head %}
-<span class="eyebrow">Sign in</span>
-<h1>Sign in to the community</h1>
+<span class="eyebrow">Your account</span>
+<h1>Sign in to Mine Rescue Center</h1>
 <p class="lede">No password needed — we'll email you a link that signs you in. New here? The same link creates your account.</p>
 {% endblock %}
 
@@ -21,7 +22,7 @@
     {% if error %}
         <div class="fm-msg error" style="margin-bottom:18px">Sorry — we couldn't send the email just now. Please try again in a few minutes.</div>
     {% endif %}
-    <form class="fm-form" method="post" action="{% url 'forum:signin' %}" novalidate>
+    <form class="fm-form" method="post" action="{% url 'signin' %}" novalidate>
         {% csrf_token %}
         <input type="hidden" name="next" value="{{ next }}">
         <div class="hp" aria-hidden="true">{{ form.website }}</div>
@@ -32,8 +33,23 @@
         </div>
         <div class="fm-actions">
             <button type="submit" class="btn btn-red">Email me a link</button>
-            <span class="note">Your email is never shown in the community.</span>
+            <span class="note">Your email is never shown to other members.</span>
         </div>
     </form>
 </div>
+
+<div class="fm-card signin-perks" style="max-width:560px">
+    <h2 class="fm-section-title">Signing in lets you</h2>
+    <ul>
+        <li><strong>Open company contest files.</strong> A company's own contests are only open to people signed in with that company's email address.</li>
+        <li><strong>Join the Community.</strong> Ask questions, discuss past problems, and put your team on the map.</li>
+    </ul>
+</div>
+{% endblock %}
+
+{% block forum_css %}
+    .signin-perks { margin-top: 18px; }
+    .signin-perks ul { margin: 0; padding-left: 20px; line-height: 1.6; color: var(--steel); }
+    .signin-perks li + li { margin-top: 8px; }
+    .signin-perks strong { color: var(--ink); }
 {% endblock %}

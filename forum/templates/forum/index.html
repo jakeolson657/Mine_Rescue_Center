@@ -213,7 +213,7 @@
             {% endfor %}
         </ul>
         <p class="fm-team-none" id="fm-team-none" hidden></p>
-        <p class="fm-team-fineprint">Team contact details are only visible to signed-in members.{% if not user.is_authenticated %} <a href="{% url 'forum:signin' %}?next={% url 'forum:index' %}%23teams">Sign in</a> to see them.{% endif %}</p>
+        <p class="fm-team-fineprint">Team contact details are only visible to signed-in members.{% if not user.is_authenticated %} <a href="{% url 'signin' %}?next={% url 'forum:index' %}%23teams">Sign in</a> to see them.{% endif %}</p>
     </div>
     {% endif %}
 </section>

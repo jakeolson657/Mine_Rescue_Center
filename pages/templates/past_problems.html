@@ -36,6 +36,46 @@
 
     .intro-note strong { color: var(--ink); }
 
+    /* Company contests: what's locked, and how to unlock it. */
+    .company-note {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        border-radius: 12px;
+        padding: 16px 20px;
+        margin: -10px 0 24px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--steel);
+        border: 1px solid var(--line-2);
+        background: var(--surface);
+    }
+    .company-note.is-locked { border-left: 4px solid var(--steel); }
+    .company-note.is-open { border-left: 4px solid #3f7d4e; }
+    .company-note-icon { flex: none; color: var(--steel); }
+    .company-note.is-open .company-note-icon { color: #3f7d4e; }
+    .company-note-text { flex: 1; }
+    .company-note-text strong { color: var(--ink); }
+    .company-note-text a { color: var(--red); }
+    .company-note .badge { font-size: 10px; padding: 2px 8px; vertical-align: 1px; }
+    .company-note-btn {
+        flex: none;
+        padding: 9px 20px;
+        border-radius: 999px;
+        background: var(--ink);
+        color: var(--bg);
+        text-decoration: none;
+        font-family: var(--font-display);
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+    .company-note-btn:hover { background: var(--red); }
+    @media (max-width: 640px) {
+        .company-note { flex-wrap: wrap; }
+        .company-note-btn { width: 100%; text-align: center; }
+    }
+
     /* Filter + search toolbar */
     .repo-toolbar {
         position: sticky;
@@ -518,6 +558,36 @@
     <div class="intro-note">
         Click a <strong>year</strong> to see its contests, a <strong>contest</strong> to see its problems, and a <strong>problem</strong> to see its files. Use <strong>Preview</strong> to view a document in your browser before downloading it. Use <strong>Take Test</strong> to take a written test in your browser and get scored when you finish.
     </div>
+
+    {% with cf=company_files %}
+    {% if cf.total %}
+        <div class="company-note{% if cf.locked %} is-locked{% else %} is-open{% endif %}">
+            <svg class="company-note-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2"/>{% if cf.locked %}<path d="M8 11V7a4 4 0 0 1 8 0v4"/>{% else %}<path d="M8 11V7a4 4 0 0 1 7.75-1.4"/>{% endif %}
+            </svg>
+            <div class="company-note-text">
+                {% if not user.is_authenticated %}
+                    <strong>Company contest files are locked.</strong>
+                    A company's own contests (marked <span class="badge badge-company">Company contest</span>) are only open to that company's employees. Sign in with your company email to open them.
+                {% elif not cf.locked %}
+                    <strong>Signed in as {{ user.email }}.</strong>
+                    All company contest files are open to you.
+                {% elif cf.open %}
+                    <strong>Signed in as {{ user.email }}.</strong>
+                    You can open the files from {{ cf.open|length }} company contest{{ cf.open|length|pluralize }}:
+                    {% for c in cf.open %}<a href="#comp-{{ c.pk }}">{{ c.name }}{% if c.year %} ({{ c.year }}){% endif %}</a>{% if not forloop.last %}, {% endif %}{% endfor %}.
+                    Other companies' contests stay locked.
+                {% else %}
+                    <strong>Signed in as {{ user.email }}.</strong>
+                    Company contest files are only open to that company's email addresses, and none match yours. Work for one of these companies? Sign out and sign in with your work email.
+                {% endif %}
+            </div>
+            {% if not user.is_authenticated %}
+                <a class="company-note-btn" href="{{ cf.signin_url }}">Sign in</a>
+            {% endif %}
+        </div>
+    {% endif %}
+    {% endwith %}
 
     {% if year_groups %}
         <div class="repo-toolbar">

@@ -19,10 +19,15 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, include
 
+from forum import views as forum_views
 from forum.views import old_address_redirect
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    # One sign-in for the whole site (community posting, company contest files).
+    path('signin/', forum_views.signin_view, name='signin'),
+    path('signin/confirm/', forum_views.signin_confirm, name='signin_confirm'),
+    path('signout/', forum_views.signout, name='signout'),
     path('community/', include('forum.urls')),
     # The community used to live at /forum/; keep old links working.
     path('forum/', old_address_redirect),

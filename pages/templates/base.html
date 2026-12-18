@@ -111,6 +111,93 @@
         .site-nav a:hover { color: var(--red); }
         .site-nav a.active { color: var(--red); }
 
+        /* Account: a "Sign in" pill, or the signed-in person's menu. */
+        .site-nav a.nav-signin {
+            padding: 7px 16px;
+            border: 1.5px solid var(--ink);
+            border-radius: 999px;
+            color: var(--ink);
+            transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+        }
+        .site-nav a.nav-signin:hover { background: var(--red); border-color: var(--red); color: var(--bg); }
+
+        .nav-account { position: relative; }
+        .nav-account summary {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            list-style: none;
+            color: var(--ink);
+        }
+        .nav-account summary::-webkit-details-marker { display: none; }
+        .nav-account summary:hover, .nav-account[open] summary { color: var(--red); }
+        .nav-avatar {
+            display: inline-grid;
+            place-items: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--ink);
+            color: var(--bg);
+            font-size: 13px;
+            letter-spacing: 0;
+        }
+        .nav-account summary:hover .nav-avatar, .nav-account[open] .nav-avatar { background: var(--red); }
+        .nav-account-name { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-transform: none; letter-spacing: 0.02em; }
+        .nav-caret { transition: transform 0.15s; }
+        .nav-account[open] .nav-caret { transform: rotate(180deg); }
+        .nav-account-menu {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 12px);
+            min-width: 260px;
+            max-width: 320px;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            box-shadow: 0 18px 36px -20px rgba(43, 52, 64, 0.45);
+            padding: 6px 0;
+            display: flex;
+            flex-direction: column;
+        }
+        .nav-account-email {
+            padding: 10px 16px 12px;
+            border-bottom: 1px solid var(--line);
+            font-family: var(--font-body, inherit);
+            font-size: 12px;
+            letter-spacing: 0.02em;
+            text-transform: none;
+            color: var(--steel);
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+        .nav-account-email strong { color: var(--ink); font-weight: 600; }
+        .nav-account-menu a, .nav-account-menu button {
+            display: block;
+            width: 100%;
+            padding: 11px 16px;
+            text-align: left;
+            background: none;
+            border: none;
+            font: inherit;
+            letter-spacing: inherit;
+            text-transform: inherit;
+            color: #3a4049;
+            cursor: pointer;
+        }
+        .nav-account-menu a:hover, .nav-account-menu button:hover { color: var(--red); background: var(--surface, rgba(0,0,0,0.03)); }
+        .nav-account-menu form { margin: 0; }
+
+        /* Mid-width screens: keep the nav on one line by showing only the
+           avatar; the menu still names the account. */
+        @media (min-width: 781px) and (max-width: 1100px) {
+            .site-nav { gap: 22px; }
+            .site-nav a { white-space: nowrap; }
+            .nav-account-name { display: none; }
+            .site-nav a.nav-signin { padding: 6px 13px; }
+        }
+
         .nav-toggle {
             display: none;
             flex-direction: column;
@@ -165,6 +252,28 @@
             }
 
             .site-nav a:last-child { border-bottom: none; }
+
+            /* In the phone menu the account is just more rows. */
+            .site-nav a.nav-signin {
+                margin: 10px 24px 6px;
+                padding: 11px 16px;
+                text-align: center;
+                border: 1.5px solid var(--ink);
+            }
+            .nav-account summary { padding: 13px 24px; }
+            .nav-account-name { max-width: none; }
+            .nav-account-menu {
+                position: static;
+                max-width: none;
+                box-shadow: none;
+                border: none;
+                border-top: 1px solid var(--line);
+                border-radius: 0;
+                padding: 0;
+            }
+            .nav-account-email { padding: 12px 24px; }
+            .nav-account-menu a, .nav-account-menu button { padding: 13px 24px; border-bottom: 1px solid var(--line); }
+            .nav-account-menu form button { border-bottom: none; }
         }
 
         /* ---------- Shared footer ---------- */

@@ -34,7 +34,7 @@ class ForumTests(TestCase):
     # ---- sign-in ----
 
     def test_email_link_signs_in_once_then_asks_for_profile(self):
-        self.client.post(reverse('forum:signin'), {'email': 'New@Example.com'})
+        self.client.post(reverse('signin'), {'email': 'New@Example.com'})
         self.assertEqual(len(mail.outbox), 1)
         link = re.search(r'https?://\S+', mail.outbox[0].body).group(0)
         path = link.split('testserver', 1)[1]
@@ -45,13 +45,13 @@ class ForumTests(TestCase):
 
         token = re.search(r't=([^&\s]+)', link).group(1)
         from urllib.parse import unquote
-        resp = self.client.post(reverse('forum:signin_confirm'), {'t': unquote(token)})
+        resp = self.client.post(reverse('signin_confirm'), {'t': unquote(token)})
         self.assertTrue(resp.url.startswith(reverse('forum:profile')))
         self.assertEqual(User.objects.get().email, 'new@example.com')
 
         # Second use fails.
         self.client.logout()
-        resp = self.client.post(reverse('forum:signin_confirm'), {'t': unquote(token)})
+        resp = self.client.post(reverse('signin_confirm'), {'t': unquote(token)})
         self.assertEqual(resp.status_code, 400)
 
     def test_remember_device_keeps_session_after_browser_closes(self):
@@ -59,7 +59,7 @@ class ForumTests(TestCase):
         for remember, browser_close in [('1', False), ('', True)]:
             self.client.logout()
             token = signin_mod.make_token('r@example.com', '/forum/')
-            self.client.post(reverse('forum:signin_confirm'), {'t': token, 'remember': remember})
+            self.client.post(reverse('signin_confirm'), {'t': token, 'remember': remember})
             self.assertIn('_auth_user_id', self.client.session)
             self.assertEqual(self.client.session.get_expire_at_browser_close(), browser_close)
             if remember:

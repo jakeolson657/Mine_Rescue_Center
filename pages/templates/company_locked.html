@@ -17,7 +17,7 @@
         with that company's email address. You're signed in as <strong>{{ request.user.email }}</strong>.
     </p>
     <div class="tm-btns" style="justify-content:center">
-        <form method="post" action="{% url 'forum:signout' %}" style="margin:0">{% csrf_token %}<button type="submit" class="tm-btn primary">Sign out to use another email</button></form>
+        <form method="post" action="{% url 'signout' %}" style="margin:0">{% csrf_token %}<button type="submit" class="tm-btn primary">Sign out to use another email</button></form>
         <a class="tm-btn" href="{{ back_url }}">Back to Past Problems</a>
     </div>
 </div>

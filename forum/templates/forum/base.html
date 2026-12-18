@@ -341,6 +341,7 @@
 {% block content %}
 <section class="fm-head">
     <div class="fm-head-inner">
+        {% block topbar %}
         <div class="fm-topbar">
             <nav class="fm-crumbs" aria-label="Breadcrumb">
                 {# No trail on the forum home itself - it's where the trail leads. #}
@@ -352,12 +353,13 @@
             <div class="fm-account">
                 {% if user.is_authenticated %}
                     <a class="who" href="{% url 'forum:profile' %}">{{ user.forum_profile.display_name|default:user.email }}</a>
-                    <form method="post" action="{% url 'forum:signout' %}">{% csrf_token %}<button type="submit">Sign out</button></form>
+                    <form method="post" action="{% url 'signout' %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'forum:index' %}"><button type="submit">Sign out</button></form>
                 {% else %}
-                    <a href="{% url 'forum:signin' %}?next={{ request.get_full_path|urlencode }}">Sign in</a>
+                    <a href="{% url 'signin' %}?next={{ request.get_full_path|urlencode }}">Sign in</a>
                 {% endif %}
             </div>
         </div>
+        {% endblock %}
         {% block head %}{% endblock %}
     </div>
 </section>

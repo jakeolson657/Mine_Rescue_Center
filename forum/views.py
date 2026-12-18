@@ -53,6 +53,14 @@ def old_address_redirect(request, rest=''):
     return HttpResponsePermanentRedirect(new_url, preserve_request=request.method not in ('GET', 'HEAD'))
 
 
+def moved_signin_redirect(request, name):
+    """Sign-in moved from /community/signin/ to /signin/. Forward old links
+    and forms left open, keeping the query string and any posted data."""
+    query = request.META.get('QUERY_STRING', '')
+    new_url = reverse(name) + ('?' + query if query else '')
+    return HttpResponsePermanentRedirect(new_url, preserve_request=request.method not in ('GET', 'HEAD'))
+
+
 # ---------- helpers ----------
 
 def _safe_next(request, url, default=None):
@@ -65,7 +73,7 @@ def _account_gate(view, needs_display_name):
     @wraps(view)
     def wrapped(request, *args, **kwargs):
         if not request.user.is_authenticated:
-            return redirect(reverse('forum:signin') + '?' + urlencode({'next': request.get_full_path()}))
+            return redirect(reverse('signin') + '?' + urlencode({'next': request.get_full_path()}))
         profile = profile_for(request.user)
         if needs_display_name and not profile.is_complete:
             return redirect(reverse('forum:profile') + '?' + urlencode({'next': request.get_full_path()}))
@@ -495,7 +503,7 @@ def signin_view(request):
             throttle_key = 'forum-signin:' + email
             if not form.is_spam and not cache.get(throttle_key):
                 url = request.build_absolute_uri(
-                    reverse('forum:signin_confirm') + '?' + urlencode({'t': signin.make_token(email, next_url)})
+                    reverse('signin_confirm') + '?' + urlencode({'t': signin.make_token(email, next_url)})
                 )
                 try:
                     notify.send_signin_link(email, url)
@@ -505,7 +513,7 @@ def signin_view(request):
                     cache.set(throttle_key, True, 60)
             if not error:
                 request.session['forum_signin_sent'] = email
-                return redirect(reverse('forum:signin') + '?' + urlencode({'next': next_url}))
+                return redirect(reverse('signin') + '?' + urlencode({'next': next_url}))
     else:
         form = SignInForm()
     return render(request, 'forum/signin.html', {
@@ -528,7 +536,9 @@ def signin_confirm(request):
         # session ends when the browser closes.
         request.session.set_expiry(REMEMBER_DEVICE_SECONDS if request.POST.get('remember') else 0)
         next_url = _safe_next(request, next_url)
-        if not profile_for(user).is_complete:
+        # Setting up a display name only matters for the community; someone
+        # signing in to open company files goes straight back to them.
+        if next_url.startswith(reverse('forum:index')) and not profile_for(user).is_complete:
             return redirect(reverse('forum:profile') + '?' + urlencode({'next': next_url, 'welcome': 1}))
         return redirect(next_url)
     return render(request, 'forum/signin_confirm.html', {'email': email, 'token': token})
@@ -537,12 +547,12 @@ def signin_confirm(request):
 @require_POST
 def signout(request):
     logout(request)
-    return redirect('forum:index')
+    return redirect(_safe_next(request, request.POST.get('next'), reverse('landing')))
 
 
 def profile(request):
     if not request.user.is_authenticated:
-        return redirect(reverse('forum:signin') + '?' + urlencode({'next': request.get_full_path()}))
+        return redirect(reverse('signin') + '?' + urlencode({'next': request.get_full_path()}))
     prof = profile_for(request.user)
     next_url = request.POST.get('next') or request.GET.get('next') or ''
     if request.method == 'POST':

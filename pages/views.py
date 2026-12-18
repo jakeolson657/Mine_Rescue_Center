@@ -165,8 +165,16 @@ def past_problems(request):
         {'year': year, 'competitions': by_year[year]}
         for year in sorted(by_year, key=lambda y: (y is None, -(y or 0)))
     ]
+    company = [c for c in competitions if c.company_only]
+    company_files = {
+        'total': len(company),
+        'locked': sum(c.locked for c in company),
+        'open': [c for c in company if not c.locked],
+        'signin_url': reverse('signin') + '?' + urlencode({'next': reverse('past_problems')}),
+    }
     return render(request, 'past_problems.html', {
         'year_groups': year_groups,
+        'company_files': company_files,
         'categories': PROBLEM_CATEGORIES,
         'written_test_subjects': WRITTEN_TEST_SUBJECTS,
         'form': form,
@@ -180,13 +188,13 @@ def _company_signin_url(request, competition):
     if not competition.company_only:
         return ''
     back = reverse('past_problems') + f'#comp-{competition.pk}'
-    return reverse('forum:signin') + '?' + urlencode({'next': back})
+    return reverse('signin') + '?' + urlencode({'next': back})
 
 
 def _company_locked(request, competition):
     """The page shown in place of a company contest's file or quiz."""
     if not request.user.is_authenticated:
-        return redirect(reverse('forum:signin') + '?' + urlencode({'next': request.get_full_path()}))
+        return redirect(reverse('signin') + '?' + urlencode({'next': request.get_full_path()}))
     return render(request, 'company_locked.html', {
         'competition': competition,
         'back_url': reverse('past_problems') + f'#comp-{competition.pk}',
@@ -330,7 +338,7 @@ def bench_trainer(request, unit_slug):
             'image_base': static(unit['image_dir']),
             'model_base': static(unit['model_dir']) if unit.get('model_dir') else None,
             'account': account,
-            'signin_url': reverse('forum:signin') + '?next=' + request.path,
+            'signin_url': reverse('signin') + '?next=' + request.path,
         },
         'back_url': reverse('training_resources') + f"#trainer-{unit['slug']}",
     })

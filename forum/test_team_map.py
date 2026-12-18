@@ -40,7 +40,7 @@ class TeamMapTests(TestCase):
 
     def test_signing_in_is_required(self):
         response = self.client.get(URL)
-        self.assertTrue(response.url.startswith(reverse('forum:signin')))
+        self.assertTrue(response.url.startswith(reverse('signin')))
 
     def test_signed_in_account_without_a_display_name_goes_straight_to_the_form(self):
         user = User.objects.create(username='new@example.com', email='new@example.com')

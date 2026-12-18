@@ -109,7 +109,7 @@ class CompanyFilesTests(TestCase):
     def test_anonymous_is_sent_to_sign_in(self):
         r = self.client.get(self.file_url())
         self.assertEqual(r.status_code, 302)
-        self.assertIn(reverse('forum:signin'), r['Location'])
+        self.assertIn(reverse('signin'), r['Location'])
 
     def test_other_company_is_refused(self):
         self.client.force_login(self.outsider)
@@ -170,3 +170,40 @@ class CompanyFilesTests(TestCase):
         self.assertEqual(self.client.get(url).status_code, 403)
         self.client.force_login(self.employee)
         self.assertEqual(self.client.get(url).status_code, 200)
+
+
+@override_settings(COMPANY_FILE_ACCESS_EMAILS={'info@minerescuecenter.com'})
+class CompanyNoteTests(TestCase):
+    def setUp(self):
+        Competition.objects.create(name='Acme Company Contest', year=2026,
+                                   company_only=True, company_domains='acme.com')
+        Competition.objects.create(name='Bolt Company Contest', year=2025,
+                                   company_only=True, company_domains='bolt.com')
+
+    def note(self):
+        html = self.client.get(reverse('past_problems')).content.decode()
+        m = re.search(r'<div class="company-note[^"]*">(.*?)</div>\s*</div>', html, re.S)
+        return re.sub(r'\s+', ' ', m.group(1)) if m else ''
+
+    def test_signed_out_is_invited_to_sign_in(self):
+        note = self.note()
+        self.assertIn('Company contest files are locked', note)
+        self.assertIn('Sign in with your company email', note)
+
+    def test_employee_is_told_what_they_can_open(self):
+        self.client.force_login(get_user_model().objects.create_user('e', 'pat@acme.com'))
+        note = self.note()
+        self.assertIn('Acme Company Contest (2026)', note)
+        self.assertNotIn('Bolt', note)
+
+    def test_moderator_has_everything(self):
+        self.client.force_login(get_user_model().objects.create_user('m', 'info@minerescuecenter.com'))
+        self.assertIn('All company contest files are open to you', self.note())
+
+    def test_other_email_is_told_none_match(self):
+        self.client.force_login(get_user_model().objects.create_user('o', 'sam@other.com'))
+        self.assertIn('none match yours', self.note())
+
+    def test_no_note_without_company_contests(self):
+        Competition.objects.all().delete()
+        self.assertEqual(self.note(), '')

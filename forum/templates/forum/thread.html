@@ -105,7 +105,7 @@
 {% elif not user.is_authenticated %}
     <div class="fm-signin-cta">
         <span>Sign in with your email to join the discussion — no password needed.</span>
-        <a class="btn btn-red" href="{% url 'forum:signin' %}?next={{ thread.get_absolute_url|urlencode }}%23reply">Sign in to reply</a>
+        <a class="btn btn-red" href="{% url 'signin' %}?next={{ thread.get_absolute_url|urlencode }}%23reply">Sign in to reply</a>
     </div>
 {% else %}
     <div class="fm-card">

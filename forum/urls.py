@@ -19,9 +19,10 @@ urlpatterns = [
     path('post/<int:pk>/answer/', views.mark_answer, name='mark_answer'),
     path('post/<int:pk>/report/', views.report_post, name='report_post'),
     path('post/<int:pk>/moderate/', views.moderate, name='moderate'),
-    path('signin/', views.signin_view, name='signin'),
-    path('signin/confirm/', views.signin_confirm, name='signin_confirm'),
-    path('signout/', views.signout, name='signout'),
+    # Sign-in moved to /signin/ (it's for the whole site now); old links forward.
+    path('signin/', views.moved_signin_redirect, {'name': 'signin'}),
+    path('signin/confirm/', views.moved_signin_redirect, {'name': 'signin_confirm'}),
+    path('signout/', views.moved_signin_redirect, {'name': 'signout'}),
     path('profile/', views.profile, name='profile'),
     path('teams/yours/', views.team_listing, name='team_listing'),
     path('teams/yours/remove/', views.remove_team_listing, name='remove_team_listing'),
