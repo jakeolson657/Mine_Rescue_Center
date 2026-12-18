@@ -42464,8 +42464,8 @@
  "fields": {
   "problem": 652,
   "title": "Field Written Test",
-  "file": "problems/2026_WMRA_Written_Tests_2026_WMRA_Field_Written_Test_with_Answer_Sheet.pdf",
-  "answer_key": "",
+  "file": "problems/2026_WMRA_Written_Tests_2026_WMRA_Field_Written_Test.pdf",
+  "answer_key": "problems/2026_WMRA_Written_Tests_2026_WMRA_Field_Written_Test_Answer_Key.pdf",
   "sort_order": 10,
   "uploaded_at": "2026-06-25T02:11:01.677Z"
  }
@@ -42476,8 +42476,8 @@
  "fields": {
   "problem": 652,
   "title": "First Aid Written Test",
-  "file": "problems/2026_WMRA_Written_Tests_2026_WMRA_First_Aid_Written_Test_with_Answer_Sheet.pdf",
-  "answer_key": "",
+  "file": "problems/2026_WMRA_Written_Tests_2026_WMRA_First_Aid_Written_Test.pdf",
+  "answer_key": "problems/2026_WMRA_Written_Tests_2026_WMRA_First_Aid_Written_Test_Answer_Key.pdf",
   "sort_order": 20,
   "uploaded_at": "2026-06-25T02:11:01.684Z"
  }
@@ -42488,8 +42488,8 @@
  "fields": {
   "problem": 652,
   "title": "BG4 Written Test",
-  "file": "problems/2026_WMRA_Written_Tests_2026_WMRA_BG4_Written_Test_with_Answer_Sheet.pdf",
-  "answer_key": "",
+  "file": "problems/2026_WMRA_Written_Tests_2026_WMRA_BG4_Written_Test.pdf",
+  "answer_key": "problems/2026_WMRA_Written_Tests_2026_WMRA_BG4_Written_Test_Answer_Key.pdf",
   "sort_order": 30,
   "uploaded_at": "2026-06-25T02:11:01.691Z"
  }
@@ -42500,8 +42500,8 @@
  "fields": {
   "problem": 652,
   "title": "ProAir Written Test",
-  "file": "problems/2026_WMRA_Written_Tests_2026_WMRA_ProAir_Written_Test_with_Answer_Sheet.pdf",
-  "answer_key": "",
+  "file": "problems/2026_WMRA_Written_Tests_2026_WMRA_ProAir_Written_Test.pdf",
+  "answer_key": "problems/2026_WMRA_Written_Tests_2026_WMRA_ProAir_Written_Test_Answer_Key.pdf",
   "sort_order": 40,
   "uploaded_at": "2026-06-25T02:11:01.703Z"
  }
@@ -42512,8 +42512,8 @@
  "fields": {
   "problem": 652,
   "title": "Team Technician Written Test",
-  "file": "problems/2026_WMRA_Written_Tests_2026_WMRA_Team_Technician_Test_with_Answer_Sheet.pdf",
-  "answer_key": "",
+  "file": "problems/2026_WMRA_Written_Tests_2026_WMRA_Team_Technician_Test.pdf",
+  "answer_key": "problems/2026_WMRA_Written_Tests_2026_WMRA_Team_Technician_Test_Answer_Key.pdf",
   "sort_order": 60,
   "uploaded_at": "2026-06-25T02:11:01.710Z"
  }
@@ -42524,8 +42524,8 @@
  "fields": {
   "problem": 652,
   "title": "Team Trainer Written Test",
-  "file": "problems/2026_WMRA_Written_Tests_2026_WMRA_Team_Trainer_Test_with_Answer_Sheet.pdf",
-  "answer_key": "",
+  "file": "problems/2026_WMRA_Written_Tests_2026_WMRA_Team_Trainer_Test.pdf",
+  "answer_key": "problems/2026_WMRA_Written_Tests_2026_WMRA_Team_Trainer_Test_Answer_Key.pdf",
   "sort_order": 70,
   "uploaded_at": "2026-06-25T02:11:01.715Z"
  }
