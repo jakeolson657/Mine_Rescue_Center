@@ -6831,6 +6831,21 @@
  }
 },
 {
+ "model": "pages.calendarevent",
+ "pk": 552,
+ "fields": {
+  "title": "Mine Rescue Skills Competition at SME MINEXCHANGE 2026",
+  "start_date": "2026-02-22",
+  "end_date": "2026-02-25",
+  "location": "Salt Palace Convention Center, 90 South West Temple, Salt Lake City, UT",
+  "description": "Student mine rescue skills competition run by the University of Utah Mine Rescue Team during the SME Annual Conference & Expo (MINEXCHANGE 2026): benching, first aid, a workplace-examination tech competition, and an Immersive Technologies equipment simulator. Teams from Colorado School of Mines, University of Arizona, South Dakota Mines, West Virginia University and the University of Utah.",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-18T19:00:55.005Z",
+  "updated_at": "2026-12-18T19:00:55.005Z"
+ }
+},
+{
  "model": "pages.competition",
  "pk": 1,
  "fields": {
@@ -12176,7 +12191,7 @@
  "fields": {
   "name": "University of Utah College Mine Rescue Contest",
   "year": 2026,
-  "calendar_event": null,
+  "calendar_event": 552,
   "description": "",
   "sort_date": null,
   "company_only": false,
@@ -12669,7 +12684,7 @@
  "model": "pages.competition",
  "pk": 444,
  "fields": {
-  "name": "BioPak 240R Bench Icebreaker",
+  "name": "Bench Icebreaker",
   "year": 2025,
   "calendar_event": null,
   "description": "",
