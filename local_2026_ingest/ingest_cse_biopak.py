@@ -241,8 +241,10 @@ SPECS[2024] = [
 # 2025, by Brad's rule (folder not edited in 2025 = not posted): skipped
 # #3 MO Skills, #10 Post 6 OH, #12 Abingdon VA and #23 ACNR (all files dated
 # 2024 inside, even where renamed "2025"); #13 New Mexico was empty.
-#  * #1 UT warmup held back: the papers only say "UT Bench Contest" (edited
-#    Mar 24 - Apr 5, 2025) and which event it was isn't confirmed.
+#  * #1 UT warmup: papers say only "UT Bench Contest" (edited Mar 24 - Apr 5,
+#    2025). Per the user, the spring warm-up bench event RMMRA holds with USU
+#    Eastern in Price; named after the 2026 one ("Draeger BG4 Bench
+#    Icebreaker", Apr 7, 2026). Its 2025 date isn't known.
 #  * #1 CO College = the intercollegiate MERD competition at Colorado School of
 #    Mines, Feb 17-21, 2025 (papers edited Feb 13).
 #  * #6 North MR Asso OH: Post 5-named papers edited Apr 28, 2025, a different
@@ -254,6 +256,10 @@ SPECS[2024] = [
 #  * #22 Alliance Coal: check sheet only; a company contest.
 D25 = "../../pdf2024"  # cross-year source for KMI's check sheet
 SPECS[2025] = [
+    std("#1 UT warmup", "Icebreaker", ("BioPak 240R Bench Icebreaker", None),
+        ["2025 UT 240R Test", "Parts Exam UT"],
+        ["2025 UT 240R Answer Key", "Parts Exam Answer Key UT"],
+        ["2025 UT BioPak 240 R Judges Check List"]),
     std("#1 CO College Contest", "CSM", ("Colorado School of Mines Intercollegiate MERD Competition", None),
         ["2025 CO College 240R Test", "Parts Exam CO"],
         ["2025 CO College 240R Answer Key", "Parts Exam Answer Key CO"],
@@ -436,11 +442,14 @@ def main():
     ap.add_argument("pdf_dir")
     ap.add_argument("--year", type=int, default=2026)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--only", help="just this folder, e.g. '#1 UT warmup'")
     a = ap.parse_args()
     YEAR = a.year
     write = not a.dry_run
 
     for s in SPECS[YEAR]:
+        if a.only and s["folder"] != a.only:
+            continue
         comp, new = get_comp(s, write)
         label = s["comp"][0] if isinstance(s["comp"], tuple) else comp.name
         print(f"\n### {s['folder']} -> {'NEW ' if new else ''}{label}"

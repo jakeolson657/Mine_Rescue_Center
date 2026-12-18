@@ -6786,6 +6786,51 @@
  }
 },
 {
+ "model": "pages.calendarevent",
+ "pk": 549,
+ "fields": {
+  "title": "Rocky Mountain Mine Rescue Association Mine Rescue Contest",
+  "start_date": "2024-06-24",
+  "end_date": "2024-06-27",
+  "location": "Utah State University, Eastern campus, 451 East 400 North, Price, UT 84501",
+  "description": "Four-day coal mine rescue contest for teams from Utah and Colorado, run by the Rocky Mountain Mine Rescue Association at USU Eastern.",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-18T18:37:58.415Z",
+  "updated_at": "2026-12-18T18:37:58.415Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 550,
+ "fields": {
+  "title": "Colorado School of Mines Intercollegiate MERD Competition",
+  "start_date": "2025-02-17",
+  "end_date": "2025-02-21",
+  "location": "Colorado School of Mines, Golden, CO",
+  "description": "International intercollegiate Mine Emergency Response Development (MERD) competition hosted by Colorado School of Mines, with the underground exercises at the school's Edgar Experimental Mine in Idaho Springs. Nine teams from the United States, Canada and Germany.",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-18T18:37:58.454Z",
+  "updated_at": "2026-12-18T18:37:58.454Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 551,
+ "fields": {
+  "title": "NMRA Post 5 Mine Rescue Contest",
+  "start_date": "2025-07-29",
+  "end_date": "2025-07-31",
+  "location": "Mylan Park, 500 Mylan Park Lane, Morgantown, WV 26501",
+  "description": "NMRA Post No. 5 mine rescue, bench, first aid and preshift contest at Mylan Park in Morgantown, West Virginia.",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-18T18:37:58.465Z",
+  "updated_at": "2026-12-18T18:37:58.465Z"
+ }
+},
+{
  "model": "pages.competition",
  "pk": 1,
  "fields": {
@@ -12296,7 +12341,7 @@
  "fields": {
   "name": "Rocky Mountain Mine Rescue Contest (Price, Utah)",
   "year": 2024,
-  "calendar_event": null,
+  "calendar_event": 549,
   "description": "",
   "sort_date": null,
   "company_only": false,
@@ -12356,7 +12401,7 @@
  "fields": {
   "name": "Colorado School of Mines Intercollegiate MERD Competition",
   "year": 2025,
-  "calendar_event": null,
+  "calendar_event": 550,
   "description": "",
   "sort_date": null,
   "company_only": false,
@@ -12521,7 +12566,7 @@
  "fields": {
   "name": "NMRA Post 5 Mine Rescue Contest",
   "year": 2025,
-  "calendar_event": null,
+  "calendar_event": 551,
   "description": "",
   "sort_date": null,
   "company_only": false,
@@ -12618,6 +12663,21 @@
   "company_domains": "arlp.com",
   "created_at": "2026-12-18T18:26:37.295Z",
   "updated_at": "2026-12-18T18:26:37.295Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 444,
+ "fields": {
+  "name": "BioPak 240R Bench Icebreaker",
+  "year": 2025,
+  "calendar_event": null,
+  "description": "",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T18:36:28.993Z",
+  "updated_at": "2026-12-18T18:36:28.993Z"
  }
 },
 {
@@ -23610,6 +23670,30 @@
   "sort_order": 10,
   "created_at": "2026-12-18T18:26:37.345Z",
   "updated_at": "2026-12-18T18:26:37.345Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1128,
+ "fields": {
+  "competition": 444,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-18T18:36:29.084Z",
+  "updated_at": "2026-12-18T18:36:29.085Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1129,
+ "fields": {
+  "competition": 444,
+  "title": "Bench",
+  "description": "",
+  "sort_order": 5,
+  "created_at": "2026-12-18T18:36:29.128Z",
+  "updated_at": "2026-12-18T18:36:29.128Z"
  }
 },
 {
@@ -45474,6 +45558,30 @@
   "answer_key": "",
   "sort_order": 10,
   "uploaded_at": "2026-12-18T18:26:37.352Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2190,
+ "fields": {
+  "problem": 1128,
+  "title": "BioPak 240R Written Test",
+  "file": "problems/2025_Icebreaker_Written_Tests_2025_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2025_Icebreaker_Written_Tests_2025_BioPak_240R_Written_Test_Answer_Key.pdf",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:36:29.092Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2191,
+ "fields": {
+  "problem": 1129,
+  "title": "BioPak 240R Judges' Check Sheet",
+  "file": "problems/2025_Icebreaker_Bench_2025_BioPak_240R_Judges_Check_Sheet.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T18:36:29.134Z"
  }
 },
 {
