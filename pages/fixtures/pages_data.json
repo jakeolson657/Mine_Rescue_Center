@@ -12756,6 +12756,21 @@
  }
 },
 {
+ "model": "pages.competition",
+ "pk": 445,
+ "fields": {
+  "name": "Southwest Regional Mine Rescue Contest",
+  "year": 2026,
+  "calendar_event": 13,
+  "description": "Carlsbad, New Mexico, June 8-11, 2026",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-18T23:54:42.140Z",
+  "updated_at": "2026-12-18T23:54:42.140Z"
+ }
+},
+{
  "model": "pages.competitionproblem",
  "pk": 1,
  "fields": {
@@ -23769,6 +23784,18 @@
   "sort_order": 5,
   "created_at": "2026-12-18T18:36:29.128Z",
   "updated_at": "2026-12-18T18:36:29.128Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1130,
+ "fields": {
+  "competition": 445,
+  "title": "Written Tests",
+  "description": "",
+  "sort_order": 30,
+  "created_at": "2026-12-18T23:54:42.167Z",
+  "updated_at": "2026-12-18T23:54:42.167Z"
  }
 },
 {
@@ -44477,8 +44504,8 @@
  "fields": {
   "problem": 652,
   "title": "BioPak 240R Written Test",
-  "file": "problems/2026_WMRA_Written_Tests_2026_BioPak_240R_Written_Test_with_Answer_Sheet.pdf",
-  "answer_key": "",
+  "file": "problems/2026_WMRA_Written_Tests_2026_BioPak_240R_Written_Test.pdf",
+  "answer_key": "problems/2026_WMRA_Written_Tests_2026_BioPak_240R_Written_Test_Answer_Key.pdf",
   "sort_order": 50,
   "uploaded_at": "2026-12-18T16:52:58.721Z"
  }
@@ -45657,6 +45684,18 @@
   "answer_key": "",
   "sort_order": 10,
   "uploaded_at": "2026-12-18T18:36:29.134Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2192,
+ "fields": {
+  "problem": 1130,
+  "title": "BG4 Bench Written Test",
+  "file": "problems/2026_Southwest_Written_Tests_Carlsbad_2026_BG4_Bench_Test.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-18T23:54:42.175Z"
  }
 },
 {
