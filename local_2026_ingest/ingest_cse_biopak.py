@@ -256,7 +256,7 @@ SPECS[2024] = [
 #  * #22 Alliance Coal: check sheet only; a company contest.
 D25 = "../../pdf2024"  # cross-year source for KMI's check sheet
 SPECS[2025] = [
-    std("#1 UT warmup", "Icebreaker", ("Bench Icebreaker", None),
+    std("#1 UT warmup", "Icebreaker", ("Price Bench Icebreaker", None),
         ["2025 UT 240R Test", "Parts Exam UT"],
         ["2025 UT 240R Answer Key", "Parts Exam Answer Key UT"],
         ["2025 UT BioPak 240 R Judges Check List"]),

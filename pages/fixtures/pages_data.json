@@ -12684,7 +12684,7 @@
  "model": "pages.competition",
  "pk": 444,
  "fields": {
-  "name": "Bench Icebreaker",
+  "name": "Price Bench Icebreaker",
   "year": 2025,
   "calendar_event": null,
   "description": "",
