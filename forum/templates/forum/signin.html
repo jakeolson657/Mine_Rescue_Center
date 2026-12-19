@@ -7,11 +7,11 @@
 
 {% block head %}
 <h1>Sign in to Mine Rescue Center</h1>
-<p class="lede">No password needed — we'll email you a link that signs you in. New here? The same link creates your account.</p>
+<p class="lede signin-lede">No password needed — we'll email you a link that signs you in. New here? The same link creates your account.</p>
 {% endblock %}
 
 {% block body %}
-<div class="fm-card" style="max-width:560px">
+<div class="fm-card">
     {% if error %}
         <div class="fm-msg error" style="margin-bottom:18px">Sorry — we couldn't send the email just now. Please try again in a few minutes.</div>
     {% endif %}
@@ -47,7 +47,7 @@
     {% endif %}
 </div>
 
-<div class="fm-card signin-perks" style="max-width:560px">
+<div class="fm-card signin-perks">
     <h2 class="fm-section-title">Signing in lets you</h2>
     <ul>
         <li><strong>Open company contest files.</strong> A company's own contests are only open to people signed in with that company's email address.</li>
@@ -57,6 +57,7 @@
 {% endblock %}
 
 {% block forum_css %}
+    .fm-head p.lede.signin-lede { max-width: none; }
     .signin-switch { font-size: 14.5px; color: var(--red); }
     .signin-perks { margin-top: 18px; }
     .signin-perks ul { margin: 0; padding-left: 20px; line-height: 1.6; color: var(--steel); }
