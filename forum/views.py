@@ -69,10 +69,11 @@ def _safe_next(request, url, default=None):
     return default or reverse('forum:index')
 
 
-def _account_gate(view, needs_display_name):
+def _account_gate(view, needs_display_name, signin_reason):
     @wraps(view)
     def wrapped(request, *args, **kwargs):
         if not request.user.is_authenticated:
+            messages.info(request, signin_reason)
             return redirect(reverse('signin') + '?' + urlencode({'next': request.get_full_path()}))
         profile = profile_for(request.user)
         if needs_display_name and not profile.is_complete:
@@ -87,12 +88,14 @@ def _account_gate(view, needs_display_name):
 
 def member_required(view):
     """Signed in, with a display name set, and not banned."""
-    return _account_gate(view, needs_display_name=True)
+    return _account_gate(view, needs_display_name=True,
+                         signin_reason='You need to sign in to post in the community.')
 
 
 def account_required(view):
     """Signed in and not banned. For pages that never show the member's name."""
-    return _account_gate(view, needs_display_name=False)
+    return _account_gate(view, needs_display_name=False,
+                         signin_reason='You need to sign in to add your team.')
 
 
 def _readable_threads(user):

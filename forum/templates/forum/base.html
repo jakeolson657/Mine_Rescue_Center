@@ -4,7 +4,7 @@
 
 {% block extra_css %}
     .fm-head { background: var(--ink); color: var(--bg); }
-    .fm-head-inner { max-width: 980px; margin: 0 auto; padding: 22px 40px 40px; }
+    .fm-head-inner { max-width: 1180px; margin: 0 auto; padding: 22px 40px 40px; }
 
     .fm-topbar {
         display: flex;
@@ -34,9 +34,6 @@
     .fm-topbar a:hover, .fm-topbar button:hover { color: var(--bg); }
     .fm-crumbs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .fm-crumbs .sep { color: #5d6672; }
-    .fm-account { display: flex; align-items: center; gap: 14px; }
-    .fm-account form { display: inline; }
-    .fm-account .who { color: var(--bg); text-transform: none; letter-spacing: 0.02em; font-family: var(--font-body); font-size: 13px; }
 
     .fm-head h1 {
         font-family: var(--font-display);
@@ -70,7 +67,7 @@
     .fm-search input:focus { border-color: var(--red-soft); }
     .fm-search button { padding: 11px 18px; }
 
-    .fm-wrap { max-width: 980px; margin: 0 auto; padding: 34px 40px 80px; }
+    .fm-wrap { max-width: 1180px; margin: 0 auto; padding: 34px 40px 80px; }
 
     /* flash messages */
     .fm-messages { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
@@ -350,14 +347,6 @@
                     {% block crumbs %}{% endblock %}
                 {% endif %}
             </nav>
-            <div class="fm-account">
-                {% if user.is_authenticated %}
-                    <a class="who" href="{% url 'forum:profile' %}">{{ user.forum_profile.display_name|default:user.email }}</a>
-                    <form method="post" action="{% url 'signout' %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'forum:index' %}"><button type="submit">Sign out</button></form>
-                {% else %}
-                    <a href="{% url 'signin' %}?next={{ request.get_full_path|urlencode }}">Sign in</a>
-                {% endif %}
-            </div>
         </div>
         {% endblock %}
         {% block head %}{% endblock %}
