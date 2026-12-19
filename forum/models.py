@@ -54,6 +54,7 @@ class ForumProfile(models.Model):
     )
     banned = models.BooleanField(default=False, help_text="Banned members can read but not post.")
     email_on_reply = models.BooleanField(default=True, help_text="Email me when someone replies to a thread I follow.")
+    newsletter = models.BooleanField(default=False, help_text="Opted in to the Mine Rescue Center newsletter.")
     bench_name = models.CharField(max_length=40, blank=True,
                                   help_text="Name the benching trainer puts on this member's score sheets.")
     created_at = models.DateTimeField(auto_now_add=True)

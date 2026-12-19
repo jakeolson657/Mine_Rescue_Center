@@ -78,6 +78,11 @@
                 {{ form.email_on_reply }} Email me when someone replies to a thread I follow
             </label>
         </div>
+        <div class="fm-field">
+            <label class="fm-check" for="{{ form.newsletter.id_for_label }}" style="text-transform:none;letter-spacing:0;font-family:var(--font-body);font-size:14.5px;color:var(--ink)">
+                {{ form.newsletter }} Email me the Mine Rescue Center newsletter
+            </label>
+        </div>
         <div class="fm-actions">
             <button type="submit" class="btn btn-red">{% if welcome %}Save and continue{% else %}Save profile{% endif %}</button>
         </div>

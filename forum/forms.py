@@ -44,7 +44,7 @@ class SignInForm(HoneypotMixin):
 class ProfileForm(forms.ModelForm):
     class Meta:
         model = ForumProfile
-        fields = ['display_name', 'role', 'district', 'state', 'team', 'email_on_reply']
+        fields = ['display_name', 'role', 'district', 'state', 'team', 'email_on_reply', 'newsletter']
         widgets = {
             'display_name': forms.TextInput(attrs={'placeholder': 'First and last name'}),
             # The template adds a suggestion list that filters as they type.
@@ -59,6 +59,7 @@ class ProfileForm(forms.ModelForm):
             'district': 'Coal or MNM',
             'team': 'Team or company',
             'email_on_reply': 'Email me when someone replies to a thread I follow',
+            'newsletter': 'Email me the Mine Rescue Center newsletter',
         }
 
     def __init__(self, *args, **kwargs):

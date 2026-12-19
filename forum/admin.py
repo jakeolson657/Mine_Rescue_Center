@@ -1,4 +1,7 @@
+import csv
+
 from django.contrib import admin, messages
+from django.http import HttpResponse
 from django.utils.html import format_html
 
 from . import notify
@@ -14,11 +17,25 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(ForumProfile)
 class ForumProfileAdmin(admin.ModelAdmin):
-    list_display = ['display_name', 'email', 'role', 'district', 'state', 'team', 'trusted', 'banned', 'created_at']
+    list_display = ['display_name', 'email', 'role', 'district', 'state', 'team', 'newsletter', 'trusted', 'banned', 'created_at']
     list_editable = ['trusted', 'banned']
-    list_filter = ['trusted', 'banned', 'role', 'district']
+    list_filter = ['newsletter', 'trusted', 'banned', 'role', 'district']
     search_fields = ['display_name', 'user__email', 'team']
     raw_id_fields = ['user']
+    actions = ['export_newsletter_emails']
+
+    @admin.action(description='Export newsletter emails (CSV) of selected members who opted in')
+    def export_newsletter_emails(self, request, queryset):
+        # Only members who opted in, whatever else was selected, so a
+        # select-all can never leak someone who said no.
+        response = HttpResponse(content_type='text/csv')
+        response['Content-Disposition'] = 'attachment; filename="newsletter-emails.csv"'
+        writer = csv.writer(response)
+        writer.writerow(['email', 'name'])
+        for profile in queryset.filter(newsletter=True, user__is_active=True).select_related('user').order_by('user__email'):
+            if profile.user.email:
+                writer.writerow([profile.user.email, profile.display_name])
+        return response
 
     @admin.display(ordering='user__email')
     def email(self, obj):
