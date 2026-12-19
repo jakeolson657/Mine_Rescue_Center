@@ -13,15 +13,24 @@
 
 {% block body %}
 <div class="fm-card" style="max-width:560px">
-    {% if sent_to %}
-        <h2 class="fm-section-title">Check your email</h2>
-        <p style="margin-bottom:14px">We sent a sign-in link to <strong>{{ sent_to }}</strong>. It works once and expires in 30 minutes.</p>
-        <p class="fm-help">Not there after a minute? Check your spam folder, or send it again below.</p>
-        <hr style="border:none;border-top:1px solid var(--line);margin:20px 0">
-    {% endif %}
     {% if error %}
         <div class="fm-msg error" style="margin-bottom:18px">Sorry — we couldn't send the email just now. Please try again in a few minutes.</div>
     {% endif %}
+    {% if sent_to %}
+        <h2 class="fm-section-title">Check your email</h2>
+        <p style="margin-bottom:14px">We sent a sign-in link to <strong>{{ sent_to }}</strong>. It works once and expires in 30 minutes.</p>
+        <p class="fm-help" style="margin-bottom:20px">Not there after a minute? Check your spam folder, or send it again.</p>
+        <div class="fm-actions">
+            <form method="post" action="{% url 'signin' %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next }}">
+                <input type="hidden" name="email" value="{{ sent_to }}">
+                <div class="hp" aria-hidden="true">{{ form.website }}</div>
+                <button type="submit" class="btn btn-red">Send it again</button>
+            </form>
+            <a class="signin-switch" href="{% url 'signin' %}?next={{ next|urlencode }}">Use a different email</a>
+        </div>
+    {% else %}
     <form class="fm-form" method="post" action="{% url 'signin' %}" novalidate>
         {% csrf_token %}
         <input type="hidden" name="next" value="{{ next }}">
@@ -36,6 +45,7 @@
             <span class="note">Your email is never shown to other members.</span>
         </div>
     </form>
+    {% endif %}
 </div>
 
 <div class="fm-card signin-perks" style="max-width:560px">
@@ -48,6 +58,7 @@
 {% endblock %}
 
 {% block forum_css %}
+    .signin-switch { font-size: 14.5px; color: var(--red); }
     .signin-perks { margin-top: 18px; }
     .signin-perks ul { margin: 0; padding-left: 20px; line-height: 1.6; color: var(--steel); }
     .signin-perks li + li { margin-top: 8px; }

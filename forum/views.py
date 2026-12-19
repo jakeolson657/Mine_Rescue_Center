@@ -504,7 +504,10 @@ def signin_view(request):
             email = form.cleaned_data['email'].strip().lower()
             # One email per address per minute; the honeypot gets a silent "sent".
             throttle_key = 'forum-signin:' + email
-            if not form.is_spam and not cache.get(throttle_key):
+            throttled = cache.get(throttle_key)
+            if throttled and not form.is_spam:
+                messages.info(request, "A link was just sent. Give it a minute before sending another.")
+            if not form.is_spam and not throttled:
                 url = request.build_absolute_uri(
                     reverse('signin_confirm') + '?' + urlencode({'t': signin.make_token(email, next_url)})
                 )
