@@ -72,9 +72,9 @@
 
 /* Tutorials: one long article with figures. */
 .tu-page { background: #fff; }
-.tu-head .tm-head-inner { max-width: 860px; padding-left: 24px; padding-right: 24px; text-align: center; }
+.tu-head .tm-head-inner { max-width: 1180px; padding-left: 24px; padding-right: 24px; text-align: center; }
 .tu-head .tm-head-inner p { margin-left: auto; margin-right: auto; }
-.tu-post { max-width: 860px; margin: 0 auto; padding: 44px 24px 80px; color: #1a1d22; }
+.tu-post { max-width: 1180px; margin: 0 auto; padding: 44px 24px 80px; color: #1a1d22; }
 .tu-post > p, .tu-post > ul, .tu-post > ol, .tu-post > .tu-note, .tu-post > .tu-math { max-width: 680px; margin-left: auto; margin-right: auto; }
 .tu-post h2 { font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1.2; text-align: center; margin: 60px 0 16px; }
 .tu-post h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; max-width: 680px; margin: 32px auto 8px; }
