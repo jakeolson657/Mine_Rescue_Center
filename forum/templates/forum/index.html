@@ -1,6 +1,11 @@
 {% extends 'forum/base.html' %}
 
 {% block forum_css %}
+    .fm-head p.lede.fm-lede-wide { max-width: none; }
+    /* Start a thread sits on the search bar's line, pushed to the right edge. */
+    .fm-search-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; margin-top: 22px; }
+    .fm-search-row .fm-search { flex: 1 1 320px; margin-top: 0; }
+    .fm-search-row > .btn-red { padding: 12px 22px; }
     .fm-recent-link {
         display: flex;
         justify-content: center;
@@ -122,17 +127,15 @@
 {% endblock %}
 
 {% block head %}
-<div class="fm-head-row">
-    <div>
-        <h1>Mine Rescue Community</h1>
-        <p class="lede">Share ideas, talk through contest rules and training, and find others across mine rescue.</p>
-    </div>
+<h1>Mine Rescue Community</h1>
+<p class="lede fm-lede-wide">Share ideas, talk through contest rules and training, and find others across mine rescue.</p>
+<div class="fm-search-row">
+    <form class="fm-search" method="get" action="{% url 'forum:search' %}" role="search">
+        <input type="search" name="q" placeholder="Search the community" aria-label="Search the community">
+        <button type="submit" class="btn btn-red">Search</button>
+    </form>
     <a class="btn btn-red" href="{% url 'forum:new_thread' %}">Start a thread</a>
 </div>
-<form class="fm-search" method="get" action="{% url 'forum:search' %}" role="search">
-    <input type="search" name="q" placeholder="Search the community" aria-label="Search the community">
-    <button type="submit" class="btn btn-red">Search</button>
-</form>
 {% endblock %}
 
 {% block body %}
