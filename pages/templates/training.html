@@ -592,11 +592,9 @@
                         <div class="parts-grid study-grid">
                             <a class="parts-tile study-tile" href="{% url 'written_test_practice' first_aid_sof.slug %}">
                                 <span class="parts-tile-title">Practice Written Test</span>
-                                <span class="parts-tile-count">{{ first_aid_sof.count }} questions</span>
                             </a>
                             <a class="parts-tile study-tile" href="{% url 'sof_practice' first_aid_sof.slug %}">
                                 <span class="parts-tile-title">All Statements</span>
-                                <span class="parts-tile-count">{{ first_aid_sof.statements|length }} questions</span>
                             </a>
                         </div>
                     </div>
@@ -665,7 +663,6 @@
                                         <div class="parts-grid study-grid">
                                             <a class="parts-tile study-tile" href="{% url 'written_test_practice' unit.sof.slug %}">
                                                 <span class="parts-tile-title">Practice Written Test</span>
-                                                <span class="parts-tile-count">{{ unit.sof.count|add:10 }} questions</span>
                                             </a>
                                         </div>
 
@@ -679,7 +676,6 @@
                                                 <div class="parts-grid study-grid">
                                                     <a class="parts-tile study-tile" href="{% url 'sof_practice' unit.sof.slug %}">
                                                         <span class="parts-tile-title">All Statements</span>
-                                                        <span class="parts-tile-count">{{ unit.sof.statements|length }} questions</span>
                                                     </a>
                                                 </div>
                                             </div>
@@ -697,7 +693,6 @@
                                             {% for assembly in unit.parts.assemblies %}
                                                 <a class="parts-tile" href="{% url 'parts_practice' unit.parts.slug assembly.slug %}">
                                                     <span class="parts-tile-title">{{ assembly.title }}</span>
-                                                    <span class="parts-tile-count">{{ assembly.parts|length }} parts</span>
                                                 </a>
                                             {% endfor %}
                                         </div>
