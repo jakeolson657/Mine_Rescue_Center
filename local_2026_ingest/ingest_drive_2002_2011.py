@@ -7,8 +7,8 @@ those two have no calendar event. Notes about pages missing from a scan go in
 the problem description, which shows on the past-problems page.
 
 Dugout Canyon 2008 is the mine's own contest (it is on none of MSHA's lists),
-so it is company-only and its file only ever goes under private_media. No
-company email domain is confirmed yet, so only the site's admins can open it.
+so it is company-only and its file only ever goes under private_media. The
+mine now belongs to Wolverine Fuels, whose email domain unlocks it.
 
 Idempotent: rows and files already present are skipped.
 
@@ -143,7 +143,8 @@ def ingest(pdf_dir, write):
                     title=name, start_date=dates[0],
                     defaults={"end_date": dates[1], "location": location})
             comp = Competition(name=name, year=year, calendar_event=event,
-                               description=desc, company_only=company)
+                               description=desc, company_only=company,
+                               company_domains="wolverinefuels.com" if company else "")
             comp.save()
             if comp.calendar_event != event:
                 raise SystemExit(f"{comp} was linked to the wrong event")
