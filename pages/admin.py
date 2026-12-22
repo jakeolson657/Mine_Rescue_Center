@@ -38,7 +38,7 @@ class CompetitionProblemInline(admin.TabularInline):
 
 @admin.register(Competition)
 class CompetitionAdmin(admin.ModelAdmin):
-    list_display = ('name', 'year', 'calendar_event', 'company_only', 'problem_count')
+    list_display = ('name', 'year', 'calendar_event', 'company_only', 'company_name', 'problem_count')
     list_filter = ('company_only', 'year')
     search_fields = ('name', 'description', 'calendar_event__title', 'calendar_event__location')
     ordering = ('-year', 'name')

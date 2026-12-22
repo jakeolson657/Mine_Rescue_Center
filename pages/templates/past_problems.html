@@ -116,7 +116,11 @@
     .badge-link:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
     /* Company contests: files open only to that company's email addresses. */
     .badge-company { background: #f8eedf; border-color: #e2c39a; color: #8a5a1f; }
-    .lock-btn { display: inline-flex; align-items: center; gap: 6px; background: #f8eedf; border-color: #e2c39a; color: #8a5a1f; }
+    .badge-company svg { vertical-align: -1px; margin-right: 5px; }
+    .company-access { margin: 0 0 12px; font-size: 14.5px; color: #8a5a1f; }
+    .company-access strong { color: #6e4716; }
+    .lock-btn { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 1; white-space: normal; text-align: left; line-height: 1.35; background: #f8eedf; border-color: #e2c39a; color: #8a5a1f; }
+    .lock-btn svg { flex: none; }
     .lock-btn:hover { background: #f3e2c8; border-color: #8a5a1f; color: #6e4716; }
     .chip.active { background: var(--red); border-color: var(--red); color: var(--bg); }
 
@@ -594,7 +598,7 @@
                 <div class="year-body">
                     {% for competition in group.competitions %}
                         {% with problems=competition.problems.all %}
-                        <details class="competition" id="comp-{{ competition.pk }}" data-search="{{ competition.name }} {{ competition.year|default:'' }} {{ competition.location }} {{ competition.state_name }} {{ competition.description }}">
+                        <details class="competition" id="comp-{{ competition.pk }}" data-search="{{ competition.name }} {{ competition.year|default:'' }} {{ competition.location }} {{ competition.state_name }} {{ competition.description }}{% if competition.company_only %} {{ competition.company_label }}{% endif %}">
                             <summary>
                                 <span class="chev"><svg width="14" height="14"><use href="#i-chev"/></svg></span>
                                 <span class="competition-name">{{ competition.name }}</span>
@@ -605,11 +609,14 @@
                                     <span class="badge">{{ competition.short_location }}</span>
                                 {% endif %}
                                 {% if competition.company_only %}
-                                    <span class="badge badge-company" title="A company's own contest: files open to that company's email addresses">Company contest</span>
+                                    <span class="badge badge-company" title="A company's own contest: files open only to {{ competition.company_label|default:'that company' }} email addresses"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>{% if competition.company_label %}{{ competition.company_label }} only{% else %}Company contest{% endif %}</span>
                                 {% endif %}
                                 <span class="badge count js-comp-count">{{ problems|length }} problem{{ problems|length|pluralize }}</span>
                             </summary>
                             <div class="competition-body">
+                                {% if competition.company_only and competition.email_hint %}
+                                    <p class="company-access">Company contest. Files open only to <strong>{{ competition.company_label }}</strong>, with an email at {{ competition.email_hint }}.</p>
+                                {% endif %}
                                 {% for problem in problems %}
                                     {% with documents=problem.documents.all %}
                                     <details class="problem" data-categories="{{ problem.category_csv }}" data-search="{{ problem.title }} {{ problem.description }}">
@@ -1064,11 +1071,11 @@
                 return '<span class="document-title"><span class="doc-chip">PDF</span>' +
                     esc(doc.title) + '</span><div class="document-actions">' +
                     '<a href="' + esc(doc.unlock_url) + '" class="preview-btn lock-btn" ' +
-                    'title="Company contest: sign in with that company\'s email to open">' +
+                    'title="Company contest: sign in with your ' + esc(doc.company || 'company') + ' email to open">' +
                     '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
                     'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
                     '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>' +
-                    'Company sign-in</a></div>';
+                    esc(doc.company || 'Company') + ' sign-in</a></div>';
             }
             if (doc.quiz_url) {
                 actions += '<a href="' + esc(doc.quiz_url) + '" class="download-btn quiz-btn">' +

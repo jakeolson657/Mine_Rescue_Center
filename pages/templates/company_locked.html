@@ -9,12 +9,12 @@
 <section class="tm-head"><div class="tm-head-inner">
     <a class="tm-back" href="{{ back_url }}">&larr; Back to Past Problems</a>
     <h1>{{ competition.name }}{% if competition.year %} ({{ competition.year }}){% endif %}</h1>
-    <p>Company contest</p>
+    <p>Company contest{% if company_label %} &middot; {{ company_label }} only{% endif %}</p>
 </div></section>
 <div class="tm-wrap">
     <p style="max-width:640px;margin:0 auto 18px;text-align:center">
         This was a company's own contest, so its files are only open to people signed in
-        with that company's email address. You're signed in as <strong>{{ request.user.email }}</strong>.
+        with {% if email_hint %}an email from <strong>{{ company_label }}</strong> ({{ email_hint }}){% else %}that company's email address{% endif %}. You're signed in as <strong>{{ request.user.email }}</strong>.
     </p>
     <div class="tm-btns" style="justify-content:center">
         <form method="post" action="{% url 'signout' %}" style="margin:0">{% csrf_token %}<button type="submit" class="tm-btn primary">Sign out to use another email</button></form>

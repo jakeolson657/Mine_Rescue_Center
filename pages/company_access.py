@@ -26,6 +26,17 @@ def parse_domains(text):
     return [p.strip().lower().lstrip('@') for p in parts if p.strip()]
 
 
+def company_label(competition):
+    """Who can open the files, for display: the company's current name, or
+    its email domains when no name has been entered."""
+    return competition.company_name or ' or '.join(parse_domains(competition.company_domains))
+
+
+def email_hint(competition):
+    """'@a.com or @b.com', the addresses that unlock the files."""
+    return ' or '.join('@' + d for d in parse_domains(competition.company_domains))
+
+
 def email_allowed(email, domains):
     email = (email or '').strip().lower()
     if '@' not in email:

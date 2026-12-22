@@ -145,6 +145,12 @@ class Competition(models.Model):
                   "plus the site's moderator and admins. Everyone else sees the "
                   "titles with a lock.",
     )
+    company_name = models.CharField(
+        max_length=120, blank=True,
+        help_text="Who can open the files today, shown next to the contest, e.g. "
+                  "Warrior Met Coal for a Walter Energy contest. Keep it in step with "
+                  "the company domains below.",
+    )
     company_domains = models.CharField(
         max_length=255, blank=True,
         help_text="Email domains that unlock this contest's files, separated by "

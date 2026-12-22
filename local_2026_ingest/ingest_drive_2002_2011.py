@@ -144,6 +144,7 @@ def ingest(pdf_dir, write):
                     defaults={"end_date": dates[1], "location": location})
             comp = Competition(name=name, year=year, calendar_event=event,
                                description=desc, company_only=company,
+                               company_name="Wolverine Fuels" if company else "",
                                company_domains="wolverinefuels.com" if company else "")
             comp.save()
             if comp.calendar_event != event:

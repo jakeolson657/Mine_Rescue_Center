@@ -23,7 +23,9 @@ from .models import (
     Quiz, BenchingApparatus, FirstAidResource, RopeRescueResource,
     ProblemDocument,
 )
-from .company_access import MAP_NAME, practice_map_url, user_can_open, visible_problems
+from .company_access import (
+    MAP_NAME, company_label, email_hint, practice_map_url, user_can_open, visible_problems,
+)
 from .forms import FeedbackForm, ProblemSubmissionForm
 from forum.models import Status, Thread, profile_for
 from .parts import find_assembly, unit_for_apparatus
@@ -118,6 +120,9 @@ def past_problems(request):
         competition.state_name = state_name(competition.location)
         competition.locked = not user_can_open(request.user, competition)
         unlock_url = _company_signin_url(request, competition)
+        if competition.company_only:
+            competition.company_label = company_label(competition)
+            competition.email_hint = email_hint(competition)
         for problem in competition.problems.all():
             categories = categorize_problem(problem.title, competition.name)
             problem.category_csv = ' '.join(categories)
@@ -129,6 +134,7 @@ def past_problems(request):
                 # Titles only: no file, key or quiz address leaves the server.
                 problem.docs_data = [
                     {'title': d.title, 'locked': True, 'unlock_url': unlock_url,
+                     'company': competition.company_label,
                      'tests': written_test_subjects(d.title) if is_written else []}
                     for d in problem.documents.all()
                 ]
@@ -197,6 +203,8 @@ def _company_locked(request, competition):
         return redirect(reverse('signin') + '?' + urlencode({'next': request.get_full_path()}))
     return render(request, 'company_locked.html', {
         'competition': competition,
+        'company_label': company_label(competition),
+        'email_hint': email_hint(competition),
         'back_url': reverse('past_problems') + f'#comp-{competition.pk}',
     }, status=403)
 

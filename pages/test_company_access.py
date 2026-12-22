@@ -155,6 +155,20 @@ class CompanyFilesTests(TestCase):
         self.assertNotIn('company-files', html)
         self.assertNotIn('acme_field', html)
 
+    def test_company_that_can_open_is_named(self):
+        self.comp.company_name = 'NewCo Mining'
+        self.comp.save()
+        r = self.client.get(reverse('past_problems'))
+        self.assertContains(r, 'NewCo Mining only')
+        self.assertContains(r, 'an email at @acme.com')
+        self.assertContains(r, '"company": "NewCo Mining"')
+        self.client.force_login(self.outsider)
+        r = self.client.get(self.file_url())
+        self.assertContains(r, 'NewCo Mining', status_code=403)
+
+    def test_domains_stand_in_for_a_missing_company_name(self):
+        self.assertContains(self.client.get(reverse('past_problems')), 'acme.com only')
+
     def test_archive_gives_employee_working_links(self):
         self.client.force_login(self.employee)
         _, docs = self.archive_docs()
