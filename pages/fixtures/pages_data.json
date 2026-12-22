@@ -6906,6 +6906,246 @@
  }
 },
 {
+ "model": "pages.calendarevent",
+ "pk": 557,
+ "fields": {
+  "title": "Rocky Mountain Association Mine Rescue Contest",
+  "start_date": "2007-07-30",
+  "end_date": "2007-08-03",
+  "location": "Price, Utah",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-22T20:19:01.955Z",
+  "updated_at": "2026-12-22T20:19:01.955Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 558,
+ "fields": {
+  "title": "Rocky Mountain Association Mine Rescue Contest",
+  "start_date": "2008-08-05",
+  "end_date": "2008-08-07",
+  "location": "Price, Utah",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-22T20:19:01.978Z",
+  "updated_at": "2026-12-22T20:19:01.978Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 559,
+ "fields": {
+  "title": "Four Corners Mine Rescue Contest",
+  "start_date": "2008-09-16",
+  "end_date": "2008-09-18",
+  "location": "Farmington, New Mexico",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-22T20:19:01.990Z",
+  "updated_at": "2026-12-22T20:19:01.990Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 560,
+ "fields": {
+  "title": "Dugout Canyon Mine Rescue Contest",
+  "start_date": "2008-10-02",
+  "end_date": "2008-10-02",
+  "location": "",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-22T20:19:02.001Z",
+  "updated_at": "2026-12-22T20:19:02.001Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 561,
+ "fields": {
+  "title": "Rocky Mountain Association Mine Rescue Contest",
+  "start_date": "2009-06-02",
+  "end_date": "2009-06-04",
+  "location": "Price, Utah",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-22T20:19:02.010Z",
+  "updated_at": "2026-12-22T20:19:02.010Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 562,
+ "fields": {
+  "title": "Colorado Coal Association Mine Rescue Contest",
+  "start_date": "2009-08-04",
+  "end_date": "2009-08-06",
+  "location": "Craig, Colorado",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-22T20:19:02.026Z",
+  "updated_at": "2026-12-22T20:19:02.026Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 563,
+ "fields": {
+  "title": "National Coal Mine Rescue Contest",
+  "start_date": "2009-08-31",
+  "end_date": "2009-09-03",
+  "location": "Nashville, Tennessee",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-22T20:19:02.039Z",
+  "updated_at": "2026-12-22T20:19:02.039Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 564,
+ "fields": {
+  "title": "Southwestern Regional Mine Rescue Contest",
+  "start_date": "2010-04-06",
+  "end_date": "2010-04-08",
+  "location": "Carlsbad, New Mexico",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-22T20:19:02.063Z",
+  "updated_at": "2026-12-22T20:19:02.063Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 565,
+ "fields": {
+  "title": "Nevada Mine Rescue Contest",
+  "start_date": "2010-04-08",
+  "end_date": "2010-04-10",
+  "location": "Winnemucca, Nevada",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-22T20:19:02.071Z",
+  "updated_at": "2026-12-22T20:19:02.071Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 566,
+ "fields": {
+  "title": "Four Corners Mine Rescue Contest",
+  "start_date": "2010-04-27",
+  "end_date": "2010-04-29",
+  "location": "Farmington, New Mexico",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-22T20:19:02.079Z",
+  "updated_at": "2026-12-22T20:19:02.079Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 567,
+ "fields": {
+  "title": "Rocky Mountain Association Mine Rescue Contest",
+  "start_date": "2010-06-08",
+  "end_date": "2010-06-10",
+  "location": "Price, Utah",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-22T20:19:02.106Z",
+  "updated_at": "2026-12-22T20:19:02.106Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 568,
+ "fields": {
+  "title": "Southwestern Wyoming Mutual Aid Mine Rescue Contest",
+  "start_date": "2010-06-08",
+  "end_date": "2010-06-10",
+  "location": "Rock Springs, Wyoming",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-22T20:19:02.128Z",
+  "updated_at": "2026-12-22T20:19:02.128Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 569,
+ "fields": {
+  "title": "Colorado Coal Association Mine Rescue Contest",
+  "start_date": "2010-07-20",
+  "end_date": "2010-07-22",
+  "location": "Delta, Colorado",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-22T20:19:02.134Z",
+  "updated_at": "2026-12-22T20:19:02.134Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 570,
+ "fields": {
+  "title": "Four Corners Mine Rescue Contest",
+  "start_date": "2011-04-26",
+  "end_date": "2011-04-28",
+  "location": "Farmington, New Mexico",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-22T20:19:02.157Z",
+  "updated_at": "2026-12-22T20:19:02.157Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 571,
+ "fields": {
+  "title": "Rocky Mountain Association Mine Rescue Contest",
+  "start_date": "2011-06-14",
+  "end_date": "2011-06-16",
+  "location": "Price, Utah",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-22T20:19:02.179Z",
+  "updated_at": "2026-12-22T20:19:02.179Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 572,
+ "fields": {
+  "title": "National Coal Mine Rescue Contest",
+  "start_date": "2011-10-03",
+  "end_date": "2011-10-06",
+  "location": "Columbus, Ohio",
+  "description": "",
+  "contact_info": "",
+  "resources": [],
+  "created_at": "2026-12-22T20:19:02.199Z",
+  "updated_at": "2026-12-22T20:19:02.199Z"
+ }
+},
+{
  "model": "pages.competition",
  "pk": 1,
  "fields": {
@@ -12768,6 +13008,276 @@
   "company_domains": "",
   "created_at": "2026-12-18T23:54:42.140Z",
   "updated_at": "2026-12-18T23:54:42.140Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 446,
+ "fields": {
+  "name": "Price, Utah Mine Rescue Contest",
+  "year": 2002,
+  "calendar_event": null,
+  "description": "Price, Utah, 2002",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-22T20:19:01.926Z",
+  "updated_at": "2026-12-22T20:19:01.926Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 447,
+ "fields": {
+  "name": "Price, Utah Mine Rescue Contest",
+  "year": 2005,
+  "calendar_event": null,
+  "description": "Price, Utah, 2005",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-22T20:19:01.945Z",
+  "updated_at": "2026-12-22T20:19:01.945Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 448,
+ "fields": {
+  "name": "Rocky Mountain Association Mine Rescue Contest",
+  "year": 2007,
+  "calendar_event": 557,
+  "description": "Price, Utah, July 30 - August 3, 2007",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-22T20:19:01.970Z",
+  "updated_at": "2026-12-22T20:19:01.970Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 449,
+ "fields": {
+  "name": "Rocky Mountain Association Mine Rescue Contest",
+  "year": 2008,
+  "calendar_event": 558,
+  "description": "Price, Utah, August 5-7, 2008",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-22T20:19:01.979Z",
+  "updated_at": "2026-12-22T20:19:01.979Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 450,
+ "fields": {
+  "name": "Four Corners Mine Rescue Contest",
+  "year": 2008,
+  "calendar_event": 559,
+  "description": "Farmington, New Mexico, September 16-18, 2008",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-22T20:19:01.991Z",
+  "updated_at": "2026-12-22T20:19:01.991Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 451,
+ "fields": {
+  "name": "Dugout Canyon Mine Rescue Contest",
+  "year": 2008,
+  "calendar_event": 560,
+  "description": "October 2, 2008",
+  "sort_date": null,
+  "company_only": true,
+  "company_domains": "",
+  "created_at": "2026-12-22T20:19:02.002Z",
+  "updated_at": "2026-12-22T20:19:02.002Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 452,
+ "fields": {
+  "name": "Rocky Mountain Association Mine Rescue Contest",
+  "year": 2009,
+  "calendar_event": 561,
+  "description": "Price, Utah, June 2-4, 2009",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-22T20:19:02.011Z",
+  "updated_at": "2026-12-22T20:19:02.011Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 453,
+ "fields": {
+  "name": "Colorado Coal Association Mine Rescue Contest",
+  "year": 2009,
+  "calendar_event": 562,
+  "description": "Craig, Colorado, August 4-6, 2009",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-22T20:19:02.027Z",
+  "updated_at": "2026-12-22T20:19:02.027Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 454,
+ "fields": {
+  "name": "National Coal Mine Rescue Contest",
+  "year": 2009,
+  "calendar_event": 563,
+  "description": "Nashville, Tennessee, August 31 - September 3, 2009",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-22T20:19:02.039Z",
+  "updated_at": "2026-12-22T20:19:02.039Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 455,
+ "fields": {
+  "name": "Southwestern Regional Mine Rescue Contest",
+  "year": 2010,
+  "calendar_event": 564,
+  "description": "Carlsbad, New Mexico, April 6-8, 2010",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-22T20:19:02.064Z",
+  "updated_at": "2026-12-22T20:19:02.064Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 456,
+ "fields": {
+  "name": "Nevada Mine Rescue Contest",
+  "year": 2010,
+  "calendar_event": 565,
+  "description": "Winnemucca, Nevada, April 8-10, 2010",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-22T20:19:02.072Z",
+  "updated_at": "2026-12-22T20:19:02.072Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 457,
+ "fields": {
+  "name": "Four Corners Mine Rescue Contest",
+  "year": 2010,
+  "calendar_event": 566,
+  "description": "Farmington, New Mexico, April 27-29, 2010",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-22T20:19:02.080Z",
+  "updated_at": "2026-12-22T20:19:02.080Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 458,
+ "fields": {
+  "name": "Rocky Mountain Association Mine Rescue Contest",
+  "year": 2010,
+  "calendar_event": 567,
+  "description": "Price, Utah, June 8-10, 2010",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-22T20:19:02.107Z",
+  "updated_at": "2026-12-22T20:19:02.107Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 459,
+ "fields": {
+  "name": "Southwestern Wyoming Mutual Aid Mine Rescue Contest",
+  "year": 2010,
+  "calendar_event": 568,
+  "description": "Rock Springs, Wyoming, June 8-10, 2010",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-22T20:19:02.129Z",
+  "updated_at": "2026-12-22T20:19:02.129Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 460,
+ "fields": {
+  "name": "Colorado Coal Association Mine Rescue Contest",
+  "year": 2010,
+  "calendar_event": 569,
+  "description": "Delta, Colorado, July 20-22, 2010",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-22T20:19:02.135Z",
+  "updated_at": "2026-12-22T20:19:02.135Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 461,
+ "fields": {
+  "name": "Four Corners Mine Rescue Contest",
+  "year": 2011,
+  "calendar_event": 570,
+  "description": "Farmington, New Mexico, April 26-28, 2011",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-22T20:19:02.158Z",
+  "updated_at": "2026-12-22T20:19:02.158Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 462,
+ "fields": {
+  "name": "Rocky Mountain Association Mine Rescue Contest",
+  "year": 2011,
+  "calendar_event": 571,
+  "description": "Price, Utah, June 14-16, 2011",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-22T20:19:02.180Z",
+  "updated_at": "2026-12-22T20:19:02.180Z"
+ }
+},
+{
+ "model": "pages.competition",
+ "pk": 463,
+ "fields": {
+  "name": "National Coal Mine Rescue Contest",
+  "year": 2011,
+  "calendar_event": 572,
+  "description": "Columbus, Ohio, October 3-6, 2011",
+  "sort_date": null,
+  "company_only": false,
+  "company_domains": "",
+  "created_at": "2026-12-22T20:19:02.200Z",
+  "updated_at": "2026-12-22T20:19:02.200Z"
  }
 },
 {
@@ -23796,6 +24306,306 @@
   "sort_order": 30,
   "created_at": "2026-12-18T23:54:42.167Z",
   "updated_at": "2026-12-18T23:54:42.167Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1131,
+ "fields": {
+  "competition": 446,
+  "title": "Coal Field",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-22T20:19:01.936Z",
+  "updated_at": "2026-12-22T20:19:01.936Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1132,
+ "fields": {
+  "competition": 447,
+  "title": "Coal Field",
+  "description": "The first page of the problem statement is missing from the surviving copy.",
+  "sort_order": 10,
+  "created_at": "2026-12-22T20:19:01.947Z",
+  "updated_at": "2026-12-22T20:19:01.947Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1133,
+ "fields": {
+  "competition": 448,
+  "title": "Coal Field",
+  "description": "The first page of the problem statement is missing from the surviving copy.",
+  "sort_order": 10,
+  "created_at": "2026-12-22T20:19:01.971Z",
+  "updated_at": "2026-12-22T20:19:01.971Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1134,
+ "fields": {
+  "competition": 449,
+  "title": "Coal Field",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-22T20:19:01.980Z",
+  "updated_at": "2026-12-22T20:19:01.980Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1135,
+ "fields": {
+  "competition": 450,
+  "title": "Coal Field",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-22T20:19:01.992Z",
+  "updated_at": "2026-12-22T20:19:01.992Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1136,
+ "fields": {
+  "competition": 451,
+  "title": "Coal Field",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-22T20:19:02.003Z",
+  "updated_at": "2026-12-22T20:19:02.003Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1137,
+ "fields": {
+  "competition": 452,
+  "title": "Coal Field",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-22T20:19:02.011Z",
+  "updated_at": "2026-12-22T20:19:02.011Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1138,
+ "fields": {
+  "competition": 453,
+  "title": "Coal Field",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-22T20:19:02.027Z",
+  "updated_at": "2026-12-22T20:19:02.027Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1139,
+ "fields": {
+  "competition": 454,
+  "title": "Coal Day 1 Field",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-22T20:19:02.040Z",
+  "updated_at": "2026-12-22T20:19:02.040Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1140,
+ "fields": {
+  "competition": 454,
+  "title": "Coal Day 2 Field",
+  "description": "",
+  "sort_order": 20,
+  "created_at": "2026-12-22T20:19:02.053Z",
+  "updated_at": "2026-12-22T20:19:02.053Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1141,
+ "fields": {
+  "competition": 455,
+  "title": "MNM Field",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-22T20:19:02.065Z",
+  "updated_at": "2026-12-22T20:19:02.065Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1142,
+ "fields": {
+  "competition": 456,
+  "title": "MNM Field",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-22T20:19:02.073Z",
+  "updated_at": "2026-12-22T20:19:02.073Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1143,
+ "fields": {
+  "competition": 457,
+  "title": "Coal Field",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-22T20:19:02.081Z",
+  "updated_at": "2026-12-22T20:19:02.081Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1144,
+ "fields": {
+  "competition": 457,
+  "title": "First Aid",
+  "description": "",
+  "sort_order": 20,
+  "created_at": "2026-12-22T20:19:02.094Z",
+  "updated_at": "2026-12-22T20:19:02.094Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1145,
+ "fields": {
+  "competition": 458,
+  "title": "Coal Field",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-22T20:19:02.109Z",
+  "updated_at": "2026-12-22T20:19:02.109Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1146,
+ "fields": {
+  "competition": 458,
+  "title": "First Aid",
+  "description": "",
+  "sort_order": 20,
+  "created_at": "2026-12-22T20:19:02.121Z",
+  "updated_at": "2026-12-22T20:19:02.121Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1147,
+ "fields": {
+  "competition": 459,
+  "title": "MNM Field",
+  "description": "The maps are cut off along the bottom in the surviving scan. The briefing statement is complete across its two pages, which overlap.",
+  "sort_order": 10,
+  "created_at": "2026-12-22T20:19:02.130Z",
+  "updated_at": "2026-12-22T20:19:02.130Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1148,
+ "fields": {
+  "competition": 460,
+  "title": "Coal Day 1 Field",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-22T20:19:02.137Z",
+  "updated_at": "2026-12-22T20:19:02.137Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1149,
+ "fields": {
+  "competition": 460,
+  "title": "Coal Day 2 Field",
+  "description": "",
+  "sort_order": 20,
+  "created_at": "2026-12-22T20:19:02.147Z",
+  "updated_at": "2026-12-22T20:19:02.147Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1150,
+ "fields": {
+  "competition": 461,
+  "title": "Coal Field",
+  "description": "Maps only. The written problem statements are not in the surviving copies.",
+  "sort_order": 10,
+  "created_at": "2026-12-22T20:19:02.159Z",
+  "updated_at": "2026-12-22T20:19:02.159Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1151,
+ "fields": {
+  "competition": 461,
+  "title": "First Aid",
+  "description": "",
+  "sort_order": 20,
+  "created_at": "2026-12-22T20:19:02.169Z",
+  "updated_at": "2026-12-22T20:19:02.169Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1152,
+ "fields": {
+  "competition": 462,
+  "title": "Coal Field",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-22T20:19:02.182Z",
+  "updated_at": "2026-12-22T20:19:02.182Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1153,
+ "fields": {
+  "competition": 462,
+  "title": "Preshift",
+  "description": "",
+  "sort_order": 20,
+  "created_at": "2026-12-22T20:19:02.190Z",
+  "updated_at": "2026-12-22T20:19:02.190Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1154,
+ "fields": {
+  "competition": 463,
+  "title": "Coal Day 1 Field",
+  "description": "",
+  "sort_order": 10,
+  "created_at": "2026-12-22T20:19:02.201Z",
+  "updated_at": "2026-12-22T20:19:02.201Z"
+ }
+},
+{
+ "model": "pages.competitionproblem",
+ "pk": 1155,
+ "fields": {
+  "competition": 463,
+  "title": "Coal Day 2 Field",
+  "description": "The problem statement and pages 2, 4 and 6 of the judge's instructions are missing from the surviving copy.",
+  "sort_order": 20,
+  "created_at": "2026-12-22T20:19:02.213Z",
+  "updated_at": "2026-12-22T20:19:02.213Z"
  }
 },
 {
@@ -45696,6 +46506,342 @@
   "answer_key": "",
   "sort_order": 10,
   "uploaded_at": "2026-12-18T23:54:42.175Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2193,
+ "fields": {
+  "problem": 1131,
+  "title": "Field",
+  "file": "problems/2002_Price_Field.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:01.943Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2194,
+ "fields": {
+  "problem": 1132,
+  "title": "Field",
+  "file": "problems/2005_Price_Field.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:01.953Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2195,
+ "fields": {
+  "problem": 1133,
+  "title": "Field",
+  "file": "problems/2007_Price_Field.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:01.977Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2196,
+ "fields": {
+  "problem": 1134,
+  "title": "Field",
+  "file": "problems/2008_Price_Field.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:01.988Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2197,
+ "fields": {
+  "problem": 1135,
+  "title": "Field",
+  "file": "problems/2008_Four_Corners_Field.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:02.000Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2198,
+ "fields": {
+  "problem": 1136,
+  "title": "Field",
+  "file": "private/problems/2008_Dugout_Canyon_Field.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:02.009Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2199,
+ "fields": {
+  "problem": 1137,
+  "title": "Field",
+  "file": "problems/2009_Price_Field.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:02.023Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2200,
+ "fields": {
+  "problem": 1138,
+  "title": "Field",
+  "file": "problems/2009_Craig_Field.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:02.037Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2201,
+ "fields": {
+  "problem": 1139,
+  "title": "Field",
+  "file": "problems/2009_National_Day_1.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:02.051Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2202,
+ "fields": {
+  "problem": 1140,
+  "title": "Field",
+  "file": "problems/2009_National_Day_2.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:02.062Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2203,
+ "fields": {
+  "problem": 1141,
+  "title": "Field",
+  "file": "problems/2010_Southwestern_Regional_Field.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:02.070Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2204,
+ "fields": {
+  "problem": 1142,
+  "title": "Field",
+  "file": "problems/2010_Nevada_Field.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:02.077Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2205,
+ "fields": {
+  "problem": 1143,
+  "title": "Field",
+  "file": "problems/2010_Four_Corners_Field.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:02.093Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2206,
+ "fields": {
+  "problem": 1144,
+  "title": "Problem 1",
+  "file": "problems/2010_Four_Corners_First_Aid_1.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:02.096Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2207,
+ "fields": {
+  "problem": 1144,
+  "title": "Problem 2",
+  "file": "problems/2010_Four_Corners_First_Aid_2.pdf",
+  "answer_key": "",
+  "sort_order": 20,
+  "uploaded_at": "2026-12-22T20:19:02.105Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2208,
+ "fields": {
+  "problem": 1145,
+  "title": "Field",
+  "file": "problems/2010_Price_Field.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:02.121Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2209,
+ "fields": {
+  "problem": 1146,
+  "title": "Problem 1",
+  "file": "problems/2010_Price_First_Aid_1.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:02.125Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2210,
+ "fields": {
+  "problem": 1146,
+  "title": "Problem 2",
+  "file": "problems/2010_Price_First_Aid_2.pdf",
+  "answer_key": "",
+  "sort_order": 20,
+  "uploaded_at": "2026-12-22T20:19:02.127Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2211,
+ "fields": {
+  "problem": 1147,
+  "title": "Field",
+  "file": "problems/2010_SW_Wyoming_Field.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:02.133Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2212,
+ "fields": {
+  "problem": 1148,
+  "title": "Field",
+  "file": "problems/2010_Delta_Day_1.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:02.146Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2213,
+ "fields": {
+  "problem": 1149,
+  "title": "Field",
+  "file": "problems/2010_Delta_Day_2.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:02.156Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2214,
+ "fields": {
+  "problem": 1150,
+  "title": "Field Problem 1",
+  "file": "problems/2011_Four_Corners_Field_1.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:02.164Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2215,
+ "fields": {
+  "problem": 1150,
+  "title": "Field Problem 2",
+  "file": "problems/2011_Four_Corners_Field_2.pdf",
+  "answer_key": "",
+  "sort_order": 20,
+  "uploaded_at": "2026-12-22T20:19:02.168Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2216,
+ "fields": {
+  "problem": 1151,
+  "title": "Problem 2",
+  "file": "problems/2011_Four_Corners_First_Aid_2.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:02.178Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2217,
+ "fields": {
+  "problem": 1152,
+  "title": "Field",
+  "file": "problems/2011_Price_Field.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:02.189Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2218,
+ "fields": {
+  "problem": 1153,
+  "title": "Problem",
+  "file": "problems/2011_Price_Preshift.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:02.197Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2219,
+ "fields": {
+  "problem": 1154,
+  "title": "Field",
+  "file": "problems/2011_National_Day_1.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:02.212Z"
+ }
+},
+{
+ "model": "pages.problemdocument",
+ "pk": 2220,
+ "fields": {
+  "problem": 1155,
+  "title": "Field",
+  "file": "problems/2011_National_Day_2.pdf",
+  "answer_key": "",
+  "sort_order": 10,
+  "uploaded_at": "2026-12-22T20:19:02.220Z"
  }
 },
 {
