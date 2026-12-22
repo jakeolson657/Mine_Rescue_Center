@@ -111,16 +111,18 @@
                 {% if v.coal %}{% include 'ventilation/_legend_coal.html' %}{% else %}{% include 'ventilation/_legend.html' %}{% endif %}
                 <ul style="margin-top:14px">
                     <li>Air moves from the intake shaft to the exhaust shaft, where the main fan is. It splits between every open way, and more goes where the way is shorter.</li>
-                    {% if v.coal %}<li>Stoppings, closed doors and hung check curtains stop air. A regulator or box check lets a little through. A dead end gets no air until line brattice is hung at its mouth, and only if air is moving past the mouth.</li>
-                    <li>Air that passes through smoke or methane carries it downstream. Brown dashed arrows show where it goes. Never carry methane over a fire or to battery-powered equipment, which can still spark when the section is de-energized.</li>
+                    {% if v.coal %}<li>Stoppings, closed doors and hung check curtains stop air. A regulator or box check lets a little through. A dead end gets no air until line curtain is hung at its mouth, and only if air is moving past the mouth.</li>
+                    <li>Any air that passes through smoke or methane carries it downstream. Brown dashed arrows show where it goes. Treat all methane on these maps as explosive: never carry it over a fire, or to battery-powered equipment, which can still spark when the section is de-energized (Rule 31).</li>
+                    <li>In a contest, clearing gas or smoke or ventilating a barricade takes all of the airflow from at least one opening (Miscellaneous 4, page 9). Most problems here accept less.</li>
                     {% else %}<li>Bulkheads and closed doors stop air. A regulator lets a little through. A dead end gets no air until line brattice is hung at its mouth, and only if air is moving past the mouth.</li>
-                    <li>Air that passes through smoke or gas carries it downstream. Brown dashed arrows show where it goes. Never carry explosive gas over a fire or to battery-powered equipment, which can still spark when the power is cut.</li>
-                    {% endif %}<li>Every answer must keep the fresh air base in fresh air, build nothing in the shafts, unexplored areas or a shaded fire area, and leave the air going into unexplored areas as it was.</li>
+                    <li>Any air that passes through smoke or gas carries it downstream. Brown dashed arrows show where it goes. Treat all gas on these maps as explosive: never carry it over a fire, or to battery-powered equipment, which can still spark when the power is cut (page 38).</li>
+                    <li>Leave a closed door shut while there is smoke in front of it. Clearing the smoke there takes all of the air (pages 21, 24 and 25).</li>
+                    {% endif %}<li>Every answer must keep the fresh air base in fresh air, build nothing in the shafts, unexplored areas or a shaded fire area, leave the air going into unexplored areas as it was, and carry no smoke or gas through them.</li>
                     <li>The share of air in each {% if v.coal %}airway{% else %}drift{% endif %} is worked out by the site. Real mines have leaks and doors that change it. Grading is about where you send the air, not exact amounts.</li>
                 </ul>
             </div>
         </details>
-        <div class="tm-btns" style="margin-top:4px"><a class="tm-btn" href="{% url v.urls.tutorial %}">Read the tutorial</a>{% if past_contests_open %}<a class="tm-btn" href="{% url v.urls.repository %}">Past contests</a>{% endif %}</div>
+        <div class="tm-btns" style="margin-top:4px"><a class="tm-btn" href="{% url v.urls.tutorial %}">Read the tutorial</a><a class="tm-btn" href="{% url v.urls.tutorial %}#rules">Contest rules</a>{% if past_contests_open %}<a class="tm-btn" href="{% url v.urls.repository %}">Past contests</a>{% endif %}</div>
     </div>
 </div>
 {{ problems|json_script:"problems" }}
@@ -139,7 +141,7 @@
     var WAY = COAL ? 'an entry or crosscut' : 'a drift';
     var TOOLS = [
         ['temp', COAL ? 'Temporary stopping' : 'Temporary bulkhead', '<path d="M17 2v16" stroke="#2f62b0" stroke-width="3" stroke-linecap="round"/>'],
-        ['brattice', 'Line brattice', '<path d="M2 10h30" stroke="#2f62b0" stroke-width="2" stroke-dasharray="5 3"/>'],
+        ['brattice', COAL ? 'Line curtain' : 'Line brattice', '<path d="M2 10h30" stroke="#2f62b0" stroke-width="2" stroke-dasharray="5 3"/>'],
         ['regulator', 'Regulator', '<path d="M12 2v6M12 12v6" stroke="#2f62b0" stroke-width="3"/><text x="23" y="14.5" font-size="11" font-weight="800" fill="#2f62b0" text-anchor="middle">R</text>']
     ];
     // Check marks last only for this visit; clear any saved by older versions.

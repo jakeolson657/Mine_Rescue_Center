@@ -19,6 +19,13 @@
  * Overcasts and undercasts need nothing here: the two airways that cross are
  * simply different nodes drawn at the same spot.
  *
+ * Contest rules the grading follows (2026 coal and Metal and Nonmetal field
+ * rules, p.rules = 'coal' or 'mnm'): any air movement carries smoke and gas, so
+ * they are followed down every open way through, however little air goes there
+ * (coal Miscellaneous 4; MNM Ventilation, p. 24). They are never carried through
+ * an unexplored area (coal 30F, 31C; MNM Judge 1 items 10b3, 18k). In an MNM
+ * problem a closed door with smoke in front of it stays shut (MNM pp. 21, 24).
+ *
  * Works in the browser (window.VentEngine) and in Node (module.exports), so
  * the worksheet problems can be checked from the command line.
  */
@@ -238,6 +245,9 @@
             else fires[f] = 'starved';
         });
 
+        // Drifts with a way through that any air at all moves along: enough to carry smoke or gas.
+        var moves = {};
+        p.edges.forEach(function (e) { moves[e] = air[e] || (total > 0 && mouths[e] == null && Math.abs(flow[e]) > 1e-6 * total); });
         // Follow smoke and gas downstream, from high pressure to low.
         var order = Object.keys(p.nodes).sort(function (a, b) { return P[b] - P[a]; });
         function taint(bad, from) {
@@ -246,14 +256,14 @@
             Object.keys(brattice).forEach(function (e) { if (bad[e]) dirtyNode[brattice[e]] = true; });
             order.forEach(function (n) {
                 p.edges.forEach(function (e) {
-                    if (!air[e] || brattice[e]) return;
+                    if (!moves[e] || brattice[e]) return;
                     var m = ends(e), down = dir[e] > 0 ? m[1] : m[0], up = dir[e] > 0 ? m[0] : m[1];
                     if (down !== n) return;
                     if (dirtyNode[up] || bad[e]) { dirty[e] = true; dirtyNode[n] = true; }
                 });
             });
             p.edges.forEach(function (e) {
-                if (air[e] && !brattice[e]) {
+                if (moves[e] && !brattice[e]) {
                     var m = ends(e), up = dir[e] > 0 ? m[0] : m[1];
                     if (dirtyNode[up] || bad[e]) dirty[e] = true;
                 }
@@ -265,7 +275,7 @@
         Object.keys(pocket).forEach(function (e) { if (pocket[e] === 'smoke') all.dirty[e] = true; });
         Object.keys(p.bad || {}).forEach(function (e) { if (p.bad[e] === 'gas') gasOnly[e] = 'gas'; });
         var gasT = taint(gasOnly);
-        return { flow: flow, total: total, share: share, air: air, dir: dir, dirty: all.dirty, dirtyNode: all.dirtyNode, gas: gasT.dirty, gasNode: gasT.dirtyNode, brattice: brattice, bratticeOk: bratticeOk, mouths: mouths, controls: c, P: P, fires: fires, pocket: pocket };
+        return { flow: flow, total: total, share: share, air: air, moves: moves, dir: dir, dirty: all.dirty, dirtyNode: all.dirtyNode, gas: gasT.dirty, gasNode: gasT.dirtyNode, brattice: brattice, bratticeOk: bratticeOk, mouths: mouths, controls: c, P: P, fires: fires, pocket: pocket };
     }
 
     // Is drift f in the same dead end as mouth drift e (joined without passing the mouth)?
@@ -299,6 +309,13 @@
         return !!s.gasNode[n] || p.edges.some(function (e) { return s.gas[e] && ends(e).indexOf(n) >= 0 && (s.dir[e] > 0 ? ends(e)[1] : ends(e)[0]) === n; });
     }
 
+    // Is there smoke in drift e or in a drift that meets it?
+    function smokeAt(p, e) {
+        return Object.keys(p.bad || {}).some(function (b) {
+            return p.bad[b] === 'smoke' && ends(b).some(function (n) { return ends(e).indexOf(n) >= 0; });
+        });
+    }
+
     // Check a trainee's controls against the rules and the problem's goals.
     function grade(p, placed) {
         placed = placed || {};
@@ -312,8 +329,8 @@
             used[kind] = (used[kind] || 0) + 1;
             if (hot[e]) errors.push('A control was built in the fire area. It is too hot to work there; build outby the fire instead.');
             if (unexplored[e]) errors.push('A control was built in an unexplored area. Teams build only where they have explored.');
-            if (ends(e).indexOf(p.intake) >= 0 || ends(e).indexOf(p.exhaust) >= 0) errors.push('Nothing is built in the shafts. The main fan must keep running.');
-            if (kind === 'brattice' && !s.bratticeOk[e]) errors.push('Line brattice must be hung at the mouth of a dead end, where air is moving past.');
+            if (ends(e).indexOf(p.intake) >= 0 || ends(e).indexOf(p.exhaust) >= 0) errors.push('Nothing can be built in the shafts.');
+            if (kind === 'brattice' && !s.bratticeOk[e]) errors.push('L' + NAMES.brattice.slice(1) + ' must be hung at the mouth of a dead end, where air is moving past.');
         });
         Object.keys(used).forEach(function (kind) {
             var have = (p.tools || {})[kind] || 0;
@@ -324,6 +341,11 @@
             return s.air[e] !== start.air[e] || (s.air[e] && s.dir[e] !== start.dir[e]);
         });
         if (changed.length) errors.push('The air in the unexplored area changed. Do not change ventilation into an area that has not been explored.');
+        if (Object.keys(unexplored).some(function (e) { return s.dirty[e]; })) errors.push('Smoke or gas is carried through the unexplored area. Keep it out of places no one has explored.');
+        // MNM: no airtight structure is opened with smoke in front of it until the smoke is cleared.
+        if (p.rules === 'mnm' && Object.keys(placed).some(function (e) { return placed[e] === 'doorOpen' && smokeAt(p, e); })) {
+            errors.push('A closed door with smoke in front of it was opened. Clear the smoke first: the rules treat it like a barricade.');
+        }
         if (p.fab && nodeDirty(p, s, p.fab)) errors.push('Smoke or gas now reaches the fresh air base.');
         if (p.fab && !nodeAir(p, s, p.fab)) errors.push('The fresh air base lost its fresh air.');
         // Explosive gas must never be carried over a fire or hot spot.

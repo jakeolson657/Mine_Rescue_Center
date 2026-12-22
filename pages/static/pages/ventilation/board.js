@@ -191,7 +191,9 @@
         if (p.unexplored && p.unexplored.length) {
             var ux = [], uy = [];
             p.unexplored.forEach(function (e) { ends(p, e).forEach(function (q) { ux.push(q[0]); uy.push(q[1]); }); });
-            var lx = Math.max.apply(null, ux) + 0.72, ly = (Math.min.apply(null, uy) + Math.max.apply(null, uy)) / 2;
+            var far = Object.keys(p.nodes).some(function (n) { return p.nodes[n][0] > Math.max.apply(null, ux) + 0.01; });
+            // Outside the map, on whichever side the unexplored area is.
+            var lx = far ? Math.min.apply(null, ux) - 0.72 : Math.max.apply(null, ux) + 0.72, ly = (Math.min.apply(null, uy) + Math.max.apply(null, uy)) / 2;
             el('text', { x: lx, y: ly, class: 'vb-unexplored', transform: 'rotate(90 ' + lx + ' ' + ly + ')' }, svg, 'UNEXPLORED');
         }
 
@@ -294,7 +296,7 @@
         if (opts.air !== false) {
             var airG = el('g', { class: 'vb-air' }, svg);
             p.edges.forEach(function (e) {
-                if (!s.air[e]) return;
+                if (!s.air[e] && !(s.moves[e] && s.dirty[e])) return;
                 var q = ends(p, e), cls = s.dirty[e] ? 'vb-arrow is-dirty' : 'vb-arrow';
                 // A leak through a damaged overcast has no length to draw along.
                 if (Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]) < 0.01) return;
@@ -333,7 +335,7 @@
     function label(p, e, c, placed) {
         var wall = COAL ? 'stopping' : 'bulkhead';
         var n = V.ends(e), what = { temp: 'temporary ' + wall, permanent: 'permanent ' + wall, blown: 'blown-out ' + wall, door: 'closed mine door', doorOpen: 'open mine door', regulator: 'regulator', seal: 'seal', check: 'check curtain, hung', checkDown: 'check curtain, down', boxcheck: 'box check', leak: 'damaged overcast, leaking' }[c[e]];
-        if (placed[e] === 'brattice') what = 'line brattice';
+        if (placed[e] === 'brattice') what = V.names.brattice;
         return WAY + ' ' + name(p, n[0]) + ' to ' + name(p, n[1]) + (what ? ', ' + what : ', open');
     }
 
@@ -393,6 +395,7 @@
         COAL = true;
         WAY = 'Airway';
         V.names.temp = 'temporary stopping';
+        V.names.brattice = 'line curtain';   // the coal rules' word; brattice cloth is something else there
         V.names.permanent = 'permanent stopping';
     }
 

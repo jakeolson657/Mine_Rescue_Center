@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 SETS = {
     'mnm': {
         'kind': 'mnm', 'coal': False,
-        'name': 'Ventilation', 'audience': 'Metal and Nonmetal', 'anchor': 'ventilation',
+        'name': 'Ventilation', 'audience': 'Metal and Nonmetal', 'anchor': 'mnm-ventilation', 'rules': 'section-2-mnm',
         'data': 'ventilation_data.json', 'repository': 'ventilation_repository.json',
         'media': 'ventilation', 'key': 'ventilation-done', 'map_key': 'vent-map-',
         'urls': {'tutorial': 'ventilation_tutorial', 'worksheet': 'ventilation_worksheet',
@@ -26,7 +26,7 @@ SETS = {
     },
     'coal': {
         'kind': 'coal', 'coal': True,
-        'name': 'Coal Ventilation', 'audience': 'coal', 'anchor': 'coal-ventilation',
+        'name': 'Coal Ventilation', 'audience': 'coal', 'anchor': 'coal-ventilation', 'rules': 'section-1-coal',
         'data': 'ventilation_coal_data.json', 'repository': 'ventilation_coal_repository.json',
         'media': 'ventilation_coal', 'key': 'coal-ventilation-done', 'map_key': 'coal-vent-map-',
         'urls': {'tutorial': 'coal_ventilation_tutorial', 'worksheet': 'coal_ventilation_worksheet',

@@ -167,7 +167,7 @@ problem(merge(overFire, {
         { type: 'reach', edges: ['C5-D5'], share: 0.3, label: 'Fresh air across the face to the D entry (C5 to D5)' }
     ],
     solution: { 'A1-F': 'temp' },
-    note: 'The air comes down the A entry, so A1 is the fire\'s intake side. A temporary bulkhead between A1 and the fire leaves the fire at the end of a dead end, with no air moving over it, and the smoke stays around it. Closing the A entry anywhere above A1 does the same. Built on the overcast side instead, the bulkhead leaves the fire open to the air coming down A, and its smoke rolls back against the air into the A entry.'
+    note: 'The air comes down the A entry, so A1 is the fire\'s intake side. A temporary bulkhead between A1 and the fire leaves the fire at the end of a dead end, with no air moving over it, and the smoke stays around it. Closing the A entry anywhere above A1 does the same. Built on the overcast side instead, the bulkhead leaves the fire open to the air coming down A, and its smoke rolls back against the air into the A entry. If a contest fire is out of control, one side is only the start: every other way to it must be sealed or regulated too (page 25).'
 }));
 
 var xcFire = fireIn(panel(4, 5), 'A4-B4', 'F');
@@ -181,7 +181,7 @@ problem(merge(xcFire, {
         { type: 'reach', edges: ['B5-C5'], label: 'Fresh air across the face crosscut (B5 to C5)' }
     ],
     solution: { 'A4-F': 'temp' },
-    note: 'The air crosses from A4 to B4, so the A4 side is the fire\'s intake side. Build there: the fire is left in a dead end, starved, and the smoke that was going up the B entry to the face clears. Built on the B4 side, the bulkhead leaves the fire open to the intake air in the A entry, and its smoke rolls back into it.'
+    note: 'The air crosses from A4 to B4, so the A4 side is the fire\'s intake side. Build there: the fire is left in a dead end, starved, and the smoke that was going up the B entry to the face clears. Built on the B4 side, the bulkhead leaves the fire open to the intake air in the A entry, and its smoke rolls back into it. If a contest fire is out of control, one side is only the start: every other way to it must be sealed or regulated too (page 25).'
 }));
 
 var unexp = panel(5, 5);
@@ -206,14 +206,18 @@ problem(merge(panel(4, 5), {
     note: 'Many pairs work. Here a temporary bulkhead closes the face crosscut between C5 and D5, so all the air comes down the C entry, and a second closes the C entry between C2 and C3, below the smoke. The air coming down C then has to cross from C3 to D3, through the smoke, to reach the D entry and the exhaust shaft.'
 }));
 
-problem(merge(panel(4, 5), {
-    level: 'Medium', title: 'Smoke behind a closed door',
-    text: 'Move the smoke into the return.',
-    fixed: bulkheads(['B4-C4', 'B2-C2', 'B1-C1']), doors: { 'B3-C3': 'door' },
-    bad: { 'B3-C3': 'smoke' }, fab: 'A1', tools: { temp: 2 },
-    goals: [{ type: 'flush', edges: ['B3-C3'], label: 'Air moving through the smoke (B3 to C3)' }],
-    solution: { 'B3-C3': 'doorOpen' },
-    note: 'Nothing needs to be built. Opening the door between B3 and C3 lets intake air from the B entry through the crosscut, and it carries the smoke straight into the return. A door is a control like any other: open or close one only on orders from the command center.'
+// The Metal and Nonmetal rules (pp. 21, 24, 25): an airtight structure with smoke in
+// front of it is not opened until the smoke is cleared, with all of the air.
+var door = addNode(addNode(panel(4, 5), 'W3', [-2, 4], 'A3'), 'V3', [-4, 4], 'W3');
+problem(merge(door, {
+    level: 'Medium', title: 'Smoke in front of a closed door',
+    text: 'Clear the smoke in front of the door.',
+    fixed: bulkheads(['B4-C4', 'B3-C3', 'B2-C2', 'B1-C1']), doors: { 'W3-V3': 'door' },
+    labels: { W3: 'the door west of A3', V3: 'the area behind the door' },
+    bad: { 'A3-W3': 'smoke' }, fab: 'A1', tools: { brattice: 1, temp: 2 },
+    goals: [{ type: 'flush', edges: ['A3-W3'], share: 0.495, label: 'All of the air going past the door (A3 to W3)' }],
+    solution: { 'A3-W3': 'brattice', 'B2-B3': 'temp' },
+    note: 'Leave the door shut. The rules treat an airtight structure with smoke in front of it like a barricade: clear the smoke before it is opened (pages 21 and 24). Clearing it takes all of the air (page 25), so close the B entry between B2 and B3. Everything then goes up the A entry past A3, and the line brattice from A3 carries it to the door and back. Closing B between B3 and B4 works too.'
 }));
 
 var scoop = addNode(panel(4, 5), 'W3', [-2, 4], 'A3');
@@ -253,8 +257,8 @@ problem(merge(panel(5, 5), {
         { type: 'reach', nodes: ['D3'], label: 'Air with no smoke moving past the survivor (D3)' },
         { type: 'flush', edges: ['C5-D5'], share: 0.3, label: 'Plenty of air still moving through the smoke' }
     ],
-    solution: { 'D3-D4': 'temp' },
-    note: 'A temporary bulkhead in the D entry between D3 and D4, just above the survivor, stops the smoky air coming down D. The survivor at D3 then gets clean air through the crosscut from C3, and the smoke goes down the C entry and out to the exhaust shaft. One between D4 and D5 works too.'
+    solution: { 'D4-D5': 'temp' },
+    note: 'A temporary bulkhead in the D entry between D4 and D5, right below the smoke, stops the smoky air coming down D. The smoke goes across to the E entry and out to the exhaust shaft, and the survivor at D3 gets clean air from the C entry. One between D3 and D4 looks as good, but a little smoky air then crosses back from E3 to D3 and onto the survivor.'
 }));
 
 var two = addNode(panel(4, 5), 'D6', [6, -2], 'D5');
@@ -294,19 +298,19 @@ problem(merge(gasFire, {
 
 // ---------------------------------------------------------------- Challenge
 
-var big = panel(5, 6);
-problem(merge(big, {
+// The unexplored A entry carries fresh intake air, so no right answer sends smoke through it.
+problem(merge(panel(5, 6, { intakeAt: 'B1' }), {
     level: 'Challenge', title: 'Smoke, survivors, unexplored',
     text: 'Clear the smoke without it reaching the survivor or changing the air into the unexplored area.',
-    fixed: bulkheads(['C4-D4', 'C3-D3', 'C2-D2', 'C1-D1']),
-    unexplored: ['D6-E6', 'E5-E6', 'D5-E5', 'E4-E5', 'D4-E4', 'E3-E4', 'D3-E3', 'E2-E3', 'D2-E2', 'E1-E2', 'D1-E1'],
-    bad: { 'B5-C5': 'smoke' }, fab: 'A1', patients: ['C3'], tools: { temp: 3 },
+    fixed: bulkheads(['A2-B2', 'A3-B3', 'A4-B4', 'A5-B5', 'C4-D4', 'C3-D3', 'C2-D2', 'C1-D1']),
+    unexplored: ['A1-A2', 'A2-A3', 'A3-A4', 'A4-A5', 'A5-A6', 'A1-B1', 'A6-B6'],
+    bad: { 'B5-C5': 'smoke' }, fab: 'B1', patients: ['C3'], tools: { temp: 3 },
     goals: [
-        { type: 'flush', edges: ['B5-C5'], share: 0.5, label: 'At least half the air through the smoke (B5 to C5)' },
+        { type: 'flush', edges: ['B5-C5'], share: 0.99, label: 'All of the air through the smoke (B5 to C5)' },
         { type: 'clean', nodes: ['C3'], label: 'No smoke at the survivor (C3)' }
     ],
-    solution: { 'C4-C5': 'temp' },
-    note: 'Closing the C entry between C4 and C5 stops the air coming up C from the south. The air from the B entry then crosses through the smoke from B5 to C5 and leaves down the D entry, away from the survivor at C3. Anything built in the D entry would change the air going into E.'
+    solution: { 'C4-C5': 'temp', 'B6-C6': 'temp' },
+    note: 'Closing the C entry between C4 and C5 turns its air back to the B entry and keeps the smoke away from the survivor at C3. Closing the face crosscut between B6 and C6 turns the air coming out of the unexplored area down to B5. All of the air then crosses the smoke from B5 to C5 and carries it out the D and E entries to the exhaust. The A entry keeps the same fresh air it had, so nothing changes in the unexplored area and no smoke goes through it.'
 }));
 
 var sealFire = fireIn(panel(4, 5), 'B3-B4', 'F');
@@ -320,7 +324,7 @@ problem(merge(sealFire, {
         { type: 'reach', edges: ['B5-C5'], label: 'Fresh air across the face crosscut (B5 to C5)' }
     ],
     solution: { 'A3-B3': 'temp', 'B2-B3': 'temp', 'A4-B4': 'temp', 'B4-B5': 'temp' },
-    note: 'The hot area means you cannot build right beside the fire, so seal it from the corners around it: every open way into B3 and B4. Build the intake side (B3, where the air comes from) first, so the fire is starved and its smoke is not pushed back at you, then close the B4 side. Once sealed, the fire goes out for want of oxygen, and the intake air reaches the face up the A entry.'
+    note: 'The hot area means you cannot build right beside the fire, so seal it from the corners around it: every open way into B3 and B4. IG 6 says to keep air moving over the fire while you work, so close the last intake opening and the last exhaust opening at the same time (page 5-22). Once sealed, the fire goes out for want of oxygen, and the intake air reaches the face up the A entry.'
 }));
 
 problem(merge(panel(4, 5), {
@@ -407,6 +411,7 @@ function show(p, placed) {
 var bad = 0;
 maps.forEach(function (p, i) {
     p.n = i + 1;
+    p.rules = COAL ? 'coal' : 'mnm';
     // Typo guard: every named drift must exist.
     var known = {};
     p.edges.forEach(function (e) { known[e] = 1; });

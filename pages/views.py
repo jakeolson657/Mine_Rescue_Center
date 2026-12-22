@@ -454,6 +454,7 @@ def ventilation_tutorial(request, kind='mnm'):
     template = 'ventilation/coal_tutorial.html' if v['coal'] else 'ventilation/tutorial.html'
     return render(request, template, {
         'v': v, 'worksheet_count': len(ventilation.worksheet_problems(kind)),
+        'rules_doc': CompetitionRuleDocument.objects.filter(file__contains=v['rules']).first(),
         'past_contests_open': not _past_contests_closed(request),
     })
 

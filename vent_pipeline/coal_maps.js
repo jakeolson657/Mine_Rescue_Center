@@ -50,7 +50,7 @@ function coalMaps(h) {
         bad: { 'B5-B6': 'gas' }, fab: 'A1', tools: { brattice: 1 },
         goals: [{ type: 'flush', edges: ['B5-B6'], label: 'Air moving through the methane at the face (B5 to B6)' }],
         solution: { 'B5-B6': 'brattice' },
-        note: 'Line brattice is hung from the last open crosscut at B5 up toward the face at B6. Intake air crossing from A5 goes up one side of it, sweeps the face, and comes back down the other side and on to C5 and the return.'
+        note: 'Line curtain is hung from the last open crosscut at B5 up toward the face at B6. Intake air crossing from A5 goes up one side of it, sweeps the face, and comes back down the other side and on to C5 and the return.'
     }));
 
     // An air lock: two doors close together in the crosscut between B2 and C2.
@@ -133,7 +133,7 @@ function coalMaps(h) {
         bad: { 'B3-C3': 'smoke' }, fab: 'A1', tools: { temp: 2 },
         goals: [{ type: 'flush', edges: ['B3-C3'], label: 'Air moving through the smoke (B3 to C3)' }],
         solution: { 'B3-C3': 'checkDown' },
-        note: 'Nothing needs to be built. Taking the curtain down between B3 and C3 lets intake air from the B entry through the crosscut, and it carries the smoke straight into the return. Change a curtain only on orders from the command center.'
+        note: 'Nothing needs to be built. Taking the curtain down between B3 and C3 lets intake air from the B entry through the crosscut, and it carries the smoke straight into the return. Change a curtain only on orders from the command center. In a contest, taking the curtain down is not enough: the coal rules need all of the airflow from at least one opening to clear smoke (Miscellaneous 4, page 9), so you would also close the A and B entries between rows 3 and 4.'
     }));
 
     var scoop = addNode(panel(4, 5), 'B6', [2, -2], 'B5');
@@ -177,7 +177,7 @@ function coalMaps(h) {
             { type: 'starve', fires: ['F'], label: 'No air moving over the fire (C4 to D4)' }
         ],
         solution: { 'B3-C3': 'temp', 'C4-F': 'temp' },
-        note: 'Rebuilding the stopping between B3 and C3 alone sweeps the methane from the face down the C entry and across the fire at row 4, which could set off an explosion. The air crosses from C4 to D4, so close the C4 side of the fire too: that keeps air and methane off it. A stopping on the D4 side would leave the fire open to the C entry, and its smoke would roll back into it.'
+        note: 'Rebuilding the stopping between B3 and C3 alone sweeps the methane from the face down the C entry and across the fire at row 4, which could set off an explosion (Rule 31, 30 points). The air crosses from C4 to D4, so close the C4 side of the fire too: that keeps air and methane off it. A stopping on the D4 side would leave the fire open to the C entry, and its smoke would roll back into it.'
     }));
 
     var beltFire = fireIn(panel(3, 5), 'B2-B3', 'F');
@@ -220,23 +220,24 @@ function coalMaps(h) {
             { type: 'flush', edges: ['D5-D6'], label: 'Air moving through the methane north of D5' }
         ],
         solution: { 'B3-C3': 'temp', 'A5-A6': 'brattice', 'D5-D6': 'brattice' },
-        note: 'Line curtain needs air moving past its mouth, and with the stopping out between B3 and C3 too little air reaches either dead end. Build a temporary stopping there first, then hang a curtain into each one: from A5 toward the barricade, and from D5 to D6. The one curtain at A5 carries air all the way to the barricade at A7.'
+        note: 'Line curtain needs air moving past its mouth, and with the stopping out between B3 and C3 too little air reaches either dead end. Build a temporary stopping there first, then hang a curtain into each one: from A5 toward the barricade, and from D5 to D6. The one curtain at A5 carries air all the way to the barricade at A7. In a contest, a barricade needs all of the airflow from at least one opening (Miscellaneous 4, page 9), and so does the methane. You would also close the B entry between B4 and B5 to send everything past A5, and the C entry between C4 and C5 to send it on past D5.'
     }));
 
     // ------------------------------------------------------------ Challenge
 
-    problem(merge(panel(5, 6), {
+    // The unexplored A entry carries fresh intake air, so no right answer sends smoke through it.
+    problem(merge(panel(5, 6, { intakeAt: 'B1' }), {
         level: 'Challenge', title: 'Smoke, barricade, unexplored',
         text: 'Clear the smoke without it reaching the barricade or changing the air into the unexplored area.',
-        fixed: stoppings(['C4-D4', 'C3-D3', 'C2-D2', 'C1-D1']),
-        unexplored: ['D6-E6', 'E5-E6', 'D5-E5', 'E4-E5', 'D4-E4', 'E3-E4', 'D3-E3', 'E2-E3', 'D2-E2', 'E1-E2', 'D1-E1'],
-        bad: { 'B5-C5': 'smoke' }, barricade: true, fab: 'A1', patients: ['C3'], tools: { temp: 3 },
+        fixed: stoppings(['A2-B2', 'A3-B3', 'A4-B4', 'A5-B5', 'C4-D4', 'C3-D3', 'C2-D2', 'C1-D1']),
+        unexplored: ['A1-A2', 'A2-A3', 'A3-A4', 'A4-A5', 'A5-A6', 'A1-B1', 'A6-B6'],
+        bad: { 'B5-C5': 'smoke' }, barricade: true, fab: 'B1', patients: ['C3'], tools: { temp: 3 },
         goals: [
-            { type: 'flush', edges: ['B5-C5'], share: 0.5, label: 'At least half the air through the smoke (B5 to C5)' },
+            { type: 'flush', edges: ['B5-C5'], share: 0.99, label: 'All of the air through the smoke (B5 to C5)' },
             { type: 'clean', nodes: ['C3'], label: 'No smoke at the barricade (C3)' }
         ],
-        solution: { 'C4-C5': 'temp' },
-        note: 'Closing the C entry between C4 and C5 stops the air coming up C from the south. The air from the B entry then crosses through the smoke from B5 to C5 and leaves down the D entry, away from the barricade at C3. Anything built in the D entry would change the air going into E.'
+        solution: { 'C4-C5': 'temp', 'B6-C6': 'temp' },
+        note: 'Closing the C entry between C4 and C5 turns its air back to the B entry and keeps the smoke away from the barricade at C3. Closing the face crosscut between B6 and C6 turns the air coming out of the unexplored area down to B5. All of the air then crosses the smoke from B5 to C5 and carries it out the D and E entries to the return. The A entry keeps the same fresh air it had, so nothing changes in the unexplored area and no smoke goes through it.'
     }));
 
     var sealFire = fireIn(panel(4, 5), 'A3-A4', 'F');
@@ -250,7 +251,7 @@ function coalMaps(h) {
             FACE
         ],
         solution: { 'A2-A3': 'temp', 'A3-B3': 'temp', 'A4-B4': 'temp', 'A4-A5': 'temp' },
-        note: 'The hot area means you cannot build right beside the fire, so seal it from the corners around it: every open way into A3 and A4. Build the intake side (A3, where the air comes from) first, so the fire is starved and its smoke is not pushed back at you, then close the A4 side. Once sealed, the fire goes out for want of oxygen, and the intake air reaches the face up the B entry.'
+        note: 'The hot area means you cannot build right beside the fire, so seal it from the corners around it: every open way into A3 and A4. IG 7 says to keep air moving over the fire while you work, so close the last intake opening and the last return opening at the same time (page 5-31). Once sealed, the fire goes out for want of oxygen, and the intake air reaches the face up the B entry.'
     }));
 
     problem(merge(panel(4, 5), {

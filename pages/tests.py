@@ -463,8 +463,20 @@ class VentilationTests(TestCase):
                 url = reverse(f'{kind}ventilation_{name}')
                 self.assertEqual(self.client.get(url).status_code, 200, url)
         page = self.client.get(reverse('training_resources'))
-        self.assertContains(page, 'Metal and Nonmetal Ventilation Practice')
-        self.assertContains(page, 'Coal Ventilation Practice')
+        # One dropdown holds both; the old links into the page still land.
+        self.assertContains(page, 'Ventilation Practice</span>', count=1)
+        for anchor in ('ventilation', 'coal-ventilation', 'mnm-ventilation'):
+            self.assertContains(page, f'id="{anchor}"', count=1)
+
+    def test_each_side_uses_its_own_rules(self):
+        coal = self.client.get(reverse('coal_ventilation_tutorial'))
+        mnm = self.client.get(reverse('ventilation_tutorial'))
+        self.assertContains(coal, 'Rule 48E')
+        self.assertNotContains(coal, 'Judge 2 item')
+        self.assertContains(mnm, 'Judge 2 item')
+        self.assertNotContains(mnm, 'Rule 48E')
+        for kind in ('mnm', 'coal'):
+            self.assertEqual({p['rules'] for p in ventilation.worksheet_problems(kind)}, {kind})
 
     def test_worksheet_data(self):
         for kind in ('mnm', 'coal'):

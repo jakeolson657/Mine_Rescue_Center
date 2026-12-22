@@ -88,6 +88,10 @@
 .tu-post .tm-btn { font-size: 16px; padding: 12px 20px; }
 .tu-note { border-left: 4px solid var(--red); background: var(--red-tint, #fdeceb); padding: 14px 18px; margin: 24px auto; border-radius: 0 8px 8px 0; }
 .tu-note p { font-size: 18px; }
+.tu-rules { max-width: 680px; margin: 0 auto; }
+.tu-rules li { font-size: 17px; line-height: 1.6; }
+.tu-ref { font-family: var(--font-mono); font-size: 13px; color: var(--steel); }
+#rules { scroll-margin-top: 84px; }
 .tu-math { background: var(--surface-3, #f4f1ea); border-radius: 10px; padding: 16px 20px; margin: 22px auto; font-size: 18px; line-height: 1.8; }
 .tu-math b { font-family: var(--font-mono); font-weight: 600; }
 .tu-row, .tu-pair { margin: 32px 0; }
