@@ -5,6 +5,11 @@
  * crosscuts join them, and stoppings (not bulkheads) separate intake from
  * return.
  */
+// It takes all of the airflow from at least one opening to ventilate a barricade or
+// remove gas or smoke (2026 coal rules, Miscellaneous 4, p. 9). Behind a line curtain
+// the engine shares the air between the way in and the way back, so all of it is half.
+var ALL = 0.99, ALL_CURTAIN = 0.495;
+
 function coalMaps(h) {
     var panel = h.panel, fireIn = h.fireIn, cross = h.cross, splitPanel = h.splitPanel, SEARCH = h.SEARCH, drop = h.drop, addNode = h.addNode, merge = h.merge, stoppings = h.stoppings, problem = h.problem;
     var FACE = { type: 'reach', edges: ['B5-C5'], label: 'Fresh air across the face crosscut (B5 to C5)' };
@@ -48,7 +53,7 @@ function coalMaps(h) {
         text: 'Sweep out the methane.',
         fixed: stoppings(['B4-C4', 'B3-C3', 'B2-C2', 'B1-C1']),
         bad: { 'B5-B6': 'gas' }, fab: 'A1', tools: { brattice: 1 },
-        goals: [{ type: 'flush', edges: ['B5-B6'], label: 'Air moving through the methane at the face (B5 to B6)' }],
+        goals: [{ type: 'flush', edges: ['B5-B6'], share: ALL_CURTAIN, label: 'All of the air through the methane at the face (B5 to B6)' }],
         solution: { 'B5-B6': 'brattice' },
         note: 'Line curtain is hung from the last open crosscut at B5 up toward the face at B6. Intake air crossing from A5 goes up one side of it, sweeps the face, and comes back down the other side and on to C5 and the return.'
     }));
@@ -119,8 +124,8 @@ function coalMaps(h) {
         fixed: stoppings(['B4-C4', 'B3-C3', 'B2-C2', 'B1-C1']),
         bad: { 'B5-B6': 'gas', 'C5-C6': 'gas' }, fab: 'A1', tools: { brattice: 2 },
         goals: [
-            { type: 'flush', edges: ['B5-B6'], label: 'Air moving through the methane at the B face (B5 to B6)' },
-            { type: 'flush', edges: ['C5-C6'], label: 'Air moving through the methane at the C face (C5 to C6)' }
+            { type: 'flush', edges: ['B5-B6'], share: ALL_CURTAIN, label: 'All of the air through the methane at the B face (B5 to B6)' },
+            { type: 'flush', edges: ['C5-C6'], share: ALL_CURTAIN, label: 'All of the air through the methane at the C face (C5 to C6)' }
         ],
         solution: { 'B5-B6': 'brattice', 'C5-C6': 'brattice' },
         note: 'Every working face beyond the last open crosscut needs its own line curtain: one from B5 to B6 and one from C5 to C6. The C face is on the return side, but air moving across the face crosscut past C5 still sweeps it, and the methane goes straight out the C and D returns.'
@@ -131,9 +136,9 @@ function coalMaps(h) {
         text: 'Move the smoke into the return.',
         fixed: stoppings(['B4-C4', 'B2-C2', 'B1-C1']), doors: { 'B3-C3': 'check' },
         bad: { 'B3-C3': 'smoke' }, fab: 'A1', tools: { temp: 2 },
-        goals: [{ type: 'flush', edges: ['B3-C3'], label: 'Air moving through the smoke (B3 to C3)' }],
-        solution: { 'B3-C3': 'checkDown' },
-        note: 'Nothing needs to be built. Taking the curtain down between B3 and C3 lets intake air from the B entry through the crosscut, and it carries the smoke straight into the return. Change a curtain only on orders from the command center. In a contest, taking the curtain down is not enough: the coal rules need all of the airflow from at least one opening to clear smoke (Miscellaneous 4, page 9), so you would also close the A and B entries between rows 3 and 4.'
+        goals: [{ type: 'flush', edges: ['B3-C3'], share: ALL, label: 'All of the air through the smoke (B3 to C3)' }],
+        solution: { 'B3-C3': 'checkDown', 'B5-C5': 'temp' },
+        note: 'Take the curtain down between B3 and C3 to open the crosscut into the return. That alone clears nothing in a contest: it takes all of the airflow from at least one opening to remove smoke (Miscellaneous 4, page 9), and most of the air would still go around by the face. Close the face crosscut between B5 and C5 so the crosscut at row 3 is the only way across, and everything goes through the smoke and out the return. Change a curtain only on orders from the command center.'
     }));
 
     var scoop = addNode(panel(4, 5), 'B6', [2, -2], 'B5');
@@ -142,7 +147,7 @@ function coalMaps(h) {
         text: 'Sweep out the methane without carrying it to the scoop.',
         fixed: stoppings(['B4-C4', 'B3-C3', 'B2-C2', 'B1-C1']),
         bad: { 'B5-B6': 'gas' }, equipment: ['D5'], fab: 'A1', tools: { brattice: 1, temp: 2 },
-        goals: [{ type: 'flush', edges: ['B5-B6'], label: 'Air moving through the methane at the B face (B5 to B6)' }],
+        goals: [{ type: 'flush', edges: ['B5-B6'], share: ALL_CURTAIN, label: 'All of the air through the methane at the B face (B5 to B6)' }],
         solution: { 'B5-B6': 'brattice', 'C5-D5': 'temp' },
         note: 'The curtain from B5 to B6 alone sends the methane across the face crosscut to C5 and on past the scoop at D5. A temporary stopping between C5 and D5 leaves no air moving past the scoop, so the methane goes down the C entry instead. One between D4 and D5 works too.'
     }));
@@ -173,7 +178,7 @@ function coalMaps(h) {
         fixed: merge(stoppings(['B4-C4', 'B2-C2', 'B1-C1']), { 'B3-C3': 'blown' }),
         bad: { 'B5-C5': 'gas' }, fab: 'A1', tools: { temp: 2 },
         goals: [
-            { type: 'flush', edges: ['B5-C5'], share: 0.5, label: 'At least half the air through the methane at the face (B5 to C5)' },
+            { type: 'flush', edges: ['B5-C5'], share: ALL, label: 'All of the air through the methane at the face (B5 to C5)' },
             { type: 'starve', fires: ['F'], label: 'No air moving over the fire (C4 to D4)' }
         ],
         solution: { 'B3-C3': 'temp', 'C4-F': 'temp' },
@@ -214,13 +219,13 @@ function coalMaps(h) {
         text: 'Get fresh air to the barricade and sweep out the methane.',
         fixed: merge(stoppings(['B4-C4', 'B2-C2', 'B1-C1']), { 'B3-C3': 'blown' }),
         labels: { A6: 'the A entry one cut past the face', A7: 'the barricade' },
-        bad: { 'D5-D6': 'gas' }, patients: ['A7'], barricade: true, fab: 'A1', tools: { temp: 2, brattice: 2 },
+        bad: { 'D5-D6': 'gas' }, patients: ['A7'], barricade: true, fab: 'A1', tools: { temp: 3, brattice: 2 },
         goals: [
-            { type: 'reach', nodes: ['A7'], label: 'Fresh air moving past the barricade (A7)' },
-            { type: 'flush', edges: ['D5-D6'], label: 'Air moving through the methane north of D5' }
+            { type: 'reach', edges: ['A6-A7'], share: ALL_CURTAIN, label: 'All of the air going past the barricade (A7), with no methane in it' },
+            { type: 'flush', edges: ['D5-D6'], share: ALL_CURTAIN, label: 'All of the air through the methane north of D5' }
         ],
-        solution: { 'B3-C3': 'temp', 'A5-A6': 'brattice', 'D5-D6': 'brattice' },
-        note: 'Line curtain needs air moving past its mouth, and with the stopping out between B3 and C3 too little air reaches either dead end. Build a temporary stopping there first, then hang a curtain into each one: from A5 toward the barricade, and from D5 to D6. The one curtain at A5 carries air all the way to the barricade at A7. In a contest, a barricade needs all of the airflow from at least one opening (Miscellaneous 4, page 9), and so does the methane. You would also close the B entry between B4 and B5 to send everything past A5, and the C entry between C4 and C5 to send it on past D5.'
+        solution: { 'B3-C3': 'temp', 'B4-B5': 'temp', 'C4-C5': 'temp', 'A5-A6': 'brattice', 'D5-D6': 'brattice' },
+        note: 'It takes all of the airflow from at least one opening to ventilate a barricade or remove methane (Miscellaneous 4, page 9), so send everything past both dead ends. Build a temporary stopping between B3 and C3, where the old one was blown out. Close the B entry between B4 and B5, so all of the air goes up the A entry to A5. Close the C entry between C4 and C5, so all of it crosses the face to D5. Then hang a curtain into each dead end: from A5 to the barricade at A7, and from D5 to D6. The barricade gets the air first, before it picks up any methane.'
     }));
 
     // ------------------------------------------------------------ Challenge
@@ -233,7 +238,7 @@ function coalMaps(h) {
         unexplored: ['A1-A2', 'A2-A3', 'A3-A4', 'A4-A5', 'A5-A6', 'A1-B1', 'A6-B6'],
         bad: { 'B5-C5': 'smoke' }, barricade: true, fab: 'B1', patients: ['C3'], tools: { temp: 3 },
         goals: [
-            { type: 'flush', edges: ['B5-C5'], share: 0.99, label: 'All of the air through the smoke (B5 to C5)' },
+            { type: 'flush', edges: ['B5-C5'], share: ALL, label: 'All of the air through the smoke (B5 to C5)' },
             { type: 'clean', nodes: ['C3'], label: 'No smoke at the barricade (C3)' }
         ],
         solution: { 'C4-C5': 'temp', 'B6-C6': 'temp' },
@@ -275,7 +280,7 @@ function coalMaps(h) {
         fixed: merge(stoppings(['B5-C5', 'B4-C4', 'B2-C2', 'B1-C1']), { 'B3-C3': 'blown' }),
         bad: { 'B6-B7': 'gas' }, equipment: ['D6'], fab: 'A1', tools: { temp: 4, brattice: 1 },
         goals: [
-            { type: 'flush', edges: ['B6-B7'], label: 'Air moving through the methane at the B face (B6 to B7)' },
+            { type: 'flush', edges: ['B6-B7'], share: ALL_CURTAIN, label: 'All of the air through the methane at the B face (B6 to B7)' },
             { type: 'starve', fires: ['F'], label: 'No air moving over the fire' }
         ],
         solution: { 'B3-C3': 'temp', 'B6-B7': 'brattice', 'C6-D6': 'temp', 'C4-F': 'temp' },

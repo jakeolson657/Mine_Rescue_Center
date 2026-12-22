@@ -353,7 +353,7 @@
             errors.push('Methane is now being carried over the fire. Moving explosive gas over a fire or hot spot can cause an explosion.');
         }
         if ((p.fire || []).some(function (f) { return s.fires[f] === 'rollback'; })) {
-            errors.push('The fire is closed off only on its return side. It is still open to the intake air, and its smoke rolls back against the air into the intake. Close the intake side of the fire.');
+            errors.push('The fire is closed off only on its return side. It is still open to the intake air, and its smoke rolls back against the air into the intake. Close ' + (p.rules === 'mnm' ? 'every side' : 'the intake side') + ' of the fire.');
         }
         // Battery-powered equipment cannot be shut off at a power center, so it stays an ignition source.
         if ((p.equipment || []).some(function (n) { return nodeGas(p, s, n); })) {

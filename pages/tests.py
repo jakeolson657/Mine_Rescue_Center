@@ -478,6 +478,15 @@ class VentilationTests(TestCase):
         for kind in ('mnm', 'coal'):
             self.assertEqual({p['rules'] for p in ventilation.worksheet_problems(kind)}, {kind})
 
+    def test_goals_follow_the_rules(self):
+        # Coal Miscellaneous 4: all of the airflow clears gas or smoke (half of it each way behind a curtain).
+        for p in ventilation.worksheet_problems('coal'):
+            for g in p['goals']:
+                if g['type'] == 'flush':
+                    self.assertGreaterEqual(g.get('share', 0), 0.495, p['title'])
+        # MNM Mine Fires, p. 25: every way to the fire is closed.
+        self.assertNotIn('starve', {g['type'] for p in ventilation.worksheet_problems('mnm') for g in p['goals']})
+
     def test_worksheet_data(self):
         for kind in ('mnm', 'coal'):
             problems = ventilation.worksheet_problems(kind)

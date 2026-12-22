@@ -160,28 +160,28 @@ problem(merge(stope, {
 var overFire = fireIn(splitPanel(5), 'A1-B1o', 'F');
 problem(merge(overFire, {
     level: 'Medium', title: 'Fire by the overcast',
-    text: 'Cut the air off the fire and keep fresh air on the face.',
+    text: 'Seal the fire and keep fresh air on the face.',
     fab: 'B2', tools: { temp: 2 },
     goals: [
-        { type: 'starve', fires: ['F'], label: 'No air moving over the fire' },
+        { type: 'seal', fires: ['F'], label: 'Every way to the fire closed' },
         { type: 'reach', edges: ['C5-D5'], share: 0.3, label: 'Fresh air across the face to the D entry (C5 to D5)' }
     ],
-    solution: { 'A1-F': 'temp' },
-    note: 'The air comes down the A entry, so A1 is the fire\'s intake side. A temporary bulkhead between A1 and the fire leaves the fire at the end of a dead end, with no air moving over it, and the smoke stays around it. Closing the A entry anywhere above A1 does the same. Built on the overcast side instead, the bulkhead leaves the fire open to the air coming down A, and its smoke rolls back against the air into the A entry. If a contest fire is out of control, one side is only the start: every other way to it must be sealed or regulated too (page 25).'
+    solution: { 'A1-F': 'temp', 'F-B1o': 'temp' },
+    note: 'Out of control, a fire has to have every way to it sealed or regulated (page 25). This one has two: from A1, where the air comes from, and from the overcast at B1. A temporary bulkhead on each side seals it. With only the A1 side closed, the overcast side is still open. With only the overcast side closed, the fire is still fed from A1 and its smoke rolls back into the A entry.'
 }));
 
 var xcFire = fireIn(panel(4, 5), 'A4-B4', 'F');
 problem(merge(xcFire, {
     level: 'Medium', title: 'Fire in a crosscut',
-    text: 'Cut the air off the fire and keep fresh air on the face.',
+    text: 'Seal the fire and keep fresh air on the face.',
     fixed: bulkheads(['B4-C4', 'B3-C3', 'B2-C2', 'B1-C1']),
     fab: 'A1', tools: { temp: 2 },
     goals: [
-        { type: 'starve', fires: ['F'], label: 'No air moving over the fire' },
+        { type: 'seal', fires: ['F'], label: 'Every way to the fire closed' },
         { type: 'reach', edges: ['B5-C5'], label: 'Fresh air across the face crosscut (B5 to C5)' }
     ],
-    solution: { 'A4-F': 'temp' },
-    note: 'The air crosses from A4 to B4, so the A4 side is the fire\'s intake side. Build there: the fire is left in a dead end, starved, and the smoke that was going up the B entry to the face clears. Built on the B4 side, the bulkhead leaves the fire open to the intake air in the A entry, and its smoke rolls back into it. If a contest fire is out of control, one side is only the start: every other way to it must be sealed or regulated too (page 25).'
+    solution: { 'A4-F': 'temp', 'F-B4': 'temp' },
+    note: 'Out of control, a fire has to have every way to it sealed or regulated (page 25). This one has two: from A4, where the air comes from, and from B4. A temporary bulkhead on each side seals it, and the smoke that was going up the B entry to the face clears. With only the B4 side closed, the fire is still fed from A4 and its smoke rolls back into the A entry.'
 }));
 
 var unexp = panel(5, 5);
@@ -290,10 +290,10 @@ problem(merge(gasFire, {
     bad: { 'D5-D6': 'gas' }, fab: 'A1', tools: { temp: 2, brattice: 1 },
     goals: [
         { type: 'flush', edges: ['D5-D6'], label: 'Air moving through the methane in the dead end (D5 to D6)' },
-        { type: 'starve', fires: ['F'], label: 'No air moving over the fire (C3 to D3)' }
+        { type: 'seal', fires: ['F'], label: 'Every way to the fire closed (C3 to D3)' }
     ],
-    solution: { 'D5-D6': 'brattice', 'C3-F': 'temp' },
-    note: 'Hung alone, the brattice from D5 to D6 sends the methane down the D entry, and some of it crosses at row 3, over the fire. The air crosses from C3 to D3, so close the C3 side of the fire: no air, and no methane, moves over it. Never move explosive gas over a fire.'
+    solution: { 'D5-D6': 'brattice', 'C3-F': 'temp', 'F-D3': 'temp' },
+    note: 'Hung alone, the brattice from D5 to D6 sends the methane down the D entry, and some of it crosses at row 3, over the fire. The air crosses from C3 to D3, so close the C3 side of the fire to keep the methane off it, and the D3 side too, because every way to an out-of-control fire must be sealed or regulated (page 25). Never move explosive gas over a fire.'
 }));
 
 // ---------------------------------------------------------------- Challenge
@@ -351,10 +351,10 @@ problem(merge(contest, {
     goals: [
         { type: 'flush', edges: ['A5-W5'], label: 'Air moving through the methane in the dead end west of A5' },
         { type: 'flush', edges: ['B6-C6'], share: 0.5, label: 'At least half the air across the face crosscut (B6 to C6)' },
-        { type: 'starve', fires: ['F'], label: 'No air moving over the fire' }
+        { type: 'seal', fires: ['F'], label: 'Every way to the fire closed' }
     ],
-    solution: { 'B3-C3': 'temp', 'A5-W5': 'brattice', 'A6-B6': 'temp', 'C5-F': 'temp' },
-    note: 'Work it one hazard at a time. Build a temporary bulkhead between B3 and C3, where the blown one was, so air reaches the face and the brattice at A5 has air moving past its mouth. Close the crosscut between A6 and B6 so no air moves past the scoop at A6, and the methane goes over to the B entry at row 5 instead. Then close the fire crosscut on its intake side, between C5 and the fire, because the methane now goes down the return.'
+    solution: { 'B3-C3': 'temp', 'A5-W5': 'brattice', 'A6-B6': 'temp', 'C5-F': 'temp', 'F-D5': 'temp' },
+    note: 'Work it one hazard at a time. Build a temporary bulkhead between B3 and C3, where the blown one was, so air reaches the face and the brattice at A5 has air moving past its mouth. Close the crosscut between A6 and B6 so no air moves past the scoop at A6, and the methane goes over to the B entry at row 5 instead. Then seal the fire crosscut on both sides, C5 and D5: the methane now goes down the return, and every way to an out-of-control fire must be sealed or regulated (page 25).'
 }));
 
 }
@@ -391,6 +391,8 @@ function shorter(p, n, every) {
         for (var i = 0; i < out.length; i++) {
             var placed = {}, seen = {}, okSet = true;
             out[i].forEach(function (s) { if (seen[s[0]]) okSet = false; seen[s[0]] = 1; placed[s[0]] = s[1]; });
+            // More of a tool than there is never passes; skipping it keeps the proof quick.
+            tools.forEach(function (t) { if (out[i].filter(function (s) { return s[1] === t; }).length > p.tools[t]) okSet = false; });
             if (!okSet) continue;
             for (var j = 0; j < doorSets.length; j++) {
                 var all = merge(doorSets[j], placed);

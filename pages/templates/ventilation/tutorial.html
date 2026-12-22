@@ -73,9 +73,9 @@
     <div class="tu-note"><p><b>Rule of thumb:</b> do not change the ventilation going into an unexplored area.</p></div>
     <p>Air feeding a fire is one of the worst things a change can do. Here a fire burns in a crosscut on the intake side:</p>
     <div class="tu-pair"><figure><div data-fig="fireNo"></div><figcaption>Air moves over the fire and carries smoke to the face.</figcaption></figure>
-        <figure><div data-fig="fireYes"></div><figcaption>A temporary bulkhead on the intake side of the fire (between A2 and the triangle) leaves it in a dead end, starved. The smoke stays with it and the face clears.</figcaption></figure>
-        <figure><div data-fig="fireBack"></div><figcaption>Built on the fire's return side instead, it leaves the fire open to the intake air in the A entry, and the smoke rolls back into it.</figcaption></figure></div>
-    <p>A red triangle marks a fire. Which side of it you build on matters. Build on the intake side, the side the air comes from: cut off there, the fire is starved, the air downstream clears and the fresh air reaches farther. A fire goes out only once it is <b>sealed</b>, with every way into the fire area closed, and starved of oxygen. Until it can be sealed, closing its intake side keeps it from growing and keeps its smoke out of the rest of the mine. In a contest, a fire out of control is not dealt with until every way to it is sealed or regulated.</p>
+        <figure><div data-fig="fireYes"></div><figcaption>A temporary bulkhead on each side of the fire closes every way to it. No air reaches it, its smoke stays in, and the face clears.</figcaption></figure>
+        <figure><div data-fig="fireBack"></div><figcaption>Built on the fire's return side only, it leaves the fire open to the intake air in the A entry, and the smoke rolls back into it.</figcaption></figure></div>
+    <p>A red triangle marks a fire. Closing only the intake side, where the air comes from, starves it for now. It goes out only once it is <b>sealed</b>, with every way into the fire area closed. In a contest, when a fire is out of control you seal or regulate it without undue delay, then find every other way to it and seal or regulate those too (page 25). On the worksheet, treat every fire as out of control.</p>
     <p>Battery-powered equipment (marked BAT on the map) is an ignition source even after the power is cut at the power center, because nothing there shuts off a battery. Never carry explosive gas to it.</p>
 
     <h2>Measuring airflow</h2>
@@ -131,7 +131,7 @@
     </ul>
     <p>In a contest the air lock is not enough if there is smoke or other immediately dangerous air in front of the barricade. Clear that air first.</p>
     <h3>Line brattice</h3>
-    <p>To flush gas from an area, hang line brattice from posts with boards along the back, or from pogo sticks. If it only needs to stay up for a short time, team members can hold it up in sections, as close to the back as they can.</p>
+    <p>To flush gas from an area, hang line brattice from posts with boards along the back, or from pogo sticks. If it only needs to stay up for a short time, team members can hold it up in sections, as close to the back as they can. In a contest, fasten it at the top and sides to be safe: the rules ask for that on a curtain that directs the air during a ventilation change, and they do not say whether holding line brattice by hand is allowed (Judge 2 item 10, page 47).</p>
 
     <h2 id="rules">What the 2026 contest rules say</h2>
     <p>The rest of this page teaches ventilation from the training guide. These are the rules a judge scores you on, from the Metal and Nonmetal field rules{% if rules_doc %} (<a href="{{ rules_doc.file.url }}">open the PDF</a>){% endif %}. Page numbers are the ones printed in the rule book.</p>
@@ -207,7 +207,7 @@
         regNo: [reg, { 'B2-C2': 'temp' }],
         regYes: [reg, { 'B2-C2': 'regulator' }],
         fireNo: [fire, {}],
-        fireYes: [fire, { 'A2-F': 'temp' }],
+        fireYes: [fire, { 'A2-F': 'temp', 'F-B2': 'temp' }],
         fireBack: [fire, { 'F-B2': 'temp' }],
         over: [over, {}]
     };
