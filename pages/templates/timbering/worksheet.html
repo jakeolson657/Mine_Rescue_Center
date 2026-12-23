@@ -260,7 +260,7 @@
             fit();
             return;
         }
-        say('no', 'Not yet.', r.errors.concat(r.notes.slice(0, 4), r.goals.map(function (g) {
+        say('no', 'Not yet.', r.errors.concat(r.notes, r.goals.map(function (g) {
             return (g.ok ? 'Done: ' : 'Still to do: ') + g.label + '.';
         })));
         // The answer waits for a click, so they can keep trying.
