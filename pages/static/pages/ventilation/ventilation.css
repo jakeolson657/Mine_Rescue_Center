@@ -31,6 +31,7 @@
 .vb-gasbox { fill: #fff; stroke: #111; stroke-width: .045; }
 .vb-smoke { fill: none; stroke: #444; stroke-width: .035; pointer-events: none; }
 .vb-r.is-mine { fill: #2f62b0; }
+.vb-r.is-door { font-size: .36px; stroke-width: .05px; }
 .vb-belt { stroke: #111; stroke-width: .09; stroke-linecap: round; }
 .vb-tag.is-belt { fill: #111; font-size: .3px; }
 .vb-brattice { stroke: #2f62b0; stroke-width: .07; stroke-dasharray: .2 .12; fill: none; stroke-linejoin: round; }

@@ -41,7 +41,8 @@
         var c = mine ? 'vb-mine' : 'vb-ink', h = W / 2 + 0.08;
         function across(xs, w) { xs.forEach(function (x) { el('line', { x1: x, y1: -h, x2: x, y2: h, class: c + ' ' + w }, g); }); }
         if (kind === 'temp') across([0], 'vb-thick');
-        if (kind === 'permanent') across([-0.1, 0.1], 'vb-thick');
+        // A mine door is a D set in a permanent stopping.
+        if (kind === 'permanent' || kind === 'door' || kind === 'doorOpen') across([-0.1, 0.1], 'vb-thick');
         if (kind === 'seal') across([-0.16, 0, 0.16], 'vb-thick');
         // A check curtain that is down keeps its symbol; "down" is written beside it.
         if (kind === 'check' || kind === 'checkDown') across([0], 'vb-thin');
@@ -302,8 +303,11 @@
             var letter = c[e] === 'regulator' ? 'R' : /^door/.test(c[e]) ? 'D' : /^check/.test(c[e]) ? 'C' : '';
             var word = { door: 'closed', doorOpen: 'open', checkDown: 'down' }[c[e]];
             var flat = Math.abs(q[0][1] - q[1][1]) < 0.01;
-            if (letter) el('text', { x: m[0], y: m[1] + 0.02, class: 'vb-r' + (mine ? ' is-mine' : '') }, svg, letter);
-            if (word) el('text', { x: m[0] - (flat ? 0 : 0.44), y: m[1] + (flat ? 0.63 : 0.1), class: 'vb-cond', 'text-anchor': flat ? 'middle' : 'end' }, svg, word);
+            if (letter) el('text', { x: m[0], y: m[1] + 0.02, class: 'vb-r' + (mine ? ' is-mine' : '') + (letter === 'D' ? ' is-door' : '') }, svg, letter);
+            // Air lock doors share one pillar: the left one's word goes below, the right one's above.
+            var lock = word && flat && Math.abs(q[0][0] - q[1][0]) < 1.5, right = lock && GRID.test(V.ends(e)[q[0][0] > q[1][0] ? 0 : 1]);
+            if (lock) el('text', { x: m[0] + (right ? 0.12 : -0.12), y: m[1] + (right ? -0.5 : 0.63), class: 'vb-cond', 'text-anchor': right ? 'end' : 'start' }, svg, word);
+            else if (word) el('text', { x: m[0] - (flat ? 0 : 0.44), y: m[1] + (flat ? 0.63 : 0.1), class: 'vb-cond', 'text-anchor': flat ? 'middle' : 'end' }, svg, word);
         });
 
         // Markers.
