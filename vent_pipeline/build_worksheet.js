@@ -392,8 +392,6 @@ function shorter(p, n, every) {
         for (var i = 0; i < out.length; i++) {
             var placed = {}, seen = {}, okSet = true;
             out[i].forEach(function (s) { if (seen[s[0]]) okSet = false; seen[s[0]] = 1; placed[s[0]] = s[1]; });
-            // More of a tool than there is never passes; skipping it keeps the proof quick.
-            tools.forEach(function (t) { if (out[i].filter(function (s) { return s[1] === t; }).length > p.tools[t]) okSet = false; });
             if (!okSet) continue;
             for (var j = 0; j < doorSets.length; j++) {
                 var all = merge(doorSets[j], placed);

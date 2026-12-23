@@ -3,9 +3,10 @@
  * VentBoard.draw(host, problem, placed, opts) draws a still picture.
  * VentBoard.Board(host, problem, opts) is the worksheet board: tap a drift to
  * build the picked control there, tap it again to take it down, tap a door to
- * open or close it. Symbols follow IG 6 Module 3, Visual 1; after
- * VentBoard.coal() they follow IG 7 Module 3 (D for a door, check curtains,
- * box checks, belt conveyors) and use coal words.
+ * open or close it. Symbols follow the mine map legends in the 2026 contest
+ * rules (MNM pages 63-68, coal pages 51-55). Marks those do not have (main fan,
+ * belt, box check, and on coal the regulator and check curtain) follow Visual 1
+ * of the MNM guide and IG 7 page 3-14. VentBoard.coal() switches to coal words.
  */
 (function () {
     'use strict';
@@ -34,42 +35,35 @@
     }
 
     // A control drawn across a drift at its middle, in that drift's own frame:
-    // x runs along the drift, y across it.
-    function symbol(g, kind, mine) {
+    // x runs along the drift, y across it. The letters (D, C, R) are drawn
+    // upright by draw(), on top of these lines.
+    function symbol(g, kind, mine, belt) {
         var c = mine ? 'vb-mine' : 'vb-ink', h = W / 2 + 0.08;
-        if (kind === 'temp') el('line', { x1: 0, y1: -h, x2: 0, y2: h, class: c + ' vb-thick' }, g);
-        if (kind === 'permanent' || kind === 'blown') {
-            var cls = kind === 'blown' ? 'vb-blown' : c + ' vb-thick';
-            el('line', { x1: -0.1, y1: -h, x2: -0.1, y2: h, class: cls }, g);
-            el('line', { x1: 0.1, y1: -h, x2: 0.1, y2: h, class: cls }, g);
-        }
-        if (kind === 'seal') [-0.16, 0, 0.16].forEach(function (x) { el('line', { x1: x, y1: -h, x2: x, y2: h, class: c + ' vb-thick' }, g); });
-        if (COAL && (kind === 'door' || kind === 'doorOpen')) {
-            if (kind === 'door') el('line', { x1: 0, y1: -h, x2: 0, y2: h, class: c + ' vb-thick' }, g);
-            else el('line', { x1: 0, y1: -h, x2: W * 0.9, y2: -h, class: c + ' vb-thick' }, g);
-            return;
-        }
-        if (kind === 'check') el('line', { x1: 0, y1: -h, x2: 0, y2: h, class: c + ' vb-thin' }, g);
-        if (kind === 'checkDown') el('line', { x1: -W * 0.55, y1: W / 2 - 0.08, x2: W * 0.55, y2: W / 2 - 0.08, class: c + ' vb-thin vb-dash' }, g);
-        if (kind === 'boxcheck') {
-            [-0.1, 0.1].forEach(function (x) {
-                el('line', { x1: x, y1: -h, x2: x, y2: -0.13, class: c + ' vb-thick' }, g);
-                el('line', { x1: x, y1: 0.13, x2: x, y2: h, class: c + ' vb-thick' }, g);
+        function across(xs, w) { xs.forEach(function (x) { el('line', { x1: x, y1: -h, x2: x, y2: h, class: c + ' ' + w }, g); }); }
+        if (kind === 'temp') across([0], 'vb-thick');
+        if (kind === 'permanent') across([-0.1, 0.1], 'vb-thick');
+        if (kind === 'seal') across([-0.16, 0, 0.16], 'vb-thick');
+        // A check curtain that is down keeps its symbol; "down" is written beside it.
+        if (kind === 'check' || kind === 'checkDown') across([0], 'vb-thin');
+        // Permanent stopping, not intact: a slanted pair of lines from each rib, open in the middle.
+        if (kind === 'blown') [-1, 1].forEach(function (k) {
+            [-0.02, 0.1].forEach(function (x) {
+                el('line', { x1: x + 0.12, y1: k * W / 2, x2: x - 0.14, y2: k * 0.09, class: c + ' vb-slant' }, g);
             });
-            el('circle', { cx: 0, cy: 0, r: 0.1, class: c + ' vb-thin' }, g);
+        });
+        if (kind === 'regulator' && belt) el('path', { d: 'M-0.42 -0.24 L-0.42 0.24 L0 0 Z M0.42 -0.24 L0.42 0.24 L0 0 Z', class: 'vb-crossf' }, g);
+        else if (kind === 'regulator') across([-0.07, 0.07], 'vb-thin');
+        if (kind === 'boxcheck') {
+            across([-0.13, 0.13], 'vb-thin');
+            el('circle', { cx: 0, cy: 0, r: 0.13, class: c + ' vb-thin' }, g);
         }
-        if (kind === 'door') {
-            el('line', { x1: 0, y1: -h, x2: 0, y2: h, class: c + ' vb-thick' }, g);
-            el('path', { d: 'M0 ' + (-W / 2) + ' A' + W / 2 + ' ' + W / 2 + ' 0 0 1 0 ' + W / 2, class: c + ' vb-thin' }, g);
-        }
-        if (kind === 'doorOpen') {
-            el('line', { x1: 0, y1: -h, x2: W * 0.9, y2: -h, class: c + ' vb-thick' }, g);
-            el('path', { d: 'M0 ' + (W / 2) + ' A' + W + ' ' + W + ' 0 0 1 ' + W * 0.9 + ' ' + (-h), class: c + ' vb-thin vb-dash' }, g);
-        }
-        if (kind === 'regulator') {
-            el('line', { x1: 0, y1: -h, x2: 0, y2: -0.08, class: c + ' vb-thick' }, g);
-            el('line', { x1: 0, y1: 0.08, x2: 0, y2: h, class: c + ' vb-thick' }, g);
-        }
+    }
+
+    // A live person, standing at q.
+    function person(svg, q, cls) {
+        var g = el('g', { transform: 'translate(' + q[0] + ' ' + q[1] + ')', class: cls }, svg);
+        el('circle', { cx: 0, cy: -0.2, r: 0.085 }, g);
+        el('path', { d: 'M0 -0.115 V0.1 M-0.16 -0.1 L0 0 L0.16 -0.1 M-0.14 0.29 L0 0.1 L0.14 0.29' }, g);
     }
 
     function arrow(g, a, b, t, cls, size) {
@@ -207,7 +201,21 @@
         Object.keys(p.bad || {}).forEach(function (e) {
             var q = ends(p, e), m = mid(q[0], q[1]), flat = Math.abs(q[0][1] - q[1][1]) < 0.01;
             var word = p.bad[e] === 'gas' ? 'GAS' : 'SMOKE';
-            el('text', { x: m[0] + (flat ? 0 : 0.5), y: m[1] + (flat ? -0.48 : 0.12), class: 'vb-tag is-' + p.bad[e], 'text-anchor': flat ? 'middle' : 'start' }, svg, word);
+            var gas = p.bad[e] === 'gas', tx = m[0] + (flat ? (gas ? 0.2 : 0) : (gas ? 0.92 : 0.5)), ty = m[1] + (flat ? -0.48 : 0.12);
+            el('text', { x: tx, y: ty, class: 'vb-tag is-' + p.bad[e], 'text-anchor': flat ? 'middle' : 'start' }, svg, word);
+            if (!gas) return;
+            // Gas mixture: a circle in a box.
+            var bx = tx - (flat ? 0.62 : 0.24), by = ty - 0.13;
+            el('rect', { x: bx - 0.17, y: by - 0.17, width: 0.34, height: 0.34, class: 'vb-gasbox' }, svg);
+            el('circle', { cx: bx, cy: by, r: 0.11, class: 'vb-gasbox' }, svg);
+        });
+        // Smoke: a row of loops along the drift, over its whole extent.
+        p.edges.forEach(function (e) {
+            if ((p.bad || {})[e] !== 'smoke' && smoky[e] !== 'smoke') return;
+            var q = ends(p, e), len = Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]), n = Math.max(1, Math.round(len / 0.5));
+            var g = el('g', { transform: 'translate(' + q[0] + ') rotate(' + angle(q[0], q[1]) + ')', class: 'vb-smoke' }, svg);
+            el('line', { x1: 0, y1: 0.26, x2: len, y2: 0.26 }, g);
+            for (var i = 0; i < n; i++) el('ellipse', { cx: (i + 0.5) * len / n, cy: 0.19, rx: 0.06, ry: 0.075 }, g);
         });
         if (p.unexplored && p.unexplored.length) {
             var ux = [], uy = [];
@@ -237,6 +245,18 @@
             el('line', { x1: q[0][0] + ox, y1: q[0][1] + oy, x2: q[1][0] + ox, y2: q[1][1] + oy, class: 'vb-belt' }, svg);
         });
         if (p.belt && p.belt.length) {
+            // The belthead and tailpiece: a short bar at each end.
+            var met = {};
+            p.belt.forEach(function (e) { V.ends(e).forEach(function (n) { met[n] = (met[n] || 0) + 1; }); });
+            p.belt.forEach(function (e) {
+                V.ends(e).forEach(function (n, i) {
+                    if (met[n] > 1) return;
+                    var q = ends(p, e), a = angle(q[0], q[1]) * Math.PI / 180, ox = -Math.sin(a) * 0.19, oy = Math.cos(a) * 0.19;
+                    if (ox > 0 || oy < 0) { ox = -ox; oy = -oy; }
+                    var x = q[i][0] + ox, y = q[i][1] + oy, dx = -Math.sin(a) * 0.11, dy = Math.cos(a) * 0.11;
+                    el('line', { x1: x - dx, y1: y - dy, x2: x + dx, y2: y + dy, class: 'vb-belt' }, svg);
+                });
+            });
             var bq = ends(p, p.belt[0]), bm = mid(bq[0], bq[1]);
             el('text', { x: bm[0] + 0.42, y: bm[1] + 0.12, class: 'vb-tag is-belt', 'text-anchor': 'start' }, svg, 'BELT');
         }
@@ -250,8 +270,10 @@
                 el('circle', { cx: 0, cy: 0, r: 0.3, class: 'vb-crossf' }, g);
                 el('path', { d: 'M-0.21 -0.21 L0.21 0.21 M0.21 -0.21 L-0.21 0.21', class: 'vb-ink vb-thin' }, g);
             } else {
-                el('path', { d: 'M-0.52 -0.27 L-0.52 0.27 L0 0 Z M0.52 -0.27 L0.52 0.27 L0 0 Z', class: 'vb-crossf' + (x.kind === 'damaged' ? ' is-damaged' : '') }, g);
+                el('path', { d: 'M-0.52 -0.27 L-0.52 0.27 L0 0 Z M0.52 -0.27 L0.52 0.27 L0 0 Z', class: 'vb-crossf' }, g);
             }
+            // The symbol stays the same; the condition is written beside it.
+            if (x.kind === 'damaged') el('text', { x: q[0] + 0.42, y: q[1] - 0.48, class: 'vb-cond', 'text-anchor': 'start' }, svg, 'damaged');
         });
 
         // Line brattice: fastened to the pillar at the mouth and run up the dead end.
@@ -273,12 +295,15 @@
             var q = ends(p, e), m = mid(q[0], q[1]);
             var mine = placed[e] && !V.TOGGLE[placed[e]];
             var g = el('g', { transform: 'translate(' + m[0] + ' ' + m[1] + ') rotate(' + angle(q[0], q[1]) + ')', class: 'vb-control' }, svg);
-            symbol(g, c[e], mine);
-            var letter = c[e] === 'regulator' ? 'R' : COAL && /^door/.test(c[e]) ? 'D' : c[e] === 'check' ? 'C' : c[e] === 'checkDown' ? 'C down' : '';
-            // In the pillar beside the control: below a crosscut, left of an entry.
-            // Smoke, gas and fire tags go on the other side.
+            symbol(g, c[e], mine, !placed[e] && (p.belt || []).some(function (b) { return V.ends(b).some(function (n) { return V.ends(e).indexOf(n) >= 0; }); }));
+            // The letter sits on the symbol. Open, closed or down is written in the
+            // pillar beside it: below a crosscut, left of an entry. Smoke, gas and
+            // fire tags go on the other side.
+            var letter = c[e] === 'regulator' ? 'R' : /^door/.test(c[e]) ? 'D' : /^check/.test(c[e]) ? 'C' : '';
+            var word = { door: 'closed', doorOpen: 'open', checkDown: 'down' }[c[e]];
             var flat = Math.abs(q[0][1] - q[1][1]) < 0.01;
-            if (letter) el('text', { x: 0, y: 0, class: 'vb-r' + (mine ? ' is-mine' : '') + (letter.length > 1 ? ' is-tiny' : letter !== 'R' ? ' is-small' : ''), transform: 'rotate(' + (-angle(q[0], q[1])) + ') translate(' + (flat ? '0 0.58' : '-0.58 0') + ')' }, g, letter);
+            if (letter) el('text', { x: m[0], y: m[1] + 0.02, class: 'vb-r' + (mine ? ' is-mine' : '') }, svg, letter);
+            if (word) el('text', { x: m[0] - (flat ? 0 : 0.44), y: m[1] + (flat ? 0.63 : 0.1), class: 'vb-cond', 'text-anchor': flat ? 'middle' : 'end' }, svg, word);
         });
 
         // Markers.
@@ -310,9 +335,8 @@
         });
         (p.patients || []).forEach(function (n) {
             var q = p.nodes[n];
-            el('circle', { cx: q[0], cy: q[1], r: 0.26, class: 'vb-patient' + (V.nodeDirty(p, s, n) ? ' is-hit' : '') }, svg);
-            el('text', { x: q[0], y: q[1] + 0.1, class: 'vb-patientt' }, svg, 'S');
-            // Barricaded miners: the same survivor mark, named so it reads as a barricade.
+            person(svg, q, 'vb-patient' + (V.nodeDirty(p, s, n) ? ' is-hit' : ''));
+            // Barricaded miners: the same live person mark, named so it reads as a barricade.
             if (p.barricade) el('text', { x: q[0] + 0.38, y: q[1] + 0.1, class: 'vb-tag is-barricade', 'text-anchor': 'start' }, svg, 'BARRICADE');
         });
 
@@ -337,7 +361,9 @@
                 }
                 var from = s.dir[e] > 0 ? q[0] : q[1], to = s.dir[e] > 0 ? q[1] : q[0];
                 // Off center where a control sits, so the arrow does not cover it.
-                arrow(airG, from, to, isShaft(p, e) ? 0.62 : c[e] ? 0.25 : 0.5, cls, size);
+                var short = c[e] && Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]) < 1.5;
+                if (short) size = Math.min(size, 0.5);
+                arrow(airG, from, to, isShaft(p, e) ? 0.62 : short ? 0.1 : c[e] ? 0.22 : 0.5, cls, size);
             });
         }
 

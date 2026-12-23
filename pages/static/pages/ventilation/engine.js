@@ -333,8 +333,8 @@
             if (kind === 'brattice' && !s.bratticeOk[e]) errors.push('L' + NAMES.brattice.slice(1) + ' must be hung at the mouth of a dead end, where air is moving past.');
         });
         Object.keys(used).forEach(function (kind) {
-            var have = (p.tools || {})[kind] || 0;
-            if (used[kind] > have) errors.push('You used ' + used[kind] + ' ' + NAMES[kind] + (used[kind] > 1 ? 's' : '') + ' but only have ' + have + '.');
+            // No limit on how many: the page does not show one, and the result says when fewer would do.
+            if (!(p.tools || {})[kind]) errors.push('This problem does not give you any ' + NAMES[kind] + 's.');
         });
         // Rule of thumb: never change the air going into an unexplored area.
         var changed = Object.keys(unexplored).filter(function (e) {
