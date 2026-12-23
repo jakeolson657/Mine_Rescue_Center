@@ -43,9 +43,11 @@
     .ws-answer p { font-size: 13.5px; line-height: 1.45; margin: 0 0 8px; text-align: left; }
     .ws-answer ol, .ws-answer ul { text-align: left; }
     .ws-answer .vb-svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
-    .ws-move { display: none; }
+    .ws-move { display: none; }   /* the list at the top moves between problems, as on the timbering worksheet */
+    .ws-dock .vt-tools button:only-child { flex-direction: row; justify-content: center; gap: 10px; min-height: 44px; font-size: 14px; font-weight: 600; }
+    .ws-dock .vt-tools button:only-child b { font-size: 14px; }
     .ws-dock { position: static; }   /* the floating result hangs from the top of the panel, not the controls */
-    .ws-dock.showing .ws-hint, .ws-dock.showing .ws-move { display: none; }   /* make room for a grade result */
+    .ws-dock.showing .ws-hint { display: none; }   /* make room for a grade result */
     .ws-dock.covering #mapctl { visibility: hidden; }   /* under a floating result: hidden, but holding its place */
     .ws-pick { display: flex; gap: 6px; align-items: center; flex: 1; min-width: 0; justify-content: flex-end; }
     .ws-pick select { font: inherit; font-size: 15px; padding: 8px; border: 1px solid #d8d2c8; border-radius: 8px; background: #fff; color: var(--ink); min-width: 0; flex: 1; text-overflow: ellipsis; }
@@ -60,7 +62,6 @@
         .ws-q { padding: 8px 16px; }
         .ws-q h2 { display: block; font-size: 20px; margin: 2px 0 4px; }
         .ws-q p { font-size: 15.5px; }
-        .ws-move { display: flex; margin-top: 10px; }
     }
     @media (min-width: 861px) { .tm-app-page .tm-below { max-width: 1180px; } }
 </style>
@@ -155,7 +156,8 @@
             $('pick').options[i].textContent = (done[p.n] ? '✓ ' : '') + p.n + '. ' + p.title;
         });
     }
-    function hush() { $('result').textContent = ''; $('result').className = ''; document.querySelector('.ws-dock').classList.remove('showing', 'covering'); }
+    // Clear the height fit() set too, or the empty box pushes the buttons up the panel.
+    function hush() { $('result').textContent = ''; $('result').className = ''; $('result').style.height = $('result').style.maxHeight = ''; document.querySelector('.ws-dock').classList.remove('showing', 'covering'); }
     function say(kind, head, list, ordered) {
         var r = $('result'), b = document.createElement('b');
         r.className = 'ws-result ' + kind;
