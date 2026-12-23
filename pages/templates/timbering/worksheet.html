@@ -13,9 +13,6 @@
     .ws-nums button { width: 38px; height: 36px; border-radius: 7px; border: 1px solid #d8d2c8; background: #fff; font-weight: 600; cursor: pointer; color: var(--ink); }
     .ws-nums button.done { background: #e2f2ea; border-color: var(--green); }
     .ws-nums button.on { outline: 2px solid var(--red); }
-    .ws-stats { display: flex; gap: 8px; margin: 14px 0; }
-    .ws-stats div { flex: 1; border: 1px solid var(--line-2); border-radius: 8px; padding: 6px 4px; text-align: center; font-size: 12.5px; color: var(--steel); }
-    .ws-stats b { display: block; font-size: 22px; line-height: 1.2; color: var(--ink); }
     .ws-tray { border: 1px dashed #b9b2a5; border-radius: 10px; background: var(--surface-3); touch-action: none; padding: 12px; margin-bottom: 12px; text-align: center; }
     .ws-tray p { font-size: 13px; line-height: 1.45; color: var(--steel); margin: 6px 0 0; }
     .ws-timbers { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; min-height: 34px; align-items: center; cursor: grab; user-select: none; -webkit-user-select: none; }
@@ -41,9 +38,6 @@
         .ws-q { border: 0; border-radius: 0; padding: 2px 12px 6px; background: none; flex: none; }
         .ws-q .ws-level, .ws-q h2 { display: none; }
         .ws-q p { font-size: 14.5px; line-height: 1.4; min-height: 5.6em; }
-        .ws-stats { margin: 5px 0 0; gap: 16px; }
-        .ws-stats div { flex: none; border: 0; padding: 0; font-size: 14px; }
-        .ws-stats b { display: inline; font-size: 15px; }
         .ws-board { align-items: stretch; border-radius: 0; border-width: 1px 0; padding: 4px; min-height: 0; flex: 1; gap: 0; }
         .ws-board > #board { flex: 1; min-height: 0; width: 100%; }
         .ws-board > #board { display: flex; align-items: center; justify-content: center; overflow: hidden; }
@@ -52,9 +46,7 @@
         .ws-dock { position: static; border-width: 1px 0 0; border-radius: 0; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
         .ws-tray { margin: 0; padding: 0 12px; min-height: 44px; flex: none; display: flex; align-items: center; justify-content: center; }
         .ws-timbers { flex-wrap: nowrap; gap: 8px; }
-        .ws-timbers i { display: none; }
-        .ws-timbers i:first-child { display: block; }
-        .ws-timbers::after { content: attr(data-left); font-size: 14px; font-weight: 600; white-space: nowrap; }
+        .ws-timbers::after { content: 'Drag a timber'; font-size: 14px; font-weight: 600; white-space: nowrap; }
         @media (max-width: 360px) { .ws-timbers { gap: 5px; } .ws-timbers i { width: 20px; height: 20px; } }
         .ws-tray p, .ws-move { display: none; }
         .ws-dock .ws-acts { flex-wrap: nowrap; align-items: stretch; }
@@ -100,17 +92,12 @@
             <div class="ws-level" id="level"></div>
             <h2 id="title"></h2>
             <p id="text"></p>
-            <div class="ws-stats">
-                <div><b id="budget"></b> budget</div>
-                <div><b id="min"></b> minimum</div>
-                <div><b id="used"></b> set</div>
-            </div>
         </div>
         <div class="ws-board"><div id="board"></div>{% include 'timbering/_legend.html' %}</div>
         <div class="ws-dock tm-dock">
             <div class="tm-btns ws-acts">
                 <div class="ws-tray" id="traybox">
-                    <div class="ws-timbers" id="tray"></div>
+                    <div class="ws-timbers"><i></i></div>
                     <p>Drag a timber onto the map. Once you let go it is set, just like a real one, so place it with care.</p>
                 </div>
                 <button type="button" class="tm-btn primary" id="check">Grade it</button>
@@ -160,10 +147,6 @@
         });
     }
     function refresh(b) {
-        $('used').textContent = b.posts.length;
-        $('tray').textContent = '';
-        for (var i = 0; i < b.left(); i++) $('tray').appendChild(document.createElement('i'));
-        $('tray').dataset.left = b.left() + ' left';
         $('reset').disabled = !b.posts.length;
         work[cur] = b.posts.map(function (p) { return p.slice(); });
         hush();
@@ -189,8 +172,6 @@
         $('level').textContent = 'Problem ' + p.n + ' · ' + p.level;
         $('title').textContent = p.title;
         $('text').textContent = p.text;
-        $('budget').textContent = p.budget;
-        $('min').textContent = p.min;
         board = TimberBoard.Board($('board'), p, { pxPerFt: 17, onChange: refresh, onTouch: hush });
         scale();
         board.set(saved);
@@ -221,10 +202,11 @@
     $('reset').addEventListener('click', function () { board.set([]); });
     // The answer, drawn small under the grade. Their own timbers stay on the board.
     var peeked = {};
-    function answer() {
+    function answer(used) {
         var p = problems[cur], box = document.createElement('div'), h = document.createElement('p');
         box.className = 'ws-answer';
-        h.textContent = 'One right answer, with ' + p.min + ' timbers. ' + (p.note || 'Other layouts can work too.');
+        h.textContent = (used && used <= p.min ? 'You used the minimum number of timbers. ' :
+            'The minimum for this problem is ' + p.min + ' timbers. Here is one way to do it. ') + (p.note || 'Other layouts can work too.');
         box.appendChild(h);
         TimberBoard.still(box, p, p.solution, { pxPerFt: 7, cells: true });
         $('result').appendChild(box);
@@ -241,7 +223,7 @@
             if (room > 120) r.style.maxHeight = room + 'px';
         } else {
             // In the side panel: grow up into the free space under the question.
-            var free = dock.getBoundingClientRect().top - document.querySelector('.ws-stats').getBoundingClientRect().bottom - 10;
+            var free = dock.getBoundingClientRect().top - $('text').getBoundingClientRect().bottom - 10;
             if (free > 0) r.style.maxHeight = r.clientHeight + free + 'px';
         }
         if (!svg) return;
@@ -257,7 +239,7 @@
         var p = problems[cur], r = board.check();
         if (!r.count) return say('no', 'Set some timbers first.', []);
         if (r.pass) {
-            var head = r.count <= p.min ? 'Correct, with the minimum number of timbers!' : 'Correct with ' + r.count + ' timbers. It can be done with ' + p.min + '.';
+            var head = 'Correct with ' + r.count + ' timbers!';
             if (peeked[p.n]) {
                 head += ' You saw the answer first, so it is not marked solved.';
             } else {
@@ -274,15 +256,25 @@
                 $('result').appendChild(document.createElement('br'));
                 $('result').appendChild(go);
             }
-            answer();
+            answer(r.count);
             fit();
             return;
         }
         say('no', 'Not yet.', r.errors.concat(r.notes.slice(0, 4), r.goals.map(function (g) {
             return (g.ok ? 'Done: ' : 'Still to do: ') + g.label + '.';
         })));
-        peeked[p.n] = true;
-        answer();
+        // The answer waits for a click, so they can keep trying.
+        var show = document.createElement('button');
+        show.type = 'button';
+        show.className = 'tm-btn';
+        show.textContent = 'Show the answer';
+        show.addEventListener('click', function () {
+            if (!done[p.n]) peeked[p.n] = true;
+            show.remove();
+            answer();
+            fit();
+        });
+        $('result').appendChild(show);
         fit();
     });
     $('prev').addEventListener('click', function () { open(cur - 1); });

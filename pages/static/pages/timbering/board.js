@@ -238,7 +238,6 @@
         function move(i, p) { if (posts[i][0] !== p[0] || posts[i][1] !== p[1]) { posts[i] = p; changed(); } }
 
         self.posts = posts;
-        self.left = function () { return problem.budget - posts.length; };
         self.set = function (list) {
             posts.length = 0;
             list.forEach(function (p) { posts.push(p.slice()); });
@@ -248,7 +247,7 @@
         self.check = function () { shown = Timber.grade(problem, posts); sel = null; paint(); return shown; };
         // Drag a fresh timber out of the tray; called on the tray's pointerdown.
         self.fromTray = function (e) {
-            if (self.left() <= 0 || e.button > 0) return;
+            if (e.button > 0) return;
             e.preventDefault();
             e.currentTarget.setPointerCapture(e.pointerId);   // the timber under a finger is about to be redrawn
             var ghost = document.createElement('div'), idx = null, moved = false;

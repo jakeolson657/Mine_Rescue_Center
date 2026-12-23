@@ -40,7 +40,7 @@
     <section class="sheet">
         <div class="sheet-head"><b>Timbering Worksheet: how to use it</b></div>
         <div class="rules">
-            <p>Draw a dot for each timber. Stay within the budget, and try to use the minimum.</p>
+            <p>Draw a dot for each timber. The answer key gives the minimum number for each problem.</p>
             {% include 'timbering/_grading.html' %}
             <h3>Marks on the maps</h3>
             {% include 'timbering/_legend.html' %}
@@ -67,13 +67,10 @@
         add(t, 'h2', '', p.n + '. ' + p.title);
         add(t, 'p', '', p.level);
         if (!key) add(t, 'p', '', p.text);
-        add(t, 'p', '', 'Timber budget: ' + p.budget);
-        add(t, 'p', '', 'Minimum required: ' + p.min);
         if (key) {
+            add(t, 'p', '', 'Minimum: ' + p.min + ' timbers');
             add(t, 'p', '', 'Green is the supported area.');
             add(t, 'p', '', p.note || 'Other layouts can work too.');
-        } else {
-            add(t, 'p', '', 'Timbers I used: ________');
         }
         TimberBoard.still(add(box, 'div', 'fig'), p, key ? p.solution : [], { inches: true, cells: key });
     }

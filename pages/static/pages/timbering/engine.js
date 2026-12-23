@@ -329,7 +329,6 @@
         });
 
         var done = res.goals.every(function (x) { return x.ok; }), narrow = n && !done ? tight() : [], cut = [];
-        if (problem.budget && n > problem.budget) res.errors.push('You used ' + n + ' timbers and the budget is ' + problem.budget + '.');
         if (!done && n) {
             if (narrow.length) {
                 res.errors = res.errors.concat(narrow);
