@@ -11,14 +11,17 @@
  * solution must pass, the untouched map must not, and no answer with fewer
  * controls may pass (so `min` is the true minimum).
  *
- * Mines are grids: columns A, B, C... run west to east and rows 1, 2, 3...
- * count crosscuts from the shafts toward the face, so row 1 is outby, by the
- * shafts, and the highest row is the face. Node "B3" is column B, row 3. A
- * drift is named by its two nodes, west or outby end first: "B3-C3", "B2-B3".
+ * Mines are grids like a chessboard: every opening and every pillar has its own
+ * letter and number. Letters run west to east and numbers from the shafts (row 1)
+ * to the face. Entries are columns A, C, E... and crosscuts are rows 1, 3, 5...,
+ * so where they cross is A1, C5 and so on, the piece of drift between C5 and E5
+ * is D5, the piece between C3 and C5 is C4, and the pillars are B2, D4... In the
+ * code a drift is named by its two ends, west or outby end first: "C5-E5",
+ * "C3-C5". Wording for trainees uses its own name, D5 or C4.
  *
  * A fire sits at one spot in a drift (fireIn), splitting it into two named
- * halves, "A3-F" and "F-B3". Where airways cross, an overcast or undercast
- * (cross) gives the airway that crosses its own node, "C3o", at the same spot.
+ * halves, "A5-F" and "F-C5". Where airways cross, an overcast or undercast
+ * (cross) gives the airway that crosses its own node, "E5o", at the same spot.
  */
 var NODE = typeof module !== 'undefined' && typeof require === 'function';
 var V = NODE ? require('../pages/static/pages/ventilation/engine.js') : window.VentEngine;
@@ -27,22 +30,24 @@ var COAL = /coal/.test(mode);
 var log = [];
 function say() { var t = [].join.call(arguments, " "); log.push(t); if (NODE) console.log(t); }
 
-var COLS = 'ABCDEFGH';
-function col(n) { return COLS.indexOf(n[0]); }
-function row(n) { return +n.slice(1); }
+var COLS = 'ABCDEFGHIJKL';
 
-// A panel of `cols` entries and `rows` rows, every drift open.
+// A panel of `cols` entries and `rows` crosscuts, every drift open.
+// opts.west: how many drift lengths run west of the first entry. They take the
+// first letters, so with one of them the entries start at C.
 // Intake shaft "IN" under the first entry, exhaust shaft "EX" (main fan) under the last.
 function panel(cols, rows, opts) {
     opts = opts || {};
-    var nodes = {}, edges = [];
+    var nodes = {}, edges = [], C = [], first = 2 * (opts.west || 0);
+    for (var i = 0; i < cols; i++) C.push(COLS[first + 2 * i]);
+    function at(c, r) { return C[c] + (2 * r - 1); }
     // Row 1 is drawn at the bottom, by the shafts; the face row is at the top.
-    for (var c = 0; c < cols; c++) for (var r = 1; r <= rows; r++) nodes[COLS[c] + r] = [c * 2, (rows - r) * 2];
+    for (var c = 0; c < cols; c++) for (var r = 1; r <= rows; r++) nodes[at(c, r)] = [c * 2, (rows - r) * 2];
     for (c = 0; c < cols; c++) for (r = 1; r <= rows; r++) {
-        if (c < cols - 1) edges.push(COLS[c] + r + '-' + COLS[c + 1] + r);
-        if (r < rows) edges.push(COLS[c] + r + '-' + COLS[c] + (r + 1));
+        if (c < cols - 1) edges.push(at(c, r) + '-' + at(c + 1, r));
+        if (r < rows) edges.push(at(c, r) + '-' + at(c, r + 1));
     }
-    var inAt = opts.intakeAt || 'A1', exAt = opts.exhaustAt || COLS[cols - 1] + '1';
+    var inAt = opts.intakeAt || at(0, 1), exAt = opts.exhaustAt || at(cols - 1, 1);
     nodes.IN = [nodes[inAt][0], nodes[inAt][1] + 1.6];
     nodes.EX = [nodes[exAt][0], nodes[exAt][1] + 1.6];
     edges.push(inAt + '-IN', exAt + '-EX');
@@ -83,14 +88,14 @@ function cross(p, at, way, kind) {
 }
 function merge() { var o = {}; [].forEach.call(arguments, function (a) { for (var k in a) o[k] = a[k]; }); return o; }
 
-// Returns on both sides: A and D are returns, B and C intakes. The intake shaft
-// is under B1 and the exhaust shaft under D1, so the A return crosses over (or
-// under) the B and C entries at B1 and C1 to reach it.
+// Returns on both sides: A and G are returns, C and E intakes. The intake shaft
+// is under C1 and the exhaust shaft under G1, so the A return crosses over (or
+// under) the C and E entries at C1 and E1 to reach it.
 function splitPanel(rows, kind) {
-    var p = panel(4, rows, { intakeAt: 'B1', exhaustAt: 'D1' }), side = [];
-    cross(p, 'B1', 'h', kind);
+    var p = panel(4, rows, { intakeAt: 'C1', exhaustAt: 'G1' }), side = [];
     cross(p, 'C1', 'h', kind);
-    for (var r = 2; r < rows; r++) side.push('A' + r + '-B' + r, 'C' + r + '-D' + r);
+    cross(p, 'E1', 'h', kind);
+    for (var r = 3; r < 2 * rows - 1; r += 2) side.push('A' + r + '-C' + r, 'E' + r + '-G' + r);
     p.fixed = bulkheads(side);
     return p;
 }
@@ -103,133 +108,130 @@ function mnmMaps() {
 
 problem(merge(panel(4, 5), {
     level: 'Easy', title: 'Door left open',
-    text: 'Restore air to the face.',
-    fixed: bulkheads(['B4-C4', 'B3-C3', 'B1-C1']), doors: { 'B2-C2': 'doorOpen' },
+    text: 'Send most of the air to the face.',
+    fixed: bulkheads(['C7-E7', 'C5-E5', 'C1-E1']), doors: { 'C3-E3': 'doorOpen' },
     fab: 'A1', tools: {},
-    goals: [{ type: 'reach', edges: ['B5-C5'], label: 'Fresh air across the face crosscut (B5 to C5)' }],
-    solution: { 'B2-C2': 'door' },
+    goals: [{ type: 'reach', edges: ['C9-E9'], label: 'Most of the air across the face crosscut (D9)' }],
+    solution: { 'C3-E3': 'door' },
     note: 'Mine doors are hung so air pressure pushes them shut, but always close a door after you pass through it.'
 }));
 
 problem(merge(panel(4, 5), {
     level: 'Easy', title: 'Blown-out bulkhead',
-    text: 'Restore air to the face.',
-    fixed: merge(bulkheads(['B4-C4', 'B2-C2', 'B1-C1']), { 'B3-C3': 'blown' }),
+    text: 'Send most of the air to the face.',
+    fixed: merge(bulkheads(['C7-E7', 'C3-E3', 'C1-E1']), { 'C5-E5': 'blown' }),
     fab: 'A1', tools: { temp: 2 },
-    goals: [{ type: 'reach', edges: ['B5-C5'], label: 'Fresh air across the face crosscut (B5 to C5)' }],
-    solution: { 'B3-C3': 'temp' },
-    note: 'A temporary bulkhead between B3 and C3, where the permanent one was blown out, puts the air back on its old course: up the A and B entries, across the face from B5 to C5, and down the C and D entries to the exhaust shaft.'
+    goals: [{ type: 'reach', edges: ['C9-E9'], label: 'Most of the air across the face crosscut (D9)' }],
+    solution: { 'C5-E5': 'temp' },
+    note: 'A temporary bulkhead at D5, where the permanent one was blown out, puts the air back on its old course: up the A and C entries, across the face from C9 to E9, and down the E and G entries to the exhaust shaft.'
 }));
 
 var over = splitPanel(5);
 problem(merge(over, {
     level: 'Easy', title: 'Exhaust over the intake',
-    text: 'Restore air to the face.',
-    fixed: merge(over.fixed, { 'A3-B3': 'blown' }),
-    fab: 'B2', tools: { temp: 2 },
-    goals: [{ type: 'reach', edges: ['A5-B5'], share: 0.3, label: 'Fresh air across the face to the A entry (B5 to A5)' }],
-    solution: { 'A3-B3': 'temp' },
-    note: 'A temporary bulkhead between A3 and B3 closes the short circuit, so the intake air goes on up the B entry to B5 and across the face to A5. An overcast is a sealed bridge: the exhaust air coming down the A entry passes over the intake at B1 and C1 without mixing with it.'
+    text: 'Send more air across the A side of the face.',
+    fixed: merge(over.fixed, { 'A5-C5': 'blown' }),
+    fab: 'C3', tools: { temp: 2 },
+    goals: [{ type: 'reach', edges: ['A9-C9'], share: 0.3, label: 'More air across the face to the A entry (B9)' }],
+    solution: { 'A5-C5': 'temp' },
+    note: 'A temporary bulkhead at B5 closes the short circuit, so the intake air goes on up the C entry to C9 and across the face to A9. An overcast is a sealed bridge: the exhaust air coming down the A entry passes over the intake at C1 and E1 without mixing with it.'
 }));
 
-var dead = addNode(panel(4, 5), 'B6', [2, -2], 'B5');
+var dead = addNode(panel(4, 5), 'C11', [2, -2], 'C9');
 problem(merge(dead, {
     level: 'Easy', title: 'Gas in a dead end',
     text: 'Flush out the gas.',
-    fixed: bulkheads(['B4-C4', 'B3-C3', 'B2-C2', 'B1-C1']),
-    bad: { 'B5-B6': 'gas' }, fab: 'A1', tools: { brattice: 1 },
-    goals: [{ type: 'flush', edges: ['B5-B6'], label: 'Air moving through the gas in the dead end (B5 to B6)' }],
-    solution: { 'B5-B6': 'brattice' },
-    note: 'Hang line brattice from the mouth of the drift at B5 up to near the face at B6. Air crossing the face crosscut from A5 goes up one side of it, through the gas, and comes back down the other side and on toward C5 and the exhaust.'
+    fixed: bulkheads(['C7-E7', 'C5-E5', 'C3-E3', 'C1-E1']),
+    bad: { 'C9-C11': 'gas' }, fab: 'A1', tools: { brattice: 1 },
+    goals: [{ type: 'flush', edges: ['C9-C11'], label: 'Air moving through the gas in the dead end (C10)' }],
+    solution: { 'C9-C11': 'brattice' },
+    note: 'Hang line brattice from the mouth of the drift at C9 up to near the face at C11. Air crossing the face crosscut from A9 goes up one side of it, through the gas, and comes back down the other side and on toward E9 and the exhaust.'
 }));
 
-var stope = addNode(panel(4, 5), 'W3', [-2, 4], 'A3');
+var stope = addNode(panel(4, 5, { west: 1 }), 'A5', [-2, 4], 'C5');
 problem(merge(stope, {
     level: 'Easy', title: 'Survivor up a dead end',
     text: 'Get fresh air to the survivor.',
-    fixed: bulkheads(['B4-C4', 'B3-C3', 'B2-C2', 'B1-C1']),
-    labels: { W3: 'the end of the dead end west of A3' },
-    patients: ['W3'], fab: 'A1', tools: { brattice: 1, temp: 1 },
-    goals: [{ type: 'reach', nodes: ['W3'], label: 'Fresh air moving past the survivor (west of A3)' }],
-    solution: { 'A3-W3': 'brattice' },
-    note: 'Line brattice hung from the mouth at A3 carries fresh air all the way to the survivor at the far end and back out. The intake air moving up the A entry past A3 is what feeds it.'
+    fixed: bulkheads(['E7-G7', 'E5-G5', 'E3-G3', 'E1-G1']),
+    patients: ['A5'], fab: 'C1', tools: { brattice: 1, temp: 1 },
+    goals: [{ type: 'reach', nodes: ['A5'], label: 'Fresh air moving past the survivor (A5)' }],
+    solution: { 'C5-A5': 'brattice' },
+    note: 'Line brattice hung from the mouth at C5 carries fresh air all the way to the survivor at the far end and back out. The intake air moving up the C entry past C5 is what feeds it.'
 }));
 
 // ---------------------------------------------------------------- Medium
 
-var overFire = fireIn(splitPanel(5), 'A1-B1o', 'F');
+var overFire = fireIn(splitPanel(5), 'A1-C1o', 'F');
 problem(merge(overFire, {
     level: 'Medium', title: 'Fire by the overcast',
     text: 'Seal the fire and keep fresh air on the face.',
-    fab: 'B2', tools: { temp: 2 },
+    fab: 'C3', tools: { temp: 2 },
     goals: [
         { type: 'seal', fires: ['F'], label: 'Every way to the fire closed' },
-        { type: 'reach', edges: ['C5-D5'], share: 0.3, label: 'Fresh air across the face to the D entry (C5 to D5)' }
+        { type: 'reach', edges: ['E9-G9'], share: 0.3, label: 'Fresh air across the face to the G entry (F9)' }
     ],
-    solution: { 'A1-F': 'temp', 'F-B1o': 'temp' },
-    note: 'Out of control, a fire has to have every way to it sealed or regulated (page 25). This one has two: from A1, where the air comes from, and from the overcast at B1. A temporary bulkhead on each side seals it. With only the A1 side closed, the overcast side is still open. With only the overcast side closed, the fire is still fed from A1 and its smoke rolls back into the A entry.'
+    solution: { 'A1-F': 'temp', 'F-C1o': 'temp' },
+    note: 'Out of control, a fire has to have every way to it sealed or regulated (page 25). This one has two: from A1, where the air comes from, and from the overcast at C1. A temporary bulkhead on each side seals it. With only the A1 side closed, the overcast side is still open. With only the overcast side closed, the fire is still fed from A1 and its smoke rolls back into the A entry.'
 }));
 
-var xcFire = fireIn(panel(4, 5), 'A4-B4', 'F');
+var xcFire = fireIn(panel(4, 5), 'A7-C7', 'F');
 problem(merge(xcFire, {
     level: 'Medium', title: 'Fire in a crosscut',
     text: 'Seal the fire and keep fresh air on the face.',
-    fixed: bulkheads(['B4-C4', 'B3-C3', 'B2-C2', 'B1-C1']),
+    fixed: bulkheads(['C7-E7', 'C5-E5', 'C3-E3', 'C1-E1']),
     fab: 'A1', tools: { temp: 2 },
     goals: [
         { type: 'seal', fires: ['F'], label: 'Every way to the fire closed' },
-        { type: 'reach', edges: ['B5-C5'], label: 'Fresh air across the face crosscut (B5 to C5)' }
+        { type: 'reach', edges: ['C9-E9'], label: 'Fresh air across the face crosscut (D9)' }
     ],
-    solution: { 'A4-F': 'temp', 'F-B4': 'temp' },
-    note: 'Out of control, a fire has to have every way to it sealed or regulated (page 25). This one has two: from A4, where the air comes from, and from B4. A temporary bulkhead on each side seals it, and the smoke that was going up the B entry to the face clears. With only the B4 side closed, the fire is still fed from A4 and its smoke rolls back into the A entry.'
+    solution: { 'A7-F': 'temp', 'F-C7': 'temp' },
+    note: 'Out of control, a fire has to have every way to it sealed or regulated (page 25). This one has two: from A7, where the air comes from, and from C7. A temporary bulkhead on each side seals it, and the smoke that was going up the C entry to the face clears. With only the C7 side closed, the fire is still fed from A7 and its smoke rolls back into the A entry.'
 }));
 
 var unexp = panel(5, 5);
 problem(merge(unexp, {
     level: 'Medium', title: 'Leave the unexplored area alone',
-    text: 'Restore air to the face without changing the air into the unexplored area.',
-    fixed: merge(bulkheads(['C4-D4', 'C2-D2', 'C1-D1']), { 'C3-D3': 'blown' }),
-    unexplored: ['D5-E5', 'E4-E5', 'D4-E4', 'E3-E4', 'D3-E3', 'E2-E3', 'D2-E2', 'E1-E2', 'D1-E1'],
+    text: 'Send most of the air to the face without changing the air into the unexplored area.',
+    fixed: merge(bulkheads(['E7-G7', 'E3-G3', 'E1-G1']), { 'E5-G5': 'blown' }),
+    unexplored: ['G9-I9', 'I7-I9', 'G7-I7', 'I5-I7', 'G5-I5', 'I3-I5', 'G3-I3', 'I1-I3', 'G1-I1'],
     fab: 'A1', tools: { temp: 2 },
-    goals: [{ type: 'reach', edges: ['C5-D5'], label: 'Most of the air across the face to the D entry (C5 to D5)' }],
-    solution: { 'C3-D3': 'temp' },
-    note: 'A temporary bulkhead between C3 and D3, where the blown one was, sends the air on up to the face and across from C5 to D5. Building in the D entry or in any crosscut from D into the E entry would change the air going into the unexplored area.'
+    goals: [{ type: 'reach', edges: ['E9-G9'], label: 'Most of the air across the face to the G entry (F9)' }],
+    solution: { 'E5-G5': 'temp' },
+    note: 'A temporary bulkhead at F5, where the blown one was, sends the air on up to the face and across from E9 to G9. Building in the G entry or in any crosscut from G into the I entry would change the air going into the unexplored area.'
 }));
 
 problem(merge(panel(4, 5), {
     level: 'Medium', title: 'Smoke in the return',
     text: 'Clear the smoke.',
-    fixed: bulkheads(['B4-C4', 'B3-C3', 'B2-C2', 'B1-C1']),
-    bad: { 'C3-D3': 'smoke' }, fab: 'A1', tools: { temp: 2 },
-    goals: [{ type: 'flush', edges: ['C3-D3'], share: 0.5, label: 'At least half the air through the smoke (C3 to D3)' }],
-    solution: { 'C5-D5': 'temp', 'C2-C3': 'temp' },
-    note: 'Many pairs work. Here a temporary bulkhead closes the face crosscut between C5 and D5, so all the air comes down the C entry, and a second closes the C entry between C2 and C3, below the smoke. The air coming down C then has to cross from C3 to D3, through the smoke, to reach the D entry and the exhaust shaft.'
+    fixed: bulkheads(['C7-E7', 'C5-E5', 'C3-E3', 'C1-E1']),
+    bad: { 'E5-G5': 'smoke' }, fab: 'A1', tools: { temp: 2 },
+    goals: [{ type: 'flush', edges: ['E5-G5'], share: 0.5, label: 'At least half the air through the smoke (F5)' }],
+    solution: { 'E9-G9': 'temp', 'E3-E5': 'temp' },
+    note: 'Many pairs work. Here a temporary bulkhead closes the face crosscut at F9, so all the air comes down the E entry, and a second closes the E entry at E4, below the smoke. The air coming down E then has to cross from E5 to G5, through the smoke, to reach the G entry and the exhaust shaft.'
 }));
 
 // The Metal and Nonmetal rules (pp. 21, 24, 25): an airtight structure with smoke in
 // front of it is not opened until the smoke is cleared, with all of the air.
-var door = addNode(addNode(panel(4, 5), 'W3', [-2, 4], 'A3'), 'V3', [-4, 4], 'W3');
+var door = addNode(addNode(panel(4, 5, { west: 2 }), 'C5', [-2, 4], 'E5'), 'A5', [-4, 4], 'C5');
 problem(merge(door, {
     level: 'Medium', title: 'Smoke in front of a closed door',
     text: 'Clear the smoke in front of the door.',
-    fixed: bulkheads(['B4-C4', 'B3-C3', 'B2-C2', 'B1-C1']), doors: { 'W3-V3': 'door' },
-    labels: { W3: 'the door west of A3', V3: 'the area behind the door' },
-    bad: { 'A3-W3': 'smoke' }, fab: 'A1', tools: { brattice: 1, temp: 2 },
-    goals: [{ type: 'flush', edges: ['A3-W3'], share: 0.495, label: 'All of the air going past the door (A3 to W3)' }],
-    solution: { 'A3-W3': 'brattice', 'B2-B3': 'temp' },
-    note: 'Leave the door shut. The rules treat an airtight structure with smoke in front of it like a barricade: clear the smoke before it is opened (pages 21 and 24). Clearing it takes all of the air (page 25), so close the B entry between B2 and B3. Everything then goes up the A entry past A3, and the line brattice from A3 carries it to the door and back. Closing B between B3 and B4 works too.'
+    fixed: bulkheads(['G7-I7', 'G5-I5', 'G3-I3', 'G1-I1']), doors: { 'C5-A5': 'door' },
+    bad: { 'E5-C5': 'smoke' }, fab: 'E1', tools: { brattice: 1, temp: 2 },
+    goals: [{ type: 'flush', edges: ['E5-C5'], share: 0.495, label: 'All of the air going past the door (D5)' }],
+    solution: { 'E5-C5': 'brattice', 'G3-G5': 'temp' },
+    note: 'Leave the door shut. The rules treat an airtight structure with smoke in front of it like a barricade: clear the smoke before it is opened (pages 21 and 24). Clearing it takes all of the air (page 25), so close the G entry at G4. Everything then goes up the E entry past E5, and the line brattice from E5 carries it to the door and back. Closing G at G6 works too.'
 }));
 
-var scoop = addNode(panel(4, 5), 'W3', [-2, 4], 'A3');
+var scoop = addNode(panel(4, 5, { west: 1 }), 'A5', [-2, 4], 'C5');
 problem(merge(scoop, {
     level: 'Medium', title: 'Battery scoop at the face',
     text: 'Flush out the gas without carrying it to the scoop.',
-    fixed: bulkheads(['B4-C4', 'B3-C3', 'B2-C2', 'B1-C1']),
-    labels: { W3: 'the end of the dead end west of A3' },
-    bad: { 'A3-W3': 'gas' }, equipment: ['A5'], fab: 'A1', tools: { brattice: 1, temp: 2 },
-    goals: [{ type: 'flush', edges: ['A3-W3'], label: 'Air moving through the gas in the dead end west of A3' }],
-    solution: { 'A3-W3': 'brattice', 'A5-B5': 'temp' },
-    note: 'Brattice at A3 alone sends the gas up the A entry and past the scoop at A5. A temporary bulkhead between A5 and B5 leaves no air moving at A5, so the gas crosses to the B entry at A4 to B4 and goes up B to the face instead. One between A4 and A5 works too.'
+    fixed: bulkheads(['E7-G7', 'E5-G5', 'E3-G3', 'E1-G1']),
+    bad: { 'C5-A5': 'gas' }, equipment: ['C9'], fab: 'C1', tools: { brattice: 1, temp: 2 },
+    goals: [{ type: 'flush', edges: ['C5-A5'], label: 'Air moving through the gas in the dead end (B5)' }],
+    solution: { 'C5-A5': 'brattice', 'C9-E9': 'temp' },
+    note: 'Brattice at C5 alone sends the gas up the C entry and past the scoop at C9. A temporary bulkhead at D9 leaves no air moving at C9, so the gas crosses to the E entry through D7 and goes up E to the face instead. One at C8 works too.'
 }));
 
 // ---------------------------------------------------------------- Hard
@@ -238,123 +240,122 @@ var reg = panel(4, 5);
 problem(merge(reg, {
     level: 'Hard', title: 'Share the air',
     text: 'Ventilate both crews.',
-    fixed: bulkheads(['B4-C4', 'B2-C2', 'B1-C1']),
-    crews: ['B3-C3', 'B5-C5'], fab: 'A1', tools: { regulator: 1, temp: 1 },
+    fixed: bulkheads(['C7-E7', 'C3-E3', 'C1-E1']),
+    crews: ['C5-E5', 'C9-E9'], fab: 'A1', tools: { regulator: 1, temp: 1 },
     goals: [
-        { type: 'reach', edges: ['B3-C3'], share: 0, label: 'Some fresh air for the crew in the crosscut B3 to C3' },
-        { type: 'reach', edges: ['B5-C5'], share: 0.6, label: 'Most of the air for the face crew (B5 to C5)' }
+        { type: 'reach', edges: ['C5-E5'], share: 0, label: 'Some fresh air for the crew in the crosscut at D5' },
+        { type: 'reach', edges: ['C9-E9'], share: 0.6, label: 'Most of the air for the face crew (D9)' }
     ],
-    solution: { 'B3-C3': 'regulator' },
-    note: 'Put the regulator in the crosscut between B3 and C3, where the crew is. A regulator is an adjustable opening: it lets a little air through for that crew and sends the rest on up the B entry to the face crew between B5 and C5.'
+    solution: { 'C5-E5': 'regulator' },
+    note: 'Put the regulator in the crosscut at D5, where the crew is. A regulator is an adjustable opening: it lets a little air through for that crew and sends the rest on up the C entry to the face crew at D9.'
 }));
 
 problem(merge(panel(5, 5), {
     level: 'Hard', title: 'Survivor below the smoke',
     text: 'Keep the smoke moving out and away from the survivor.',
-    fixed: bulkheads(['B4-C4', 'B3-C3', 'B2-C2', 'B1-C1']),
-    bad: { 'C5-D5': 'smoke' }, patients: ['D3'], fab: 'A1', tools: { temp: 2 },
+    fixed: bulkheads(['C7-E7', 'C5-E5', 'C3-E3', 'C1-E1']),
+    bad: { 'E9-G9': 'smoke' }, patients: ['G5'], fab: 'A1', tools: { temp: 2 },
     goals: [
-        { type: 'reach', nodes: ['D3'], label: 'Air with no smoke moving past the survivor (D3)' },
-        { type: 'flush', edges: ['C5-D5'], share: 0.3, label: 'Plenty of air still moving through the smoke' }
+        { type: 'reach', nodes: ['G5'], label: 'Air with no smoke moving past the survivor (G5)' },
+        { type: 'flush', edges: ['E9-G9'], share: 0.3, label: 'Plenty of air still moving through the smoke' }
     ],
-    solution: { 'D4-D5': 'temp' },
-    note: 'A temporary bulkhead in the D entry between D4 and D5, right below the smoke, stops the smoky air coming down D. The smoke goes across to the E entry and out to the exhaust shaft, and the survivor at D3 gets clean air from the C entry. One between D3 and D4 looks as good, but a little smoky air then crosses back from E3 to D3 and onto the survivor.'
+    solution: { 'G7-G9': 'temp' },
+    note: 'A temporary bulkhead in the G entry at G8, right below the smoke, stops the smoky air coming down G. The smoke goes across to the I entry and out to the exhaust shaft, and the survivor at G5 gets clean air from the E entry. One at G6 looks as good, but a little smoky air then crosses back from I5 to G5 and onto the survivor.'
 }));
 
-var two = addNode(panel(4, 5), 'D6', [6, -2], 'D5');
+var two = addNode(panel(4, 5), 'G11', [6, -2], 'G9');
 problem(merge(two, {
     level: 'Hard', title: 'Dead end in the return',
     text: 'Flush out the gas.',
-    fixed: merge(bulkheads(['B3-C3', 'B2-C2', 'B1-C1']), { 'B4-C4': 'blown' }),
-    bad: { 'D5-D6': 'gas' }, fab: 'A1', tools: { temp: 1, brattice: 1 },
-    goals: [{ type: 'flush', edges: ['D5-D6'], label: 'Air moving through the gas in the dead end (D5 to D6)' }],
-    solution: { 'B4-C4': 'temp', 'D5-D6': 'brattice' },
-    note: 'Brattice needs air moving past its mouth. First build a temporary bulkhead between B4 and C4 to fix the short circuit, so the air goes on to the face and across from C5 to D5. Then hang the brattice from D5 up to D6.'
+    fixed: merge(bulkheads(['C5-E5', 'C3-E3', 'C1-E1']), { 'C7-E7': 'blown' }),
+    bad: { 'G9-G11': 'gas' }, fab: 'A1', tools: { temp: 1, brattice: 1 },
+    goals: [{ type: 'flush', edges: ['G9-G11'], label: 'Air moving through the gas in the dead end (G10)' }],
+    solution: { 'C7-E7': 'temp', 'G9-G11': 'brattice' },
+    note: 'Brattice needs air moving past its mouth. First build a temporary bulkhead at D7 to fix the short circuit, so the air goes on to the face and across from E9 to G9. Then hang the brattice from G9 up to G11.'
 }));
 
 problem(merge(panel(4, 5), {
     level: 'Hard', title: 'Methane and a battery locomotive',
     text: 'Sweep the methane from the face without carrying it to the locomotive.',
-    fixed: merge(bulkheads(['B4-C4', 'B2-C2', 'B1-C1']), { 'B3-C3': 'blown' }),
-    bad: { 'B5-C5': 'gas' }, equipment: ['D5'], fab: 'A1', tools: { temp: 3 },
-    goals: [{ type: 'flush', edges: ['B5-C5'], share: 0.5, label: 'At least half the air through the methane at the face (B5 to C5)' }],
-    solution: { 'B3-C3': 'temp', 'C5-D5': 'temp' },
-    note: 'Rebuilding the bulkhead between B3 and C3 sweeps the methane, but on across the face to the locomotive at D5. Closing the face crosscut from C5 to D5 leaves no air moving past the locomotive, so the methane goes down the C entry instead. Closing the D entry between D4 and D5 works too.'
+    fixed: merge(bulkheads(['C7-E7', 'C3-E3', 'C1-E1']), { 'C5-E5': 'blown' }),
+    bad: { 'C9-E9': 'gas' }, equipment: ['G9'], fab: 'A1', tools: { temp: 3 },
+    goals: [{ type: 'flush', edges: ['C9-E9'], share: 0.5, label: 'At least half the air through the methane at the face (D9)' }],
+    solution: { 'C5-E5': 'temp', 'E9-G9': 'temp' },
+    note: 'Rebuilding the bulkhead at D5 sweeps the methane, but on across the face to the locomotive at G9. Closing the face crosscut from E9 to G9 leaves no air moving past the locomotive, so the methane goes down the E entry instead. Closing the G entry at G8 works too.'
 }));
 
-var gasFire = fireIn(addNode(panel(4, 5), 'D6', [6, -2], 'D5'), 'C3-D3', 'F');
+var gasFire = fireIn(addNode(panel(4, 5), 'G11', [6, -2], 'G9'), 'E5-G5', 'F');
 problem(merge(gasFire, {
     level: 'Hard', title: 'Methane in a dead end, fire in the return',
     text: 'Flush out the methane without carrying it over the fire.',
-    fixed: bulkheads(['B4-C4', 'B3-C3', 'B2-C2', 'B1-C1']),
-    bad: { 'D5-D6': 'gas' }, fab: 'A1', tools: { temp: 2, brattice: 1 },
+    fixed: bulkheads(['C7-E7', 'C5-E5', 'C3-E3', 'C1-E1']),
+    bad: { 'G9-G11': 'gas' }, fab: 'A1', tools: { temp: 2, brattice: 1 },
     goals: [
-        { type: 'flush', edges: ['D5-D6'], label: 'Air moving through the methane in the dead end (D5 to D6)' },
-        { type: 'seal', fires: ['F'], label: 'Every way to the fire closed (C3 to D3)' }
+        { type: 'flush', edges: ['G9-G11'], label: 'Air moving through the methane in the dead end (G10)' },
+        { type: 'seal', fires: ['F'], label: 'Every way to the fire closed (F5)' }
     ],
-    solution: { 'D5-D6': 'brattice', 'C3-F': 'temp', 'F-D3': 'temp' },
-    note: 'Hung alone, the brattice from D5 to D6 sends the methane down the D entry, and some of it crosses at row 3, over the fire. The air crosses from C3 to D3, so close the C3 side of the fire to keep the methane off it, and the D3 side too, because every way to an out-of-control fire must be sealed or regulated (page 25). Never move explosive gas over a fire.'
+    solution: { 'G9-G11': 'brattice', 'E5-F': 'temp', 'F-G5': 'temp' },
+    note: 'Hung alone, the brattice from G9 to G11 sends the methane down the G entry, and some of it crosses at row 5, over the fire. The air crosses from E5 to G5, so close the E5 side of the fire to keep the methane off it, and the G5 side too, because every way to an out-of-control fire must be sealed or regulated (page 25). Never move explosive gas over a fire.'
 }));
 
 // ---------------------------------------------------------------- Challenge
 
 // The unexplored A entry carries fresh intake air, so no right answer sends smoke through it.
-problem(merge(panel(5, 6, { intakeAt: 'B1' }), {
+problem(merge(panel(5, 6, { intakeAt: 'C1' }), {
     level: 'Challenge', title: 'Smoke, survivors, unexplored',
     text: 'Clear the smoke without it reaching the survivor or changing the air into the unexplored area.',
-    fixed: bulkheads(['A2-B2', 'A3-B3', 'A4-B4', 'A5-B5', 'C4-D4', 'C3-D3', 'C2-D2', 'C1-D1']),
-    unexplored: ['A1-A2', 'A2-A3', 'A3-A4', 'A4-A5', 'A5-A6', 'A1-B1', 'A6-B6'],
-    bad: { 'B5-C5': 'smoke' }, fab: 'B1', patients: ['C3'], tools: { temp: 3 },
+    fixed: bulkheads(['A3-C3', 'A5-C5', 'A7-C7', 'A9-C9', 'E7-G7', 'E5-G5', 'E3-G3', 'E1-G1']),
+    unexplored: ['A1-A3', 'A3-A5', 'A5-A7', 'A7-A9', 'A9-A11', 'A1-C1', 'A11-C11'],
+    bad: { 'C9-E9': 'smoke' }, fab: 'C1', patients: ['E5'], tools: { temp: 3 },
     goals: [
-        { type: 'flush', edges: ['B5-C5'], share: 0.99, label: 'All of the air through the smoke (B5 to C5)' },
-        { type: 'clean', nodes: ['C3'], label: 'No smoke at the survivor (C3)' }
+        { type: 'flush', edges: ['C9-E9'], share: 0.99, label: 'All of the air through the smoke (D9)' },
+        { type: 'clean', nodes: ['E5'], label: 'No smoke at the survivor (E5)' }
     ],
-    solution: { 'C4-C5': 'temp', 'B6-C6': 'temp' },
-    note: 'Closing the C entry between C4 and C5 turns its air back to the B entry and keeps the smoke away from the survivor at C3. Closing the face crosscut between B6 and C6 turns the air coming out of the unexplored area down to B5. All of the air then crosses the smoke from B5 to C5 and carries it out the D and E entries to the exhaust. The A entry keeps the same fresh air it had, so nothing changes in the unexplored area and no smoke goes through it.'
+    solution: { 'E7-E9': 'temp', 'C11-E11': 'temp' },
+    note: 'Closing the E entry at E8 turns its air back to the C entry and keeps the smoke away from the survivor at E5. Closing the face crosscut at D11 turns the air coming out of the unexplored area down to C9. All of the air then crosses the smoke from C9 to E9 and carries it out the G and I entries to the exhaust. The A entry keeps the same fresh air it had, so nothing changes in the unexplored area and no smoke goes through it.'
 }));
 
-var sealFire = fireIn(panel(4, 5), 'B3-B4', 'F');
+var sealFire = fireIn(panel(4, 5), 'C5-C7', 'F');
 problem(merge(sealFire, {
     level: 'Challenge', title: 'Seal the fire',
     text: 'Seal the fire and keep fresh air on the face.',
-    fixed: bulkheads(['B4-C4', 'B3-C3', 'B2-C2', 'B1-C1']),
-    hot: ['B3-F', 'F-B4'], fab: 'A1', tools: { temp: 4 },
+    fixed: bulkheads(['C7-E7', 'C5-E5', 'C3-E3', 'C1-E1']),
+    hot: ['C5-F', 'F-C7'], fab: 'A1', tools: { temp: 4 },
     goals: [
         { type: 'seal', fires: ['F'], label: 'The fire area sealed (no open way into it)' },
-        { type: 'reach', edges: ['B5-C5'], label: 'Fresh air across the face crosscut (B5 to C5)' }
+        { type: 'reach', edges: ['C9-E9'], label: 'Fresh air across the face crosscut (D9)' }
     ],
-    solution: { 'A3-B3': 'temp', 'B2-B3': 'temp', 'A4-B4': 'temp', 'B4-B5': 'temp' },
-    note: 'The hot area means you cannot build right beside the fire, so seal it from the corners around it: every open way into B3 and B4. IG 6 says to keep air moving over the fire while you work, so close the last intake opening and the last exhaust opening at the same time (page 5-22). Once sealed, the fire goes out for want of oxygen, and the intake air reaches the face up the A entry.'
+    solution: { 'A5-C5': 'temp', 'C3-C5': 'temp', 'A7-C7': 'temp', 'C7-C9': 'temp' },
+    note: 'The hot area means you cannot build right beside the fire, so seal it from the corners around it: every open way into C5 and C7. IG 6 says to keep air moving over the fire while you work, so close the last intake opening and the last exhaust opening at the same time (page 5-22). Once sealed, the fire goes out for want of oxygen, and the intake air reaches the face up the A entry.'
 }));
 
 problem(merge(panel(4, 5), {
     level: 'Challenge', title: 'Three crews, one blown bulkhead',
     text: 'Ventilate all three crews.',
-    fixed: merge(bulkheads(['B1-C1']), { 'B2-C2': 'blown' }),
-    crews: ['B3-C3', 'B4-C4', 'B5-C5'], fab: 'A1', tools: { regulator: 2, temp: 2 },
+    fixed: merge(bulkheads(['C1-E1']), { 'C3-E3': 'blown' }),
+    crews: ['C5-E5', 'C7-E7', 'C9-E9'], fab: 'A1', tools: { regulator: 2, temp: 2 },
     goals: [
-        { type: 'reach', edges: ['B4-C4'], share: 0, label: 'Some fresh air for the crew in the crosscut B4 to C4' },
-        { type: 'reach', edges: ['B3-C3'], share: 0, label: 'Some fresh air for the crew in the crosscut B3 to C3' },
-        { type: 'reach', edges: ['B5-C5'], share: 0.5, label: 'At least half the air for the face crew (B5 to C5)' }
+        { type: 'reach', edges: ['C7-E7'], share: 0, label: 'Some fresh air for the crew in the crosscut at D7' },
+        { type: 'reach', edges: ['C5-E5'], share: 0, label: 'Some fresh air for the crew in the crosscut at D5' },
+        { type: 'reach', edges: ['C9-E9'], share: 0.5, label: 'At least half the air for the face crew (D9)' }
     ],
-    solution: { 'B2-C2': 'temp', 'B3-C3': 'regulator', 'B4-C4': 'regulator' },
-    note: 'Build a temporary bulkhead between B2 and C2 first, where the blown one was, so the air goes on up the B entry. Then put a regulator in each crew\'s crosscut, between B3 and C3 and between B4 and C4. Each passes a little air for its crew and sends the rest on to the face crew between B5 and C5.'
+    solution: { 'C3-E3': 'temp', 'C5-E5': 'regulator', 'C7-E7': 'regulator' },
+    note: 'Build a temporary bulkhead at D3 first, where the blown one was, so the air goes on up the C entry. Then put a regulator in each crew\'s crosscut, at D5 and at D7. Each passes a little air for its crew and sends the rest on to the face crew at D9.'
 }));
 
-var contest = fireIn(addNode(panel(4, 6), 'W5', [-2, 2], 'A5'), 'C5-D5', 'F');
+var contest = fireIn(addNode(panel(4, 6, { west: 1 }), 'A9', [-2, 2], 'C9'), 'G9-I9', 'F');
 problem(merge(contest, {
     level: 'Challenge', title: 'Methane, a scoop, a fire and a blown bulkhead',
-    text: 'Flush out the methane and restore air to the face, without carrying methane to the scoop or over the fire.',
-    fixed: merge(bulkheads(['B5-C5', 'B4-C4', 'B2-C2', 'B1-C1']), { 'B3-C3': 'blown' }),
-    labels: { W5: 'the end of the dead end west of A5', F: 'the fire' },
-    bad: { 'A5-W5': 'gas' }, equipment: ['A6'], fab: 'A1', tools: { temp: 4, brattice: 1 },
+    text: 'Flush out the methane and send most of the air to the face, without carrying methane to the scoop or over the fire.',
+    fixed: merge(bulkheads(['E9-G9', 'E7-G7', 'E3-G3', 'E1-G1']), { 'E5-G5': 'blown' }),
+    bad: { 'C9-A9': 'gas' }, equipment: ['C11'], fab: 'C1', tools: { temp: 4, brattice: 1 },
     goals: [
-        { type: 'flush', edges: ['A5-W5'], label: 'Air moving through the methane in the dead end west of A5' },
-        { type: 'flush', edges: ['B6-C6'], share: 0.5, label: 'At least half the air across the face crosscut (B6 to C6)' },
+        { type: 'flush', edges: ['C9-A9'], label: 'Air moving through the methane in the dead end (B9)' },
+        { type: 'flush', edges: ['E11-G11'], share: 0.5, label: 'At least half the air across the face crosscut (F11)' },
         { type: 'seal', fires: ['F'], label: 'Every way to the fire closed' }
     ],
-    solution: { 'B3-C3': 'temp', 'A5-W5': 'brattice', 'A6-B6': 'temp', 'C5-F': 'temp', 'F-D5': 'temp' },
-    note: 'Work it one hazard at a time. Build a temporary bulkhead between B3 and C3, where the blown one was, so air reaches the face and the brattice at A5 has air moving past its mouth. Close the crosscut between A6 and B6 so no air moves past the scoop at A6, and the methane goes over to the B entry at row 5 instead. Then seal the fire crosscut on both sides, C5 and D5: the methane now goes down the return, and every way to an out-of-control fire must be sealed or regulated (page 25).'
+    solution: { 'E5-G5': 'temp', 'C9-A9': 'brattice', 'C11-E11': 'temp', 'G9-F': 'temp', 'F-I9': 'temp' },
+    note: 'Work it one hazard at a time. Build a temporary bulkhead at F5, where the blown one was, so air reaches the face and the brattice at C9 has air moving past its mouth. Close the crosscut at D11 so no air moves past the scoop at C11, and the methane goes over to the E entry at row 9 instead. Then seal the fire crosscut on both sides, G9 and I9: the methane now goes down the return, and every way to an out-of-control fire must be sealed or regulated (page 25).'
 }));
 
 }

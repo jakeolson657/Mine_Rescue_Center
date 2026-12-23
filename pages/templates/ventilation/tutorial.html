@@ -39,6 +39,7 @@
 
     <h2>Reading a ventilation map</h2>
     <p>At the briefing you get an up-to-date ventilation map of the area to explore. Study it so you know what you should see underground. If other teams have been in, the map shows what they found and did. The map person marks what your team finds as you go.</p>
+    <p>Maps on this site name spots like a chessboard: letters run across and numbers run in from the shafts. Every opening and every pillar has its own letter and number, so a bulkhead in a crosscut can be "at D3" and the pillar above it is D4.</p>
     <p>Symbols differ between mines, so learn the ones on your map. Tape a legend and the scale to the bottom of the mapboard. These are the symbols used on this site, after Visual 1 of the guide:</p>
     {% include 'ventilation/_legend.html' %}
     <p>Some maps use red lines or arrows for intake and blue for exhaust. In an emergency you may get a photocopy, and the colors will not show. If the system is badly damaged, the old intake and exhaust may not mean much anymore.</p>
@@ -55,7 +56,7 @@
         <figure><div data-fig="deadYes"></div><figcaption>Brattice at the mouth carries air to the face and the gas out to the exhaust.</figcaption></figure></div>
     <h3>Overcasts and undercasts</h3>
     <p>Where intake and exhaust have to cross, an <b>overcast</b> carries one over the other like an enclosed bridge. An <b>undercast</b> goes under, but undercasts are rare because they fill with water and debris.</p>
-    <div class="tu-pair"><figure><div data-fig="over"></div><figcaption>The A exhaust crosses over the B and C intake entries on overcasts at B1 and C1 to reach the fan. The two air currents do not mix.</figcaption></figure></div>
+    <div class="tu-pair"><figure><div data-fig="over"></div><figcaption>The A exhaust crosses over the C and E intake entries on overcasts at C1 and E1 to reach the fan. The two air currents do not mix.</figcaption></figure></div>
     <h3>Mine doors and air locks</h3>
     <p>Mine doors close off a haulageway but open for traffic. They are hung so air pressure pushes them closed, and they are usually hung in pairs to form an <b>air lock</b>: open one, close it, then open the other, so the air never short-circuits. Always close a door after you pass through. Some mines have <b>fire doors</b> at shaft stations and shops that close in a fire, some of them automatically when carbon monoxide rises.</p>
     <h3>Regulators</h3>
@@ -147,17 +148,19 @@
 <script src="{% static 'pages/ventilation/board.js' %}"></script>
 <script>
 (function () {
-    var COLS = 'ABCDEFGH';
+    var COLS = 'ABCDEFGHIJKL';
     // A panel like the worksheet's: intake under the first entry, exhaust under the last.
-    // Rows count crosscuts from the shafts (row 1) toward the face.
+    // Entries are columns A, C, E... and crosscuts rows 1, 3, 5... from the shafts in.
+    // The pillars and drifts between them have the letters and numbers in between.
+    function at(c, r) { return COLS[2 * c] + (2 * r - 1); }
     function panel(cols, rows, extra, ends) {
         var nodes = {}, edges = [];
-        for (var c = 0; c < cols; c++) for (var r = 1; r <= rows; r++) nodes[COLS[c] + r] = [c * 2, (rows - r) * 2];
+        for (var c = 0; c < cols; c++) for (var r = 1; r <= rows; r++) nodes[at(c, r)] = [c * 2, (rows - r) * 2];
         for (c = 0; c < cols; c++) for (r = 1; r <= rows; r++) {
-            if (c < cols - 1) edges.push(COLS[c] + r + '-' + COLS[c + 1] + r);
-            if (r < rows) edges.push(COLS[c] + r + '-' + COLS[c] + (r + 1));
+            if (c < cols - 1) edges.push(at(c, r) + '-' + at(c + 1, r));
+            if (r < rows) edges.push(at(c, r) + '-' + at(c, r + 1));
         }
-        var a = (ends || [])[0] || 'A1', z = (ends || [])[1] || COLS[cols - 1] + '1';
+        var a = (ends || [])[0] || 'A1', z = (ends || [])[1] || at(cols - 1, 1);
         nodes.IN = [nodes[a][0], nodes[a][1] + 1.6];
         nodes.EX = [nodes[z][0], nodes[z][1] + 1.6];
         edges.push(a + '-IN', z + '-EX');
@@ -172,11 +175,11 @@
         p.fire = ['F'];
         return p;
     }
-    // A and D returns, B and C intakes; the A return crosses B1 and C1 to reach the fan.
+    // A and G returns, C and E intakes; the A return crosses C1 and E1 to reach the fan.
     function crossing(kind) {
-        var p = panel(4, 4, { fixed: bh(['A2-B2', 'A3-B3', 'C2-D2', 'C3-D3']) }, ['B1', 'D1']);
+        var p = panel(4, 4, { fixed: bh(['A3-C3', 'A5-C5', 'E3-G3', 'E5-G5']) }, ['C1', 'G1']);
         p.crossings = [];
-        ['B1', 'C1'].forEach(function (at) {
+        ['C1', 'E1'].forEach(function (at) {
             var o = at + 'o';
             p.nodes[o] = p.nodes[at].slice();
             p.edges = p.edges.map(function (e) {
@@ -195,20 +198,20 @@
         out.svg.style.maxWidth = '100%';
     }
 
-    var dead = panel(3, 3, { fixed: bh(['B2-C2', 'B1-C1']), bad: { 'A3-A4': 'gas' } });
-    dead.nodes.A4 = [0, -2];
-    dead.edges.push('A3-A4');
-    var reg = panel(3, 3, { fixed: bh(['B1-C1']), crews: ['B2-C2', 'B3-C3'] });
-    var fire = fireIn(panel(3, 3, { fixed: bh(['B2-C2', 'B1-C1']) }), 'A2-B2');
+    var dead = panel(3, 3, { fixed: bh(['C3-E3', 'C1-E1']), bad: { 'A5-A7': 'gas' } });
+    dead.nodes.A7 = [0, -2];
+    dead.edges.push('A5-A7');
+    var reg = panel(3, 3, { fixed: bh(['C1-E1']), crews: ['C3-E3', 'C5-E5'] });
+    var fire = fireIn(panel(3, 3, { fixed: bh(['C3-E3', 'C1-E1']) }), 'A3-C3');
     var over = crossing('overcast');
     var figs = {
         deadNo: [dead, {}],
-        deadYes: [dead, { 'A3-A4': 'brattice' }],
-        regNo: [reg, { 'B2-C2': 'temp' }],
-        regYes: [reg, { 'B2-C2': 'regulator' }],
+        deadYes: [dead, { 'A5-A7': 'brattice' }],
+        regNo: [reg, { 'C3-E3': 'temp' }],
+        regYes: [reg, { 'C3-E3': 'regulator' }],
         fireNo: [fire, {}],
-        fireYes: [fire, { 'A2-F': 'temp', 'F-B2': 'temp' }],
-        fireBack: [fire, { 'F-B2': 'temp' }],
+        fireYes: [fire, { 'A3-F': 'temp', 'F-C3': 'temp' }],
+        fireBack: [fire, { 'F-C3': 'temp' }],
         over: [over, {}]
     };
     [].forEach.call(document.querySelectorAll('[data-fig]'), function (n) {
@@ -218,9 +221,9 @@
 
     var demo = panel(4, 4, { fab: 'A1' });
     var steps = [
-        [bh(['B3-C3', 'B2-C2', 'B1-C1']), {}, 'Fresh air comes in the intake shaft and up the A and B entries. Bulkheads between B and C keep it from cutting across, so it all sweeps the face (row 4) and goes out C and D to the fan.'],
-        [bh(['B3-C3', 'B1-C1'], { 'B2-C2': 'blown' }), {}, 'An explosion blows out the bulkhead at row 2. Most of the air now short-circuits across row 2 and only a little reaches the face. The team reports it and waits for orders.'],
-        [bh(['B3-C3', 'B1-C1'], { 'B2-C2': 'blown' }), { 'B2-C2': 'temp' }, 'Ordered to, the team builds a temporary bulkhead (blue) where the blown one was. The air sweeps the face again.']
+        [bh(['C5-E5', 'C3-E3', 'C1-E1']), {}, 'Fresh air comes in the intake shaft and up the A and C entries. Bulkheads in column D keep it from cutting across, so it all sweeps the face (row 7) and goes out E and G to the fan.'],
+        [bh(['C5-E5', 'C1-E1'], { 'C3-E3': 'blown' }), {}, 'An explosion blows out the bulkhead at D3. Most of the air now short-circuits across row 3 and only a little reaches the face. The team reports it and waits for orders.'],
+        [bh(['C5-E5', 'C1-E1'], { 'C3-E3': 'blown' }), { 'C3-E3': 'temp' }, 'Ordered to, the team builds a temporary bulkhead (blue) where the blown one was. The air sweeps the face again.']
     ], n = 0;
     function draw() {
         var host = document.getElementById('step-fig');

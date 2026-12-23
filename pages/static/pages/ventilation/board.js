@@ -11,7 +11,7 @@
     'use strict';
     var NS = 'http://www.w3.org/2000/svg', V = window.VentEngine;
     var W = 0.62;             // drift width, in grid units (2 units between crosscuts)
-    var COLS = 'ABCDEFGH';
+    var COLS = 'ABCDEFGHIJKL';
     var COAL = false, WAY = 'Drift';
 
     function el(n, a, parent, text) {
@@ -50,7 +50,7 @@
             return;
         }
         if (kind === 'check') el('line', { x1: 0, y1: -h, x2: 0, y2: h, class: c + ' vb-thin' }, g);
-        if (kind === 'checkDown') el('line', { x1: -W * 0.4, y1: h - 0.06, x2: W * 0.4, y2: h - 0.06, class: c + ' vb-thin vb-dash' }, g);
+        if (kind === 'checkDown') el('line', { x1: -W * 0.55, y1: W / 2 - 0.08, x2: W * 0.55, y2: W / 2 - 0.08, class: c + ' vb-thin vb-dash' }, g);
         if (kind === 'boxcheck') {
             [-0.1, 0.1].forEach(function (x) {
                 el('line', { x1: x, y1: -h, x2: x, y2: -0.13, class: c + ' vb-thick' }, g);
@@ -143,6 +143,23 @@
         return out;
     }
 
+    // Fill in the letters or numbers between the ones that have nodes.
+    var GRID = /^[A-L]\d+$/;
+    function between(at, toIndex, toName) {
+        var known = Object.keys(at).map(toIndex).sort(function (a, b) { return a - b; });
+        known.slice(1).forEach(function (b, k) {
+            var a = known[k], pa = at[toName(a)], pb = at[toName(b)];
+            for (var i = a + 1; i < b; i++) at[toName(i)] = pa + (pb - pa) * (i - a) / (b - a);
+        });
+    }
+    // The one name of a whole drift, or null for part of one (beside a fire, say).
+    function spot(e) {
+        var n = V.ends(e).map(function (x) { return x.replace(/o$/, ''); });
+        if (!GRID.test(n[0]) || !GRID.test(n[1])) return null;
+        var c = [COLS.indexOf(n[0][0]), COLS.indexOf(n[1][0])], r = [+n[0].slice(1), +n[1].slice(1)];
+        return Math.abs(c[0] - c[1]) + Math.abs(r[0] - r[1]) === 2 ? COLS[(c[0] + c[1]) / 2] + (r[0] + r[1]) / 2 : null;
+    }
+
     // Draw the mine. placed: the trainee's controls. opts: { air: true, picked, live }.
     function draw(host, p, placed, opts) {
         opts = opts || {};
@@ -161,13 +178,17 @@
             p.edges.forEach(function (e) { if (V.ends(e).indexOf(f) >= 0 && s.dirty[e]) smoky[e] = 'smoke'; });
         });
 
-        // Column letters and row numbers, so problems can name a spot.
+        // Column letters and row numbers, so every opening and pillar has a name.
         var cols = {}, rows = {};
         Object.keys(p.nodes).forEach(function (n) {
-            if (!/^[A-H]\d+$/.test(n)) return;
+            if (!GRID.test(n)) return;
             cols[n[0]] = p.nodes[n][0];
             rows[n.slice(1)] = p.nodes[n][1];
         });
+        // Entries and crosscuts take every other letter and number; the pillars
+        // and drifts between them take the rest, so each has a name of its own.
+        between(cols, function (c) { return COLS.indexOf(c); }, function (i) { return COLS[i]; });
+        between(rows, Number, String);
         var top = Math.min.apply(null, Object.keys(rows).map(function (r) { return rows[r]; }));
         var left = Math.min.apply(null, Object.keys(cols).map(function (c) { return cols[c]; }));
         Object.keys(cols).forEach(function (c) { el('text', { x: cols[c], y: b.y + 0.55, class: 'vb-grid' }, svg, c); });
@@ -253,8 +274,11 @@
             var mine = placed[e] && !V.TOGGLE[placed[e]];
             var g = el('g', { transform: 'translate(' + m[0] + ' ' + m[1] + ') rotate(' + angle(q[0], q[1]) + ')', class: 'vb-control' }, svg);
             symbol(g, c[e], mine);
-            var letter = c[e] === 'regulator' ? 'R' : COAL && /^door/.test(c[e]) ? 'D' : /^check/.test(c[e]) ? 'C' : '';
-            if (letter) el('text', { x: 0, y: 0, class: 'vb-r' + (mine ? ' is-mine' : '') + (letter !== 'R' ? ' is-small' : ''), transform: 'rotate(' + (-angle(q[0], q[1])) + ') translate(0.36 -0.36)' }, g, letter);
+            var letter = c[e] === 'regulator' ? 'R' : COAL && /^door/.test(c[e]) ? 'D' : c[e] === 'check' ? 'C' : c[e] === 'checkDown' ? 'C down' : '';
+            // In the pillar beside the control: below a crosscut, left of an entry.
+            // Smoke, gas and fire tags go on the other side.
+            var flat = Math.abs(q[0][1] - q[1][1]) < 0.01;
+            if (letter) el('text', { x: 0, y: 0, class: 'vb-r' + (mine ? ' is-mine' : '') + (letter.length > 1 ? ' is-tiny' : letter !== 'R' ? ' is-small' : ''), transform: 'rotate(' + (-angle(q[0], q[1])) + ') translate(' + (flat ? '0 0.58' : '-0.58 0') + ')' }, g, letter);
         });
 
         // Markers.
@@ -336,7 +360,7 @@
         var wall = COAL ? 'stopping' : 'bulkhead';
         var n = V.ends(e), what = { temp: 'temporary ' + wall, permanent: 'permanent ' + wall, blown: 'blown-out ' + wall, door: 'closed mine door', doorOpen: 'open mine door', regulator: 'regulator', seal: 'seal', check: 'check curtain, hung', checkDown: 'check curtain, down', boxcheck: 'box check', leak: 'damaged overcast, leaking' }[c[e]];
         if (placed[e] === 'brattice') what = V.names.brattice;
-        return WAY + ' ' + name(p, n[0]) + ' to ' + name(p, n[1]) + (what ? ', ' + what : ', open');
+        return WAY + ' ' + (spot(e) || name(p, n[0]) + ' to ' + name(p, n[1])) + (what ? ', ' + what : ', open');
     }
 
     function Board(host, p, opts) {

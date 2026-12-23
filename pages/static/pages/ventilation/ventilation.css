@@ -31,6 +31,7 @@
 .vb-r { font-size: .46px; font-weight: 800; fill: #111; text-anchor: middle; dominant-baseline: central; }
 .vb-r.is-mine { fill: #2f62b0; }
 .vb-r.is-small { font-size: .4px; }
+.vb-r.is-tiny { font-size: .3px; }
 .vb-belt { stroke: #111; stroke-width: .09; stroke-linecap: round; }
 .vb-tag.is-belt { fill: #111; font-size: .3px; }
 .vb-brattice { stroke: #2f62b0; stroke-width: .07; stroke-dasharray: .2 .12; fill: none; stroke-linejoin: round; }
