@@ -25,6 +25,12 @@
     function ends(p, e) { var n = V.ends(e); return [p.nodes[n[0]], p.nodes[n[1]]]; }
     function mid(a, b, t) { t = t == null ? 0.5 : t; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
     function angle(a, b) { return Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI; }
+    // A regulator already standing where a drift meets the belt: the belt regulator.
+    function beltReg(p, e, c, placed) {
+        return c[e] === 'regulator' && !placed[e] && (p.belt || []).some(function (b) {
+            return V.ends(b).some(function (n) { return V.ends(e).indexOf(n) >= 0; });
+        });
+    }
     function isShaft(p, e) { var n = V.ends(e); return n.indexOf(p.intake) >= 0 || n.indexOf(p.exhaust) >= 0; }
 
     function bounds(p) {
@@ -52,7 +58,7 @@
                 el('line', { x1: x + 0.12, y1: k * W / 2, x2: x - 0.14, y2: k * 0.09, class: c + ' vb-slant' }, g);
             });
         });
-        if (kind === 'regulator' && belt) el('path', { d: 'M-0.42 -0.24 L-0.42 0.24 L0 0 Z M0.42 -0.24 L0.42 0.24 L0 0 Z', class: 'vb-crossf' }, g);
+        if (kind === 'regulator' && belt) el('path', { d: 'M-0.3 -0.2 L-0.3 0.2 L0 0 Z M0.3 -0.2 L0.3 0.2 L0 0 Z', class: 'vb-crossf' }, g);
         else if (kind === 'regulator') across([-0.07, 0.07], 'vb-thin');
         if (kind === 'boxcheck') {
             across([-0.13, 0.13], 'vb-thin');
@@ -293,15 +299,20 @@
             if (!c[e] || p.edges.indexOf(e) < 0) return;
             var q = ends(p, e), m = mid(q[0], q[1]);
             var mine = placed[e] && !V.TOGGLE[placed[e]];
-            var g = el('g', { transform: 'translate(' + m[0] + ' ' + m[1] + ') rotate(' + angle(q[0], q[1]) + ')', class: 'vb-control' }, svg);
-            symbol(g, c[e], mine, !placed[e] && (p.belt || []).some(function (b) { return V.ends(b).some(function (n) { return V.ends(e).indexOf(n) >= 0; }); }));
+            var flat = Math.abs(q[0][1] - q[1][1]) < 0.01, belt = beltReg(p, e, c, placed);
+            // The belt regulator's R stands beside its triangles, clear of the air arrow on the other side.
+            var at = belt ? (flat ? [m[0] + 0.09, m[1]] : [m[0], m[1] - 0.09]) : m;
+            var g = el('g', { transform: 'translate(' + at[0] + ' ' + at[1] + ') rotate(' + angle(q[0], q[1]) + ')', class: 'vb-control' }, svg);
+            symbol(g, c[e], mine, belt);
             // The letter sits on the symbol. Open, closed or down is written in the
             // pillar beside it: below a crosscut, left of an entry. Smoke, gas and
             // fire tags go on the other side.
             var letter = c[e] === 'regulator' ? 'R' : /^door/.test(c[e]) ? 'D' : /^check/.test(c[e]) ? 'C' : '';
             var word = { door: 'closed', doorOpen: 'open', checkDown: 'down' }[c[e]];
-            var flat = Math.abs(q[0][1] - q[1][1]) < 0.01;
-            if (letter) el('text', { x: m[0], y: m[1] + 0.02, class: 'vb-r' + (mine ? ' is-mine' : '') + (letter === 'D' ? ' is-door' : '') }, svg, letter);
+            if (letter) el('text', { x: m[0] + (belt && flat ? 0.59 : 0), y: m[1] + 0.02 - (belt && !flat ? 0.59 : 0), class: 'vb-r' + (mine ? ' is-mine' : '') + (letter === 'D' ? ' is-door' : '') }, svg, letter);
+            if (belt) ['belt', 'regulator'].forEach(function (w, i) {
+                el('text', { x: m[0] - (flat ? 0 : 0.44), y: m[1] + (flat ? -0.76 : -0.03) + i * 0.28, class: 'vb-cond', 'text-anchor': flat ? 'middle' : 'end' }, svg, w);
+            });
             // Air lock doors share one pillar: the left one's word goes below, the right one's above.
             var lock = word && flat && Math.abs(q[0][0] - q[1][0]) < 1.5, right = lock && GRID.test(V.ends(e)[q[0][0] > q[1][0] ? 0 : 1]);
             if (lock) el('text', { x: m[0] + (right ? 0.12 : -0.12), y: m[1] + (right ? -0.5 : 0.63), class: 'vb-cond', 'text-anchor': right ? 'end' : 'start' }, svg, word);
@@ -388,6 +399,7 @@
         var wall = COAL ? 'stopping' : 'bulkhead';
         var n = V.ends(e), what = { temp: 'temporary ' + wall, permanent: 'permanent ' + wall, blown: 'blown-out ' + wall, door: 'closed mine door', doorOpen: 'open mine door', regulator: 'regulator', seal: 'seal', check: 'check curtain, hung', checkDown: 'check curtain, down', boxcheck: 'box check', leak: 'damaged overcast, leaking' }[c[e]];
         if (placed[e] === 'brattice') what = V.names.brattice;
+        if (beltReg(p, e, c, placed)) what = 'belt regulator';
         return WAY + ' ' + (V.spot(e) || name(p, n[0]) + ' to ' + name(p, n[1])) + (what ? ', ' + what : ', open');
     }
 
