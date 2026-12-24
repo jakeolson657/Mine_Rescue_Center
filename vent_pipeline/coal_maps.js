@@ -150,8 +150,8 @@ function coalMaps(h) {
         fixed: stoppings(['C7-E7', 'C5-E5', 'C3-E3', 'C1-E1']),
         bad: { 'C9-C11': 'gas' }, equipment: ['G9'], fab: 'A1',
         goals: [{ type: 'flush', edges: ['C9-C11'], share: ALL_CURTAIN, label: 'All of the air through the methane at the C face (C10)' }],
-        solution: { 'C9-C11': 'brattice', 'E9-G9': 'temp' },
-        note: 'The curtain from C9 to C11 alone sends the methane across the face crosscut to E9 and on past the scoop at G9. A temporary stopping at F9 leaves no air moving past the scoop, so the methane goes down the E entry instead. One at G8 works too.'
+        solution: { 'E9-G9': 'temp', 'C9-C11': 'brattice' },
+        note: 'Order matters. Build the temporary stopping at F9 first, so no air moves past the scoop at G9. Then hang the curtain from C9 to C11, and the methane goes down the E entry instead. Hang the curtain first and the methane crosses the face to the scoop before the stopping is up. A stopping at G8 works too.'
     }));
 
     // ------------------------------------------------------------ Hard
@@ -183,8 +183,8 @@ function coalMaps(h) {
             { type: 'flush', edges: ['C9-E9'], share: ALL, label: 'All of the air through the methane at the face (D9)' },
             { type: 'seal', fires: ['F'], label: 'Every way to the fire closed (F7)' }
         ],
-        solution: { 'C5-E5': 'temp', 'E7-F': 'temp', 'F-G7': 'temp' },
-        note: 'Rebuilding the stopping at D5 alone sweeps the methane from the face down the E entry and across the fire at row 7, which could set off an explosion (Rule 31, 30 points). Seal the fire first, with a temporary stopping on each side of it: from E7, where the air comes from, and from G7. With only the E7 side closed, the fire is still open to the G entry, where the methane also goes out.'
+        solution: { 'E7-F': 'temp', 'F-G7': 'temp', 'C5-E5': 'temp' },
+        note: 'Order matters. Seal the fire first, with a temporary stopping on each side of it: from E7, where the air comes from, and from G7. Then rebuild the stopping at D5 to sweep the methane from the face. Rebuilding D5 first pushes the methane down the E entry and across the fire at row 7 (Rule 31, 30 points). With only the E7 side closed, the fire is still open to the G entry, where the methane also goes out.'
     }));
 
     var beltFire = fireIn(panel(3, 5), 'C3-C5', 'F');
@@ -284,8 +284,8 @@ function coalMaps(h) {
             { type: 'flush', edges: ['C11-C13'], share: ALL_CURTAIN, label: 'All of the air through the methane at the C face (C12)' },
             { type: 'seal', fires: ['F'], label: 'Every way to the fire closed' }
         ],
-        solution: { 'C5-E5': 'temp', 'C11-C13': 'brattice', 'E11-G11': 'temp', 'E7-F': 'temp', 'F-G7': 'temp' },
-        note: 'Work it one hazard at a time. Seal the fire first, with a temporary stopping on each side of it, from E7 and from G7, because the methane will go down the E entry right past it. Close the face crosscut at F11 so no air carries methane past the scoop at G11. Then build a temporary stopping at D5, where the blown one was, so the curtain from C11 to C13 has air moving past its mouth.'
+        solution: { 'E7-F': 'temp', 'F-G7': 'temp', 'E11-G11': 'temp', 'C5-E5': 'temp', 'C11-C13': 'brattice' },
+        note: 'Work it one hazard at a time. Seal the fire first, with a temporary stopping on each side of it, from E7 and from G7, because the methane will go down the E entry right past it. Close the face crosscut at F11 so no air carries methane past the scoop at G11. Then build a temporary stopping at D5, where the blown one was, to send the air up to the face. Hang the curtain from C11 to C13 last, once nothing the methane passes can set it off.'
     }));
 }
 if (typeof module !== 'undefined' && module.exports) module.exports = coalMaps; else window.VENT_COAL_MAPS = coalMaps;

@@ -147,14 +147,6 @@
             for (var i = a + 1; i < b; i++) at[toName(i)] = pa + (pb - pa) * (i - a) / (b - a);
         });
     }
-    // The one name of a whole drift, or null for part of one (beside a fire, say).
-    function spot(e) {
-        var n = V.ends(e).map(function (x) { return x.replace(/o$/, ''); });
-        if (!GRID.test(n[0]) || !GRID.test(n[1])) return null;
-        var c = [COLS.indexOf(n[0][0]), COLS.indexOf(n[1][0])], r = [+n[0].slice(1), +n[1].slice(1)];
-        return Math.abs(c[0] - c[1]) + Math.abs(r[0] - r[1]) === 2 ? COLS[(c[0] + c[1]) / 2] + (r[0] + r[1]) / 2 : null;
-    }
-
     // Draw the mine. placed: the trainee's controls. opts: { air: true, picked, live }.
     function draw(host, p, placed, opts) {
         opts = opts || {};
@@ -396,7 +388,7 @@
         var wall = COAL ? 'stopping' : 'bulkhead';
         var n = V.ends(e), what = { temp: 'temporary ' + wall, permanent: 'permanent ' + wall, blown: 'blown-out ' + wall, door: 'closed mine door', doorOpen: 'open mine door', regulator: 'regulator', seal: 'seal', check: 'check curtain, hung', checkDown: 'check curtain, down', boxcheck: 'box check', leak: 'damaged overcast, leaking' }[c[e]];
         if (placed[e] === 'brattice') what = V.names.brattice;
-        return WAY + ' ' + (spot(e) || name(p, n[0]) + ' to ' + name(p, n[1])) + (what ? ', ' + what : ', open');
+        return WAY + ' ' + (V.spot(e) || name(p, n[0]) + ' to ' + name(p, n[1])) + (what ? ', ' + what : ', open');
     }
 
     function Board(host, p, opts) {

@@ -117,10 +117,10 @@
         <figure><div data-fig="fireYes"></div><figcaption>A temporary stopping on each side of the fire seals it. The smoke stays with it and the face clears.</figcaption></figure>
         <figure><div data-fig="fireBack"></div><figcaption>Built only on the fire's return side, a stopping leaves the fire open to the intake air in the A entry, and the smoke rolls back into it.</figcaption></figure></div>
     <p>A red triangle marks a fire. A fire that cannot be put out directly has to be <b>sealed</b>: every way to it closed, which contains it and keeps oxygen out until it smothers. Closing only the intake side, where the air comes from, starves it for now but leaves it open on the other side. While you build, IG 7 says to keep air moving over the fire so gases do not build up, so close the last intake opening and the last return opening at the same time (page 5-31).</p>
-    <p>Battery-powered equipment (marked BAT on the map) is an ignition source even when the section is de-energized, because that does not shut off a battery. Never carry methane to it.</p>
+    <p>Battery-powered equipment (marked BAT on the map) is an ignition source even when the section is de-energized, because that does not shut off a battery. Never carry methane to it, even for a moment: build whatever keeps methane away from it before you start moving the methane.</p>
     <p>Worse still is sweeping methane over a fire. Here the face crosscut is full of methane and a fire burns in the return:</p>
     <div class="tu-pair"><figure><div data-fig="gasNo"></div><figcaption>Rebuilding the blown stopping alone sweeps the methane down the return and across the fire.</figcaption></figure>
-        <figure><div data-fig="gasYes"></div><figcaption>Sealing the fire on both sides too keeps air and methane off it.</figcaption></figure></div>
+        <figure><div data-fig="gasYes"></div><figcaption>Seal the fire on both sides first, then rebuild the stopping. In the other order, the methane reaches the fire before it is sealed.</figcaption></figure></div>
 
     <h2>Measuring airflow</h2>
     <p>You may be asked for the direction and velocity of the air somewhere. You report the readings, and the command center works out the quantity and compares it with the mine's normal readings.</p>
@@ -273,7 +273,7 @@
         fireBack: [fire, { 'F-C3': 'temp' }],
         over: [over, {}],
         gasNo: [gas, { 'C3-E3': 'temp' }, 34],
-        gasYes: [gas, { 'C3-E3': 'temp', 'E5-F': 'temp', 'F-G5': 'temp' }, 34],
+        gasYes: [gas, { 'E5-F': 'temp', 'F-G5': 'temp', 'C3-E3': 'temp' }, 34],
         belt: [belt, {}, 40]
     };
     [].forEach.call(document.querySelectorAll('[data-fig]'), function (n) {

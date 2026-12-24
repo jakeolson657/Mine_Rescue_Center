@@ -316,8 +316,58 @@
         });
     }
 
-    // Check a trainee's controls against the rules and the problem's goals.
-    function grade(p, placed) {
+    // The one name of a whole drift ("D3" for C3-E3), or null for part of one (beside a fire, say).
+    var COLS = 'ABCDEFGHIJKL';
+    function spot(e) {
+        var n = ends(e).map(function (x) { return x.replace(/o$/, ''); });
+        if (!/^[A-L]\d+$/.test(n[0]) || !/^[A-L]\d+$/.test(n[1])) return null;
+        var c = [COLS.indexOf(n[0][0]), COLS.indexOf(n[1][0])], r = [+n[0].slice(1), +n[1].slice(1)];
+        return Math.abs(c[0] - c[1]) + Math.abs(r[0] - r[1]) === 2 ? COLS[(c[0] + c[1]) / 2] + (r[0] + r[1]) / 2 : null;
+    }
+    function place(p, e) {
+        var n = ends(e).map(function (x) { return (p.labels || {})[x] || x; });
+        return spot(e) ? 'at ' + spot(e) : 'between ' + n[0] + ' and ' + n[1];
+    }
+
+    // What explosive gas could set off right now: battery-powered equipment it
+    // reaches, or a fire that is not sealed and has it passing over or by.
+    function ignition(p, s) {
+        var n = (p.equipment || []).filter(function (x) { return nodeGas(p, s, x); })[0];
+        if (n) return 'the battery-powered equipment at ' + n;
+        return (p.fire || []).some(function (f) {
+            if (s.fires[f] === 'sealed') return false;
+            return nodeGas(p, s, f) || p.edges.some(function (e) {
+                var n = ends(e), i = n.indexOf(f);
+                if (i < 0 || BLOCKS[s.controls[e]]) return false;
+                return s.gasNode[n[1 - i]] || (s.mouths[e] != null && s.gasNode[s.mouths[e]]);
+            });
+        }) ? 'the open fire' : null;
+    }
+    // Replay the controls in the order they were built. The first step that carries
+    // explosive gas to an ignition source, or pushes more of it to one it was already
+    // reaching, sets it off. Returns { e, what } or null.
+    function explosion(p, placed) {
+        var gas = Object.keys(p.bad || {}).filter(function (e) { return p.bad[e] === 'gas'; }), now = {}, hit = null;
+        if (!gas.length || !((p.equipment || []).length || (p.fire || []).length)) return null;
+        function look() {
+            var s = solve(p, now);
+            return { what: ignition(p, s), sweep: gas.reduce(function (t, e) { return t + (s.air[e] ? s.share[e] : 0); }, 0) };
+        }
+        var was = look();
+        Object.keys(placed).forEach(function (e) {
+            if (hit) return;
+            now[e] = placed[e];
+            var is = look();
+            if (is.what && (!was.what || is.sweep > was.sweep + 0.02)) hit = { e: e, what: is.what };
+            was = is;
+        });
+        return hit;
+    }
+
+    // Check a trainee's controls against the rules and the problem's goals. The order of
+    // the keys in `placed` is the order they were built. anyOrder: skip the replay, to ask
+    // whether these controls could ever pass.
+    function grade(p, placed, anyOrder) {
         placed = placed || {};
         var s = solve(p, placed), start = p.unexplored && p.unexplored.length ? solve(p, {}) : null, errors = [], goals = [];
         var unexplored = {}, used = {}, hot = {};
@@ -348,15 +398,20 @@
         }
         if (p.fab && nodeDirty(p, s, p.fab)) errors.push('Smoke or gas now reaches the fresh air base.');
         if (p.fab && !nodeAir(p, s, p.fab)) errors.push('The fresh air base lost its fresh air.');
-        // Explosive gas must never be carried over a fire or hot spot.
-        if ((p.fire || []).some(function (f) { return s.fires[f] === 'fed' && nodeGas(p, s, f); })) {
+        // Explosive gas must never be carried over a fire or hot spot, at any step of the work.
+        var blast = anyOrder ? null : explosion(p, placed);
+        if (blast) {
+            var did = { temp: 'built the ' + NAMES.temp, regulator: 'built the regulator', brattice: 'hung the ' + NAMES.brattice, door: 'closed the door', doorOpen: 'opened the door', check: 'hung the check curtain', checkDown: 'took down the check curtain' }[placed[blast.e]];
+            errors.push('When you ' + did + ' ' + place(p, blast.e) + ', the air carried methane to ' + blast.what + ', an ignition source, and it exploded. Protect every ignition source before you move methane.');
+        }
+        if (!blast && (p.fire || []).some(function (f) { return s.fires[f] === 'fed' && nodeGas(p, s, f); })) {
             errors.push('Methane is now being carried over the fire. Moving explosive gas over a fire or hot spot can cause an explosion.');
         }
         if ((p.fire || []).some(function (f) { return s.fires[f] === 'rollback'; })) {
             errors.push('The fire is closed off only on its return side. It is still open to the intake air, and its smoke rolls back against the air into the intake. Close every side of the fire.');
         }
         // Battery-powered equipment cannot be shut off at a power center, so it stays an ignition source.
-        if ((p.equipment || []).some(function (n) { return nodeGas(p, s, n); })) {
+        if (!blast && (p.equipment || []).some(function (n) { return nodeGas(p, s, n); })) {
             errors.push('Explosive gas is now being carried to the battery-powered equipment. Its batteries can still spark, so it is an ignition source.');
         }
 
@@ -383,13 +438,13 @@
         return {
             pass: !errors.length && goals.every(function (g) { return g.ok; }),
             errors: errors.filter(function (x, i, a) { return a.indexOf(x) === i; }),
-            goals: goals, count: count, state: s
+            goals: goals, count: count, state: s, blast: blast
         };
     }
 
     var NAMES = { temp: 'temporary bulkhead', brattice: 'line brattice', regulator: 'regulator' };
 
-    var api = { solve: solve, grade: grade, key: key, ends: ends, names: NAMES, nodeDirty: nodeDirty, nodeGas: nodeGas, TOGGLE: TOGGLE, REACH: REACH, MOUTH: MOUTH };
+    var api = { solve: solve, grade: grade, key: key, ends: ends, names: NAMES, nodeDirty: nodeDirty, nodeGas: nodeGas, spot: spot, TOGGLE: TOGGLE, REACH: REACH, MOUTH: MOUTH };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.VentEngine = api;
 })(this);

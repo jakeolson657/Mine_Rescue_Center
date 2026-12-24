@@ -232,8 +232,8 @@ problem(merge(scoop, {
     fixed: bulkheads(['E7-G7', 'E5-G5', 'E3-G3', 'E1-G1']),
     bad: { 'C5-A5': 'gas' }, equipment: ['C9'], fab: 'C1',
     goals: [{ type: 'flush', edges: ['C5-A5'], label: 'Air moving through the gas in the dead end (B5)' }],
-    solution: { 'C5-A5': 'brattice', 'C9-E9': 'temp' },
-    note: 'Brattice at C5 alone sends the gas up the C entry and past the scoop at C9. A temporary bulkhead at D9 leaves no air moving at C9, so the gas crosses to the E entry through D7 and goes up E to the face instead. One at C8 works too.'
+    solution: { 'C9-E9': 'temp', 'C5-A5': 'brattice' },
+    note: 'Order matters. Build the temporary bulkhead at D9 first, so no air moves past the scoop at C9. Then hang the brattice at C5, and the gas crosses to the E entry through D7 and goes up E to the face instead. Hang the brattice first and the gas goes up the C entry to the scoop before the bulkhead is up. A bulkhead at C8 works too.'
 }));
 
 // ---------------------------------------------------------------- Hard
@@ -282,8 +282,8 @@ problem(merge(panel(4, 5), {
     fixed: merge(bulkheads(['C7-E7', 'C3-E3', 'C1-E1']), { 'C5-E5': 'blown' }),
     bad: { 'C9-E9': 'gas' }, equipment: ['G9'], fab: 'A1',
     goals: [{ type: 'flush', edges: ['C9-E9'], share: 0.5, label: 'At least half the air through the methane at the face (D9)' }],
-    solution: { 'C5-E5': 'temp', 'E9-G9': 'temp' },
-    note: 'Rebuilding the bulkhead at D5 sweeps the methane, but on across the face to the locomotive at G9. Closing the face crosscut from E9 to G9 leaves no air moving past the locomotive, so the methane goes down the E entry instead. Closing the G entry at G8 works too.'
+    solution: { 'E9-G9': 'temp', 'C5-E5': 'temp' },
+    note: 'Order matters. Close the face crosscut at F9 first, so no air moves past the locomotive at G9. Then rebuild the bulkhead at D5 to sweep the methane, which goes down the E entry instead. Rebuilding D5 first pushes more methane across the face to the locomotive. Closing the G entry at G8 works too.'
 }));
 
 var gasFire = fireIn(addNode(panel(4, 5), 'G11', [6, -2], 'G9'), 'E5-G5', 'F');
@@ -296,8 +296,8 @@ problem(merge(gasFire, {
         { type: 'flush', edges: ['G9-G11'], label: 'Air moving through the methane in the dead end (G10)' },
         { type: 'seal', fires: ['F'], label: 'Every way to the fire closed (F5)' }
     ],
-    solution: { 'G9-G11': 'brattice', 'E5-F': 'temp', 'F-G5': 'temp' },
-    note: 'Hung alone, the brattice from G9 to G11 sends the methane down the G entry, and some of it crosses at row 5, over the fire. The air crosses from E5 to G5, so close the E5 side of the fire to keep the methane off it, and the G5 side too, because every way to an out-of-control fire must be sealed or regulated (page 25). Never move explosive gas over a fire.'
+    solution: { 'E5-F': 'temp', 'F-G5': 'temp', 'G9-G11': 'brattice' },
+    note: 'Order matters. Seal the fire first, with a temporary bulkhead on each side of it, from E5 and from G5: every way to an out-of-control fire must be sealed or regulated (page 25). Then hang the brattice from G9 to G11, which sends the methane down the G entry. Hang it first and the methane goes down past the open fire at row 5. Never move explosive gas over a fire.'
 }));
 
 // ---------------------------------------------------------------- Challenge
@@ -356,8 +356,8 @@ problem(merge(contest, {
         { type: 'flush', edges: ['E11-G11'], share: 0.5, label: 'At least half the air across the face crosscut (F11)' },
         { type: 'seal', fires: ['F'], label: 'Every way to the fire closed' }
     ],
-    solution: { 'E5-G5': 'temp', 'C9-A9': 'brattice', 'C11-E11': 'temp', 'G9-F': 'temp', 'F-I9': 'temp' },
-    note: 'Work it one hazard at a time. Build a temporary bulkhead at F5, where the blown one was, so air reaches the face and the brattice at C9 has air moving past its mouth. Close the crosscut at D11 so no air moves past the scoop at C11, and the methane goes over to the E entry at row 9 instead. Then seal the fire crosscut on both sides, G9 and I9: the methane now goes down the return, and every way to an out-of-control fire must be sealed or regulated (page 25).'
+    solution: { 'G9-F': 'temp', 'F-I9': 'temp', 'C11-E11': 'temp', 'E5-G5': 'temp', 'C9-A9': 'brattice' },
+    note: 'Work it one hazard at a time, and move the methane last. Seal the fire crosscut on both sides, from G9 and from I9: every way to an out-of-control fire must be sealed or regulated (page 25), and the methane will go down the return. Close the crosscut at D11 so no air moves past the scoop at C11. Build a temporary bulkhead at F5, where the blown one was, to send the air to the face. Then hang the brattice at C9, and the methane goes over to the E entry at row 9 and out.'
 }));
 
 }
@@ -411,7 +411,7 @@ function shorter(p, n, every) {
                     for (var h = 0; h < sets.length; h++) {
                         var all = merge(base);
                         sets[h].forEach(function (e) { all[e] = 'brattice'; });
-                        if (V.grade(p, all).pass) { if (!every) return all; found.push(all); }
+                        if (V.grade(p, all, true).pass) { if (!every) return all; found.push(all); }
                     }
                 }
             }
