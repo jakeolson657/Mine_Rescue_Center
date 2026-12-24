@@ -13,7 +13,7 @@
     var NS = 'http://www.w3.org/2000/svg', V = window.VentEngine;
     var W = 0.62;             // drift width, in grid units (2 units between crosscuts)
     var COLS = 'ABCDEFGHIJKL';
-    var COAL = false, WAY = 'Drift';
+    var COAL = false, WAY = 'Opening';
 
     function el(n, a, parent, text) {
         var x = document.createElementNS(NS, n);
@@ -454,7 +454,6 @@
     // Switch the words and symbols to coal (IG 7 Module 3).
     function coal() {
         COAL = true;
-        WAY = 'Airway';
         V.names.temp = 'temporary stopping';
         V.names.brattice = 'line curtain';   // the coal rules' word; brattice cloth is something else there
         V.names.permanent = 'permanent stopping';

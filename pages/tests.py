@@ -504,6 +504,16 @@ class VentilationTests(TestCase):
                 else:
                     self.assertIn('answer', p, p['title'])
 
+    def test_each_problem_links_to_a_tutorial_section(self):
+        for kind, prefix in (('mnm', ''), ('coal', 'coal_')):
+            sections = ventilation.SETS[kind]['sections']
+            page = self.client.get(reverse(f'{prefix}ventilation_tutorial'))
+            for anchor, heading in sections.items():
+                self.assertContains(page, f'<h3 id="{anchor}">{heading}</h3>', count=1)
+            for p in ventilation.worksheet_problems(kind):
+                self.assertTrue(p['learn'], p['title'])
+                self.assertLessEqual(set(p['learn']), set(sections), p['title'])
+
     def test_coal_map_uses_coal_images(self):
         competition = Competition.objects.create(name='Test Contest', year=2026)
         problem = CompetitionProblem.objects.create(competition=competition, title='Coal Field')

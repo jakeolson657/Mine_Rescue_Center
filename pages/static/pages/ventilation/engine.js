@@ -377,26 +377,26 @@
             var kind = placed[e];
             if (TOGGLE[kind]) return;
             used[kind] = (used[kind] || 0) + 1;
-            if (hot[e]) errors.push('A control was built in the fire area. It is too hot to work there; build outby the fire instead.');
+            if (hot[e]) errors.push('A control was built in the fire area. It is too hot to work there. Build farther from the fire.');
             if (unexplored[e]) errors.push('A control was built in an unexplored area. Teams build only where they have explored.');
             if (ends(e).indexOf(p.intake) >= 0 || ends(e).indexOf(p.exhaust) >= 0) errors.push('Nothing can be built in the shafts.');
-            if (kind === 'brattice' && !s.bratticeOk[e]) errors.push('L' + NAMES.brattice.slice(1) + ' must be hung at the mouth of a dead end, where air is moving past.');
+            if (kind === 'brattice' && !s.bratticeOk[e]) errors.push('L' + NAMES.brattice.slice(1) + ' must be hung from the mouth of a dead end, where air is moving past.');
         });
         Object.keys(used).forEach(function (kind) {
-            // No limit on how many: the page does not show one, and the result says when fewer would do.
+            // No limit on how many: the page does not show one, and does not reward using fewer.
             if (!(p.tools || {})[kind]) errors.push('This problem does not give you any ' + NAMES[kind] + 's.');
         });
         // Rule of thumb: never change the air going into an unexplored area.
         var changed = Object.keys(unexplored).filter(function (e) {
             return s.air[e] !== start.air[e] || (s.air[e] && s.dir[e] !== start.dir[e]);
         });
-        if (changed.length) errors.push('The air in the unexplored area changed. Do not change ventilation into an area that has not been explored.');
-        if (Object.keys(unexplored).some(function (e) { return s.dirty[e]; })) errors.push('Smoke or gas is carried through the unexplored area. Keep it out of places no one has explored.');
+        if (changed.length) errors.push('The air in the unexplored area changed. Leave the air going into it as it was.');
+        if (Object.keys(unexplored).some(function (e) { return s.dirty[e]; })) errors.push('Smoke or methane is carried through the unexplored area. Keep it out of places no one has explored.');
         // MNM: no airtight structure is opened with smoke in front of it until the smoke is cleared.
         if (p.rules === 'mnm' && Object.keys(placed).some(function (e) { return placed[e] === 'doorOpen' && smokeAt(p, e); })) {
-            errors.push('A closed door with smoke in front of it was opened. Clear the smoke first: the rules treat it like a barricade.');
+            errors.push('A closed door with smoke in front of it was opened. Clear the smoke first. The rules treat the door like a barricade.');
         }
-        if (p.fab && nodeDirty(p, s, p.fab)) errors.push('Smoke or gas now reaches the fresh air base.');
+        if (p.fab && nodeDirty(p, s, p.fab)) errors.push('Smoke or methane now reaches the fresh air base.');
         if (p.fab && !nodeAir(p, s, p.fab)) errors.push('The fresh air base lost its fresh air.');
         // Explosive gas must never be carried over a fire or hot spot, at any step of the work.
         var blast = anyOrder ? null : explosion(p, placed);
@@ -405,14 +405,14 @@
             errors.push('When you ' + did + ' ' + place(p, blast.e) + ', the air carried methane to ' + blast.what + ', an ignition source, and it exploded. Protect every ignition source before you move methane.');
         }
         if (!blast && (p.fire || []).some(function (f) { return s.fires[f] === 'fed' && nodeGas(p, s, f); })) {
-            errors.push('Methane is now being carried over the fire. Moving explosive gas over a fire or hot spot can cause an explosion.');
+            errors.push('Methane is now being carried over the fire. Moving methane over a fire can cause an explosion.');
         }
         if ((p.fire || []).some(function (f) { return s.fires[f] === 'rollback'; })) {
-            errors.push('The fire is closed off only on its return side. It is still open to the intake air, and its smoke rolls back against the air into the intake. Close every side of the fire.');
+            errors.push('The fire is closed only on its ' + (p.rules === 'mnm' ? 'exhaust' : 'return') + ' side. It is still open to the intake air, and its smoke rolls back into the intake. Close every way to the fire.');
         }
         // Battery-powered equipment cannot be shut off at a power center, so it stays an ignition source.
         if (!blast && (p.equipment || []).some(function (n) { return nodeGas(p, s, n); })) {
-            errors.push('Explosive gas is now being carried to the battery-powered equipment. Its batteries can still spark, so it is an ignition source.');
+            errors.push('Methane is now being carried to the battery-powered equipment. Its batteries can still spark, so it is an ignition source.');
         }
 
         (p.goals || []).forEach(function (g) {

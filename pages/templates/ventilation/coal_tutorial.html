@@ -4,12 +4,6 @@
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'pages/timbering/timbering.css' %}">
 <link rel="stylesheet" href="{% static 'pages/ventilation/ventilation.css' %}">
-<style>
-    .tu-sym { max-width: 680px; margin: 22px auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 28px; }
-    .tu-sym div { display: flex; align-items: center; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line-2, #e6e1d8); font-size: 17px; }
-    .tu-sym svg { width: 64px; height: 28px; flex: none; }
-    @media (max-width: 680px) { .tu-sym { grid-template-columns: 1fr; } }
-</style>
 {% endblock %}
 {% block content %}
 <section class="tm-head tu-head"><div class="tm-head-inner">
@@ -18,21 +12,21 @@
     <p>For coal teams. Based on Module 3, Mine Ventilation, of IG 7 (Advanced Mine Rescue Training: Coal).</p>
 </div></section>
 <div class="tu-page"><article class="tu-post">
-    <h2>Why ventilation matters to a team</h2>
-    <p>After a fire, explosion or flood, teams are usually sent in to check the mine's ventilation and help put it back. As you explore, you check the controls you pass and report any that were destroyed or changed. The command center sees the mine only through your reports, and it decides how to put the air back based on what you tell it. Then it counts on you to build the controls it orders, and to build them right.</p>
-    <div class="tu-note"><p><b>Never change the ventilation without orders from the command center.</b> A wrong change can push deadly gas or smoke onto survivors, force explosive gas back over a fire or hot spot and cause an explosion, feed air to a fire, or change the air at the fresh air base.</p></div>
-    <p>Before training, the guide suggests reviewing 30 CFR Part 75, Subpart D (Ventilation), including 75.333 on ventilation controls and 75.350 on belt air, and your own mine's ventilation plan and maps.</p>
+    <h2>Why Ventilation Matters to a Team</h2>
+    <p>After a fire, explosion or flood, teams are usually sent in to check the mine's ventilation and help put it back. As you explore, you check every control you pass and report what you find. The command center can only see the mine through your reports, so they have to be accurate. Then, when it decides how to fix the air, it counts on you to build controls exactly where and how it says.</p>
+    <div class="tu-note"><p><b>Never change the ventilation without orders from the command center.</b> A wrong change can push smoke or deadly gas onto survivors, move explosive gas over a fire or hot spot, feed a fire, or change the air at the fresh air base.</p></div>
+    <p>Before you train on this, IG 7 suggests reviewing 30 CFR Part 75, Subpart D (Ventilation), including 75.333 on ventilation controls and 75.350 on belt air, and your own mine's ventilation plan and maps.</p>
 
-    <h2>How air moves</h2>
+    <h2>How Air Moves</h2>
     <p>Mine ventilation brings in enough air to dilute and carry away harmful gases, dust, smoke and fumes, and to supply oxygen. Air comes in at the main intake and is <b>coursed</b> through the mine by ventilation controls, so it reaches every section. All the return air from the working sections goes to the main return and out of the mine.</p>
     <p>Air always moves from high pressure to low pressure, so the return has to be at lower pressure than the intake. The <b>main fan</b> makes that difference. The bigger the difference, the faster the air moves.</p>
     <ul>
         <li>An <b>exhaust fan</b> pulls air out of the return, which draws fresh air in at the intake.</li>
-        <li>A <b>blowing fan</b> pushes air in. Blowing fans are used mostly where there is little cover, so air leaking through surface cracks leaks out of the mine, not in.</li>
+        <li>A <b>blowing fan</b> pushes air in. Blowing fans are used mostly where there is little cover, so any leaks through surface cracks go out of the mine, not in.</li>
         <li>Large mines may have several main fans, exhausting, blowing, or both (<b>push-pull</b>). Know your mine's ventilation plan.</li>
     </ul>
-    <p>While teams are underground, an authorized person should watch or guard the main fan, so it keeps running and no one changes it without orders. If the fan goes down and conditions turn hazardous, teams are withdrawn.</p>
-    <p>Controls split the air and send it where it is needed. Given a choice, air takes the easiest way to the fan. Press the button to see what one blown-out stopping does.</p>
+    <p>While teams are underground, someone authorized should watch or guard the main fan. It must keep running, and no one may change it without orders from the command center. If the fan goes down and conditions get worse, you may be called out of the mine.</p>
+    <p>Controls direct the air. They decide which way it goes and how much goes there. Given a choice, air takes the easiest way to the fan. Press the button to see what one blown-out stopping does.</p>
     <div class="tu-row">
         <div>
             <p class="tu-step" id="step-text" aria-live="polite"></p>
@@ -41,95 +35,88 @@
         <div class="tu-fig" id="step-fig"></div>
     </div>
 
-    <h2>Reading a ventilation map</h2>
-    <p>At the briefing you get an up-to-date ventilation map of the area to explore. Study it so you know what to expect underground. If other teams have been in, it shows what they found and did. The <b>map person</b> marks what your team finds as you go.</p>
-    <p>Maps on this site name spots like a chessboard: letters run across and numbers run in from the shafts. Every opening and every pillar has its own letter and number, so a stopping in a crosscut can be "at D3" and the pillar above it is D4.</p>
-    <p>Symbols differ from mine to mine, so learn the ones on your map, and fix a legend and the scale to the bottom of the mapboard. These are the common symbols the guide lists, plus the contest rules' mark for a stopping that is not intact (page 51). In a contest, also write the condition beside a symbol, such as a door that is open or closed:</p>
-    <div class="tu-sym" role="list">
-        <div role="listitem"><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M6 14h46" stroke="#111" stroke-width="2"/><path d="M60 14l-10-5v10z"/></svg>Intake airflow</div>
-        <div role="listitem"><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M6 14h46" stroke="#111" stroke-width="2"/><path d="M36 14l-9-5v10zM60 14l-10-5v10z"/></svg>Return airflow</div>
-        <div role="listitem"><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M6 14q4-7 8 0t8 0 8 0 8 0 8 0" stroke="#111" stroke-width="2" fill="none"/><path d="M60 14l-10-5v10z"/></svg>Low-velocity airflow</div>
-        <div role="listitem"><svg viewBox="0 0 64 28" aria-hidden="true"><rect x="22" y="4" width="20" height="20" fill="none" stroke="#111" stroke-width="2"/><path d="M22 4l20 20M42 4l-20 20" stroke="#111" stroke-width="2"/></svg>Main fan</div>
-        <div role="listitem"><svg viewBox="0 0 64 28" aria-hidden="true"><rect x="4" y="6" width="16" height="16" fill="none" stroke="#111" stroke-width="2"/><text x="12" y="19" font-size="12" font-weight="800" text-anchor="middle">F</text><path d="M20 8h38M20 20h38M58 8v12" stroke="#111" stroke-width="2" fill="none"/></svg>Auxiliary fan and tubing</div>
-        <div role="listitem"><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M4 14h20" stroke="#111" stroke-width="2.4"/><path d="M36 14q3-6 6 0t6 0 6 0 6 0" stroke="#111" stroke-width="2.2" fill="none"/></svg>Temporary stopping (either)</div>
-        <div role="listitem"><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M10 10h44M10 18h44" stroke="#111" stroke-width="2.4"/></svg>Permanent stopping</div>
-        <div role="listitem"><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M8 20l16-12M12 23l16-12M56 20L40 8M52 23L36 11" stroke="#111" stroke-width="2"/></svg>Permanent stopping, not intact</div>
-        <div role="listitem"><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M6 14h52" stroke="#111" stroke-width="2.4" stroke-dasharray="8 6"/></svg>Line brattice</div>
-        <div role="listitem"><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M14 5v18l18-9zM50 5v18l-18-9z" fill="none" stroke="#111" stroke-width="2"/></svg>Overcast</div>
-        <div role="listitem"><svg viewBox="0 0 64 28" aria-hidden="true"><circle cx="32" cy="14" r="10" fill="none" stroke="#111" stroke-width="2"/><path d="M25 7l14 14M39 7l-14 14" stroke="#111" stroke-width="2"/></svg>Undercast</div>
-        <div role="listitem"><svg viewBox="0 0 64 28" aria-hidden="true"><text x="32" y="22" font-size="20" font-weight="800" text-anchor="middle">R</text></svg>Regulator</div>
-        <div role="listitem"><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M8 5v18l16-9zM40 5v18l-16-9z" fill="none" stroke="#111" stroke-width="2"/><text x="50" y="22" font-size="16" font-weight="800" text-anchor="middle">R</text></svg>Belt regulator</div>
-        <div role="listitem"><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M6 8h52M6 20h52" stroke="#111" stroke-width="2"/><circle cx="32" cy="14" r="6" fill="none" stroke="#111" stroke-width="2"/></svg>Box check</div>
-        <div role="listitem"><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M8 14h48" stroke="#111" stroke-width="4"/><path d="M8 8v12M56 8v12" stroke="#111" stroke-width="3"/></svg>Belt conveyor, belthead and tailpiece</div>
-        <div role="listitem"><svg viewBox="0 0 64 28" aria-hidden="true"><text x="32" y="22" font-size="20" font-weight="800" text-anchor="middle">D</text></svg>Mine door</div>
-        <div role="listitem"><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M26 4v20M38 4v20M20 9h24M20 14h24M20 19h24" stroke="#111" stroke-width="2"/></svg>Track</div>
-        <div role="listitem"><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M22 5v18" stroke="#111" stroke-width="2.4"/><text x="36" y="22" font-size="20" font-weight="800" text-anchor="middle">D</text></svg>Man door</div>
-        <div role="listitem"><svg viewBox="0 0 64 28" aria-hidden="true"><text x="32" y="22" font-size="20" font-weight="800" text-anchor="middle">C</text><path d="M20 14h20" stroke="#111" stroke-width="2"/></svg>Check curtain (run-through check)</div>
-    </div>
+    <h2>Reading a Ventilation Map</h2>
+    <p>At the briefing you get an up-to-date ventilation map of the area to explore. Study it so you know what to expect underground. If other teams have been in, the map shows what they found and did. The <b>map person</b> marks what your team finds as you go.</p>
+    <p>Maps on this site name spots like a chessboard: letters run across and numbers run in from the shafts. Every opening and every pillar has its own letter and number. A stopping in a crosscut can be at D3, and the pillar above it is D4.</p>
+    <p>Symbols differ from mine to mine, so learn the ones on your map. Tape a legend and the scale to the bottom of the mapboard. These are the symbols used on this site, plus other common ones you may see. They follow the mine map legend in the contest rules (pages 51 to 55) and the symbols in IG 7 (page 3-14). In a contest, also write the condition beside a symbol, such as a door that is open or closed:</p>
+    {% include 'ventilation/_legend_coal.html' with more=True %}
     <p>Some maps color intake and return, for example blue or green for intake and red for return. In an emergency your map may be a photocopy, and the colors will not show. If the system is badly damaged, the old intake and return may not mean much anymore.</p>
-    <p>The worksheet on this site draws its maps with these marks:</p>
-    {% include 'ventilation/_legend_coal.html' %}
 
-    <h2>Ventilation controls</h2>
-    <p>Controls set both the direction of the air and how much goes each way. Each working section needs its own split of fresh air, and the controls keep intake air from <b>short-circuiting</b>, going straight into the return instead of reaching the faces.</p>
-    <h3>Stoppings</h3>
-    <p>Stoppings are built in crosscuts to keep intake air in one entry separate from return air in the next. <b>Permanent stoppings</b> are concrete block, metal panels or other material that will not burn, sealed tight to the roof, floor and ribs. Block stoppings are usually plastered on the high-pressure side. Some have a <b>man door</b> (or drop door) so miners can pass between entries. A man door is not a ventilation control, but one propped open can short-circuit the air.</p>
-    <p><b>Temporary stoppings</b> advance and direct the air until a stronger, tighter permanent stopping is built. They are usually brattice cloth, canvas or plastic, sometimes on a wood frame. Teams use them to advance ventilation as exploration goes forward. Inflatable and self-sealing "parachute" stoppings go up fast, and urethane foam can seal the edges.</p>
-    <h3>Check curtains</h3>
-    <p>A <b>check curtain</b> (or run-through check) is brattice, canvas or clear plastic hung across a passage and fastened only at the top, so miners and equipment can pass through and it falls closed behind them. It turns intake air into a working place. If one is pulled down or does not close, the air can short-circuit and never reach the face. If your team finds one down, leave it, report it, and let the command center decide.</p>
-    <div class="tu-pair"><figure><div data-fig="checkNo"></div><figcaption>The check curtain at D1 is down. The air cuts across there.</figcaption></figure>
-        <figure><div data-fig="checkYes"></div><figcaption>Hung again, it turns the air up to the face.</figcaption></figure></div>
-    <h3>Line brattice (line curtain)</h3>
-    <p><b>Line brattice</b> is brattice cloth or plastic hung from the end of a check curtain to within ten feet of the working face, to carry intake air from the last open crosscut to the face. It is extended as mining advances. Line brattice works only if air is moving past the mouth of the entry or room. Fasten it to the pillar corner that catches the air going past and turns it in, so all of that air has to go up one side of the curtain and back down the other. Teams use it to sweep out or ventilate a room or area, or to split an air current as they advance ventilation. The contest rules call it <b>line curtain</b>, and so does the worksheet. In a contest its inby end must be within 5 feet of the extent of the gas or smoke.</p>
-    <div class="tu-pair"><figure><div data-fig="deadNo"></div><figcaption>No brattice: the methane at the face does not move.</figcaption></figure>
-        <figure><div data-fig="deadYes"></div><figcaption>Brattice from the last open crosscut carries air to the face and the methane out to the return.</figcaption></figure></div>
-    <h3>Auxiliary fans and tubing</h3>
-    <p>Where continuous miners make a lot of dust, an <b>auxiliary fan and tubing</b> can blow air to the face or exhaust it away, instead of line brattice that would be in the miner's way. Exhausting systems use rigid tubing and blowing systems use collapsible tubing.</p>
-    <h3>Overcasts and undercasts</h3>
-    <p>Where intake and return cross, an <b>overcast</b> carries one over the other like an enclosed bridge above the roof line, usually block walls with a roof of pre-stressed concrete, rail ties or steel beams. Overcasts often carry air over a belt so it does not mix with the belt air. Some are pipes running from one stopping to another. An <b>undercast</b> is a tunnel under the floor; they are rare because they fill with water and debris.</p>
-    <p>A roof fall or explosion can damage an overcast so it leaks intake air straight into the return. In a contest a team cannot change an overcast's standing walls, or rebuild an overcast that is completely destroyed, so the leak has to be handled with the controls around it.</p>
-    <div class="tu-pair"><figure><div data-fig="over"></div><figcaption>The A return crosses over the C and E intake entries on overcasts at C1 and E1 to reach the fan. The two air currents do not mix.</figcaption></figure></div>
-    <h3>Mine doors and air locks</h3>
-    <p>Mine doors are used where traffic is heavy, such as haulageways. They are usually hung in pairs to form an <b>air lock</b>, so the ventilation does not change when one is opened: open and close them one at a time. They are hung so air pressure pushes them closed, but always close a door behind you. If the air is reversed, the pressure no longer holds them shut.</p>
-    <h3>Regulators</h3>
-    <p>A <b>regulator</b> sets how much air a split gets. It may be:</p>
+    <h2>Ventilation Controls</h2>
+    <p>Controls set both the direction of the air and how much goes each way. Each working section needs its own split of fresh air, and the controls keep intake air from <b>short-circuiting</b>, which means cutting across to the return before it reaches the face.</p>
+    <h3 id="stoppings">Stoppings</h3>
+    <p>Stoppings are built in crosscuts to keep intake air in one entry separate from return air in the next. <b>Permanent stoppings</b> are concrete block, metal panels or other material that will not burn, sealed tight to the roof, floor and ribs. Block stoppings are usually plastered on the high-pressure side. Some have a <b>man door</b> (or drop door) so miners can pass between entries. A man door is not a ventilation control, but one propped open lets air short-circuit.</p>
+    <p><b>Temporary stoppings</b> advance and direct the air until a stronger, tighter permanent stopping is built. They are usually brattice cloth, canvas or plastic, sometimes on a wood frame. When a permanent stopping is blown out, a temporary one in the same spot puts the air back on its course. Teams also use them to advance ventilation as they explore. Inflatable and self-sealing "parachute" stoppings go up fast, and urethane foam can seal the edges.</p>
+    <h3 id="check">Check Curtains</h3>
+    <p>A <b>check curtain</b> (or run-through check) is brattice, canvas or clear plastic hung across a passage and fastened only at the top, so miners and equipment can pass through and it falls closed behind them. It turns intake air toward the face. If one is pulled down or does not close, the air can short-circuit and never reach the face. If your team finds one down, leave it and report it. The command center decides what to change.</p>
+    <div class="tu-pair"><figure><div data-fig="checkNo"></div><figcaption><b>Check curtain down at D1:</b> most of the air short-circuits there, and only a little reaches the face.</figcaption></figure>
+        <figure><div data-fig="checkYes"></div><figcaption><b>Hung again:</b> it turns the air up to the face.</figcaption></figure></div>
+    <h3 id="linecurtain">Line Curtain</h3>
+    <p>A dead end has no way through, so air will not go into it on its own. <b>Line curtain</b> is hung along the dead end to split it: air goes in on one side and comes back out on the other. IG 7 calls it <b>line brattice</b>. In a working section, it hangs from the end of a check curtain to within 10 feet of the face, carries intake air there from the last open crosscut, and is extended as mining advances. Teams use it to sweep gas out of a room or face, or to split the air as they advance ventilation.</p>
+    <p>Line curtain works only if air is moving past the mouth of the dead end. If the air is short-circuiting somewhere else, fix that first. Fasten the curtain to the pillar corner that catches the air going past and turns it in, so all of that air has to go up one side and back down the other. In a contest, its inby end must be within 5 feet of the extent of the gas or smoke (Rule 19, page 21).</p>
+    <div class="tu-pair"><figure><div data-fig="deadNo"></div><figcaption><b>No line curtain:</b> air goes past the mouth, and the methane at the face does not move.</figcaption></figure>
+        <figure><div data-fig="deadYes"></div><figcaption><b>Line curtain hung from the last open crosscut:</b> air goes up one side and back down the other, and sweeps the methane out to the return.</figcaption></figure></div>
+    <h3>Auxiliary Fans and Tubing</h3>
+    <p>Where continuous miners make a lot of dust, an <b>auxiliary fan and tubing</b> can blow air to the face or exhaust it away, instead of line curtain that would be in the machine's way. Exhausting systems use rigid tubing and blowing systems use collapsible tubing.</p>
+    <h3 id="overcasts">Overcasts and Undercasts</h3>
+    <p>Where intake and return cross, an <b>overcast</b> carries one over the other like an enclosed bridge above the roof line, usually block walls with a roof of pre-stressed concrete, rail ties or steel beams. Overcasts often carry air over a belt so it does not mix with the belt air. Some are pipes running from one stopping to another. An <b>undercast</b> goes under the floor, but undercasts are rare because they fill with water and debris.</p>
+    <p>A roof fall or explosion can damage an overcast so it leaks intake air straight into the return. In a contest, a team cannot change an overcast's standing walls, or rebuild an overcast that is completely destroyed, so you have to stop the leak with controls around it (Rule 45, page 38).</p>
+    <div class="tu-pair"><figure><div data-fig="over"></div><figcaption><b>Overcasts at C1 and E1:</b> the return air from the A entry crosses over the C and E intake entries to reach the fan. The two air currents do not mix.</figcaption></figure></div>
+    <h3 id="doors">Mine Doors and Air Locks</h3>
+    <p>Mine doors are used where traffic is heavy, such as haulageways. They are usually hung in pairs to form an <b>air lock</b>: open one, go through, close it, then open the other, so the air never short-circuits. They are hung so air pressure pushes them closed, but always close a door behind you. If the air is reversed, the pressure no longer holds them shut.</p>
+    <h3 id="regulators">Regulators</h3>
+    <p>A <b>regulator</b> sets how much air a split gets: it lets some through and sends the rest on. It may be:</p>
     <ul>
         <li>a sliding door or window in a permanent stopping near the mouth of a section (mark its set point, and if you move it to pass, put it back exactly as you found it),</li>
         <li>blocks knocked out of a permanent stopping, adjusted by removing or replacing blocks,</li>
         <li>a check curtain with one corner taken down, or one hung short of the floor, or</li>
         <li>a pipe overcast.</li>
     </ul>
-    <div class="tu-pair"><figure><div data-fig="regNo"></div><figcaption>A full stopping in the crosscut: no air reaches the crew there.</figcaption></figure>
-        <figure><div data-fig="regYes"></div><figcaption>A regulator lets some air through and sends the rest on to the face.</figcaption></figure></div>
-    <h3>Box checks and belt regulators</h3>
+    <div class="tu-pair"><figure><div data-fig="regNo"></div><figcaption><b>Stopping at D3:</b> it closes the whole crosscut, so no air reaches the crew there.</figcaption></figure>
+        <figure><div data-fig="regYes"></div><figcaption><b>Regulator at D3:</b> it lets some air through for that crew and sends the rest on to the crew at the face.</figcaption></figure></div>
+    <h3 id="belts">Box Checks and Belt Regulators</h3>
     <p>Conveyor belts usually run in or beside intake air, and a belt fire would put smoke and carbon monoxide into it. So the belt entry is isolated from both intake and return. <b>Box checks</b> are stoppings at each end of the belt with an opening for the belt. They let only a little air into the belt entry, so the belt gets its own split. The air leaves through a <b>belt regulator</b>, blocks taken out of a stopping between the belt and the return. If the belt is beside the intake instead, its air has to cross the intake through an overcast.</p>
-    <div class="tu-pair"><figure><div data-fig="belt"></div><figcaption>Belt air comes in through the box check at B1, runs along the belt (C entry) and leaves through the belt regulator at D7. Most of the air still goes to the face.</figcaption></figure></div>
+    <div class="tu-pair"><figure><div data-fig="belt"></div><figcaption><b>Box check at B1, belt regulator at D7:</b> a little air comes in through the box check, runs along the belt in the C entry and leaves through the belt regulator. Most of the air still goes to the face.</figcaption></figure></div>
 
-    <h2>Assessing the ventilation</h2>
+    <h2>Assessing the Ventilation</h2>
     <p>Find out as soon as you can what shape the ventilation is in: the condition of the controls, and the direction and speed of the air. Check every control as you advance, especially in the affected area. Mark the position of every regulator and door on the map and report it.</p>
     <ul>
         <li>Report what kind of damage you find and how bad it is. If a stopping was blown out, note which way it blew. Report blocks that have moved, even if the stopping still stands.</li>
         <li>The best sign of where an explosion started is which way blocks moved in stoppings across <b>entries</b> near intersections. Blocks from stoppings in crosscuts seldom show it.</li>
     </ul>
-    <div class="tu-note"><p><b>Rule of thumb:</b> do not change the ventilation going into an unexplored area.</p></div>
-    <p>Air feeding a fire is one of the worst things a change can do. Here a fire burns in a crosscut on the intake side:</p>
-    <div class="tu-pair"><figure><div data-fig="fireNo"></div><figcaption>Air moves over the fire and carries smoke to the face.</figcaption></figure>
-        <figure><div data-fig="fireYes"></div><figcaption>A temporary stopping on each side of the fire seals it. The smoke stays with it and the face clears.</figcaption></figure>
-        <figure><div data-fig="fireBack"></div><figcaption>Built only on the fire's return side, a stopping leaves the fire open to the intake air in the A entry, and the smoke rolls back into it.</figcaption></figure></div>
-    <p>A red triangle marks a fire. A fire that cannot be put out directly has to be <b>sealed</b>: every way to it closed, which contains it and keeps oxygen out until it smothers. Closing only the intake side, where the air comes from, starves it for now but leaves it open on the other side. While you build, IG 7 says to keep air moving over the fire so gases do not build up, so close the last intake opening and the last return opening at the same time (page 5-31).</p>
-    <p>Battery-powered equipment (marked BAT on the map) is an ignition source even when the section is de-energized, because that does not shut off a battery. Never carry methane to it, even for a moment: build whatever keeps methane away from it before you start moving the methane.</p>
-    <p>Worse still is sweeping methane over a fire. Here the face crosscut is full of methane and a fire burns in the return:</p>
-    <div class="tu-pair"><figure><div data-fig="gasNo"></div><figcaption>Rebuilding the blown stopping alone sweeps the methane down the return and across the fire.</figcaption></figure>
-        <figure><div data-fig="gasYes"></div><figcaption>Seal the fire on both sides first, then rebuild the stopping. In the other order, the methane reaches the fire before it is sealed.</figcaption></figure></div>
 
-    <h2>Measuring airflow</h2>
-    <p>You may be asked for the direction and velocity of the air somewhere. You report the readings, and the command center works out the quantity and compares it with the mine's normal readings.</p>
+    <h2>Changing the Ventilation</h2>
+    <p>Before you build anything, follow the air on the map from the intake to the return, and work out where it will go after the change. Then look at what it will pass on the way.</p>
+    <h3 id="unexplored">Unexplored Areas</h3>
+    <p>Do not change the air going into an unexplored area, and do not send smoke or gas through one. No one knows what is in there. It could be a survivor, a fire or explosive gas. Build where the air into that area stays as it was.</p>
+    <h3 id="smoke">Clearing Smoke and Gas</h3>
+    <p>Air that passes through smoke or gas carries it along the whole way out of the mine. Keep it away from survivors, barricades, unexplored areas and the fresh air base. If someone is in its path, build a stopping that sends it out another way.</p>
+    <p>Air splits between every way that is open. In a contest, a split is not enough: it takes <b>all of the airflow from at least one opening</b> to ventilate a barricade or remove smoke or gas (Miscellaneous 4, page 9). Close the other ways, so all of the air goes through it.</p>
+    <div class="tu-pair"><figure><div data-fig="clearNo"></div><figcaption><b>Two ways open:</b> some of the air goes through the smoke at D3. The rest goes around by the face, so the smoke is not cleared.</figcaption></figure>
+        <figure><div data-fig="clearYes"></div><figcaption><b>One way open:</b> a temporary stopping at D5 closes the way around, so all of the air goes through the smoke and carries it out the return.</figcaption></figure></div>
+    <p>When the same air has to reach a barricade and clear gas, send it to the barricade first, before it picks up any gas.</p>
+    <h3 id="fires">Fires</h3>
+    <p>Feeding air to a fire is one of the worst things a change can do. A red triangle marks a fire on the map. Here one burns in a crosscut on the intake side:</p>
+    <div class="tu-pair"><figure><div data-fig="fireNo"></div><figcaption><b>Not sealed:</b> air moves over the fire at B3 and carries its smoke to the face.</figcaption></figure>
+        <figure><div data-fig="fireBack"></div><figcaption><b>Closed on one side only:</b> the fire is still open to the intake air in the A entry, and its smoke rolls back into it.</figcaption></figure>
+        <figure><div data-fig="fireYes"></div><figcaption><b>Sealed:</b> a temporary stopping on each side closes every way to the fire. No air reaches it, its smoke stays in and the face clears.</figcaption></figure></div>
+    <p>To <b>seal</b> a fire, close every way to it. That contains the fire and keeps oxygen out until it smothers. A regulator still lets air through, so it does not seal a fire. Closing only the side the air comes from is not enough either, because the fire is still open on the other side.</p>
+    <p>If it is too hot to build beside the fire, seal it from farther away and close every open way into that area. While you build, IG 7 says to keep a steady flow of air over the fire, so explosive gas does not build up. Leave one intake opening and one return opening for last, and close them at the same time (page 5-31).</p>
+    <p>In a contest, do not ventilate over a fire that cannot be put out (Rule 30G, page 30). On the worksheet, seal every fire.</p>
+    <h3 id="ignition">Methane and Ignition Sources</h3>
+    <p>Never move methane over a fire or any other ignition source, even for a moment. Battery-powered equipment (marked BAT on the map) is an ignition source even when the section is de-energized, because that does not shut off a battery.</p>
+    <p><b>Order matters.</b> Protect every ignition source first, and move the methane last. Here methane fills the face crosscut at D7, and a fire burns in a crosscut on the return side:</p>
+    <div class="tu-pair"><figure><div data-fig="gasNo"></div><figcaption><b>Wrong order:</b> the stopping at D3 is rebuilt first. The air sweeps the methane down the E entry and over the open fire at F5.</figcaption></figure>
+        <figure><div data-fig="gasYes"></div><figcaption><b>Right order:</b> the fire is sealed on both sides first. Then the stopping at D3 is rebuilt, and the methane goes past a sealed fire.</figcaption></figure></div>
+
+    <h2>Measuring Airflow</h2>
+    <p>You may be asked for the direction and velocity of the air in part of the mine. You report your readings, and the command center works out the quantity and compares it with the mine's normal readings.</p>
     <div class="tu-math">
         <b>Quantity (cfm) = Area (sq ft) x Velocity (ft/min)</b><br>
         Area = width x height. Velocity is always in feet per minute.
     </div>
     <h3>Anemometer</h3>
-    <p>A small windmill with a counter, for air over 120 ft/min. A <b>medium-velocity</b> (regular) anemometer reads 120 to 2,000 ft/min, and a <b>high-velocity</b> one 2,000 to 10,000 ft/min. To get the average across the airway, <b>traverse</b> it:</p>
+    <p>An anemometer is a small windmill with a counter. A <b>medium-velocity</b> anemometer reads 120 to 2,000 ft/min, and a <b>high-velocity</b> one 2,000 to 10,000 ft/min. To get the average across the airway, <b>traverse</b> it:</p>
     <ol>
         <li>Stand with your back to one rib. Hold the anemometer upright at arm's length, so the air enters the back (the side without the dials). Keep your other arm close to your body.</li>
         <li>Start it and walk slowly to the far rib, raising and lowering it as you go, so the walk takes one minute.</li>
@@ -138,8 +125,8 @@
         <li>Report the velocity and area. A reading taken for less than a minute must be converted to feet per minute.</li>
     </ol>
     <p>In ducts and tubing, where an anemometer will not work well, a <b>pitot tube</b> or <b>magnehelic</b> is put through a small hole to read the velocity pressure.</p>
-    <h3>Smoke tube</h3>
-    <p>For slow air, under 120 ft/min, or when you cannot tell which way it is going. Break both ends off the tube and squeeze the bulb: the white cloud drifts with the air. Do not breathe it. It is very irritating. Cap the tube if you will use it again soon, because the chemical clogs it.</p>
+    <h3>Smoke Tube</h3>
+    <p>Use a smoke tube for slow air, under 120 ft/min, or when you cannot tell which way the air is going. Break both ends off the glass tube and squeeze the bulb. The smoke cloud drifts with the air. Do not breathe it. It is very irritating. Cap the tube if you will use it again soon, because the chemical clogs it.</p>
     <ol>
         <li>Measure off a distance in a straight, even airway. 25 feet usually works, depending on how well the cloud holds together.</li>
         <li>One person with the smoke tube stands at the upwind mark and one with a stopwatch at the downwind mark.</li>
@@ -159,11 +146,11 @@
     <h3>Magnehelic</h3>
     <p>A fire or explosion can reverse or short-circuit the air. Before you go through an air lock, man door or other structure, check conditions on the other side. A <b>magnehelic</b> reads the pressure difference across it in inches of water and shows which way the pressure is pushing. Hold it level and upright when you zero it and when you read it, or the diaphragm sags and the reading is wrong.</p>
 
-    <h2>Building ventilation controls</h2>
+    <h2>Building Ventilation Controls</h2>
     <p>Building controls with apparatus on takes practice, especially in smoke or in a hurry to reach survivors. Build nothing without approval from the command center.</p>
-    <h3>Temporary stoppings</h3>
+    <h3>Building Temporary Stoppings</h3>
     <ul>
-        <li>Set it <b>at least 4 to 6 feet</b> into the crosscut, so there is room to build a permanent stopping later.</li>
+        <li>Build it <b>at least 4 to 6 feet</b> into the crosscut, so there is room for a permanent stopping later.</li>
         <li>Pick good roof and ribs with little debris on the floor, so it seals. Test the roof and bar down loose material if needed.</li>
         <li>Set a post at each rib, and more between them in a wide crosscut. Nail boards to the top and bottom of the posts and fasten the brattice or plastic to them, or shovel loose material onto the extra cloth at the bottom.</li>
         <li>Where methane is <b>above 1 percent</b>, use non-sparking tools, nails and spads, and non-sparking shovels.</li>
@@ -171,25 +158,25 @@
         <li>If debris, equipment or a mine car is in the crosscut, hang the brattice from the roof, cut it to fit around and over the obstruction, and shovel loose material onto the extra cloth and the equipment.</li>
     </ul>
     <p>When miners are trapped and the team is advancing ventilation to them, the work must be fast. Teamwork, practice and the right materials make that possible.</p>
-    <h3>Permanent stoppings</h3>
-    <p>Permanent stoppings replace temporary ones as soon as the air is restored, usually built outby the fresh air base by barefaced crews. Teams under oxygen may have to build them, for example to seal a fire area.</p>
-    <h3>Air locks</h3>
+    <h3>Building Permanent Stoppings</h3>
+    <p>Permanent stoppings replace temporary ones as soon as the air is restored, usually built outby the fresh air base by barefaced crews. Teams under apparatus may have to build them, for example to seal a fire area.</p>
+    <h3>Building Air Locks</h3>
     <p>An air lock is two doors, or two stoppings with flaps or doors, close together in the same passage. It separates two atmospheres while people pass: one door stays closed while the other is open. Build the two stoppings as close as you can while leaving room for the team and its gear between them. Teams build air locks to:</p>
     <ul>
         <li>set up a fresh air base and move forward into questionable air without contaminating it,</li>
         <li>break open a stopping or open a door when conditions on the other side are not known, and</li>
         <li>open any barricade or door in irrespirable air when survivors may be behind it.</li>
     </ul>
-    <p>In a contest the air lock is not enough if the air just outside an airtight barricade is irrespirable. Clear that air first.</p>
-    <h3>Line brattice</h3>
-    <p>To sweep gas from a face area or split an air current, hang line brattice from posts with boards along the roof, from spads, or from pogo sticks. If it only needs to stay up a short time, team members can hold it up in sections, as close to the roof as they can. In a contest, hold up only the line curtain provided. Brattice cloth held up by the team does not clear anything.</p>
+    <p>In a contest, an air lock is not enough if the air just outside an airtight barricade is irrespirable. Clear that air first.</p>
+    <h3>Hanging Line Curtain</h3>
+    <p>To sweep gas from a face or split the air, hang line curtain from posts with boards along the roof, from spads, or from pogo sticks. If it only needs to stay up a short time, team members can each hold up a section, as close to the roof as they can. In a contest, hold up only the line curtain provided. Holding up brattice cloth instead does not clear anything (Rule 48E, page 39).</p>
 
-    <h2 id="rules">What the 2026 contest rules say</h2>
-    <p>The rest of this page teaches ventilation from the training guide. These are the rules a judge scores you on, from the coal field rules{% if rules_doc %} (<a href="{{ rules_doc.file.url }}">open the PDF</a>){% endif %}. Page numbers are the ones printed in the rule book.</p>
+    <h2 id="rules">What the 2026 Contest Rules Say</h2>
+    <p>Most of this page comes from the training guide. These are the rules a judge scores you on, from the coal field rules{% if rules_doc %} (<a href="{{ rules_doc.file.url }}">open the PDF</a>){% endif %}. Page numbers are the ones printed in the rulebook.</p>
     {% include 'ventilation/_rules_coal.html' %}
 
-    <h2>Now try it</h2>
-    <p>The worksheet has {{ worksheet_count }} airflow problems, each graded for you. They start easy and build up to contest-style maps with fires, methane and battery-powered equipment. Then plan the air on maps from past coal contests.</p>
+    <h2>Now Try It</h2>
+    <p>The worksheet has {{ worksheet_count }} airflow problems, each graded for you. They start easy and build up to contest-style maps with fires, methane and battery-powered equipment.{% if past_contests_open %} You can also plan the air on maps from past coal contests.{% endif %}</p>
     <div class="tm-btns" style="margin-top:16px"><a class="tm-btn primary" href="{% url 'coal_ventilation_worksheet' %}">Start the worksheet</a>{% if past_contests_open %}<a class="tm-btn" href="{% url 'coal_ventilation_repository' %}">Past contests</a>{% endif %}</div>
 </article></div>
 {% endblock %}
@@ -255,6 +242,7 @@
     var reg = panel(3, 3, { fixed: st(['C1-E1']), crews: ['C3-E3', 'C5-E5'] });
     var fire = fireIn(panel(3, 3, { fixed: st(['C3-E3', 'C1-E1']) }), 'A3-C3');
     var over = crossing('overcast');
+    var clear = panel(3, 3, { fixed: st(['C1-E1']), bad: { 'C3-E3': 'smoke' } });
     var check = panel(3, 3, { fixed: st(['C3-E3']), doors: { 'C1-E1': 'checkDown' } });
     var gas = fireIn(panel(4, 4, { fixed: st(['C5-E5', 'C1-E1'], { 'C3-E3': 'blown' }), bad: { 'C7-E7': 'gas' } }), 'E5-G5');
     var belt = panel(3, 5, {
@@ -272,8 +260,10 @@
         fireYes: [fire, { 'A3-F': 'temp', 'F-C3': 'temp' }],
         fireBack: [fire, { 'F-C3': 'temp' }],
         over: [over, {}],
-        gasNo: [gas, { 'C3-E3': 'temp' }, 34],
-        gasYes: [gas, { 'E5-F': 'temp', 'F-G5': 'temp', 'C3-E3': 'temp' }, 34],
+        gasNo: [gas, { 'C3-E3': 'temp' }],
+        gasYes: [gas, { 'E5-F': 'temp', 'F-G5': 'temp', 'C3-E3': 'temp' }],
+        clearNo: [clear, {}],
+        clearYes: [clear, { 'C5-E5': 'temp' }],
         belt: [belt, {}, 40]
     };
     [].forEach.call(document.querySelectorAll('[data-fig]'), function (n) {
@@ -283,9 +273,9 @@
 
     var demo = panel(4, 4, { fab: 'A1' });
     var steps = [
-        [st(['C5-E5', 'C3-E3', 'C1-E1']), {}, 'Intake air comes in the intake shaft and up the A and C entries. Stoppings in column D keep it from cutting across, so it all sweeps the face (row 7) and goes out the E and G returns to the fan.'],
-        [st(['C5-E5', 'C1-E1'], { 'C3-E3': 'blown' }), {}, 'An explosion blows out the stopping at D3. Most of the air now short-circuits across row 3 and only a little reaches the face. The team reports it and waits for orders.'],
-        [st(['C5-E5', 'C1-E1'], { 'C3-E3': 'blown' }), { 'C3-E3': 'temp' }, 'Ordered to, the team builds a temporary stopping (blue) where the blown one was. The air sweeps the face again.']
+        [st(['C5-E5', 'C3-E3', 'C1-E1']), {}, 'Fresh air comes in the intake shaft and up the A and C entries. Stoppings at D1, D3 and D5 keep it from cutting across, so all of it sweeps the face (row 7) and goes out the E and G returns to the fan.'],
+        [st(['C5-E5', 'C1-E1'], { 'C3-E3': 'blown' }), {}, 'An explosion blows out the stopping at D3. Most of the air now short-circuits there, and only a little reaches the face. The team reports it and waits for orders.'],
+        [st(['C5-E5', 'C1-E1'], { 'C3-E3': 'blown' }), { 'C3-E3': 'temp' }, 'On orders from the command center, the team builds a temporary stopping (blue) at D3. The air sweeps the face again.']
     ], n = 0;
     function draw() {
         var host = document.getElementById('step-fig');
@@ -297,6 +287,10 @@
     document.getElementById('step-next').addEventListener('click', function () { n++; draw(); });
     document.getElementById('step-reset').addEventListener('click', function () { n = 0; draw(); });
     draw();
+
+    // The worksheet links straight to a section; the figures above it have only now taken their space.
+    var spot = location.hash && document.getElementById(location.hash.slice(1));
+    if (spot) window.addEventListener('load', function () { spot.scrollIntoView({ behavior: 'instant' }); });
 })();
 </script>
 {% endblock %}

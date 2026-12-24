@@ -18,6 +18,8 @@
     .ws-goals li { padding-left: 18px; position: relative; margin-top: 3px; }
     .ws-goals li::before { content: ''; position: absolute; left: 2px; top: 6px; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--steel); }
     .ws-goals li.ok::before { background: var(--green); border-color: var(--green); }
+    .ws-learn { font-size: 14.5px; line-height: 1.4; margin-top: 8px; }
+    .ws-learn a { color: var(--red); font-weight: 600; text-decoration: underline; }
     .ws-board { background: #fff; border: 1px solid var(--line-2); border-width: 1px 0; display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 4px; }
     .ws-board > #board { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .ws-board .vb-svg { flex: none; }
@@ -82,6 +84,7 @@
             <div class="ws-level" id="level"></div>
             <h2 id="title"></h2>
             <p id="text"></p>
+            <div class="ws-learn" id="learn"></div>
             <ul class="ws-goals" id="goals"></ul>
         </div>
         <div class="ws-board">
@@ -105,23 +108,23 @@
         </div>
     </div>
     <div class="tm-below">
-        <details class="tm-card" style="margin-top:18px" open><summary style="cursor:pointer;font-weight:600">Map marks and how it is graded</summary>
+        <details class="tm-card" style="margin-top:18px" open><summary style="cursor:pointer;font-weight:600">Map Marks and Grading</summary>
             <div style="margin-top:14px">
                 {% if v.coal %}{% include 'ventilation/_legend_coal.html' %}{% else %}{% include 'ventilation/_legend.html' %}{% endif %}
                 <ul style="margin-top:14px">
-                    <li>Every opening and every pillar has a letter and number, like a chessboard. The crosscut between C3 and E3 is D3, and the pillar above it is D4.</li>
-                    <li>Air moves from the intake shaft to the exhaust shaft, where the main fan is. It splits between every open way, and more goes where the way is shorter.</li>
-                    {% if v.coal %}<li>Stoppings, closed doors and hung check curtains stop air. A regulator or box check lets a little through. A dead end gets no air until line curtain is hung at its mouth, and only if air is moving past the mouth.</li>
+                    <li>Every opening and every pillar has a letter and number, like a chessboard. A crosscut can be at D3, and the pillar above it is D4.</li>
+                    <li>Air moves from the intake shaft to the exhaust shaft, where the main fan is. It splits between every way that is open, and more goes where the way is shorter.</li>
+                    {% if v.coal %}<li>Stoppings, closed doors and hung check curtains stop air. A regulator or box check lets a little through. A dead end gets no air until line curtain is hung from its mouth, and only if air is moving past the mouth.</li>
                     <li>Any air that passes through smoke or methane carries it downstream. Brown dashed arrows show where it goes. Treat all methane on these maps as explosive: never carry it over a fire, or to battery-powered equipment, which can still spark when the section is de-energized (Rule 31).</li>
-                    <li>Clearing gas or smoke, or ventilating a barricade, takes all of the airflow from at least one opening (Miscellaneous 4, page 9). Splitting the air does not pass.</li>
-                    {% else %}<li>Bulkheads and closed doors stop air. A regulator lets a little through. A dead end gets no air until line brattice is hung at its mouth, and only if air is moving past the mouth.</li>
-                    <li>Any air that passes through smoke or gas carries it downstream. Brown dashed arrows show where it goes. Treat all gas on these maps as explosive: never carry it over a fire, or to battery-powered equipment, which can still spark when the power is cut (page 38).</li>
-                    <li>Leave a closed door shut while there is smoke in front of it. Clearing the smoke there takes all of the air (pages 21, 24 and 25).</li>
-                    <li>Treat every fire as out of control: close every way to it (page 25).</li>
-                    {% endif %}<li>Sealing a fire means closing every way to it. A regulator still lets air through, so it does not seal one.</li>
-                    <li>Order counts. Your controls are graded in the order you built them, so one that sends methane to an ignition source blows up the mine, even if a later one would have stopped it. To change the order, take controls down and build them again.</li>
-                    <li>Every answer must keep the fresh air base in fresh air, build nothing in the shafts, unexplored areas or a shaded fire area, leave the air going into unexplored areas as it was, and carry no smoke or gas through them.</li>
-                    <li>The share of air in each {% if v.coal %}airway{% else %}drift{% endif %} is worked out by the site. Real mines have leaks and doors that change it. Grading is about where you send the air, not exact amounts.</li>
+                    <li>Clearing smoke or gas, or ventilating a barricade, takes all of the airflow from at least one opening (Miscellaneous 4, page 9). Splitting the air does not pass.</li>
+                    {% else %}<li>Bulkheads and closed doors stop air. A regulator lets a little through. A dead end gets no air until line brattice is hung from its mouth, and only if air is moving past the mouth.</li>
+                    <li>Any air that passes through smoke or methane carries it downstream. Brown dashed arrows show where it goes. Treat all methane on these maps as explosive: never carry it over a fire, or to battery-powered equipment, which can still spark when the power is cut (page 38).</li>
+                    <li>Leave a closed door shut while there is smoke in front of it. Clearing that smoke takes all of the air (pages 21, 24 and 25).</li>
+                    <li>Treat every fire as out of control. The rules say to seal or regulate it (page 25), and these problems ask for a seal.</li>
+                    {% endif %}<li>To seal a fire, close every way to it. A regulator still lets air through, so it does not seal a fire.</li>
+                    <li>Order matters. Your controls are graded in the order you built them. One that sends methane to an ignition source blows up the mine, even if a later one would have stopped it. To change the order, take controls down and build them again.</li>
+                    <li>Every answer must keep the fresh air base in fresh air, build nothing in the shafts, unexplored areas or a shaded fire area, leave the air going into unexplored areas as it was, and carry no smoke or methane through them.</li>
+                    <li>The site works out the share of air in each entry and crosscut. Real mines have leaks and doors that change it. You are graded on where you send the air, not on exact amounts.</li>
                 </ul>
             </div>
         </details>
@@ -141,7 +144,6 @@
     if (COAL) VentBoard.coal();
     function $(id) { return document.getElementById(id); }
     var done = {}, cur = 0, board = null, KEY = SET.key, work = {}, tool = 'temp';
-    var WAY = COAL ? 'an entry or crosscut' : 'a drift';
     var TOOLS = [
         ['temp', COAL ? 'Temporary stopping' : 'Temporary bulkhead', '<path d="M17 2v16" stroke="#2f62b0" stroke-width="3" stroke-linecap="round"/>'],
         ['brattice', COAL ? 'Line curtain' : 'Line brattice', '<path d="M2 10h30" stroke="#2f62b0" stroke-width="2" stroke-dasharray="5 3"/>'],
@@ -192,7 +194,7 @@
         var toggles = Object.keys(p.doors || {}).map(function (e) { return p.doors[e]; }).join();
         var tapWhat = /check/.test(toggles) ? (/door/.test(toggles) ? 'Tap a door or check curtain to open or close it.' : 'Tap a check curtain to hang it or take it down.') : 'Tap a door to open or close it.';
         $('hint').textContent = have.length
-            ? 'Pick a control, then tap ' + WAY + ' to build it. Tap it again to take it down.' + (p.doors ? ' ' + tapWhat : '')
+            ? 'Pick a control, then tap an entry or crosscut to build it. Tap it again to take it down.' + (p.doors ? ' ' + tapWhat : '')
             : tapWhat;
     }
     function lit() {
@@ -201,6 +203,21 @@
             b.classList.toggle('on', t === tool);
             b.setAttribute('aria-pressed', t === tool);
         });
+    }
+    // Send a trainee who is stuck straight to the part of the tutorial this problem tests.
+    function learn(p) {
+        var host = $('learn');
+        host.textContent = 'Need help? Read ';
+        p.learn.forEach(function (id, i) {
+            var a = document.createElement('a');
+            a.href = "{% url v.urls.tutorial %}#" + id;
+            a.target = 'ventilation-tutorial';
+            a.title = 'Opens in another tab';
+            a.textContent = SET.sections[id];
+            if (i) host.appendChild(document.createTextNode(i === p.learn.length - 1 ? ' and ' : ', '));
+            host.appendChild(a);
+        });
+        host.appendChild(document.createTextNode(' in the tutorial.'));
     }
     function goals(p, r) {
         // Nothing shows before grading: the team finds out how they did only then.
@@ -284,6 +301,7 @@
         $('title').textContent = p.title;
         $('text').textContent = p.kind === 'map' ? p.text : '';
         $('text').style.display = p.kind === 'map' ? '' : 'none';
+        learn(p);
         if (p.kind === 'map') openMap(p); else openCalc(p);
         $('pick').value = i;
         $('prev').disabled = i === 0;
@@ -312,7 +330,7 @@
         var p = problems[cur], box = document.createElement('div'), h = document.createElement('p');
         box.className = 'ws-answer';
         if (p.kind === 'map') {
-            h.textContent = 'One right answer' + (p.min ? ', with ' + p.min + (p.min === 1 ? ' control. ' : ' controls. ') : '. ') + (p.note || 'Other answers can work too.');
+            h.textContent = 'Here is one way to do it. ' + p.note;
             box.appendChild(h);
             var pic = document.createElement('div'), b = VentBoard.bounds(p);
             box.appendChild(pic);
@@ -335,12 +353,16 @@
     function failed(head, list) {
         say('no', head, list);
         peeked[problems[cur].n] = true;
+        // The result covers the question, so repeat its tutorial link here.
+        var help = $('learn').cloneNode(true);
+        help.removeAttribute('id');
+        $('result').appendChild(help);
         answer();
         fit();
     }
     // Where the result floats over the page, let it run down to the buttons;
     // in the side panel, let it grow up to the problem title.
-    // Then shrink the answer map until everything shows without scrolling.
+    // Then shrink the answer map to fit, but never so far that it cannot be read; past that the result scrolls.
     function fit() {
         var r = $('result'), dock = document.querySelector('.ws-dock'), svg = r.querySelector('.ws-answer svg');
         r.style.maxHeight = '';
@@ -360,10 +382,11 @@
         }
         if (!svg) return;
         svg.dataset.w = svg.dataset.w || svg.style.width;
+        var least = parseFloat(svg.dataset.w) * 0.8;
         for (var k = 0; k < 3; k++) {
             var over = r.scrollHeight - r.clientHeight, box = svg.getBoundingClientRect();
             if (over <= 0 || !box.height) break;
-            svg.style.width = box.width * Math.max(0.3, (box.height - over - 2) / box.height) + 'px';
+            svg.style.width = Math.max(least, box.width * (box.height - over - 2) / box.height) + 'px';
         }
     }
     window.addEventListener('resize', fit);
@@ -381,7 +404,7 @@
             return failed('Not that one.', []);
         }
         var r = board.grade();
-        if (r.pass) return passed(p, r.count <= p.min ? 'Correct, with the fewest controls!' : 'Correct with ' + r.count + (r.count === 1 ? ' control' : ' controls') + '. It can be done ' + (p.min ? 'with ' + p.min : 'without building any') + '.', []);
+        if (r.pass) return passed(p, 'Correct.', []);
         failed(r.blast ? 'The mine blew up.' : 'Not yet.', r.errors.concat(r.goals.map(function (g) { return (g.ok ? 'Done: ' : 'Still to do: ') + goalText(g) + '.'; })));
     }
     $('check').addEventListener('click', check);

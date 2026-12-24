@@ -34,6 +34,21 @@ SETS = {
     },
 }
 
+# The tutorial sections worksheet problems link to: {heading id: heading}.
+# Each problem's `learn` list names the sections that teach it.
+_SECTIONS = {
+    'overcasts': 'Overcasts and Undercasts', 'doors': 'Mine Doors and Air Locks', 'regulators': 'Regulators',
+    'unexplored': 'Unexplored Areas', 'smoke': 'Clearing Smoke and Gas', 'fires': 'Fires',
+}
+SETS['mnm']['sections'] = {
+    'bulkheads': 'Bulkheads', 'brattice': 'Line Brattice', **_SECTIONS,
+    'ignition': 'Explosive Gas and Ignition Sources',
+}
+SETS['coal']['sections'] = {
+    'stoppings': 'Stoppings', 'check': 'Check Curtains', 'linecurtain': 'Line Curtain',
+    'belts': 'Box Checks and Belt Regulators', **_SECTIONS, 'ignition': 'Methane and Ignition Sources',
+}
+
 
 @lru_cache(maxsize=None)
 def worksheet_problems(kind='mnm'):

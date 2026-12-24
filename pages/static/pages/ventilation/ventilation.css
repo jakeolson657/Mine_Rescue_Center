@@ -73,31 +73,30 @@
 .tu-page { background: #fff; }
 .tu-head .tm-head-inner { max-width: 1180px; padding-left: 24px; padding-right: 24px; text-align: center; }
 .tu-head .tm-head-inner p { margin-left: auto; margin-right: auto; }
-.tu-post { max-width: 1180px; margin: 0 auto; padding: 44px 24px 80px; color: #1a1d22; }
-.tu-post > p, .tu-post > ul, .tu-post > ol, .tu-post > .tu-note, .tu-post > .tu-math { max-width: 680px; margin-left: auto; margin-right: auto; }
-.tu-post h2 { font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1.2; text-align: center; margin: 60px 0 16px; }
-.tu-post h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; max-width: 680px; margin: 32px auto 8px; }
+.tu-post { max-width: 1048px; margin: 0 auto; padding: 44px 24px 80px; color: #1a1d22; }
+.tu-post h2 { font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1.2; text-align: center; margin: 48px 0 14px; }
+.tu-post h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; margin: 28px 0 8px; }
+.tu-post h3[id] { scroll-margin-top: 100px; }
 .tu-post > h2:first-child { margin-top: 0; }
 .tu-post p, .tu-post li { font-size: 19px; line-height: 1.7; }
 .tu-post p + p { margin-top: 18px; }
 .tu-post ul, .tu-post ol { padding-left: 28px; margin-top: 16px; margin-bottom: 16px; }
 .tu-post li + li { margin-top: 10px; }
-.tu-post .vl-legend { justify-content: center; gap: 10px 24px; margin: 22px auto; font-size: 16px; color: #1a1d22; max-width: 760px; }
+.tu-post .vl-legend { justify-content: center; gap: 10px 24px; margin: 22px auto; font-size: 16px; color: #1a1d22; }
 .tu-post .tm-btns { justify-content: center; }
 .tu-post .tm-btn { font-size: 16px; padding: 12px 20px; }
 .tu-note { border-left: 4px solid var(--red); background: var(--red-tint, #fdeceb); padding: 14px 18px; margin: 24px auto; border-radius: 0 8px 8px 0; }
 .tu-note p { font-size: 18px; }
-.tu-rules { max-width: 680px; margin: 0 auto; }
 .tu-rules li { font-size: 17px; line-height: 1.6; }
 .tu-ref { font-family: var(--font-mono); font-size: 13px; color: var(--steel); }
-#rules { scroll-margin-top: 84px; }
+#rules { scroll-margin-top: 100px; }
 .tu-math { background: var(--surface-3, #f4f1ea); border-radius: 10px; padding: 16px 20px; margin: 22px auto; font-size: 18px; line-height: 1.8; }
 .tu-math b { font-family: var(--font-mono); font-weight: 600; }
-.tu-row, .tu-pair { margin: 32px 0; }
-.tu-pair { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 32px; }
+.tu-row, .tu-pair { margin: 24px auto; }
+.tu-pair { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px; }
 .tu-pair figure { flex: 1 1 0; min-width: 0; margin: 0; text-align: center; }
 .tu-pair figure > div { display: flex; justify-content: center; }
-.tu-pair figcaption { font-size: 17px; line-height: 1.45; margin: 12px auto 0; max-width: 340px; min-height: 50px; }
+.tu-pair figcaption { font-size: 16px; line-height: 1.45; margin: 10px auto 0; max-width: 340px; }
 .tu-row { text-align: center; }
 .tu-row .tu-step { font-weight: 600; min-height: 66px; max-width: 620px; margin: 0 auto 10px; }
 .tu-fig { margin-top: 20px; display: flex; justify-content: center; }
@@ -108,5 +107,4 @@
     .tu-post p, .tu-post li { font-size: 18px; line-height: 1.6; }
     .tu-pair { flex-direction: column; align-items: center; gap: 30px; }
     .tu-pair figure { flex: none; width: 100%; }
-    .tu-pair figcaption { min-height: 0; }
 }
