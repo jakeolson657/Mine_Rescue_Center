@@ -86,9 +86,11 @@
         <figure><div data-fig="twoRibs"></div><figcaption><b>Two unsafe ribs:</b> two rows, 5 feet or less apart. Start and end in a safe location within 1 foot of the unsafe roof (like Figure 2).</figcaption></figure></div>
 
     <h2 id="intersections">Intersections</h2>
-    <p>Corners are safe unless marked unsafe. To turn a corner, stay close to it: the corner is your rib. To go straight across, set two rows. If the team will also turn east or west, set more on that side. If the unsafe roof in the intersection is less than 5 feet long, timber the entire area the team will travel through.</p>
+    <p>Corners are safe unless marked unsafe. To turn a corner, stay close to it: the corner is your rib. To go through the intersection, work around the two corners on one side. If the unsafe roof in the intersection is less than 5 feet long, timber the entire area the team will travel through.</p>
     <div class="tu-pair"><figure><div data-fig="corner"></div><figcaption><b>Turning a corner:</b> one in a safe location within 1 foot of the unsafe roof, one under the unsafe roof, and one in a safe location within 1 foot around the corner.</figcaption></figure>
-        <figure><div data-fig="cross"></div><figcaption><b>Straight across:</b> two rows, 5 feet or less apart. Start and end in a safe location within 1 foot of the unsafe roof (like Figure 3).</figcaption></figure></div>
+        <figure><div data-fig="cross"></div><figcaption><b>Around both west corners:</b> 1 and 6 are in a safe location on the south and north sides. 3 and 4 are in a safe location in the west drift. 2 and 5 are under the unsafe roof.</figcaption></figure></div>
+    <p><b>Why go around the corners?</b> It opens three sides instead of two. The safe corners are support, so the team stays between them and the timbers. From there it can go north, turn into the west drift or go back south. Two rows straight across (Figure 3) also work, but they only open the south and north sides. To turn east or west from there, you have to set more timbers.</p>
+    <p>Pick the side you need to get into, and make sure both of its corners are safe. The other side, east in this drawing, is still unsafe until you timber it.</p>
     <p>You may set only the minimum to explore an intersection. Before you move air through it, make the sides in the air path safe too.</p>
 
     <h2 id="patients">Patients Under Unsafe Roof</h2>
@@ -128,10 +130,12 @@
             start: [w / 2, h - 1], dims: [[0, h + 1.8, w, h + 1.8]]
         }, extra || {});
     }
-    function cross() {
+    // A crossing with drifts w feet wide.
+    function cross(w) {
+        var a = 10, b = 10 + w, c = 20 + w;
         return {
-            outline: [[10, 0], [20, 0], [20, 10], [30, 10], [30, 20], [20, 20], [20, 30], [10, 30], [10, 20], [0, 20], [0, 10], [10, 10]],
-            open: [0, 3, 6, 9], unsafe: [[[10, 10], [20, 10], [20, 20], [10, 20]]], start: [15, 29], dims: [[10, 31.8, 20, 31.8]]
+            outline: [[a, 0], [b, 0], [b, a], [c, a], [c, b], [b, b], [b, c], [a, c], [a, b], [0, b], [0, a], [a, a]],
+            open: [0, 3, 6, 9], unsafe: [[[a, a], [b, a], [b, b], [a, b]]], start: [a + w / 2, c - 1], dims: [[a, c + 1.8, b, c + 1.8]]
         };
     }
     function short() { return drift(10, 20, [[0, 8], [10, 8], [10, 11], [0, 11]], [], { dims: [[0, 21.8, 10, 21.8], [11.5, 8, 11.5, 11]] }); }
@@ -142,8 +146,8 @@
         shortGood: [short(), [[5, 11.5], [5, 9.5], [5, 7.5]], { cells: true }],
         oneRib: [drift(14, 24, full, [[0, 7, 0, 17]]), [[9.5, 17.5], [9.5, 13.5], [9.5, 9.5], [9.5, 6.5]], { cells: true }],
         twoRibs: [drift(14, 24, full, [[0, 7, 0, 17], [14, 7, 14, 17]]), [[4.5, 17.5], [9.5, 17.5], [4.5, 13.5], [9.5, 13.5], [4.5, 9.5], [9.5, 9.5], [4.5, 6.5], [9.5, 6.5]], { cells: true }],
-        corner: [cross(), [[16, 20.5], [16.5, 16.5], [20.5, 16]], { cells: true }],
-        cross: [cross(), [[12.5, 20.5], [17.5, 20.5], [12.5, 16.5], [17.5, 16.5], [12.5, 12.5], [17.5, 12.5], [12.5, 9.5], [17.5, 9.5]], { cells: true }],
+        corner: [cross(12), [[18, 22.5], [18.5, 18.5], [22.5, 18]], { cells: true }],
+        cross: [cross(12), [[14, 22.5], [13.5, 18.5], [9.5, 18], [9.5, 14], [13.5, 13.5], [14, 9.5]], { cells: true }],   // worksheet problem 12
         patientSide: [patient([[0, 4], [6, 4], [6, 22], [0, 22]], 11, 90, 10), [[6.5, 15], [6.5, 10.5], [3.5, 15], [3.5, 10.5], [6.5, 19.5], [3.5, 19.5], [6.5, 6], [3.5, 6]], { cells: true, green: [4, 5, 6, 7] }],
         patientEnd: [patient([[0, 4], [4, 4], [4, 22], [0, 22]], 14, -90, 1.75), [[3.5, 22.5], [3.5, 17.75], [3.5, 13], [3.5, 8.25], [3.5, 3.5]], { cells: true, green: [3, 4] }],
         patientRib: [drift(15, 26, [[9, 6], [15, 6], [15, 20], [9, 20]], [[15, 6, 15, 20]], { start: [5, 25], patients: [{ x: 12, y: 11, dir: 90 }] }), [[8.5, 8.5], [8.5, 13.5], [13, 9], [13, 13]], { cells: true }]
