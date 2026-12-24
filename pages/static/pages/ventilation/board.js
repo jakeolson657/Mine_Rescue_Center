@@ -202,13 +202,19 @@
         Object.keys(p.bad || {}).forEach(function (e) {
             var q = ends(p, e), m = mid(q[0], q[1]), flat = Math.abs(q[0][1] - q[1][1]) < 0.01;
             var word = p.bad[e] === 'gas' ? 'GAS' : 'SMOKE';
-            var gas = p.bad[e] === 'gas', tx = m[0] + (flat ? (gas ? 0.2 : 0) : (gas ? 0.8 : 0.5)), ty = m[1] + (flat ? -0.48 : 0.12);
+            var gas = p.bad[e] === 'gas', at = m;
+            if (gas) {
+                // The gas symbol, a circle in a box, sits in the drift clear of the arrows
+                // and any curtain: at the closed end of a dead end, else near one end.
+                var tip = V.ends(e).map(function (n) { return p.edges.filter(function (f) { return V.ends(f).indexOf(n) >= 0; }).length === 1; });
+                at = mid(q[0], q[1], tip[0] ? 0 : tip[1] ? 1 : 0.08);
+            }
+            // The word goes beside it, in the pillar: below the top row, clear of the column letters.
+            var tx = flat ? (gas && (tip[0] || tip[1]) ? at[0] : m[0]) : m[0] + 0.5, ty = flat ? m[1] + (m[1] - 0.48 < b.y + 0.9 ? 0.7 : -0.48) : at[1] + 0.12;
             el('text', { x: tx, y: ty, class: 'vb-tag is-' + p.bad[e], 'text-anchor': flat ? 'middle' : 'start' }, svg, word);
             if (!gas) return;
-            // Gas mixture: a circle in a box.
-            var bx = tx - (flat ? 0.62 : 0.22), by = ty - 0.13;
-            el('rect', { x: bx - 0.17, y: by - 0.17, width: 0.34, height: 0.34, class: 'vb-gasbox' }, svg);
-            el('circle', { cx: bx, cy: by, r: 0.11, class: 'vb-gasbox' }, svg);
+            el('rect', { x: at[0] - 0.17, y: at[1] - 0.17, width: 0.34, height: 0.34, class: 'vb-gasbox' }, svg);
+            el('circle', { cx: at[0], cy: at[1], r: 0.11, class: 'vb-gasbox' }, svg);
         });
         // Smoke: a row of loops along the drift, over its whole extent.
         p.edges.forEach(function (e) {
