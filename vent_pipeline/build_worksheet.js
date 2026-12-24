@@ -420,7 +420,7 @@ function shorter(p, n, every) {
     var spots = [], shut = {};
     p.edges.forEach(function (e) {
         if (((p.fixed || {})[e] && p.fixed[e] !== 'blown') || (p.doors || {})[e] ||
-            (p.unexplored || []).indexOf(e) >= 0 || (p.hot || []).indexOf(e) >= 0 ||
+            (p.barricade || {}).edge === e || (p.unexplored || []).indexOf(e) >= 0 || (p.hot || []).indexOf(e) >= 0 ||
             V.ends(e).indexOf(p.intake) >= 0 || V.ends(e).indexOf(p.exhaust) >= 0) shut[e] = 1;
         else spots.push(e);
     });
@@ -489,6 +489,7 @@ maps.forEach(function (p, i) {
     (p.unexplored || []).concat(p.hot || []).concat(p.belt || []).concat([].concat.apply([], (p.goals || []).map(function (g) { return g.edges || []; }))).forEach(function (e) {
         if (!known[e]) { say('#' + p.n + ' unknown drift ' + e); bad++; }
     });
+    if (p.barricade && !known[p.barricade.edge]) { say('#' + p.n + ' unknown drift ' + p.barricade.edge); bad++; }
     [p.fab].concat(p.patients || [], p.equipment || [], p.fire || []).forEach(function (n) {
         if (n && !p.nodes[n]) { say('#' + p.n + ' unknown spot ' + n); bad++; }
     });

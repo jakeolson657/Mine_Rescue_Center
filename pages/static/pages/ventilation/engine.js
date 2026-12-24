@@ -37,7 +37,7 @@
     var TOGGLE = { door: 'doorOpen', doorOpen: 'door', check: 'checkDown', checkDown: 'check' };
     var REGULATOR = 0.12;   // a regulator passes this share of an open drift's air
     var MOVING = 0.04;      // air counts as moving above this share of the mine's air
-    var MOUTH = 0.25;       // line brattice needs this share moving past its mouth
+    var MOUTH = 0.25;       // line brattice passes grading only with this share moving past its mouth
     var REACH = 0.5;        // a "reach" goal wants this share unless it says otherwise
 
     function key(a, b) { return a + '-' + b; }
@@ -210,8 +210,9 @@
         var mouths = deadEnds(p, c), brattice = {}, bratticeOk = {};
         Object.keys(placed).forEach(function (e) {
             if (placed[e] !== 'brattice') return;
-            var m = mouths[e], ok = m != null && ends(e).indexOf(m) >= 0 && (through[m] || 0) >= MOUTH * total;
-            bratticeOk[e] = ok;
+            var m = mouths[e], ok = m != null && ends(e).indexOf(m) >= 0 && through[m] > 0;
+            // Any air moving past the mouth goes in and back out, but it takes enough of it to pass.
+            bratticeOk[e] = ok && through[m] >= MOUTH * total;
             if (!ok) return;
             // The whole dead end beyond this mouth drift gets air.
             Object.keys(mouths).forEach(function (f) {
@@ -380,7 +381,8 @@
             if (hot[e]) errors.push('A control was built in the fire area. It is too hot to work there. Build farther from the fire.');
             if (unexplored[e]) errors.push('A control was built in an unexplored area. Teams build only where they have explored.');
             if (ends(e).indexOf(p.intake) >= 0 || ends(e).indexOf(p.exhaust) >= 0) errors.push('Nothing can be built in the shafts.');
-            if (kind === 'brattice' && !s.bratticeOk[e]) errors.push('L' + NAMES.brattice.slice(1) + ' must be hung from the mouth of a dead end, where air is moving past.');
+            if (kind === 'brattice' && !s.bratticeOk[e] && s.brattice[e]) errors.push('Too little air is moving past the ' + NAMES.brattice + ' ' + place(p, e) + '. Send more air past the mouth of that dead end.');
+            else if (kind === 'brattice' && !s.bratticeOk[e]) errors.push('L' + NAMES.brattice.slice(1) + ' must be hung from the mouth of a dead end, where air is moving past.');
         });
         Object.keys(used).forEach(function (kind) {
             // No limit on how many: the page does not show one, and does not reward using fewer.

@@ -136,6 +136,8 @@
                 var d = unit(A, B), back = [-d[1] * hand, d[0] * hand], anchor = [-d[1] * sig, d[0] * sig];
                 var leaf = !list.some(function (f) { return near[f] === b; });
                 var from = a === m ? add(A, d, w) : A, to = leaf ? add(B, d, -0.4) : B;
+                // It runs up to a barricade, not through it.
+                if (p.barricade && p.barricade.edge === e) to = add(barricadeAt(p), d, -0.35);
                 var path = [from, to];
                 if (a === m) path.unshift(add(add(A, anchor, w), d, -w));
                 out.push({ e: e, path: path, from: from, to: to, back: back });
@@ -143,6 +145,10 @@
         });
         return out;
     }
+
+    // A barricade (p.barricade) stands part way along a drift, and the people are behind
+    // it: { edge, at, person, wall }, all as shares of the way from the edge's first end.
+    function barricadeAt(p, t) { var q = ends(p, p.barricade.edge); return mid(q[0], q[1], t == null ? p.barricade.at : t); }
 
     // Fill in the letters or numbers between the ones that have nodes.
     var GRID = /^[A-L]\d+$/;
@@ -297,7 +303,8 @@
         var c = s.controls;
         Object.keys(c).forEach(function (e) {
             if (!c[e] || p.edges.indexOf(e) < 0) return;
-            var q = ends(p, e), m = mid(q[0], q[1]);
+            // A stopping behind a barricade stands farther back, to leave room for the people.
+            var q = ends(p, e), m = p.barricade && p.barricade.edge === e ? barricadeAt(p, p.barricade.wall) : mid(q[0], q[1]);
             var mine = placed[e] && !V.TOGGLE[placed[e]];
             var flat = Math.abs(q[0][1] - q[1][1]) < 0.01, belt = beltReg(p, e, c, placed);
             // The belt regulator's R stands beside its triangles, clear of the air arrow on the other side.
@@ -346,9 +353,18 @@
         (p.patients || []).forEach(function (n) {
             var q = p.nodes[n];
             person(svg, q, 'vb-patient' + (V.nodeDirty(p, s, n) ? ' is-hit' : ''));
-            // Barricaded miners: the same live person mark, named so it reads as a barricade.
-            if (p.barricade) el('text', { x: q[0] + 0.38, y: q[1] + 0.1, class: 'vb-tag is-barricade', 'text-anchor': 'start' }, svg, 'BARRICADE');
         });
+
+        // A barricade: one line across the drift with a B on it (coal rules p. 52), the person behind it.
+        if (p.barricade) {
+            var be = p.barricade.edge, bq2 = ends(p, be), at2 = barricadeAt(p), front = V.ends(be)[0], level = Math.abs(bq2[0][1] - bq2[1][1]) < 0.01;
+            var bg = el('g', { transform: 'translate(' + at2[0] + ' ' + at2[1] + ') rotate(' + angle(bq2[0], bq2[1]) + ')' }, svg);
+            symbol(bg, 'temp');
+            el('text', { x: at2[0], y: at2[1] + 0.02, class: 'vb-r is-door' }, svg, 'B');
+            person(svg, barricadeAt(p, p.barricade.person), 'vb-patient' + (V.nodeDirty(p, s, front) ? ' is-hit' : ''));
+            el('text', level ? { x: (bq2[0][0] + bq2[1][0]) / 2, y: at2[1] - 0.42, class: 'vb-tag is-barricade is-small', 'text-anchor': 'middle' }
+                : { x: at2[0] + 0.5, y: at2[1] + 0.12, class: 'vb-tag is-barricade', 'text-anchor': 'start' }, svg, 'BARRICADE');
+        }
 
         // Air.
         if (opts.air !== false) {
@@ -373,7 +389,9 @@
                 // Off center where a control sits, so the arrow does not cover it.
                 var short = c[e] && Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]) < 1.5;
                 if (short) size = Math.min(size, 0.5);
-                arrow(airG, from, to, isShaft(p, e) ? 0.62 : short ? 0.1 : c[e] ? 0.22 : 0.5, cls, size);
+                // Between the shaft and the first crosscut, clear of both the shaft and the fresh air base.
+                if (isShaft(p, e)) size = 0.72;
+                arrow(airG, from, to, isShaft(p, e) ? (V.ends(e).indexOf(p.intake) >= 0 ? 0.575 : 0.425) : short ? 0.1 : c[e] ? 0.22 : 0.5, cls, size);
             });
         }
 
@@ -397,6 +415,7 @@
         var n = V.ends(e), what = { temp: 'temporary ' + wall, permanent: 'permanent ' + wall, blown: 'blown-out ' + wall, door: 'closed mine door', doorOpen: 'open mine door', regulator: 'regulator', seal: 'seal', check: 'check curtain, hung', checkDown: 'check curtain, down', boxcheck: 'box check', leak: 'damaged overcast, leaking' }[c[e]];
         if (placed[e] === 'brattice') what = V.names.brattice;
         if (beltReg(p, e, c, placed)) what = 'belt regulator';
+        if (p.barricade && p.barricade.edge === e) what = 'barricade' + (what ? ' and ' + what : '');
         return WAY + ' ' + (V.spot(e) || name(p, n[0]) + ' to ' + name(p, n[1])) + (what ? ', ' + what : ', open');
     }
 
@@ -425,6 +444,7 @@
             }
             if (placed[e]) { delete placed[e]; return paint(); }
             if ((p.fixed || {})[e] && p.fixed[e] !== 'blown') return say('There is already a ' + V.names[p.fixed[e]] + ' here.');
+            if (p.barricade && p.barricade.edge === e) return say('There is already a barricade here.');
             if (tool === 'remove') return;
             if (!(p.tools || {})[tool]) return say('This problem does not give you any ' + (V.names[tool] || tool) + 's.');
             placed[e] = tool;

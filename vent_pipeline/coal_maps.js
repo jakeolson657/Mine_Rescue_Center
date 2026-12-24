@@ -236,13 +236,13 @@ function coalMaps(h) {
         learn: ['smoke', 'linecurtain'],
         text: 'Get fresh air to the barricade and sweep out the methane.',
         fixed: merge(stoppings(['C7-E7', 'C3-E3', 'C1-E1']), { 'C5-E5': 'blown' }),
-        bad: { 'G9-G11': 'gas' }, patients: ['A13'], barricade: true, fab: 'A1',
+        bad: { 'G9-G11': 'gas' }, barricade: { edge: 'A11-A13', at: 0.5, person: 1 }, fab: 'A1',
         goals: [
-            { type: 'reach', edges: ['A11-A13'], share: ALL_CURTAIN, label: 'All of the air going past the barricade (A13), with no methane in it' },
+            { type: 'reach', edges: ['A11-A13'], share: ALL_CURTAIN, label: 'All of the air going past the barricade (A12), with no methane in it' },
             { type: 'flush', edges: ['G9-G11'], share: ALL_CURTAIN, label: 'All of the air through the methane in the dead end (G10)' }
         ],
         solution: { 'C5-E5': 'temp', 'C7-C9': 'temp', 'E7-E9': 'temp', 'A9-A11': 'brattice', 'G9-G11': 'brattice' },
-        note: 'It takes all of the airflow from at least one opening to ventilate a barricade or remove methane (Miscellaneous 4, page 9), so send everything past both dead ends. Build a temporary stopping at D5, where the permanent one was blown out. Close the C entry at C8, so all of the air goes up the A entry to A9. Close the E entry at E8, so all of it crosses the face to G9. Then hang a curtain into each dead end: from A9 to the barricade at A13, and from G9 to G11. The barricade gets the air first, before it picks up any methane.'
+        note: 'It takes all of the airflow from at least one opening to ventilate a barricade or remove methane (Miscellaneous 4, page 9), so send everything past both dead ends. Build a temporary stopping at D5, where the permanent one was blown out. Close the C entry at C8, so all of the air goes up the A entry to A9. Close the E entry at E8, so all of it crosses the face to G9. Then hang a curtain into each dead end: from A9 to the barricade at A12, and from G9 to G11. The barricade gets the air first, before it picks up any methane.'
     }));
 
     // ------------------------------------------------------------ Challenge
@@ -254,13 +254,13 @@ function coalMaps(h) {
         text: 'Clear the smoke without it reaching the barricade or changing the air into the unexplored area.',
         fixed: stoppings(['A3-C3', 'A5-C5', 'A7-C7', 'A9-C9', 'E7-G7', 'E5-G5', 'E3-G3', 'E1-G1']),
         unexplored: ['A1-A3', 'A3-A5', 'A5-A7', 'A7-A9', 'A9-A11', 'A1-C1', 'A11-C11'],
-        bad: { 'C9-E9': 'smoke' }, barricade: true, fab: 'C1', patients: ['E5'],
+        bad: { 'C9-E9': 'smoke' }, barricade: { edge: 'E5-G5', at: 0.21, person: 0.49, wall: 0.76 }, fab: 'C1',
         goals: [
             { type: 'flush', edges: ['C9-E9'], share: ALL, label: 'All of the air through the smoke (D9)' },
-            { type: 'clean', nodes: ['E5'], label: 'No smoke at the barricade (E5)' }
+            { type: 'clean', nodes: ['E5'], label: 'No smoke in front of the barricade (E5)' }
         ],
         solution: { 'E7-E9': 'temp', 'C11-E11': 'temp' },
-        note: 'Closing the E entry at E8 turns its air back to the C entry and keeps the smoke away from the barricade at E5. Closing the face crosscut at D11 turns the air coming out of the unexplored area down to C9. All of the air then crosses the smoke from C9 to E9 and carries it out the G and I entries to the return. The A entry keeps the same fresh air it had, so nothing changes in the unexplored area and no smoke goes through it.'
+        note: 'Closing the E entry at E8 turns its air back to the C entry and keeps the smoke away from the barricade at F5. Closing the face crosscut at D11 turns the air coming out of the unexplored area down to C9. All of the air then crosses the smoke from C9 to E9 and carries it out the G and I entries to the return. The A entry keeps the same fresh air it had, so nothing changes in the unexplored area and no smoke goes through it.'
     }));
 
     var sealFire = fireIn(panel(4, 5), 'A5-A7', 'F');
