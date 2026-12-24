@@ -317,24 +317,70 @@
         });
     }
 
+    // The letters and numbers on the map. A row with a crosscut (or a column with an
+    // entry) gets one, and so does the space between two of them. A dead end with
+    // nothing crossing it is one space, however long it is: 9, then 10 all the way up.
+    // Node ids keep their own chessboard names; this turns them into the ones shown.
+    // Returns { row, col }, each { name: {id index: shown}, marks: [[shown, position]] }.
+    var COLS = 'ABCDEFGHIJKL', GRID = /^[A-L]\d+$/;
+    function grid(p) {
+        function axis(k, index, shown) {
+            var at = {}, lane = {};
+            Object.keys(p.nodes).forEach(function (n) { if (GRID.test(n)) at[index(n)] = p.nodes[n][k]; });
+            p.edges.forEach(function (e) {
+                var n = ends(e), a = p.nodes[n[0]], b = p.nodes[n[1]];
+                if (Math.abs(a[k] - b[k]) > 0.01) return;
+                n.forEach(function (x) { if (GRID.test(x)) lane[index(x)] = 1; });
+            });
+            var all = Object.keys(at).map(Number), lanes = Object.keys(lane).map(Number).sort(function (a, b) { return a - b; });
+            var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), first = lanes[0], last = lanes[lanes.length - 1];
+            var out = { name: {}, marks: [] }, count = 0, i;
+            // One name for everything from id a to id b, written at position pos.
+            function mark(a, b, pos) {
+                var s = shown(count++);
+                for (i = a; i <= b; i++) out.name[i] = s;
+                out.marks.push([s, pos]);
+            }
+            // Next to the last crosscut or entry, one step along the dead end.
+            if (lo < first) mark(lo, first - 1, at[first] + Math.sign(at[lo] - at[first]));
+            lanes.forEach(function (l, j) {
+                mark(l, l, at[l]);
+                if (l !== last) mark(l + 1, lanes[j + 1] - 1, (at[l] + at[lanes[j + 1]]) / 2);
+            });
+            if (hi > last) mark(last + 1, hi, at[last] + Math.sign(at[hi] - at[last]));
+            return out;
+        }
+        return {
+            col: axis(0, function (n) { return COLS.indexOf(n[0]); }, function (i) { return COLS[i]; }),
+            row: axis(1, function (n) { return +n.slice(1); }, function (i) { return String(i + 1); })
+        };
+    }
+    // The name shown for a node, or the plain words for one with a label ("the fire").
+    function nodeName(p, n) {
+        if ((p.labels || {})[n]) return p.labels[n];
+        if (!GRID.test(n)) return n;
+        var g = grid(p);
+        return g.col.name[COLS.indexOf(n[0])] + g.row.name[+n.slice(1)];
+    }
     // The one name of a whole drift ("D3" for C3-E3), or null for part of one (beside a fire, say).
-    var COLS = 'ABCDEFGHIJKL';
-    function spot(e) {
+    function spot(p, e) {
         var n = ends(e).map(function (x) { return x.replace(/o$/, ''); });
-        if (!/^[A-L]\d+$/.test(n[0]) || !/^[A-L]\d+$/.test(n[1])) return null;
+        if (!GRID.test(n[0]) || !GRID.test(n[1])) return null;
         var c = [COLS.indexOf(n[0][0]), COLS.indexOf(n[1][0])], r = [+n[0].slice(1), +n[1].slice(1)];
-        return Math.abs(c[0] - c[1]) + Math.abs(r[0] - r[1]) === 2 ? COLS[(c[0] + c[1]) / 2] + (r[0] + r[1]) / 2 : null;
+        if (Math.abs(c[0] - c[1]) + Math.abs(r[0] - r[1]) !== 2) return null;
+        var g = grid(p);
+        return g.col.name[(c[0] + c[1]) / 2] + g.row.name[(r[0] + r[1]) / 2];
     }
     function place(p, e) {
-        var n = ends(e).map(function (x) { return (p.labels || {})[x] || x; });
-        return spot(e) ? 'at ' + spot(e) : 'between ' + n[0] + ' and ' + n[1];
+        var n = ends(e).map(function (x) { return nodeName(p, x); });
+        return spot(p, e) ? 'at ' + spot(p, e) : 'between ' + n[0] + ' and ' + n[1];
     }
 
     // What explosive gas could set off right now: battery-powered equipment it
     // reaches, or a fire that is not sealed and has it passing over or by.
     function ignition(p, s) {
         var n = (p.equipment || []).filter(function (x) { return nodeGas(p, s, x); })[0];
-        if (n) return 'the battery-powered equipment at ' + n;
+        if (n) return 'the battery-powered equipment at ' + nodeName(p, n);
         return (p.fire || []).some(function (f) {
             if (s.fires[f] === 'sealed') return false;
             return nodeGas(p, s, f) || p.edges.some(function (e) {
@@ -446,7 +492,7 @@
 
     var NAMES = { temp: 'temporary bulkhead', brattice: 'line brattice', regulator: 'regulator' };
 
-    var api = { solve: solve, grade: grade, key: key, ends: ends, names: NAMES, nodeDirty: nodeDirty, nodeGas: nodeGas, spot: spot, TOGGLE: TOGGLE, REACH: REACH, MOUTH: MOUTH };
+    var api = { solve: solve, grade: grade, key: key, ends: ends, names: NAMES, nodeDirty: nodeDirty, nodeGas: nodeGas, spot: spot, grid: grid, nodeName: nodeName, TOGGLE: TOGGLE, REACH: REACH, MOUTH: MOUTH };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.VentEngine = api;
 })(this);

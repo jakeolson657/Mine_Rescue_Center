@@ -12,7 +12,6 @@
     'use strict';
     var NS = 'http://www.w3.org/2000/svg', V = window.VentEngine;
     var W = 0.62;             // drift width, in grid units (2 units between crosscuts)
-    var COLS = 'ABCDEFGHIJKL';
     var COAL = false, WAY = 'Opening';
 
     function el(n, a, parent, text) {
@@ -150,15 +149,7 @@
     // it: { edge, at, person, wall }, all as shares of the way from the edge's first end.
     function barricadeAt(p, t) { var q = ends(p, p.barricade.edge); return mid(q[0], q[1], t == null ? p.barricade.at : t); }
 
-    // Fill in the letters or numbers between the ones that have nodes.
     var GRID = /^[A-L]\d+$/;
-    function between(at, toIndex, toName) {
-        var known = Object.keys(at).map(toIndex).sort(function (a, b) { return a - b; });
-        known.slice(1).forEach(function (b, k) {
-            var a = known[k], pa = at[toName(a)], pb = at[toName(b)];
-            for (var i = a + 1; i < b; i++) at[toName(i)] = pa + (pb - pa) * (i - a) / (b - a);
-        });
-    }
     // Draw the mine. placed: the trainee's controls. opts: { air: true, picked, live }.
     function draw(host, p, placed, opts) {
         opts = opts || {};
@@ -177,22 +168,11 @@
             p.edges.forEach(function (e) { if (V.ends(e).indexOf(f) >= 0 && s.dirty[e]) smoky[e] = 'smoke'; });
         });
 
-        // Column letters and row numbers, so every opening and pillar has a name.
-        var cols = {}, rows = {};
-        Object.keys(p.nodes).forEach(function (n) {
-            if (!GRID.test(n)) return;
-            cols[n[0]] = p.nodes[n][0];
-            rows[n.slice(1)] = p.nodes[n][1];
-        });
-        // Entries and crosscuts take every other letter and number; the pillars
-        // and drifts between them take the rest, so each has a name of its own.
-        between(cols, function (c) { return COLS.indexOf(c); }, function (i) { return COLS[i]; });
-        between(rows, Number, String);
-        var top = Math.min.apply(null, Object.keys(rows).map(function (r) { return rows[r]; }));
-        var left = Math.min.apply(null, Object.keys(cols).map(function (c) { return cols[c]; }));
-        Object.keys(cols).forEach(function (c) { el('text', { x: cols[c], y: b.y + 0.55, class: 'vb-grid' }, svg, c); });
+        // Column letters and row numbers, so every opening and pillar has a name (V.grid).
+        var grid = V.grid(p);
+        grid.col.marks.forEach(function (c) { el('text', { x: c[1], y: b.y + 0.55, class: 'vb-grid' }, svg, c[0]); });
         // At the map's left edge, so a dead end running west of the first entry stays clear of them.
-        Object.keys(rows).forEach(function (r) { el('text', { x: Math.min(left - 1.05, b.x + 0.45), y: rows[r] + 0.17, class: 'vb-grid' }, svg, r); });
+        grid.row.marks.forEach(function (r) { el('text', { x: b.x + 0.45, y: r[1] + 0.17, class: 'vb-grid' }, svg, r[0]); });
 
         // Drifts: a black outline under a light fill, so crossings join cleanly.
         var under = el('g', {}, svg), fill = el('g', {}, svg);
@@ -409,14 +389,13 @@
         return { svg: svg, state: s, hits: hits };
     }
 
-    function name(p, n) { return (p.labels || {})[n] || n; }
     function label(p, e, c, placed) {
         var wall = COAL ? 'stopping' : 'bulkhead';
         var n = V.ends(e), what = { temp: 'temporary ' + wall, permanent: 'permanent ' + wall, blown: 'blown-out ' + wall, door: 'closed mine door', doorOpen: 'open mine door', regulator: 'regulator', seal: 'seal', check: 'check curtain, hung', checkDown: 'check curtain, down', boxcheck: 'box check', leak: 'damaged overcast, leaking' }[c[e]];
         if (placed[e] === 'brattice') what = V.names.brattice;
         if (beltReg(p, e, c, placed)) what = 'belt regulator';
         if (p.barricade && p.barricade.edge === e) what = 'barricade' + (what ? ' and ' + what : '');
-        return WAY + ' ' + (V.spot(e) || name(p, n[0]) + ' to ' + name(p, n[1])) + (what ? ', ' + what : ', open');
+        return WAY + ' ' + (V.spot(p, e) || V.nodeName(p, n[0]) + ' to ' + V.nodeName(p, n[1])) + (what ? ', ' + what : ', open');
     }
 
     function Board(host, p, opts) {

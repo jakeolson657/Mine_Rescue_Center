@@ -61,7 +61,7 @@ function coalMaps(h) {
         bad: { 'C9-C11': 'gas' }, fab: 'A1',
         goals: [{ type: 'flush', edges: ['C9-C11'], share: ALL_CURTAIN, label: 'All of the air through the methane at the face (C10)' }],
         solution: { 'C9-C11': 'brattice' },
-        note: 'Line curtain is hung from the last open crosscut at C9 up toward the face at C11. Intake air crossing from A9 goes up one side of it, sweeps the face, and comes back down the other side and on to E9 and the return.'
+        note: 'Line curtain is hung from the last open crosscut at C9 up toward the face at C10. Intake air crossing from A9 goes up one side of it, sweeps the face, and comes back down the other side and on to E9 and the return.'
     }));
 
     // An air lock: two doors close together in the crosscut between C3 and E3.
@@ -139,7 +139,7 @@ function coalMaps(h) {
             { type: 'flush', edges: ['E9-E11'], share: ALL_CURTAIN, label: 'All of the air through the methane at the E face (E10)' }
         ],
         solution: { 'C9-C11': 'brattice', 'E9-E11': 'brattice' },
-        note: 'Each dead end needs its own line curtain: one from C9 to C11 and one from E9 to E11. The E face is on the return side, but air moving across the face crosscut past E9 still sweeps it, and the methane goes straight out the E and G returns.'
+        note: 'Each dead end needs its own line curtain: one from C9 up into C10 and one from E9 up into E10. The E face is on the return side, but air moving across the face crosscut past E9 still sweeps it, and the methane goes straight out the E and G returns.'
     }));
 
     problem(merge(panel(4, 5), {
@@ -162,7 +162,7 @@ function coalMaps(h) {
         bad: { 'C9-C11': 'gas' }, equipment: ['G9'], fab: 'A1',
         goals: [{ type: 'flush', edges: ['C9-C11'], share: ALL_CURTAIN, label: 'All of the air through the methane at the C face (C10)' }],
         solution: { 'E9-G9': 'temp', 'C9-C11': 'brattice' },
-        note: 'Order matters. Build the temporary stopping at F9 first, so no air moves past the scoop at G9. Then hang the curtain from C9 to C11, and the methane goes down the E entry instead. Hang the curtain first and the methane crosses the face to the scoop before the stopping is up. A stopping at G8 works too.'
+        note: 'Order matters. Build the temporary stopping at F9 first, so no air moves past the scoop at G9. Then hang the curtain from C9 up into C10, and the methane goes down the E entry instead. Hang the curtain first and the methane crosses the face to the scoop before the stopping is up. A stopping at G8 works too.'
     }));
 
     // ------------------------------------------------------------ Hard
@@ -238,11 +238,11 @@ function coalMaps(h) {
         fixed: merge(stoppings(['C7-E7', 'C3-E3', 'C1-E1']), { 'C5-E5': 'blown' }),
         bad: { 'G9-G11': 'gas' }, barricade: { edge: 'A11-A13', at: 0.5, person: 1 }, fab: 'A1',
         goals: [
-            { type: 'reach', edges: ['A11-A13'], share: ALL_CURTAIN, label: 'All of the air going past the barricade (A12), with no methane in it' },
+            { type: 'reach', edges: ['A11-A13'], share: ALL_CURTAIN, label: 'All of the air going past the barricade (A10), with no methane in it' },
             { type: 'flush', edges: ['G9-G11'], share: ALL_CURTAIN, label: 'All of the air through the methane in the dead end (G10)' }
         ],
         solution: { 'C5-E5': 'temp', 'C7-C9': 'temp', 'E7-E9': 'temp', 'A9-A11': 'brattice', 'G9-G11': 'brattice' },
-        note: 'It takes all of the airflow from at least one opening to ventilate a barricade or remove methane (Miscellaneous 4, page 9), so send everything past both dead ends. Build a temporary stopping at D5, where the permanent one was blown out. Close the C entry at C8, so all of the air goes up the A entry to A9. Close the E entry at E8, so all of it crosses the face to G9. Then hang a curtain into each dead end: from A9 to the barricade at A12, and from G9 to G11. The barricade gets the air first, before it picks up any methane.'
+        note: 'It takes all of the airflow from at least one opening to ventilate a barricade or remove methane (Miscellaneous 4, page 9), so send everything past both dead ends. Build a temporary stopping at D5, where the permanent one was blown out. Close the C entry at C8, so all of the air goes up the A entry to A9. Close the E entry at E8, so all of it crosses the face to G9. Then hang a curtain into each dead end: from A9 to the barricade in A10, and from G9 up into G10. The barricade gets the air first, before it picks up any methane.'
     }));
 
     // ------------------------------------------------------------ Challenge
@@ -305,7 +305,7 @@ function coalMaps(h) {
             { type: 'seal', fires: ['F'], label: 'Every way to the fire closed' }
         ],
         solution: { 'E7-F': 'temp', 'F-G7': 'temp', 'E11-G11': 'temp', 'C5-E5': 'temp', 'C11-C13': 'brattice' },
-        note: 'Work it one hazard at a time. Seal the fire first, with a temporary stopping on each side of it, from E7 and from G7, because the methane will go down the E entry right past it. Close the face crosscut at F11 so no air carries methane past the scoop at G11. Then build a temporary stopping at D5, where the permanent one was blown out, to send the air up to the face. Hang the curtain from C11 to C13 last, once nothing the methane passes can set it off.'
+        note: 'Work it one hazard at a time. Seal the fire first, with a temporary stopping on each side of it, from E7 and from G7, because the methane will go down the E entry right past it. Close the face crosscut at F11 so no air carries methane past the scoop at G11. Then build a temporary stopping at D5, where the permanent one was blown out, to send the air up to the face. Hang the curtain from C11 up into C12 last, once nothing the methane passes can set it off.'
     }));
 }
 if (typeof module !== 'undefined' && module.exports) module.exports = coalMaps; else window.VENT_COAL_MAPS = coalMaps;

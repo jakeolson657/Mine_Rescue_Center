@@ -17,7 +17,9 @@
  * so where they cross is A1, C5 and so on, the piece of drift between C5 and E5
  * is D5, the piece between C3 and C5 is C4, and the pillars are B2, D4... In the
  * code a drift is named by its two ends, west or outby end first: "C5-E5",
- * "C3-C5". Wording for trainees uses its own name, D5 or C4.
+ * "C3-C5". Wording for trainees uses the name shown on the map (V.grid): D5 or C4,
+ * and one number or letter for a whole dead end, so letters move up a place when
+ * a dead end runs west of the first entry.
  *
  * A fire sits at one spot in a drift (fireIn), splitting it into two named
  * halves, "A5-F" and "F-C5". Where airways cross, an overcast or undercast
@@ -150,7 +152,7 @@ problem(merge(dead, {
     bad: { 'C9-C11': 'gas' }, fab: 'A1',
     goals: [{ type: 'flush', edges: ['C9-C11'], label: 'Air moving through the methane in the dead end (C10)' }],
     solution: { 'C9-C11': 'brattice' },
-    note: 'Hang line brattice from the mouth of the dead end at C9 up toward the face at C11. Air crossing the face crosscut from A9 goes up one side of it, through the methane, then back down the other side and on to E9 and the exhaust.'
+    note: 'Hang line brattice from the mouth of the dead end at C9 up toward the face at C10. Air crossing the face crosscut from A9 goes up one side of it, through the methane, then back down the other side and on to E9 and the exhaust.'
 }));
 
 var stope = addNode(panel(4, 5, { west: 1 }), 'A5', [-2, 4], 'C5');
@@ -162,7 +164,7 @@ problem(merge(stope, {
     patients: ['A5'], fab: 'C1',
     goals: [{ type: 'reach', nodes: ['A5'], label: 'Fresh air moving past the survivor (A5)' }],
     solution: { 'C5-A5': 'brattice' },
-    note: 'Line brattice hung from the mouth at C5 carries fresh air all the way to the survivor at the far end and back out. The intake air moving up the C entry past C5 is what feeds it.'
+    note: 'Line brattice hung from the mouth at B5 carries fresh air all the way to the survivor at the far end and back out. The intake air moving up the B entry past B5 is what feeds it.'
 }));
 
 // ---------------------------------------------------------------- Medium
@@ -229,9 +231,9 @@ problem(merge(door, {
     text: 'Clear the smoke in front of the door.',
     fixed: bulkheads(['G7-I7', 'G5-I5', 'G3-I3', 'G1-I1']), doors: { 'C5-A5': 'door' },
     bad: { 'E5-C5': 'smoke' }, fab: 'E1',
-    goals: [{ type: 'flush', edges: ['E5-C5'], share: 0.495, label: 'All of the air going past the door (D5)' }],
+    goals: [{ type: 'flush', edges: ['E5-C5'], share: 0.495, label: 'All of the air going past the door (A5)' }],
     solution: { 'E5-C5': 'brattice', 'G3-G5': 'temp' },
-    note: 'Leave the door shut. The rules treat an airtight structure with smoke in front of it like a barricade, so clear the smoke before the door is opened (pages 21 and 24). Clearing it takes all of the air (page 25), so close the G entry at G4. Everything then goes up the E entry past E5, and the line brattice from E5 carries it to the door and back. Closing G at G6 works too.'
+    note: 'Leave the door shut. The rules treat an airtight structure with smoke in front of it like a barricade, so clear the smoke before the door is opened (pages 21 and 24). Clearing it takes all of the air (page 25), so close the D entry at D4. Everything then goes up the B entry past B5, and the line brattice from B5 carries it to the door and back. Closing the D entry at D6 works too.'
 }));
 
 var scoop = addNode(panel(4, 5, { west: 1 }), 'A5', [-2, 4], 'C5');
@@ -241,9 +243,9 @@ problem(merge(scoop, {
     text: 'Flush out the methane without carrying it to the scoop.',
     fixed: bulkheads(['E7-G7', 'E5-G5', 'E3-G3', 'E1-G1']),
     bad: { 'C5-A5': 'gas' }, equipment: ['C9'], fab: 'C1',
-    goals: [{ type: 'flush', edges: ['C5-A5'], label: 'Air moving through the methane in the dead end (B5)' }],
+    goals: [{ type: 'flush', edges: ['C5-A5'], label: 'Air moving through the methane in the dead end (A5)' }],
     solution: { 'C9-E9': 'temp', 'C5-A5': 'brattice' },
-    note: 'Order matters. Build the temporary bulkhead at D9 first, so no air moves past the scoop at C9. Then hang the brattice from C5, and the methane crosses to the E entry through D7 instead. Hang the brattice first and the methane goes up the C entry to the scoop before the bulkhead is up. A bulkhead at C8 works too.'
+    note: 'Order matters. Build the temporary bulkhead at C9 first, so no air moves past the scoop at B9. Then hang the brattice from B5, and the methane crosses to the D entry through C7 instead. Hang the brattice first and the methane goes up the B entry to the scoop before the bulkhead is up. A bulkhead at B8 works too.'
 }));
 
 // ---------------------------------------------------------------- Hard
@@ -286,7 +288,7 @@ problem(merge(two, {
     bad: { 'G9-G11': 'gas' }, fab: 'A1',
     goals: [{ type: 'flush', edges: ['G9-G11'], label: 'Air moving through the methane in the dead end (G10)' }],
     solution: { 'C7-E7': 'temp', 'G9-G11': 'brattice' },
-    note: 'Line brattice works only if air is moving past the mouth of the dead end. First build a temporary bulkhead at D7, where the permanent one was blown out, so the air goes on to the face and across from E9 to G9. Then hang the brattice from G9 up to G11.'
+    note: 'Line brattice works only if air is moving past the mouth of the dead end. First build a temporary bulkhead at D7, where the permanent one was blown out, so the air goes on to the face and across from E9 to G9. Then hang the brattice from G9 up into G10.'
 }));
 
 problem(merge(panel(4, 5), {
@@ -312,7 +314,7 @@ problem(merge(gasFire, {
         { type: 'seal', fires: ['F'], label: 'Every way to the fire closed (F5)' }
     ],
     solution: { 'E5-F': 'temp', 'F-G5': 'temp', 'G9-G11': 'brattice' },
-    note: 'Order matters. Seal the fire first, with a temporary bulkhead on each side of it, from E5 and from G5. When a fire is out of control, every way to it has to be sealed or regulated (page 25), and this problem asks for a seal. Then hang the brattice from G9 to G11, which sends the methane down the G entry. Hang it first and the methane goes down past the open fire at F5.'
+    note: 'Order matters. Seal the fire first, with a temporary bulkhead on each side of it, from E5 and from G5. When a fire is out of control, every way to it has to be sealed or regulated (page 25), and this problem asks for a seal. Then hang the brattice from G9 up into G10, which sends the methane down the G entry. Hang it first and the methane goes down past the open fire at F5.'
 }));
 
 // ---------------------------------------------------------------- Challenge
@@ -371,12 +373,12 @@ problem(merge(contest, {
     fixed: merge(bulkheads(['E9-G9', 'E7-G7', 'E3-G3', 'E1-G1']), { 'E5-G5': 'blown' }),
     bad: { 'C9-A9': 'gas' }, equipment: ['C11'], fab: 'C1',
     goals: [
-        { type: 'flush', edges: ['C9-A9'], label: 'Air moving through the methane in the dead end (B9)' },
-        { type: 'flush', edges: ['E11-G11'], share: 0.5, label: 'At least half the air across the face crosscut (F11)' },
+        { type: 'flush', edges: ['C9-A9'], label: 'Air moving through the methane in the dead end (A9)' },
+        { type: 'flush', edges: ['E11-G11'], share: 0.5, label: 'At least half the air across the face crosscut (E11)' },
         { type: 'seal', fires: ['F'], label: 'Every way to the fire closed' }
     ],
     solution: { 'G9-F': 'temp', 'F-I9': 'temp', 'C11-E11': 'temp', 'E5-G5': 'temp', 'C9-A9': 'brattice' },
-    note: 'Work it one hazard at a time, and move the methane last. Seal the fire crosscut on both sides, from G9 and from I9, because the methane will go down the G entry right past it. When a fire is out of control, every way to it has to be sealed or regulated (page 25), and this problem asks for a seal. Close the crosscut at D11 so no air moves past the scoop at C11. Build a temporary bulkhead at F5, where the permanent one was blown out, to send the air to the face. Hang the brattice from C9 last, and the methane crosses to the E entry through D9 and goes out.'
+    note: 'Work it one hazard at a time, and move the methane last. Seal the fire crosscut on both sides, from F9 and from H9, because the methane will go down the F entry right past it. When a fire is out of control, every way to it has to be sealed or regulated (page 25), and this problem asks for a seal. Close the crosscut at C11 so no air moves past the scoop at B11. Build a temporary bulkhead at E5, where the permanent one was blown out, to send the air to the face. Hang the brattice from B9 last, and the methane crosses to the D entry through C9 and goes out.'
 }));
 
 }
