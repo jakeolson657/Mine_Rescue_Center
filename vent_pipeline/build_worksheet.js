@@ -101,9 +101,8 @@ function splitPanel(rows, kind) {
 }
 
 var maps = [], SEARCH = 'search';
-// Every problem offers temporary stoppings and line curtain, so the tools never
-// give the answer away. A problem lists only what it adds, such as a regulator.
-function problem(p) { p.kind = 'map'; p.tools = merge({ temp: 1, brattice: 1 }, p.tools); maps.push(p); return p; }
+// Every problem offers every tool, so the tools never give the answer away.
+function problem(p) { p.kind = 'map'; p.tools = { temp: 1, brattice: 1, regulator: 1 }; maps.push(p); return p; }
 
 function mnmMaps() {
 // ---------------------------------------------------------------- Easy
@@ -243,7 +242,7 @@ problem(merge(reg, {
     level: 'Hard', title: 'Share the air',
     text: 'Ventilate both crews.',
     fixed: bulkheads(['C7-E7', 'C3-E3', 'C1-E1']),
-    crews: ['C5-E5', 'C9-E9'], fab: 'A1', tools: { regulator: 1 },
+    crews: ['C5-E5', 'C9-E9'], fab: 'A1',
     goals: [
         { type: 'reach', edges: ['C5-E5'], share: 0, label: 'Some fresh air for the crew in the crosscut at D5' },
         { type: 'reach', edges: ['C9-E9'], share: 0.6, label: 'Most of the air for the face crew (D9)' }
@@ -289,7 +288,7 @@ problem(merge(panel(4, 5), {
 var gasFire = fireIn(addNode(panel(4, 5), 'G11', [6, -2], 'G9'), 'E5-G5', 'F');
 problem(merge(gasFire, {
     level: 'Hard', title: 'Methane in a dead end, fire in the return',
-    text: 'Flush out the methane without carrying it over the fire.',
+    text: 'Seal the fire and flush out the methane.',
     fixed: bulkheads(['C7-E7', 'C5-E5', 'C3-E3', 'C1-E1']),
     bad: { 'G9-G11': 'gas' }, fab: 'A1',
     goals: [
@@ -297,7 +296,7 @@ problem(merge(gasFire, {
         { type: 'seal', fires: ['F'], label: 'Every way to the fire closed (F5)' }
     ],
     solution: { 'E5-F': 'temp', 'F-G5': 'temp', 'G9-G11': 'brattice' },
-    note: 'Order matters. Seal the fire first, with a temporary bulkhead on each side of it, from E5 and from G5: every way to an out-of-control fire must be sealed or regulated (page 25). Then hang the brattice from G9 to G11, which sends the methane down the G entry. Hang it first and the methane goes down past the open fire at row 5. Never move explosive gas over a fire.'
+    note: 'Order matters. Seal the fire first, with a temporary bulkhead on each side of it, from E5 and from G5: every way to an out-of-control fire must be sealed or regulated (page 25), and this problem asks for a seal. Then hang the brattice from G9 to G11, which sends the methane down the G entry. Hang it first and the methane goes down past the open fire at row 5. Never move explosive gas over a fire.'
 }));
 
 // ---------------------------------------------------------------- Challenge
@@ -335,7 +334,7 @@ problem(merge(panel(4, 5), {
     level: 'Challenge', title: 'Three crews, one blown bulkhead',
     text: 'Ventilate all three crews.',
     fixed: merge(bulkheads(['C1-E1']), { 'C3-E3': 'blown' }),
-    crews: ['C5-E5', 'C7-E7', 'C9-E9'], fab: 'A1', tools: { regulator: 1 },
+    crews: ['C5-E5', 'C7-E7', 'C9-E9'], fab: 'A1',
     goals: [
         { type: 'reach', edges: ['C7-E7'], share: 0, label: 'Some fresh air for the crew in the crosscut at D7' },
         { type: 'reach', edges: ['C5-E5'], share: 0, label: 'Some fresh air for the crew in the crosscut at D5' },
@@ -348,7 +347,7 @@ problem(merge(panel(4, 5), {
 var contest = fireIn(addNode(panel(4, 6, { west: 1 }), 'A9', [-2, 2], 'C9'), 'G9-I9', 'F');
 problem(merge(contest, {
     level: 'Challenge', title: 'Methane, a scoop, a fire and a blown bulkhead',
-    text: 'Flush out the methane and send most of the air to the face, without carrying methane to the scoop or over the fire.',
+    text: 'Seal the fire, flush out the methane and send most of the air to the face, without carrying methane to the scoop.',
     fixed: merge(bulkheads(['E9-G9', 'E7-G7', 'E3-G3', 'E1-G1']), { 'E5-G5': 'blown' }),
     bad: { 'C9-A9': 'gas' }, equipment: ['C11'], fab: 'C1',
     goals: [
@@ -357,7 +356,7 @@ problem(merge(contest, {
         { type: 'seal', fires: ['F'], label: 'Every way to the fire closed' }
     ],
     solution: { 'G9-F': 'temp', 'F-I9': 'temp', 'C11-E11': 'temp', 'E5-G5': 'temp', 'C9-A9': 'brattice' },
-    note: 'Work it one hazard at a time, and move the methane last. Seal the fire crosscut on both sides, from G9 and from I9: every way to an out-of-control fire must be sealed or regulated (page 25), and the methane will go down the return. Close the crosscut at D11 so no air moves past the scoop at C11. Build a temporary bulkhead at F5, where the blown one was, to send the air to the face. Then hang the brattice at C9, and the methane goes over to the E entry at row 9 and out.'
+    note: 'Work it one hazard at a time, and move the methane last. Seal the fire crosscut on both sides, from G9 and from I9: every way to an out-of-control fire must be sealed or regulated (page 25), and this problem asks for a seal. The methane will go down the return, right past it. Close the crosscut at D11 so no air moves past the scoop at C11. Build a temporary bulkhead at F5, where the blown one was, to send the air to the face. Then hang the brattice at C9, and the methane goes over to the E entry at row 9 and out.'
 }));
 
 }
@@ -371,47 +370,77 @@ function combos(list, k, start, acc, out) {
     if (acc.length === k) { out.push(acc.slice()); return; }
     for (var i = start; i < list.length; i++) { acc.push(list[i]); combos(list, k, i + 1, acc, out); acc.pop(); }
 }
+// Could the fire goals be met with these stoppings? Only stoppings close off a fire.
+function firesShut(p, base) {
+    var need = [];
+    (p.goals || []).forEach(function (g) { if (g.type === 'seal') need = need.concat(g.fires); });
+    if (!need.length) return true;
+    var c = merge(p.fixed, p.doors, base), shutBy = { temp: 1, permanent: 1, door: 1, seal: 1, check: 1 };
+    return need.every(function (f) {
+        var seen = {}, stack = [f];
+        seen[f] = 1;
+        while (stack.length) {
+            var x = stack.pop();
+            if (x === p.intake || x === p.exhaust) return false;
+            p.edges.forEach(function (e) {
+                if (shutBy[c[e]]) return;
+                var n = V.ends(e), i = n.indexOf(x);
+                if (i >= 0 && !seen[n[1 - i]]) { seen[n[1 - i]] = 1; stack.push(n[1 - i]); }
+            });
+        }
+        return true;
+    });
+}
 // Every way to use the tools with fewer than n controls; returns the first that passes,
-// or with `every`, all that pass with the fewest controls. Line curtain never changes
-// where the dead ends are, and is an error anywhere but the mouth of one, so the
-// stoppings and regulators are placed first and curtain is tried only where it can hang.
+// or with `every`, all that pass with the fewest controls. Exact, but skips builds that
+// cannot pass. Stoppings go first: they alone seal fires and make dead ends. Each dead
+// end with a goal in it needs its own line curtain, which is an error anywhere but at
+// the mouth of a dead end. Regulators fill what is left.
 function shorter(p, n, every) {
     var spots = [], shut = {};
-    var tools = Object.keys(p.tools || {}).filter(function (t) { return t !== 'brattice'; });
     p.edges.forEach(function (e) {
-        if (((p.fixed || {})[e] && p.fixed[e] !== 'blown') || (p.doors || {})[e]) { shut[e] = 1; return; }
-        if ((p.unexplored || []).indexOf(e) >= 0 || (p.hot || []).indexOf(e) >= 0) { shut[e] = 1; return; }
-        if (V.ends(e).indexOf(p.intake) >= 0 || V.ends(e).indexOf(p.exhaust) >= 0) { shut[e] = 1; return; }
-        tools.forEach(function (t) { spots.push([e, t]); });
+        if (((p.fixed || {})[e] && p.fixed[e] !== 'blown') || (p.doors || {})[e] ||
+            (p.unexplored || []).indexOf(e) >= 0 || (p.hot || []).indexOf(e) >= 0 ||
+            V.ends(e).indexOf(p.intake) >= 0 || V.ends(e).indexOf(p.exhaust) >= 0) shut[e] = 1;
+        else spots.push(e);
     });
     var doorSets = [{}];
     Object.keys(p.doors || {}).forEach(function (d) {
         doorSets = doorSets.concat(doorSets.map(function (s) { var o = merge(s); o[d] = V.TOGGLE[p.doors[d]]; return o; }));
     });
+    var airGoals = [];
+    (p.goals || []).forEach(function (g) { if (g.type === 'reach' || g.type === 'flush') airGoals = airGoals.concat(g.edges || []); });
     var found = [];
     for (var k = 0; k < n; k++) {
         if (found.length) return found;
-        for (var hung = 0; hung <= (p.tools.brattice ? k : 0); hung++) {
-            var out = [];
-            combos(spots, k - hung, 0, [], out);
-            for (var i = 0; i < out.length; i++) {
-                var placed = {}, seen = {}, okSet = true;
-                out[i].forEach(function (s) { if (seen[s[0]]) okSet = false; seen[s[0]] = 1; placed[s[0]] = s[1]; });
-                if (!okSet) continue;
-                for (var j = 0; j < doorSets.length; j++) {
-                    var base = merge(doorSets[j], placed), sets = [[]];
-                    if (hung) {
-                        var mouths = V.solve(p, base).mouths, trial = merge(base);
-                        var at = Object.keys(mouths).filter(function (e) { return !shut[e] && !base[e] && V.ends(e).indexOf(mouths[e]) >= 0; });
-                        at.forEach(function (e) { trial[e] = 'brattice'; });
-                        var good = at.length ? V.solve(p, trial).bratticeOk : {};
-                        sets = [];
-                        combos(at.filter(function (e) { return good[e]; }), hung, 0, [], sets);
-                    }
-                    for (var h = 0; h < sets.length; h++) {
-                        var all = merge(base);
-                        sets[h].forEach(function (e) { all[e] = 'brattice'; });
-                        if (V.grade(p, all, true).pass) { if (!every) return all; found.push(all); }
+        for (var t = 0; t <= k; t++) {
+            var walls = [];
+            combos(spots, t, 0, [], walls);
+            for (var i = 0; i < walls.length; i++) for (var j = 0; j < doorSets.length; j++) {
+                var base = merge(doorSets[j]);
+                walls[i].forEach(function (e) { base[e] = 'temp'; });
+                if (!firesShut(p, base)) continue;
+                var mouths = V.solve(p, base).mouths, needs = {};
+                airGoals.forEach(function (e) { if (mouths[e] != null) needs[mouths[e]] = 1; });
+                var at = Object.keys(mouths).filter(function (e) { return !shut[e] && !base[e] && V.ends(e).indexOf(mouths[e]) >= 0; });
+                for (var hung = Object.keys(needs).length; hung <= Math.min(k - t, at.length); hung++) {
+                    var regs = [];
+                    combos(spots.filter(function (e) { return !base[e]; }), k - t - hung, 0, [], regs);
+                    for (var r = 0; r < regs.length; r++) {
+                        var mid = merge(base), sets = [[]];
+                        regs[r].forEach(function (e) { mid[e] = 'regulator'; });
+                        if (hung) {
+                            var trial = merge(mid), free = at.filter(function (e) { return !mid[e]; });
+                            free.forEach(function (e) { trial[e] = 'brattice'; });
+                            var good = V.solve(p, trial).bratticeOk;
+                            sets = [];
+                            combos(free.filter(function (e) { return good[e]; }), hung, 0, [], sets);
+                        }
+                        for (var h = 0; h < sets.length; h++) {
+                            var all = merge(mid);
+                            sets[h].forEach(function (e) { all[e] = 'brattice'; });
+                            if (V.grade(p, all, true).pass) { if (!every) return all; found.push(all); }
+                        }
                     }
                 }
             }

@@ -164,7 +164,7 @@ function coalMaps(h) {
         text: 'Ventilate the belt and the face.',
         fixed: merge(stoppings(['A7-C7', 'A5-C5', 'A3-C3', 'C5-E5', 'C3-E3', 'C1-E1', 'C7-C9']), { 'A1-C1': 'boxcheck', 'C7-E7': 'blown' }),
         belt: ['C5-C7', 'C3-C5', 'C1-C3'],
-        fab: 'A3', tools: { regulator: 1 },
+        fab: 'A3',
         goals: [
             { type: 'reach', edges: ['C3-C5'], share: 0, label: 'Some fresh air along the belt (C entry)' },
             { type: 'reach', edges: ['A9-C9'], share: 0.7, label: 'Most of the air across the face (B9)' }
@@ -264,7 +264,7 @@ function coalMaps(h) {
         level: 'Challenge', title: 'Two crews and a blown stopping',
         text: 'Ventilate both crews and the face.',
         fixed: merge(stoppings(['C1-E1']), { 'C3-E3': 'blown' }),
-        crews: ['C5-E5', 'C7-E7'], fab: 'A1', tools: { regulator: 1 },
+        crews: ['C5-E5', 'C7-E7'], fab: 'A1',
         goals: [
             { type: 'reach', edges: ['C7-E7'], share: 0, label: 'Some fresh air for the crew in the crosscut at D7' },
             { type: 'reach', edges: ['C5-E5'], share: 0, label: 'Some fresh air for the crew in the crosscut at D5' },
