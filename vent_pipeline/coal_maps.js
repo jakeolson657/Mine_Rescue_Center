@@ -97,15 +97,15 @@ function coalMaps(h) {
     var xcFire = fireIn(panel(4, 5), 'A7-C7', 'F');
     problem(merge(xcFire, {
         level: 'Medium', title: 'Fire in a crosscut',
-        text: 'Cut the air off the fire and keep fresh air on the face.',
+        text: 'Seal the fire and keep fresh air on the face.',
         fixed: stoppings(['C7-E7', 'C5-E5', 'C3-E3', 'C1-E1']),
         fab: 'A1', tools: { temp: 2 },
         goals: [
-            { type: 'starve', fires: ['F'], label: 'No air moving over the fire' },
+            { type: 'seal', fires: ['F'], label: 'Every way to the fire closed' },
             CLEAN_FACE
         ],
-        solution: { 'A7-F': 'temp' },
-        note: 'The air crosses from A7 to C7, so the A7 side is the fire\'s intake side. Build there: the fire is left in a dead end, starved, and the smoke that was going up the C entry to the face clears. Built on the C7 side, the stopping leaves the fire open to the intake air in the A entry, and its smoke rolls back into it.'
+        solution: { 'A7-F': 'temp', 'F-C7': 'temp' },
+        note: 'Sealing contains the fire and keeps oxygen out until it smothers, so every way to it has to be closed. This one has two: from A7, where the air comes from, and from C7. A temporary stopping on each side seals it, and the smoke that was going up the C entry to the face clears. With only the A7 side closed, the fire is starved but still open to the C entry. With only the C7 side closed, it is still fed from A7 and its smoke rolls back into the A entry.'
     }));
 
     problem(merge(panel(5, 5), {
@@ -176,43 +176,43 @@ function coalMaps(h) {
     var faceFire = fireIn(panel(4, 5), 'E7-G7', 'F');
     problem(merge(faceFire, {
         level: 'Hard', title: 'Methane at face, fire in return',
-        text: 'Sweep the methane from the face without carrying it over the fire.',
+        text: 'Seal the fire and sweep the methane from the face.',
         fixed: merge(stoppings(['C7-E7', 'C3-E3', 'C1-E1']), { 'C5-E5': 'blown' }),
-        bad: { 'C9-E9': 'gas' }, fab: 'A1', tools: { temp: 2 },
+        bad: { 'C9-E9': 'gas' }, fab: 'A1', tools: { temp: 3 },
         goals: [
             { type: 'flush', edges: ['C9-E9'], share: ALL, label: 'All of the air through the methane at the face (D9)' },
-            { type: 'starve', fires: ['F'], label: 'No air moving over the fire (F7)' }
+            { type: 'seal', fires: ['F'], label: 'Every way to the fire closed (F7)' }
         ],
-        solution: { 'C5-E5': 'temp', 'E7-F': 'temp' },
-        note: 'Rebuilding the stopping at D5 alone sweeps the methane from the face down the E entry and across the fire at row 7, which could set off an explosion (Rule 31, 30 points). The air crosses from E7 to G7, so close the E7 side of the fire too: that keeps air and methane off it. A stopping on the G7 side would leave the fire open to the E entry, and its smoke would roll back into it.'
+        solution: { 'C5-E5': 'temp', 'E7-F': 'temp', 'F-G7': 'temp' },
+        note: 'Rebuilding the stopping at D5 alone sweeps the methane from the face down the E entry and across the fire at row 7, which could set off an explosion (Rule 31, 30 points). Seal the fire first, with a temporary stopping on each side of it: from E7, where the air comes from, and from G7. With only the E7 side closed, the fire is still open to the G entry, where the methane also goes out.'
     }));
 
     var beltFire = fireIn(panel(3, 5), 'C3-C5', 'F');
     problem(merge(beltFire, {
         level: 'Hard', title: 'Fire on the belt',
-        text: 'Cut the air off the fire and keep fresh air on the face.',
+        text: 'Seal the fire and keep fresh air on the face.',
         fixed: merge(stoppings(['A7-C7', 'A5-C5', 'A3-C3', 'C5-E5', 'C3-E3', 'C1-E1', 'C7-C9']), { 'A1-C1': 'boxcheck', 'C7-E7': 'regulator' }),
         belt: ['C5-C7', 'F-C5', 'C3-F', 'C1-C3'],
         hot: ['C3-F', 'F-C5'], fab: 'A3', tools: { temp: 2 },
         goals: [
-            { type: 'starve', fires: ['F'], label: 'No air moving over the fire' },
+            { type: 'seal', fires: ['F'], label: 'Every way to the fire closed' },
             { type: 'reach', edges: ['A9-C9'], label: 'Fresh air across the face (B9)' }
         ],
-        solution: { 'C1-C3': 'temp' },
-        note: 'Belt air comes in through the box check at C1 and runs inby, so C3 is the fire\'s intake side. A temporary stopping across the belt entry outby the fire turns it into a dead end, and the fire is starved. A stopping inby the fire, at C6, also stops the air, but leaves the fire open to the belt air coming in at the box check, and its smoke rolls back toward it.'
+        solution: { 'C1-C3': 'temp', 'C5-C7': 'temp' },
+        note: 'The stoppings on both sides of the belt entry already hold, so the fire has two open ways: outby from C1, where belt air comes in through the box check, and inby toward C7 and the belt regulator. It is too hot to build right beside it, so close the belt entry at C2 and at C6. With only the outby side closed, the fire is starved but still open to the belt entry inby and the return.'
     }));
 
     var under = fireIn(splitPanel(5, 'undercast'), 'C1o-E1o', 'F');
     problem(merge(under, {
         level: 'Hard', title: 'Fire between the undercasts',
-        text: 'Cut the air off the fire and keep fresh air on the face.',
+        text: 'Seal the fire and keep fresh air on the face.',
         hot: ['C1o-F', 'F-E1o'], fab: 'C3', tools: { temp: 2 },
         goals: [
-            { type: 'starve', fires: ['F'], label: 'No air moving over the fire' },
+            { type: 'seal', fires: ['F'], label: 'Every way to the fire closed' },
             { type: 'reach', edges: ['E9-G9'], share: 0.3, label: 'Fresh air across the face to the G return (F9)' }
         ],
-        solution: { 'A1-C1o': 'temp' },
-        note: 'The return air comes down the A entry and under C1 toward E1, so the fire\'s intake side is toward A1. A temporary stopping between A1 and the undercast at C1 (or anywhere across the A return) leaves the fire in a dead end, starved. A stopping at F1 is on the fire\'s return side: the fire stays open to the A return and its smoke rolls back up it. The intake entries pass over the fire without mixing with it.'
+        solution: { 'A1-C1o': 'temp', 'E1o-G1': 'temp' },
+        note: 'The return air comes down the A entry, under C1 and past the fire toward E1 and the G entry, so the fire has two open ways. Close both, outside the hot area: between A1 and the undercast at C1, and at F1. With only the A1 side closed, the fire is still open to the G return. With only F1 closed, it is open to the A return and its smoke rolls back up it. The intake entries pass over the fire without mixing with it, so the face still gets fresh air.'
     }));
 
     var bar = addNode(addNode(addNode(panel(4, 5), 'A11', [0, -2], 'A9'), 'A13', [0, -4], 'A11'), 'G11', [6, -2], 'G9');
@@ -277,15 +277,15 @@ function coalMaps(h) {
     var contest = fireIn(addNode(panel(4, 6), 'C13', [2, -2], 'C11'), 'E7-G7', 'F');
     problem(merge(contest, {
         level: 'Challenge', title: 'Methane, a scoop, a fire and a blown stopping',
-        text: 'Sweep out the methane without carrying it to the scoop or over the fire.',
+        text: 'Seal the fire and sweep out the methane without carrying it to the scoop.',
         fixed: merge(stoppings(['C9-E9', 'C7-E7', 'C3-E3', 'C1-E1']), { 'C5-E5': 'blown' }),
         bad: { 'C11-C13': 'gas' }, equipment: ['G11'], fab: 'A1', tools: { temp: 4, brattice: 1 },
         goals: [
             { type: 'flush', edges: ['C11-C13'], share: ALL_CURTAIN, label: 'All of the air through the methane at the C face (C12)' },
-            { type: 'starve', fires: ['F'], label: 'No air moving over the fire' }
+            { type: 'seal', fires: ['F'], label: 'Every way to the fire closed' }
         ],
-        solution: { 'C5-E5': 'temp', 'C11-C13': 'brattice', 'E11-G11': 'temp', 'E7-F': 'temp' },
-        note: 'Work it one hazard at a time. Build a temporary stopping at D5, where the blown one was, so the curtain from C11 to C13 has air moving past its mouth. Close the face crosscut at F11 so no air carries methane past the scoop at G11. Then close the fire crosscut on its intake side, between E7 and the fire, because the methane now goes down the E entry right past it.'
+        solution: { 'C5-E5': 'temp', 'C11-C13': 'brattice', 'E11-G11': 'temp', 'E7-F': 'temp', 'F-G7': 'temp' },
+        note: 'Work it one hazard at a time. Seal the fire first, with a temporary stopping on each side of it, from E7 and from G7, because the methane will go down the E entry right past it. Close the face crosscut at F11 so no air carries methane past the scoop at G11. Then build a temporary stopping at D5, where the blown one was, so the curtain from C11 to C13 has air moving past its mouth.'
     }));
 }
 if (typeof module !== 'undefined' && module.exports) module.exports = coalMaps; else window.VENT_COAL_MAPS = coalMaps;

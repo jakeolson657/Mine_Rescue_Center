@@ -483,8 +483,13 @@ class VentilationTests(TestCase):
             for g in p['goals']:
                 if g['type'] == 'flush':
                     self.assertGreaterEqual(g.get('share', 0), 0.495, p['title'])
-        # MNM Mine Fires, p. 25: every way to the fire is closed.
-        self.assertNotIn('starve', {g['type'] for p in ventilation.worksheet_problems('mnm') for g in p['goals']})
+        # MNM Mine Fires, p. 25, and IG 7 Module 5: every way to the fire is closed.
+        for kind in ('mnm', 'coal'):
+            for p in ventilation.worksheet_problems(kind):
+                types = {g['type'] for g in p['goals']}
+                self.assertNotIn('starve', types, p['title'])
+                if p.get('fire'):
+                    self.assertIn('seal', types, p['title'])
 
     def test_worksheet_data(self):
         for kind in ('mnm', 'coal'):
