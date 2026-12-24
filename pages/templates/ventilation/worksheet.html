@@ -44,7 +44,6 @@
     .ws-answer ol, .ws-answer ul { text-align: left; }
     .ws-answer .vb-svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
     .ws-move { display: none; }   /* the list at the top moves between problems, as on the timbering worksheet */
-    .ws-dock .vt-tools button:only-child { flex-direction: row; justify-content: center; gap: 10px; min-height: 44px; font-size: 14px; font-weight: 600; }
     .ws-dock { position: static; }   /* the floating result hangs from the top of the panel, not the controls */
     .ws-dock.showing .ws-hint { display: none; }   /* make room for a grade result */
     .ws-dock.covering #mapctl { visibility: hidden; }   /* under a floating result: hidden, but holding its place */
@@ -380,7 +379,7 @@
             return failed('Not that one.', []);
         }
         var r = board.grade();
-        if (r.pass) return passed(p, r.count <= p.min ? 'Correct, with the fewest controls!' : 'Correct with ' + r.count + ' controls. It can be done with ' + p.min + '.', []);
+        if (r.pass) return passed(p, r.count <= p.min ? 'Correct, with the fewest controls!' : 'Correct with ' + r.count + (r.count === 1 ? ' control' : ' controls') + '. It can be done ' + (p.min ? 'with ' + p.min : 'without building any') + '.', []);
         failed('Not yet.', r.errors.concat(r.goals.map(function (g) { return (g.ok ? 'Done: ' : 'Still to do: ') + goalText(g) + '.'; })));
     }
     $('check').addEventListener('click', check);

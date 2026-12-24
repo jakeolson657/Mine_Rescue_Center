@@ -202,11 +202,11 @@
         Object.keys(p.bad || {}).forEach(function (e) {
             var q = ends(p, e), m = mid(q[0], q[1]), flat = Math.abs(q[0][1] - q[1][1]) < 0.01;
             var word = p.bad[e] === 'gas' ? 'GAS' : 'SMOKE';
-            var gas = p.bad[e] === 'gas', tx = m[0] + (flat ? (gas ? 0.2 : 0) : (gas ? 0.92 : 0.5)), ty = m[1] + (flat ? -0.48 : 0.12);
+            var gas = p.bad[e] === 'gas', tx = m[0] + (flat ? (gas ? 0.2 : 0) : (gas ? 0.8 : 0.5)), ty = m[1] + (flat ? -0.48 : 0.12);
             el('text', { x: tx, y: ty, class: 'vb-tag is-' + p.bad[e], 'text-anchor': flat ? 'middle' : 'start' }, svg, word);
             if (!gas) return;
             // Gas mixture: a circle in a box.
-            var bx = tx - (flat ? 0.62 : 0.24), by = ty - 0.13;
+            var bx = tx - (flat ? 0.62 : 0.22), by = ty - 0.13;
             el('rect', { x: bx - 0.17, y: by - 0.17, width: 0.34, height: 0.34, class: 'vb-gasbox' }, svg);
             el('circle', { cx: bx, cy: by, r: 0.11, class: 'vb-gasbox' }, svg);
         });

@@ -497,6 +497,8 @@ class VentilationTests(TestCase):
             self.assertEqual([p['n'] for p in problems], list(range(1, len(problems) + 1)), kind)
             for p in problems:
                 if p['kind'] == 'map':
+                    # Both on every map, so the tools never give the answer away.
+                    self.assertLessEqual({'temp', 'brattice'}, set(p['tools']), p['title'])
                     self.assertTrue(p['goals'], p['title'])
                     self.assertGreaterEqual(len(p['solution']), p['min'], p['title'])
                 else:

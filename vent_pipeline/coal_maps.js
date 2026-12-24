@@ -22,7 +22,7 @@ function coalMaps(h) {
         level: 'Easy', title: 'Check curtain pulled down',
         text: 'Send most of the air to the face.',
         fixed: stoppings(['C7-E7', 'C5-E5', 'C1-E1']), doors: { 'C3-E3': 'checkDown' },
-        fab: 'A1', tools: {},
+        fab: 'A1',
         goals: [FACE],
         solution: { 'C3-E3': 'check' },
         note: 'Rehung at D3, the curtain stops the short circuit, and the intake air goes on up the A and C entries to the face. A check curtain is fastened at the top only, so it closes behind you. If you find one down while exploring, leave it, report it, and wait for orders.'
@@ -32,7 +32,7 @@ function coalMaps(h) {
         level: 'Easy', title: 'Blown-out stopping',
         text: 'Send most of the air to the face.',
         fixed: merge(stoppings(['C7-E7', 'C3-E3', 'C1-E1']), { 'C5-E5': 'blown' }),
-        fab: 'A1', tools: { temp: 2 },
+        fab: 'A1',
         goals: [FACE],
         solution: { 'C5-E5': 'temp' },
         note: 'A temporary stopping at D5, where the permanent one was blown out, keeps the intake air separate from the return again, so it travels on up the A and C entries to the face and across from C9 to E9.'
@@ -43,7 +43,7 @@ function coalMaps(h) {
         level: 'Easy', title: 'Return over the intake',
         text: 'Send more air across the A side of the face.',
         fixed: merge(over.fixed, { 'A5-C5': 'blown' }),
-        fab: 'C3', tools: { temp: 2 },
+        fab: 'C3',
         goals: [{ type: 'reach', edges: ['A9-C9'], share: 0.3, label: 'More air across the face to the A return (B9)' }],
         solution: { 'A5-C5': 'temp' },
         note: 'A temporary stopping at B5 closes the short circuit, so the intake air goes on up the C entry to C9 and across the face to A9. An overcast is a sealed bridge: the return air coming down the A entry passes over the intake at C1 and E1 without mixing with it.'
@@ -54,7 +54,7 @@ function coalMaps(h) {
         level: 'Easy', title: 'Methane at the face',
         text: 'Sweep out the methane.',
         fixed: stoppings(['C7-E7', 'C5-E5', 'C3-E3', 'C1-E1']),
-        bad: { 'C9-C11': 'gas' }, fab: 'A1', tools: { brattice: 1 },
+        bad: { 'C9-C11': 'gas' }, fab: 'A1',
         goals: [{ type: 'flush', edges: ['C9-C11'], share: ALL_CURTAIN, label: 'All of the air through the methane at the face (C10)' }],
         solution: { 'C9-C11': 'brattice' },
         note: 'Line curtain is hung from the last open crosscut at C9 up toward the face at C11. Intake air crossing from A9 goes up one side of it, sweeps the face, and comes back down the other side and on to E9 and the return.'
@@ -69,7 +69,7 @@ function coalMaps(h) {
         text: 'Send most of the air to the face.',
         fixed: stoppings(['C7-E7', 'C5-E5', 'C1-E1']), doors: { 'C3-L': 'doorOpen', 'L-E3': 'doorOpen' },
         labels: { L: 'the middle of the air lock' },
-        fab: 'A1', tools: {},
+        fab: 'A1',
         goals: [FACE],
         solution: { 'C3-L': 'door' },
         note: 'One closed door, on either side of D3, is enough to stop the short circuit, and the air goes on to the face. That is why mine doors are hung in pairs: open and close them one at a time and the air lock always holds.'
@@ -85,7 +85,7 @@ function coalMaps(h) {
         level: 'Medium', title: 'Damaged overcast',
         text: 'Send more air across both sides of the face.',
         fixed: merge(leak.fixed, { 'E1-E1o': 'leak' }),
-        fab: 'C3', tools: { temp: 2 },
+        fab: 'C3',
         goals: [
             { type: 'reach', edges: ['A9-C9'], share: 0.3, label: 'More air across the face to the A return (B9)' },
             { type: 'reach', edges: ['E9-G9'], share: 0.3, label: 'More air across the face to the G return (F9)' }
@@ -99,7 +99,7 @@ function coalMaps(h) {
         level: 'Medium', title: 'Fire in a crosscut',
         text: 'Seal the fire and keep fresh air on the face.',
         fixed: stoppings(['C7-E7', 'C5-E5', 'C3-E3', 'C1-E1']),
-        fab: 'A1', tools: { temp: 2 },
+        fab: 'A1',
         goals: [
             { type: 'seal', fires: ['F'], label: 'Every way to the fire closed' },
             CLEAN_FACE
@@ -113,7 +113,7 @@ function coalMaps(h) {
         text: 'Send most of the air to the face without changing the air into the unexplored area.',
         fixed: merge(stoppings(['E7-G7', 'E3-G3', 'E1-G1']), { 'E5-G5': 'blown' }),
         unexplored: ['G9-I9', 'I7-I9', 'G7-I7', 'I5-I7', 'G5-I5', 'I3-I5', 'G3-I3', 'I1-I3', 'G1-I1'],
-        fab: 'A1', tools: { temp: 2 },
+        fab: 'A1',
         goals: [{ type: 'reach', edges: ['E9-G9'], label: 'Most of the air across the face to the G entry (F9)' }],
         solution: { 'E5-G5': 'temp' },
         note: 'A temporary stopping at F5, where the blown one was, sends the air on to the face and across from E9 to G9. The rule of thumb: do not change the ventilation into an unexplored area. Building in the G entry or in any crosscut from G into the I entry would.'
@@ -124,7 +124,7 @@ function coalMaps(h) {
         level: 'Medium', title: 'Methane at two faces',
         text: 'Sweep out both faces.',
         fixed: stoppings(['C7-E7', 'C5-E5', 'C3-E3', 'C1-E1']),
-        bad: { 'C9-C11': 'gas', 'E9-E11': 'gas' }, fab: 'A1', tools: { brattice: 2 },
+        bad: { 'C9-C11': 'gas', 'E9-E11': 'gas' }, fab: 'A1',
         goals: [
             { type: 'flush', edges: ['C9-C11'], share: ALL_CURTAIN, label: 'All of the air through the methane at the C face (C10)' },
             { type: 'flush', edges: ['E9-E11'], share: ALL_CURTAIN, label: 'All of the air through the methane at the E face (E10)' }
@@ -137,7 +137,7 @@ function coalMaps(h) {
         level: 'Medium', title: 'Smoke behind a check curtain',
         text: 'Move the smoke into the return.',
         fixed: stoppings(['C7-E7', 'C3-E3', 'C1-E1']), doors: { 'C5-E5': 'check' },
-        bad: { 'C5-E5': 'smoke' }, fab: 'A1', tools: { temp: 2 },
+        bad: { 'C5-E5': 'smoke' }, fab: 'A1',
         goals: [{ type: 'flush', edges: ['C5-E5'], share: ALL, label: 'All of the air through the smoke (D5)' }],
         solution: { 'C5-E5': 'checkDown', 'C9-E9': 'temp' },
         note: 'Take the curtain down at D5 to open the crosscut into the return. That alone clears nothing in a contest: it takes all of the airflow from at least one opening to remove smoke (Miscellaneous 4, page 9), and most of the air would still go around by the face. Close the face crosscut at D9 so the crosscut at row 5 is the only way across, and everything goes through the smoke and out the return. Change a curtain only on orders from the command center.'
@@ -148,7 +148,7 @@ function coalMaps(h) {
         level: 'Medium', title: 'Battery scoop in the return',
         text: 'Sweep out the methane without carrying it to the scoop.',
         fixed: stoppings(['C7-E7', 'C5-E5', 'C3-E3', 'C1-E1']),
-        bad: { 'C9-C11': 'gas' }, equipment: ['G9'], fab: 'A1', tools: { brattice: 1, temp: 2 },
+        bad: { 'C9-C11': 'gas' }, equipment: ['G9'], fab: 'A1',
         goals: [{ type: 'flush', edges: ['C9-C11'], share: ALL_CURTAIN, label: 'All of the air through the methane at the C face (C10)' }],
         solution: { 'C9-C11': 'brattice', 'E9-G9': 'temp' },
         note: 'The curtain from C9 to C11 alone sends the methane across the face crosscut to E9 and on past the scoop at G9. A temporary stopping at F9 leaves no air moving past the scoop, so the methane goes down the E entry instead. One at G8 works too.'
@@ -164,7 +164,7 @@ function coalMaps(h) {
         text: 'Ventilate the belt and the face.',
         fixed: merge(stoppings(['A7-C7', 'A5-C5', 'A3-C3', 'C5-E5', 'C3-E3', 'C1-E1', 'C7-C9']), { 'A1-C1': 'boxcheck', 'C7-E7': 'blown' }),
         belt: ['C5-C7', 'C3-C5', 'C1-C3'],
-        fab: 'A3', tools: { regulator: 1, temp: 1 },
+        fab: 'A3', tools: { regulator: 1 },
         goals: [
             { type: 'reach', edges: ['C3-C5'], share: 0, label: 'Some fresh air along the belt (C entry)' },
             { type: 'reach', edges: ['A9-C9'], share: 0.7, label: 'Most of the air across the face (B9)' }
@@ -178,7 +178,7 @@ function coalMaps(h) {
         level: 'Hard', title: 'Methane at face, fire in return',
         text: 'Seal the fire and sweep the methane from the face.',
         fixed: merge(stoppings(['C7-E7', 'C3-E3', 'C1-E1']), { 'C5-E5': 'blown' }),
-        bad: { 'C9-E9': 'gas' }, fab: 'A1', tools: { temp: 3 },
+        bad: { 'C9-E9': 'gas' }, fab: 'A1',
         goals: [
             { type: 'flush', edges: ['C9-E9'], share: ALL, label: 'All of the air through the methane at the face (D9)' },
             { type: 'seal', fires: ['F'], label: 'Every way to the fire closed (F7)' }
@@ -193,7 +193,7 @@ function coalMaps(h) {
         text: 'Seal the fire and keep fresh air on the face.',
         fixed: merge(stoppings(['A7-C7', 'A5-C5', 'A3-C3', 'C5-E5', 'C3-E3', 'C1-E1', 'C7-C9']), { 'A1-C1': 'boxcheck', 'C7-E7': 'regulator' }),
         belt: ['C5-C7', 'F-C5', 'C3-F', 'C1-C3'],
-        hot: ['C3-F', 'F-C5'], fab: 'A3', tools: { temp: 2 },
+        hot: ['C3-F', 'F-C5'], fab: 'A3',
         goals: [
             { type: 'seal', fires: ['F'], label: 'Every way to the fire closed' },
             { type: 'reach', edges: ['A9-C9'], label: 'Fresh air across the face (B9)' }
@@ -206,7 +206,7 @@ function coalMaps(h) {
     problem(merge(under, {
         level: 'Hard', title: 'Fire between the undercasts',
         text: 'Seal the fire and keep fresh air on the face.',
-        hot: ['C1o-F', 'F-E1o'], fab: 'C3', tools: { temp: 2 },
+        hot: ['C1o-F', 'F-E1o'], fab: 'C3',
         goals: [
             { type: 'seal', fires: ['F'], label: 'Every way to the fire closed' },
             { type: 'reach', edges: ['E9-G9'], share: 0.3, label: 'Fresh air across the face to the G return (F9)' }
@@ -220,7 +220,7 @@ function coalMaps(h) {
         level: 'Hard', title: 'Fresh air to the barricade',
         text: 'Get fresh air to the barricade and sweep out the methane.',
         fixed: merge(stoppings(['C7-E7', 'C3-E3', 'C1-E1']), { 'C5-E5': 'blown' }),
-        bad: { 'G9-G11': 'gas' }, patients: ['A13'], barricade: true, fab: 'A1', tools: { temp: 3, brattice: 2 },
+        bad: { 'G9-G11': 'gas' }, patients: ['A13'], barricade: true, fab: 'A1',
         goals: [
             { type: 'reach', edges: ['A11-A13'], share: ALL_CURTAIN, label: 'All of the air going past the barricade (A13), with no methane in it' },
             { type: 'flush', edges: ['G9-G11'], share: ALL_CURTAIN, label: 'All of the air through the methane in the dead end (G10)' }
@@ -237,7 +237,7 @@ function coalMaps(h) {
         text: 'Clear the smoke without it reaching the barricade or changing the air into the unexplored area.',
         fixed: stoppings(['A3-C3', 'A5-C5', 'A7-C7', 'A9-C9', 'E7-G7', 'E5-G5', 'E3-G3', 'E1-G1']),
         unexplored: ['A1-A3', 'A3-A5', 'A5-A7', 'A7-A9', 'A9-A11', 'A1-C1', 'A11-C11'],
-        bad: { 'C9-E9': 'smoke' }, barricade: true, fab: 'C1', patients: ['E5'], tools: { temp: 3 },
+        bad: { 'C9-E9': 'smoke' }, barricade: true, fab: 'C1', patients: ['E5'],
         goals: [
             { type: 'flush', edges: ['C9-E9'], share: ALL, label: 'All of the air through the smoke (D9)' },
             { type: 'clean', nodes: ['E5'], label: 'No smoke at the barricade (E5)' }
@@ -251,7 +251,7 @@ function coalMaps(h) {
         level: 'Challenge', title: 'Seal the fire',
         text: 'Seal the fire and keep fresh air on the face.',
         fixed: stoppings(['C7-E7', 'C5-E5', 'C3-E3', 'C1-E1']),
-        hot: ['A5-F', 'F-A7'], fab: 'A1', tools: { temp: 4 },
+        hot: ['A5-F', 'F-A7'], fab: 'A1',
         goals: [
             { type: 'seal', fires: ['F'], label: 'The fire area sealed (no open way into it)' },
             CLEAN_FACE
@@ -264,7 +264,7 @@ function coalMaps(h) {
         level: 'Challenge', title: 'Two crews and a blown stopping',
         text: 'Ventilate both crews and the face.',
         fixed: merge(stoppings(['C1-E1']), { 'C3-E3': 'blown' }),
-        crews: ['C5-E5', 'C7-E7'], fab: 'A1', tools: { regulator: 2, temp: 2 },
+        crews: ['C5-E5', 'C7-E7'], fab: 'A1', tools: { regulator: 1 },
         goals: [
             { type: 'reach', edges: ['C7-E7'], share: 0, label: 'Some fresh air for the crew in the crosscut at D7' },
             { type: 'reach', edges: ['C5-E5'], share: 0, label: 'Some fresh air for the crew in the crosscut at D5' },
@@ -279,7 +279,7 @@ function coalMaps(h) {
         level: 'Challenge', title: 'Methane, a scoop, a fire and a blown stopping',
         text: 'Seal the fire and sweep out the methane without carrying it to the scoop.',
         fixed: merge(stoppings(['C9-E9', 'C7-E7', 'C3-E3', 'C1-E1']), { 'C5-E5': 'blown' }),
-        bad: { 'C11-C13': 'gas' }, equipment: ['G11'], fab: 'A1', tools: { temp: 4, brattice: 1 },
+        bad: { 'C11-C13': 'gas' }, equipment: ['G11'], fab: 'A1',
         goals: [
             { type: 'flush', edges: ['C11-C13'], share: ALL_CURTAIN, label: 'All of the air through the methane at the C face (C12)' },
             { type: 'seal', fires: ['F'], label: 'Every way to the fire closed' }

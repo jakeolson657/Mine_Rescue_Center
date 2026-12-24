@@ -101,7 +101,9 @@ function splitPanel(rows, kind) {
 }
 
 var maps = [], SEARCH = 'search';
-function problem(p) { p.kind = 'map'; maps.push(p); return p; }
+// Every problem offers temporary stoppings and line curtain, so the tools never
+// give the answer away. A problem lists only what it adds, such as a regulator.
+function problem(p) { p.kind = 'map'; p.tools = merge({ temp: 1, brattice: 1 }, p.tools); maps.push(p); return p; }
 
 function mnmMaps() {
 // ---------------------------------------------------------------- Easy
@@ -110,7 +112,7 @@ problem(merge(panel(4, 5), {
     level: 'Easy', title: 'Door left open',
     text: 'Send most of the air to the face.',
     fixed: bulkheads(['C7-E7', 'C5-E5', 'C1-E1']), doors: { 'C3-E3': 'doorOpen' },
-    fab: 'A1', tools: {},
+    fab: 'A1',
     goals: [{ type: 'reach', edges: ['C9-E9'], label: 'Most of the air across the face crosscut (D9)' }],
     solution: { 'C3-E3': 'door' },
     note: 'Mine doors are hung so air pressure pushes them shut, but always close a door after you pass through it.'
@@ -120,7 +122,7 @@ problem(merge(panel(4, 5), {
     level: 'Easy', title: 'Blown-out bulkhead',
     text: 'Send most of the air to the face.',
     fixed: merge(bulkheads(['C7-E7', 'C3-E3', 'C1-E1']), { 'C5-E5': 'blown' }),
-    fab: 'A1', tools: { temp: 2 },
+    fab: 'A1',
     goals: [{ type: 'reach', edges: ['C9-E9'], label: 'Most of the air across the face crosscut (D9)' }],
     solution: { 'C5-E5': 'temp' },
     note: 'A temporary bulkhead at D5, where the permanent one was blown out, puts the air back on its old course: up the A and C entries, across the face from C9 to E9, and down the E and G entries to the exhaust shaft.'
@@ -131,7 +133,7 @@ problem(merge(over, {
     level: 'Easy', title: 'Exhaust over the intake',
     text: 'Send more air across the A side of the face.',
     fixed: merge(over.fixed, { 'A5-C5': 'blown' }),
-    fab: 'C3', tools: { temp: 2 },
+    fab: 'C3',
     goals: [{ type: 'reach', edges: ['A9-C9'], share: 0.3, label: 'More air across the face to the A entry (B9)' }],
     solution: { 'A5-C5': 'temp' },
     note: 'A temporary bulkhead at B5 closes the short circuit, so the intake air goes on up the C entry to C9 and across the face to A9. An overcast is a sealed bridge: the exhaust air coming down the A entry passes over the intake at C1 and E1 without mixing with it.'
@@ -142,7 +144,7 @@ problem(merge(dead, {
     level: 'Easy', title: 'Gas in a dead end',
     text: 'Flush out the gas.',
     fixed: bulkheads(['C7-E7', 'C5-E5', 'C3-E3', 'C1-E1']),
-    bad: { 'C9-C11': 'gas' }, fab: 'A1', tools: { brattice: 1 },
+    bad: { 'C9-C11': 'gas' }, fab: 'A1',
     goals: [{ type: 'flush', edges: ['C9-C11'], label: 'Air moving through the gas in the dead end (C10)' }],
     solution: { 'C9-C11': 'brattice' },
     note: 'Hang line brattice from the mouth of the drift at C9 up to near the face at C11. Air crossing the face crosscut from A9 goes up one side of it, through the gas, and comes back down the other side and on toward E9 and the exhaust.'
@@ -153,7 +155,7 @@ problem(merge(stope, {
     level: 'Easy', title: 'Survivor up a dead end',
     text: 'Get fresh air to the survivor.',
     fixed: bulkheads(['E7-G7', 'E5-G5', 'E3-G3', 'E1-G1']),
-    patients: ['A5'], fab: 'C1', tools: { brattice: 1, temp: 1 },
+    patients: ['A5'], fab: 'C1',
     goals: [{ type: 'reach', nodes: ['A5'], label: 'Fresh air moving past the survivor (A5)' }],
     solution: { 'C5-A5': 'brattice' },
     note: 'Line brattice hung from the mouth at C5 carries fresh air all the way to the survivor at the far end and back out. The intake air moving up the C entry past C5 is what feeds it.'
@@ -165,7 +167,7 @@ var overFire = fireIn(splitPanel(5), 'A1-C1o', 'F');
 problem(merge(overFire, {
     level: 'Medium', title: 'Fire by the overcast',
     text: 'Seal the fire and keep fresh air on the face.',
-    fab: 'C3', tools: { temp: 2 },
+    fab: 'C3',
     goals: [
         { type: 'seal', fires: ['F'], label: 'Every way to the fire closed' },
         { type: 'reach', edges: ['E9-G9'], share: 0.3, label: 'Fresh air across the face to the G entry (F9)' }
@@ -179,7 +181,7 @@ problem(merge(xcFire, {
     level: 'Medium', title: 'Fire in a crosscut',
     text: 'Seal the fire and keep fresh air on the face.',
     fixed: bulkheads(['C7-E7', 'C5-E5', 'C3-E3', 'C1-E1']),
-    fab: 'A1', tools: { temp: 2 },
+    fab: 'A1',
     goals: [
         { type: 'seal', fires: ['F'], label: 'Every way to the fire closed' },
         { type: 'reach', edges: ['C9-E9'], label: 'Fresh air across the face crosscut (D9)' }
@@ -194,7 +196,7 @@ problem(merge(unexp, {
     text: 'Send most of the air to the face without changing the air into the unexplored area.',
     fixed: merge(bulkheads(['E7-G7', 'E3-G3', 'E1-G1']), { 'E5-G5': 'blown' }),
     unexplored: ['G9-I9', 'I7-I9', 'G7-I7', 'I5-I7', 'G5-I5', 'I3-I5', 'G3-I3', 'I1-I3', 'G1-I1'],
-    fab: 'A1', tools: { temp: 2 },
+    fab: 'A1',
     goals: [{ type: 'reach', edges: ['E9-G9'], label: 'Most of the air across the face to the G entry (F9)' }],
     solution: { 'E5-G5': 'temp' },
     note: 'A temporary bulkhead at F5, where the blown one was, sends the air on up to the face and across from E9 to G9. Building in the G entry or in any crosscut from G into the I entry would change the air going into the unexplored area.'
@@ -204,7 +206,7 @@ problem(merge(panel(4, 5), {
     level: 'Medium', title: 'Smoke in the return',
     text: 'Clear the smoke.',
     fixed: bulkheads(['C7-E7', 'C5-E5', 'C3-E3', 'C1-E1']),
-    bad: { 'E5-G5': 'smoke' }, fab: 'A1', tools: { temp: 2 },
+    bad: { 'E5-G5': 'smoke' }, fab: 'A1',
     goals: [{ type: 'flush', edges: ['E5-G5'], share: 0.5, label: 'At least half the air through the smoke (F5)' }],
     solution: { 'E9-G9': 'temp', 'E3-E5': 'temp' },
     note: 'Many pairs work. Here a temporary bulkhead closes the face crosscut at F9, so all the air comes down the E entry, and a second closes the E entry at E4, below the smoke. The air coming down E then has to cross from E5 to G5, through the smoke, to reach the G entry and the exhaust shaft.'
@@ -217,7 +219,7 @@ problem(merge(door, {
     level: 'Medium', title: 'Smoke in front of a closed door',
     text: 'Clear the smoke in front of the door.',
     fixed: bulkheads(['G7-I7', 'G5-I5', 'G3-I3', 'G1-I1']), doors: { 'C5-A5': 'door' },
-    bad: { 'E5-C5': 'smoke' }, fab: 'E1', tools: { brattice: 1, temp: 2 },
+    bad: { 'E5-C5': 'smoke' }, fab: 'E1',
     goals: [{ type: 'flush', edges: ['E5-C5'], share: 0.495, label: 'All of the air going past the door (D5)' }],
     solution: { 'E5-C5': 'brattice', 'G3-G5': 'temp' },
     note: 'Leave the door shut. The rules treat an airtight structure with smoke in front of it like a barricade: clear the smoke before it is opened (pages 21 and 24). Clearing it takes all of the air (page 25), so close the G entry at G4. Everything then goes up the E entry past E5, and the line brattice from E5 carries it to the door and back. Closing G at G6 works too.'
@@ -228,7 +230,7 @@ problem(merge(scoop, {
     level: 'Medium', title: 'Battery scoop at the face',
     text: 'Flush out the gas without carrying it to the scoop.',
     fixed: bulkheads(['E7-G7', 'E5-G5', 'E3-G3', 'E1-G1']),
-    bad: { 'C5-A5': 'gas' }, equipment: ['C9'], fab: 'C1', tools: { brattice: 1, temp: 2 },
+    bad: { 'C5-A5': 'gas' }, equipment: ['C9'], fab: 'C1',
     goals: [{ type: 'flush', edges: ['C5-A5'], label: 'Air moving through the gas in the dead end (B5)' }],
     solution: { 'C5-A5': 'brattice', 'C9-E9': 'temp' },
     note: 'Brattice at C5 alone sends the gas up the C entry and past the scoop at C9. A temporary bulkhead at D9 leaves no air moving at C9, so the gas crosses to the E entry through D7 and goes up E to the face instead. One at C8 works too.'
@@ -241,7 +243,7 @@ problem(merge(reg, {
     level: 'Hard', title: 'Share the air',
     text: 'Ventilate both crews.',
     fixed: bulkheads(['C7-E7', 'C3-E3', 'C1-E1']),
-    crews: ['C5-E5', 'C9-E9'], fab: 'A1', tools: { regulator: 1, temp: 1 },
+    crews: ['C5-E5', 'C9-E9'], fab: 'A1', tools: { regulator: 1 },
     goals: [
         { type: 'reach', edges: ['C5-E5'], share: 0, label: 'Some fresh air for the crew in the crosscut at D5' },
         { type: 'reach', edges: ['C9-E9'], share: 0.6, label: 'Most of the air for the face crew (D9)' }
@@ -254,7 +256,7 @@ problem(merge(panel(5, 5), {
     level: 'Hard', title: 'Survivor below the smoke',
     text: 'Keep the smoke moving out and away from the survivor.',
     fixed: bulkheads(['C7-E7', 'C5-E5', 'C3-E3', 'C1-E1']),
-    bad: { 'E9-G9': 'smoke' }, patients: ['G5'], fab: 'A1', tools: { temp: 2 },
+    bad: { 'E9-G9': 'smoke' }, patients: ['G5'], fab: 'A1',
     goals: [
         { type: 'reach', nodes: ['G5'], label: 'Air with no smoke moving past the survivor (G5)' },
         { type: 'flush', edges: ['E9-G9'], share: 0.3, label: 'Plenty of air still moving through the smoke' }
@@ -268,7 +270,7 @@ problem(merge(two, {
     level: 'Hard', title: 'Dead end in the return',
     text: 'Flush out the gas.',
     fixed: merge(bulkheads(['C5-E5', 'C3-E3', 'C1-E1']), { 'C7-E7': 'blown' }),
-    bad: { 'G9-G11': 'gas' }, fab: 'A1', tools: { temp: 1, brattice: 1 },
+    bad: { 'G9-G11': 'gas' }, fab: 'A1',
     goals: [{ type: 'flush', edges: ['G9-G11'], label: 'Air moving through the gas in the dead end (G10)' }],
     solution: { 'C7-E7': 'temp', 'G9-G11': 'brattice' },
     note: 'Brattice needs air moving past its mouth. First build a temporary bulkhead at D7 to fix the short circuit, so the air goes on to the face and across from E9 to G9. Then hang the brattice from G9 up to G11.'
@@ -278,7 +280,7 @@ problem(merge(panel(4, 5), {
     level: 'Hard', title: 'Methane and a battery locomotive',
     text: 'Sweep the methane from the face without carrying it to the locomotive.',
     fixed: merge(bulkheads(['C7-E7', 'C3-E3', 'C1-E1']), { 'C5-E5': 'blown' }),
-    bad: { 'C9-E9': 'gas' }, equipment: ['G9'], fab: 'A1', tools: { temp: 3 },
+    bad: { 'C9-E9': 'gas' }, equipment: ['G9'], fab: 'A1',
     goals: [{ type: 'flush', edges: ['C9-E9'], share: 0.5, label: 'At least half the air through the methane at the face (D9)' }],
     solution: { 'C5-E5': 'temp', 'E9-G9': 'temp' },
     note: 'Rebuilding the bulkhead at D5 sweeps the methane, but on across the face to the locomotive at G9. Closing the face crosscut from E9 to G9 leaves no air moving past the locomotive, so the methane goes down the E entry instead. Closing the G entry at G8 works too.'
@@ -289,7 +291,7 @@ problem(merge(gasFire, {
     level: 'Hard', title: 'Methane in a dead end, fire in the return',
     text: 'Flush out the methane without carrying it over the fire.',
     fixed: bulkheads(['C7-E7', 'C5-E5', 'C3-E3', 'C1-E1']),
-    bad: { 'G9-G11': 'gas' }, fab: 'A1', tools: { temp: 2, brattice: 1 },
+    bad: { 'G9-G11': 'gas' }, fab: 'A1',
     goals: [
         { type: 'flush', edges: ['G9-G11'], label: 'Air moving through the methane in the dead end (G10)' },
         { type: 'seal', fires: ['F'], label: 'Every way to the fire closed (F5)' }
@@ -306,7 +308,7 @@ problem(merge(panel(5, 6, { intakeAt: 'C1' }), {
     text: 'Clear the smoke without it reaching the survivor or changing the air into the unexplored area.',
     fixed: bulkheads(['A3-C3', 'A5-C5', 'A7-C7', 'A9-C9', 'E7-G7', 'E5-G5', 'E3-G3', 'E1-G1']),
     unexplored: ['A1-A3', 'A3-A5', 'A5-A7', 'A7-A9', 'A9-A11', 'A1-C1', 'A11-C11'],
-    bad: { 'C9-E9': 'smoke' }, fab: 'C1', patients: ['E5'], tools: { temp: 3 },
+    bad: { 'C9-E9': 'smoke' }, fab: 'C1', patients: ['E5'],
     goals: [
         { type: 'flush', edges: ['C9-E9'], share: 0.99, label: 'All of the air through the smoke (D9)' },
         { type: 'clean', nodes: ['E5'], label: 'No smoke at the survivor (E5)' }
@@ -320,7 +322,7 @@ problem(merge(sealFire, {
     level: 'Challenge', title: 'Seal the fire',
     text: 'Seal the fire and keep fresh air on the face.',
     fixed: bulkheads(['C7-E7', 'C5-E5', 'C3-E3', 'C1-E1']),
-    hot: ['C5-F', 'F-C7'], fab: 'A1', tools: { temp: 4 },
+    hot: ['C5-F', 'F-C7'], fab: 'A1',
     goals: [
         { type: 'seal', fires: ['F'], label: 'The fire area sealed (no open way into it)' },
         { type: 'reach', edges: ['C9-E9'], label: 'Fresh air across the face crosscut (D9)' }
@@ -333,7 +335,7 @@ problem(merge(panel(4, 5), {
     level: 'Challenge', title: 'Three crews, one blown bulkhead',
     text: 'Ventilate all three crews.',
     fixed: merge(bulkheads(['C1-E1']), { 'C3-E3': 'blown' }),
-    crews: ['C5-E5', 'C7-E7', 'C9-E9'], fab: 'A1', tools: { regulator: 2, temp: 2 },
+    crews: ['C5-E5', 'C7-E7', 'C9-E9'], fab: 'A1', tools: { regulator: 1 },
     goals: [
         { type: 'reach', edges: ['C7-E7'], share: 0, label: 'Some fresh air for the crew in the crosscut at D7' },
         { type: 'reach', edges: ['C5-E5'], share: 0, label: 'Some fresh air for the crew in the crosscut at D5' },
@@ -348,7 +350,7 @@ problem(merge(contest, {
     level: 'Challenge', title: 'Methane, a scoop, a fire and a blown bulkhead',
     text: 'Flush out the methane and send most of the air to the face, without carrying methane to the scoop or over the fire.',
     fixed: merge(bulkheads(['E9-G9', 'E7-G7', 'E3-G3', 'E1-G1']), { 'E5-G5': 'blown' }),
-    bad: { 'C9-A9': 'gas' }, equipment: ['C11'], fab: 'C1', tools: { temp: 4, brattice: 1 },
+    bad: { 'C9-A9': 'gas' }, equipment: ['C11'], fab: 'C1',
     goals: [
         { type: 'flush', edges: ['C9-A9'], label: 'Air moving through the methane in the dead end (B9)' },
         { type: 'flush', edges: ['E11-G11'], share: 0.5, label: 'At least half the air across the face crosscut (F11)' },
@@ -370,14 +372,16 @@ function combos(list, k, start, acc, out) {
     for (var i = start; i < list.length; i++) { acc.push(list[i]); combos(list, k, i + 1, acc, out); acc.pop(); }
 }
 // Every way to use the tools with fewer than n controls; returns the first that passes,
-// or with `every`, all that pass with the fewest controls.
+// or with `every`, all that pass with the fewest controls. Line curtain never changes
+// where the dead ends are, and is an error anywhere but the mouth of one, so the
+// stoppings and regulators are placed first and curtain is tried only where it can hang.
 function shorter(p, n, every) {
-    var spots = [];
-    var tools = Object.keys(p.tools || {});
+    var spots = [], shut = {};
+    var tools = Object.keys(p.tools || {}).filter(function (t) { return t !== 'brattice'; });
     p.edges.forEach(function (e) {
-        if (((p.fixed || {})[e] && p.fixed[e] !== 'blown') || (p.doors || {})[e]) return;
-        if ((p.unexplored || []).indexOf(e) >= 0 || (p.hot || []).indexOf(e) >= 0) return;
-        if (V.ends(e).indexOf(p.intake) >= 0 || V.ends(e).indexOf(p.exhaust) >= 0) return;
+        if (((p.fixed || {})[e] && p.fixed[e] !== 'blown') || (p.doors || {})[e]) { shut[e] = 1; return; }
+        if ((p.unexplored || []).indexOf(e) >= 0 || (p.hot || []).indexOf(e) >= 0) { shut[e] = 1; return; }
+        if (V.ends(e).indexOf(p.intake) >= 0 || V.ends(e).indexOf(p.exhaust) >= 0) { shut[e] = 1; return; }
         tools.forEach(function (t) { spots.push([e, t]); });
     });
     var doorSets = [{}];
@@ -387,15 +391,29 @@ function shorter(p, n, every) {
     var found = [];
     for (var k = 0; k < n; k++) {
         if (found.length) return found;
-        var out = [];
-        combos(spots, k, 0, [], out);
-        for (var i = 0; i < out.length; i++) {
-            var placed = {}, seen = {}, okSet = true;
-            out[i].forEach(function (s) { if (seen[s[0]]) okSet = false; seen[s[0]] = 1; placed[s[0]] = s[1]; });
-            if (!okSet) continue;
-            for (var j = 0; j < doorSets.length; j++) {
-                var all = merge(doorSets[j], placed);
-                if (V.grade(p, all).pass) { if (!every) return all; found.push(all); }
+        for (var hung = 0; hung <= (p.tools.brattice ? k : 0); hung++) {
+            var out = [];
+            combos(spots, k - hung, 0, [], out);
+            for (var i = 0; i < out.length; i++) {
+                var placed = {}, seen = {}, okSet = true;
+                out[i].forEach(function (s) { if (seen[s[0]]) okSet = false; seen[s[0]] = 1; placed[s[0]] = s[1]; });
+                if (!okSet) continue;
+                for (var j = 0; j < doorSets.length; j++) {
+                    var base = merge(doorSets[j], placed), sets = [[]];
+                    if (hung) {
+                        var mouths = V.solve(p, base).mouths, trial = merge(base);
+                        var at = Object.keys(mouths).filter(function (e) { return !shut[e] && !base[e] && V.ends(e).indexOf(mouths[e]) >= 0; });
+                        at.forEach(function (e) { trial[e] = 'brattice'; });
+                        var good = at.length ? V.solve(p, trial).bratticeOk : {};
+                        sets = [];
+                        combos(at.filter(function (e) { return good[e]; }), hung, 0, [], sets);
+                    }
+                    for (var h = 0; h < sets.length; h++) {
+                        var all = merge(base);
+                        sets[h].forEach(function (e) { all[e] = 'brattice'; });
+                        if (V.grade(p, all).pass) { if (!every) return all; found.push(all); }
+                    }
+                }
             }
         }
     }
