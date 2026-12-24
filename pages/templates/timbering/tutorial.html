@@ -7,22 +7,21 @@
     .tu-page { background: #fff; }
     .tu-head .tm-head-inner { max-width: 1180px; padding-left: 24px; padding-right: 24px; text-align: center; }
     .tu-head .tm-head-inner p { margin-left: auto; margin-right: auto; }
-    .tu-post { max-width: 1180px; margin: 0 auto; padding: 44px 24px 80px; color: #1a1d22; }
-    .tu-post > p, .tu-post > ul, .tu-post > ol { max-width: 680px; margin-left: auto; margin-right: auto; }
-    .tu-post h2 { font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1.2; text-align: center; margin: 60px 0 16px; }
+    .tu-post { max-width: 1048px; margin: 0 auto; padding: 44px 24px 80px; color: #1a1d22; }
+    .tu-post h2 { font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1.2; text-align: center; margin: 48px 0 14px; }
     .tu-post > h2:first-child { margin-top: 0; }
     .tu-post h2[id] { scroll-margin-top: 100px; }
     .tu-post p, .tu-post li { font-size: 19px; line-height: 1.7; }
     .tu-post p + p { margin-top: 18px; }
     .tu-post ul, .tu-post ol { padding-left: 28px; margin-top: 16px; margin-bottom: 16px; }
     .tu-post li + li { margin-top: 10px; }
-    .tu-post .tm-legend { justify-content: center; gap: 10px 24px; margin: 22px 0; font-size: 16px; color: #1a1d22; }
+    .tu-post .tm-legend { justify-content: center; gap: 10px 24px; margin: 22px auto; font-size: 16px; color: #1a1d22; }
     .tu-post .tm-btns { justify-content: center; }
     .tu-post .tm-btn { font-size: 16px; padding: 12px 20px; }
-    .tu-row, .tu-pair { margin: 32px 0; }
-    .tu-pair { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 32px; }
+    .tu-row, .tu-pair { margin: 24px auto; }
+    .tu-pair { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px; }
     .tu-pair figure { flex: 1 1 0; min-width: 0; margin: 0; text-align: center; }
-    .tu-pair figcaption { font-size: 17px; line-height: 1.45; margin: 12px auto 0; max-width: 340px; min-height: 50px; }
+    .tu-pair figcaption { font-size: 16px; line-height: 1.45; margin: 10px auto 0; max-width: 340px; }
     .tu-post .tb-svg { margin: 0 auto; }
     .tu-post .tb-dimtext { font-size: 1.6px; }
     .tu-post .tb-post text { font-size: 1.1px; }
@@ -36,7 +35,6 @@
         .tu-post p, .tu-post li { font-size: 18px; line-height: 1.6; }
         .tu-pair { flex-direction: column; align-items: center; gap: 30px; }
         .tu-pair figure { flex: none; width: 100%; }
-        .tu-pair figcaption { min-height: 0; }
     }
 </style>
 {% endblock %}
@@ -152,7 +150,7 @@
     };
     [].forEach.call(document.querySelectorAll('[data-fig]'), function (n) {
         var f = figs[n.dataset.fig];
-        TimberBoard.still(n, f[0], f[1], Object.assign({ pxPerFt: 17 }, f[2]));
+        TimberBoard.still(n, f[0], f[1], Object.assign({ pxPerFt: 14 }, f[2]));
     });
 
     var demo = drift(10, 30, [[0, 9], [10, 9], [10, 20], [0, 20]], [], { dims: [[0, 31.8, 10, 31.8], [11.5, 9, 11.5, 20]] });
@@ -165,7 +163,7 @@
     function show() {
         var host = document.getElementById('step-fig');
         host.textContent = '';
-        TimberBoard.still(host, demo, set.slice(0, n), { pxPerFt: 15, cells: n > 1 });
+        TimberBoard.still(host, demo, set.slice(0, n), { pxPerFt: 12, cells: n > 1 });
         document.getElementById('step-text').textContent = words[n];
         document.getElementById('step-next').disabled = n >= set.length;
     }
