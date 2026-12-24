@@ -3,7 +3,7 @@
 
    Rules come from "Roof or Ground Control", pages 26-32 of the 2026 M/NM rules:
    supports at most 5 ft apart, first support at most 1 ft from the unsafe area,
-   safe ribs count as support, and a short area still needs one support on each
+   safe ribs count as support, and a short section still needs one support on each
    end and one underneath. The team may only be where supports (or a safe rib)
    stand on both sides of it, so the grader looks for "cells":
      - two posts and a safe rib,
@@ -12,7 +12,7 @@
    with every side 5 ft or less. A team crosses from cell to cell through a side
    that is at least MIN_GATE wide. */
 (function (root) {
-    var MAX = 5, FIRST = 1, MIN_GATE = 3, EPS = 0.01, HATCH = 1.2, REACH = 1;
+    var MAX = 5, FIRST = 1, MIN_GATE = 3, EPS = 0.01, HATCH = 1.2, REACH = 1, BESIDE = 5.5;
 
     function dist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
 
@@ -299,6 +299,37 @@
         }
         res.miss = 0;
         var shortOf = [];
+        /* Figures 4 and 5: reaching the patient is not enough, the full layout
+           has to be there. Both put two timbers under the unsafe roof next to
+           the patient. For first aid, Figure 5 runs one row through to a safe
+           location past both ends (three under the roof), and Figure 4 sets
+           four pairs. pt.ends is how many ends of the unsafe roof a row can
+           come out of (2 unless the problem says so): with none, four go under
+           the roof. Returns what is missing, or ''. */
+        function figures(pt, name) {
+            var b = body(pt), u = [b[2][0] - b[0][0], b[2][1] - b[0][1]], used = {}, under = 0, outs = 0, low = 0, high = 0;
+            var roof = g.unsafe.reduce(function (x, y) { return polyDist(b[0], y) < polyDist(b[0], x) ? y : x; });
+            function along(p) { return (p[0] * u[0] + p[1] * u[1]) / 5.5; }
+            var span = roof.map(along), from = Math.min.apply(null, span), to = Math.max.apply(null, span);
+            cells.forEach(function (c, k) { if (seen[k]) c.all.forEach(function (s) { s.posts.forEach(function (q) { used[q] = 1; }); }); });
+            Object.keys(used).forEach(function (q) {
+                var p = P[q];
+                if (g.deep(p)) {
+                    if (dist(p, nearest(p, b[0], b[2])) <= BESIDE) under++;
+                } else if (out[q] && polyDist(p, roof) <= FIRST + EPS) {
+                    outs++;
+                    if (along(p) < from) low = 1;
+                    if (along(p) > to) high = 1;
+                }
+            });
+            if (!pt.treat) {
+                return under >= 2 ? '' : 'Figures 4 and 5 put at least two timbers under the unsafe roof next to the patient. For ' + name + ' you have ' + (under || 'none') + '.';
+            }
+            var ends = pt.ends == null ? 2 : pt.ends, need = ends ? 3 : 4;
+            if ((under >= need && low + high >= ends) || (under >= 4 && outs >= 4)) return '';
+            if (ends < 2) return 'First aid takes at least ' + (need === 3 ? 'three' : 'four') + ' timbers under the unsafe roof next to the patient. For ' + name + ' you have ' + (under || 'none') + '.';
+            return 'First aid takes the full layout, with the green timbers. For ' + name + ', run one row under the unsafe roof and out to a safe location past both ends (Figure 5), or set four pairs (Figure 4).';
+        }
         function feetShort(d) { return d < 0.95 ? String(Math.max(0.1, Math.round(d * 10) / 10)) : 'about ' + Math.round(d); }
         (problem.through || []).forEach(function (t) {
             var ok = !!patches[g.patch(t.at)];
@@ -306,12 +337,13 @@
             if (!ok) res.miss += 1 + covered(t.at, 0);
         });
         (problem.patients || []).forEach(function (pt, k) {
-            var name = pt.label || 'the patient', b = body(pt), gapTo, ok;
+            var name = pt.label || 'the patient', b = body(pt), gapTo, ok, lacks;
             if (pt.treat) {
                 var parts = b.map(function (q) { return covered(q, 0.05); });
                 gapTo = parts.reduce(function (s, d) { return s + d; }, 0);
                 ok = gapTo === 0;
-                res.goals.push({ label: 'Support the roof over ' + name + ' from head to feet', ok: ok });
+                lacks = ok ? figures(pt, name) : '';
+                res.goals.push({ label: 'Support the roof over ' + name + ' for first aid', ok: ok && !lacks });
                 // Say which part is left out, when the green reaches the patient at all.
                 if (!ok && parts.some(function (d) { return d === 0; })) {
                     var left = ['head', 'middle', 'feet'].filter(function (w, k) { return parts[k] > 0; });
@@ -323,13 +355,15 @@
             } else {
                 gapTo = covered(b[0], REACH);
                 ok = gapTo === 0;
-                res.goals.push({ label: 'Reach ' + name, ok: ok });
+                lacks = ok ? figures(pt, name) : '';
+                res.goals.push({ label: 'Reach ' + name, ok: ok && !lacks });
                 if (!ok && res.cells.length && gapTo < 60) {
                     shortOf.push('The green area does not reach ' + name + '. It has to come within 1 ft of the center of the head, and it is ' +
                         feetShort(gapTo - REACH) + ' ft short.');
                 }
             }
-            if (!ok) res.miss += 1 + Math.min(gapTo, 60);
+            if (lacks) shortOf.push(lacks);
+            if (!ok || lacks) res.miss += 1 + Math.min(gapTo, 60);
         });
 
         var done = res.goals.every(function (x) { return x.ok; }), narrow = n && !done ? tight() : [], cut = [];
@@ -341,10 +375,10 @@
             if (!sawEntry && far) {
                 Object.keys(farPosts).forEach(function (q) {
                     res.bad[q] = 1;
-                    res.errors.push('Timber ' + (+q + 1) + ' is ' + ft(farPosts[q], FIRST) + ' ft from the unsafe area. The first support can be no more than 1 ft away.');
+                    res.errors.push('Timber ' + (+q + 1) + ' is ' + ft(farPosts[q], FIRST) + ' ft from the unsafe roof. The first support can be no more than 1 ft away.');
                 });
             } else if (!sawEntry && !narrow.length) {
-                res.errors.push('There is no safe way in yet. Start with a support on safe ground, within 1 ft of the unsafe area, and with a safe rib or a second timber no more than 5 ft away.');
+                res.errors.push('There is no safe way in yet. Start with a support in a safe location, within 1 ft of the unsafe roof, and with a safe rib or a second timber no more than 5 ft away.');
             }
             for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
                 var dd = dist(P[i], P[j]), mid = lerp(P[i], P[j], 0.5);
@@ -354,10 +388,10 @@
                     res.notes.push('Timbers ' + (i + 1) + ' and ' + (j + 1) + ' are ' + ft(dd) + ' ft apart (5 ft is the most allowed).');
                 } else if (dd <= MAX + EPS && out[i] && out[j] && g.crosses(P[i], P[j])) {
                     if (facing(P[i], P[j])) {
-                        res.notes.push('Timbers ' + (i + 1) + ' and ' + (j + 1) + ' are on opposite ends with nothing between them. A short area still needs one support under the unsafe roof.');
+                        res.notes.push('Timbers ' + (i + 1) + ' and ' + (j + 1) + ' are on opposite ends with nothing between them. A short section still needs one timber under the unsafe roof.');
                     } else {
                         res.bad[i] = res.bad[j] = 1;
-                        cut.push('The line between timbers ' + (i + 1) + ' and ' + (j + 1) + ' cuts across the corner of the unsafe area. That corner of unsafe roof is left outside your timbers with nothing under it, so the team cannot pass between them.');
+                        cut.push('The line between timbers ' + (i + 1) + ' and ' + (j + 1) + ' cuts across the corner of the unsafe roof. That corner of unsafe roof is left outside your timbers with nothing under it, so the team cannot pass between them.');
                     }
                 }
             }
@@ -427,7 +461,7 @@
                         if (told[q] || gap[q] > 0.05 || g.deep(P[q])) return;
                         told[q] = 1;
                         res.bad[q] = 1;
-                        msgs.push('Timber ' + (q + 1) + ' is right on the edge of the unsafe roof, not on safe ground past it. Set it just past the edge so the team can step off the supported area there.');
+                        msgs.push('Timber ' + (q + 1) + ' is right on the edge of the unsafe roof, not in a safe location past it. Set it just past the edge so the team can step off the supported area there.');
                     });
                 });
             });

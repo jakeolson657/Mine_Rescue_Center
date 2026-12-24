@@ -25,6 +25,8 @@
     .ws-grid { grid-template-rows: auto 1fr; }
     .ws-board { grid-row: 1 / 3; }
     .ws-q { margin: 0; }
+    .ws-learn { font-size: 14.5px; line-height: 1.4; margin-top: 8px; }
+    .ws-learn a { color: var(--red); font-weight: 600; text-decoration: underline; }
     .ws-dock { background: var(--surface); border: 1px solid var(--line-2); border-radius: 12px; padding: 18px 20px; }
     .ws-pick { display: none; }
     .ws-result .tm-btn { margin-top: 10px; }
@@ -63,6 +65,7 @@
         .ws-result { position: static; width: auto; margin-top: 10px; max-height: 40vh; box-shadow: none; }
         .ws-q { padding: 6px 16px; }
         .ws-q h2 { display: block; }
+        .ws-result .ws-learn { display: none; }
         .ws-q p { font-size: 16px; }
         .ws-grid { gap: 0; }
     }
@@ -92,6 +95,7 @@
             <div class="ws-level" id="level"></div>
             <h2 id="title"></h2>
             <p id="text"></p>
+            <div class="ws-learn" id="learn"></div>
         </div>
         <div class="ws-board"><div id="board"></div>{% include 'timbering/_legend.html' %}</div>
         <div class="ws-dock tm-dock">
@@ -166,12 +170,33 @@
         svg.style.height = boxes[cur].h * px + 'px';
     }
     window.addEventListener('resize', scale);
+    // Links to the part of the tutorial this problem tests. They open in
+    // another tab so the timbers already set here are not lost.
+    var SECTIONS = {
+        setting: 'Setting Timbers', short: 'Short Sections', ribs: 'Unsafe Ribs',
+        intersections: 'Intersections', patients: 'Patients Under Unsafe Roof'
+    };
+    function learn(p) {
+        var host = $('learn');
+        host.textContent = 'Need help? Read ';
+        p.learn.forEach(function (id, i) {
+            var a = document.createElement('a');
+            a.href = "{% url 'timbering_tutorial' %}#" + id;
+            a.target = 'timbering-tutorial';
+            a.title = 'Opens in another tab';
+            a.textContent = SECTIONS[id];
+            if (i) host.appendChild(document.createTextNode(' and '));
+            host.appendChild(a);
+        });
+        host.appendChild(document.createTextNode(' in the tutorial.'));
+    }
     function open(i) {
         var p = problems[i], saved = work[i] || [];
         cur = i;
         $('level').textContent = 'Problem ' + p.n + ' · ' + p.level;
         $('title').textContent = p.title;
         $('text').textContent = p.text;
+        learn(p);
         board = TimberBoard.Board($('board'), p, { pxPerFt: 17, onChange: refresh, onTouch: hush });
         scale();
         board.set(saved);
@@ -202,17 +227,16 @@
     $('reset').addEventListener('click', function () { board.set([]); });
     // The answer, drawn small under the grade. Their own timbers stay on the board.
     var peeked = {};
-    function answer(used) {
+    function answer() {
         var p = problems[cur], box = document.createElement('div'), h = document.createElement('p');
         box.className = 'ws-answer';
-        h.textContent = (used && used <= p.min ? 'You used the minimum number of timbers. ' :
-            'The minimum for this problem is ' + p.min + ' timbers. Here is one way to do it. ') + (p.note || 'Other layouts can work too.');
+        h.textContent = 'Here is one way to do it, with ' + p.solution.length + ' timbers. ' + (p.note || 'Other layouts can work too.');
         box.appendChild(h);
         TimberBoard.still(box, p, p.solution, { pxPerFt: 7, cells: true });
         $('result').appendChild(box);
     }
     // Where the result floats over the page, let it run down to the controls.
-    // Then shrink the answer map until everything shows without scrolling.
+    // Then shrink the answer map a little if that saves scrolling.
     function fit() {
         var r = $('result'), dock = document.querySelector('.ws-dock'), svg = r.querySelector('.ws-answer svg');
         r.style.maxHeight = '';
@@ -223,7 +247,7 @@
             if (room > 120) r.style.maxHeight = room + 'px';
         } else {
             // In the side panel: grow up into the free space under the question.
-            var free = dock.getBoundingClientRect().top - $('text').getBoundingClientRect().bottom - 10;
+            var free = dock.getBoundingClientRect().top - $('learn').getBoundingClientRect().bottom - 10;
             if (free > 0) r.style.maxHeight = r.clientHeight + free + 'px';
         }
         if (!svg) return;
@@ -231,7 +255,7 @@
         for (var k = 0; k < 3; k++) {
             var over = r.scrollHeight - r.clientHeight, box = svg.getBoundingClientRect();
             if (over <= 0 || !box.height) break;
-            svg.style.width = box.width * Math.max(0.3, (box.height - over - 2) / box.height) + 'px';
+            svg.style.width = Math.max(parseFloat(svg.dataset.w) * 0.8, box.width * (box.height - over - 2) / box.height) + 'px';
         }
     }
     window.addEventListener('resize', fit);
@@ -256,7 +280,7 @@
                 $('result').appendChild(document.createElement('br'));
                 $('result').appendChild(go);
             }
-            answer(r.count);
+            answer();
             fit();
             return;
         }
@@ -274,6 +298,10 @@
             answer();
             fit();
         });
+        // On small screens this message covers the question and its link.
+        var help = $('learn').cloneNode(true);
+        help.removeAttribute('id');
+        $('result').appendChild(help);
         $('result').appendChild(show);
         fit();
     });

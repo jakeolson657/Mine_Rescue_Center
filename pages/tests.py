@@ -433,7 +433,7 @@ class TimberingTests(TestCase):
         problems = worksheet_problems()
         self.assertEqual([p['n'] for p in problems], list(range(1, len(problems) + 1)))
         for p in problems:
-            self.assertEqual(len(p['solution']), p['min'], p['title'])
+            self.assertTrue(p['solution'], p['title'])
             self.assertTrue(p['dims'], p['title'])
 
     def test_map_only_opens_for_listed_problems(self):

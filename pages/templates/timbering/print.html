@@ -40,7 +40,7 @@
     <section class="sheet">
         <div class="sheet-head"><b>Timbering Worksheet: how to use it</b></div>
         <div class="rules">
-            <p>Draw a dot for each timber. The answer key gives the minimum number for each problem.</p>
+            <p>Draw a dot for each timber. The answer key shows one way to do each problem.</p>
             {% include 'timbering/_grading.html' %}
             <h3>Marks on the maps</h3>
             {% include 'timbering/_legend.html' %}
@@ -68,7 +68,7 @@
         add(t, 'p', '', p.level);
         if (!key) add(t, 'p', '', p.text);
         if (key) {
-            add(t, 'p', '', 'Minimum: ' + p.min + ' timbers');
+            add(t, 'p', '', 'This answer uses ' + p.solution.length + ' timbers.');
             add(t, 'p', '', 'Green is the supported area.');
             add(t, 'p', '', p.note || 'Other layouts can work too.');
         }
