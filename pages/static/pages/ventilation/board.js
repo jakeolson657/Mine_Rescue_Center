@@ -310,9 +310,6 @@
             var letter = c[e] === 'regulator' ? 'R' : /^door/.test(c[e]) ? 'D' : /^check/.test(c[e]) ? 'C' : '';
             var word = { door: 'closed', doorOpen: 'open', checkDown: 'down' }[c[e]];
             if (letter) el('text', { x: m[0] + (belt && flat ? 0.59 : 0), y: m[1] + 0.02 - (belt && !flat ? 0.59 : 0), class: 'vb-r' + (mine ? ' is-mine' : '') + (letter === 'D' ? ' is-door' : '') }, svg, letter);
-            if (belt) ['belt', 'regulator'].forEach(function (w, i) {
-                el('text', { x: m[0] - (flat ? 0 : 0.44), y: m[1] + (flat ? -0.76 : -0.03) + i * 0.28, class: 'vb-cond', 'text-anchor': flat ? 'middle' : 'end' }, svg, w);
-            });
             // Air lock doors share one pillar: the left one's word goes below, the right one's above.
             var lock = word && flat && Math.abs(q[0][0] - q[1][0]) < 1.5, right = lock && GRID.test(V.ends(e)[q[0][0] > q[1][0] ? 0 : 1]);
             if (lock) el('text', { x: m[0] + (right ? 0.12 : -0.12), y: m[1] + (right ? -0.5 : 0.63), class: 'vb-cond', 'text-anchor': right ? 'end' : 'start' }, svg, word);
