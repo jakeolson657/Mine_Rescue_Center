@@ -30,7 +30,8 @@
 .tb-dimhead { fill: #111; }
 .tb-dimtext { font-size: 1.3px; font-weight: 700; fill: #111; paint-order: stroke; stroke: #fff; stroke-width: .4px; }
 .tb-post { outline: none; }
-.is-live .tb-post { cursor: grab; touch-action: none; }
+.is-live .tb-post { cursor: pointer; touch-action: none; }
+.is-loose .tb-post { cursor: grab; }
 .tb-dot { fill: #4a79b8; stroke: #2f568d; stroke-width: .14; }
 .tb-post text { font-size: .95px; font-weight: 700; fill: #fff; pointer-events: none; }
 .tb-post.is-extra .tb-dot { fill: #3f8f3f; stroke: #2a6b2a; }

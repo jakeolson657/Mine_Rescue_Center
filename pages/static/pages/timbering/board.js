@@ -189,9 +189,11 @@
     /* The playable board. opts.onChange(board) runs after every change.
        A timber is set the moment it is let go: like a real one holding up
        unsafe roof, it is never moved or taken out again. Only a new timber
-       still being dragged from the tray can be put back. */
+       still being dragged from the tray can be put back.
+       With opts.loose (or self.setLoose(true)) set timbers can be dragged to a
+       new spot, or off the map to take them out. */
     function Board(host, problem, opts) {
-        var d = draw(problem, opts), svg = d.svg, posts = [], sel = null, shown = null, self = {};
+        var d = draw(problem, opts), svg = d.svg, posts = [], sel = null, shown = null, loose = !!opts.loose, self = {};
         host.textContent = '';
         host.appendChild(svg);
         svg.classList.add('is-live');
@@ -224,7 +226,7 @@
                 var n = post(d.layer.posts, p, i, (i === sel ? 'is-sel ' : '') + (shown && shown.bad[i] ? 'is-bad' : ''));
                 n.setAttribute('tabindex', '0');
                 n.setAttribute('role', 'button');
-                n.setAttribute('aria-label', 'Timber ' + (i + 1) + ' at ' + p[0] + ', ' + p[1] + ' feet. It is set and stays where it is.');
+                n.setAttribute('aria-label', 'Timber ' + (i + 1) + ' at ' + p[0] + ', ' + p[1] + ' feet. ' + (loose ? 'Arrow keys move it. Delete takes it out.' : 'It is set and stays where it is.'));
             });
             cells(d.layer.cells, shown ? shown.cells : []);
             links(d.layer.links, d.g, posts, sel);
@@ -245,12 +247,18 @@
             changed();
         };
         self.check = function () { shown = Timber.grade(problem, posts); sel = null; paint(); return shown; };
+        // Let set timbers be moved, or lock them in place again.
+        self.setLoose = function (on) { loose = on; svg.classList.toggle('is-loose', on); paint(); };
         // Drag a fresh timber out of the tray; called on the tray's pointerdown.
         self.fromTray = function (e) {
             if (e.button > 0) return;
+            drag(e, null);
+        };
+        // Drag timber number idx, or a fresh one when idx is null.
+        function drag(e, idx) {
             e.preventDefault();
             e.currentTarget.setPointerCapture(e.pointerId);   // the timber under a finger is about to be redrawn
-            var ghost = document.createElement('div'), idx = null, moved = false;
+            var ghost = document.createElement('div'), home = idx, moved = false;
             ghost.className = 'tb-ghost';
             ghost.style.display = 'none';
             document.body.appendChild(ghost);
@@ -262,7 +270,7 @@
                 ghost.style.top = (ev.clientY - lift(ev)) + 'px';
                 if (onMap(ev)) {
                     ghost.style.display = 'none';
-                    if (idx == null) { posts.push(at(ev)); idx = sel = posts.length - 1; changed(); } else move(idx, at(ev));
+                    if (idx == null) { idx = sel = home == null ? posts.length : home; posts.splice(idx, 0, at(ev)); changed(); } else move(idx, at(ev));
                 } else if (idx != null) {
                     posts.splice(idx, 1);
                     idx = sel = null;
@@ -280,19 +288,35 @@
             window.addEventListener('pointermove', track);
             window.addEventListener('pointerup', end);
             window.addEventListener('pointercancel', end);
-        };
-        // Tapping a set timber picks it, to show its distances. It does not move.
+        }
+        // Tapping a set timber picks it, to show its distances. Only a loose one moves.
         svg.addEventListener('pointerdown', function (e) {
             if (e.button > 0) return;
             if (opts.onTouch) opts.onTouch();
             var i = nearest(e.clientX, e.clientY, e.pointerType === 'touch');
             i = i < 0 ? null : i;
             if (i !== sel) { sel = i; paint(); }
+            if (loose && i != null) drag(e, i);
+        });
+        svg.addEventListener('keydown', function (e) {
+            if (!loose || sel == null) return;
+            var step = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, -0.5], ArrowDown: [0, 0.5] }[e.key];
+            if (step) {
+                var b = svg.viewBox.baseVal, q = [posts[sel][0] + step[0], posts[sel][1] + step[1]];
+                e.preventDefault();
+                if (q[0] > b.x && q[0] < b.x + b.width && q[1] > b.y && q[1] < b.y + b.height) { move(sel, q); focusSel(); }
+            } else if (e.key === 'Delete' || e.key === 'Backspace') {
+                e.preventDefault();
+                posts.splice(sel, 1);
+                sel = null;
+                changed();
+            }
         });
         svg.addEventListener('focusin', function (e) {
             var n = e.target.closest && e.target.closest('.tb-post');
             if (n && +n.getAttribute('data-i') !== sel) { sel = +n.getAttribute('data-i'); paint(); focusSel(); }
         });
+        svg.classList.toggle('is-loose', loose);
         changed();
         return self;
     }
