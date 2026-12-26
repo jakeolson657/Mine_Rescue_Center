@@ -1,0 +1,261 @@
+{
+ "source_pk": 141,
+ "title": "Test No. 3",
+ "questions": [
+  {
+   "text": "Characteristics of hydrogen sulfide include?",
+   "choices": [
+    {
+     "text": "Explosive, highly toxic, and can be liberated from pools of stagnant water",
+     "is_correct": true
+    },
+    {
+     "text": "Irrespirable when greater than 10%",
+     "is_correct": false
+    },
+    {
+     "text": "Supports combustion with oxygen",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "What is the explosive range of hydrogen sulfide?",
+   "choices": [
+    {
+     "text": "4.3% to 45.5%",
+     "is_correct": true
+    },
+    {
+     "text": "12.5% to 74.2%",
+     "is_correct": false
+    },
+    {
+     "text": "5% to 15% in at least 12.1 % oxygen",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Which of the following is not true of sulfur dioxide?",
+   "choices": [
+    {
+     "text": "Explosive",
+     "is_correct": true
+    },
+    {
+     "text": "Highly toxic",
+     "is_correct": false
+    },
+    {
+     "text": "Highly soluble in water",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Gas readings should be taken?",
+   "choices": [
+    {
+     "text": "Only when directed by the command center",
+     "is_correct": false
+    },
+    {
+     "text": "At all intersections, any dead end or face areas, and at the furthest point of travel in an entry or heading",
+     "is_correct": true
+    },
+    {
+     "text": "Where explosive gases are encountered",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Accumulations of hydrogen in the mine atmosphere are dangerous because hydrogen?",
+   "choices": [
+    {
+     "text": "Is highly toxic",
+     "is_correct": false
+    },
+    {
+     "text": "Is highly soluble",
+     "is_correct": false
+    },
+    {
+     "text": "Is highly explosive",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Line brattice is used to?",
+   "choices": [
+    {
+     "text": "Keep intake air from short circuiting",
+     "is_correct": false
+    },
+    {
+     "text": "Channel intake air from last open crosscut to the working face",
+     "is_correct": true
+    },
+    {
+     "text": "Regulate airflow in the intake split",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Under what conditions might your team captain order your team back the fresh air base immediately?",
+   "choices": [
+    {
+     "text": "A fire that has been extinguished",
+     "is_correct": false
+    },
+    {
+     "text": "Damages to the permanent ventilation controls",
+     "is_correct": false
+    },
+    {
+     "text": "Hazardous roof that cannot be secured",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "What hazards should the team consider when fighting a mine fire directly?",
+   "choices": [
+    {
+     "text": "Explosive gases, heat, smoke, steam, toxic and asphyxiating gases",
+     "is_correct": true
+    },
+    {
+     "text": "CO above 5 ppm",
+     "is_correct": false
+    },
+    {
+     "text": "O2 greater than 19.5%",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The first indication that an explosion has occurred are often similar to?",
+   "choices": [
+    {
+     "text": "An inundation of water",
+     "is_correct": false
+    },
+    {
+     "text": "A fan stoppage",
+     "is_correct": false
+    },
+    {
+     "text": "A large roof fall",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Burning materials that give off extremely toxic gases in addition to carbon monoxide are?",
+   "choices": [
+    {
+     "text": "The coal seam",
+     "is_correct": false
+    },
+    {
+     "text": "Hydraulic fluids",
+     "is_correct": false
+    },
+    {
+     "text": "Neoprene and other synthetic rubber compounds",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Foam generators are effective in controlling mine fires in that they?",
+   "choices": [
+    {
+     "text": "Cool the burning materials",
+     "is_correct": true
+    },
+    {
+     "text": "Are not effective if set up long distances from the fire area",
+     "is_correct": false
+    },
+    {
+     "text": "Elevate the oxygen reaching the fire area",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Nonmetallic tubes or pipes are inserted in temporary and permanent seals for the purpose of?",
+   "choices": [
+    {
+     "text": "Checking for smoke",
+     "is_correct": false
+    },
+    {
+     "text": "Bleeding off excessive pressure from the sealed area",
+     "is_correct": false
+    },
+    {
+     "text": "Collecting air samples from the sealed area",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The purpose of rescue team exploration is to?",
+   "choices": [
+    {
+     "text": "Determine conditions underground and locate missing miners",
+     "is_correct": true
+    },
+    {
+     "text": "Serve as a back up team in the command center",
+     "is_correct": false
+    },
+    {
+     "text": "Open doors in stoppings",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The amount of coal dust suspended in the mine atmosphere is most important because?",
+   "choices": [
+    {
+     "text": "It can alter the explosive range of methane",
+     "is_correct": true
+    },
+    {
+     "text": "It can affect the specific gravity of oxygen",
+     "is_correct": false
+    },
+    {
+     "text": "Coal dust lowers the oxygen content",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "During exploration, the main fan?",
+   "choices": [
+    {
+     "text": "Should be turned on when the team encounters mine gases",
+     "is_correct": false
+    },
+    {
+     "text": "Turned off until needed",
+     "is_correct": false
+    },
+    {
+     "text": "Should be kept running and continually monitored",
+     "is_correct": true
+    }
+   ]
+  }
+ ]
+}

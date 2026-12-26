@@ -1,0 +1,548 @@
+{
+ "source_pk": 2072,
+ "title": "Technician iBrid MX6 Written Test",
+ "questions": [
+  {
+   "text": "The technician team competition may include which of the following test components:",
+   "choices": [
+    {
+     "text": "Two self-contained breathing apparatus",
+     "is_correct": true
+    },
+    {
+     "text": "Back board",
+     "is_correct": false
+    },
+    {
+     "text": "First Aid Kit",
+     "is_correct": false
+    },
+    {
+     "text": "All of the above",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Soluble gases may be released into mine air from groundwater.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": true
+    },
+    {
+     "text": "False",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "During mine rescue and recovery work the command center directly approves all:",
+   "choices": [
+    {
+     "text": "Ventilation Tests",
+     "is_correct": false
+    },
+    {
+     "text": "Ventilation Construction",
+     "is_correct": false
+    },
+    {
+     "text": "Ventilation Alterations",
+     "is_correct": false
+    },
+    {
+     "text": "B and C only",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The purpose of mine ventilation is to provide a velocity of air sufficient to remove harmful gases, dust, smoke and fumes.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Which of the following properties are associated with Hydrogen Sulfide gas:",
+   "choices": [
+    {
+     "text": "The gas is one of the most poisonous known.",
+     "is_correct": true
+    },
+    {
+     "text": "The gas is not soluble in water.",
+     "is_correct": false
+    },
+    {
+     "text": "The gas is yellowish, with an odor of rotten eggs.",
+     "is_correct": false
+    },
+    {
+     "text": "All of the above.",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Line Brattice must be permanently installed for short duration ventilation applications.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Check Curtains or Run-Through Curtains are designed to:",
+   "choices": [
+    {
+     "text": "Close manually after you have passed through them.",
+     "is_correct": false
+    },
+    {
+     "text": "Deflect the intake air current into a working area.",
+     "is_correct": true
+    },
+    {
+     "text": "Fasten at the top and one side only.",
+     "is_correct": false
+    },
+    {
+     "text": "All of the above.",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Which of the following properties are associated with Acetylene gas:",
+   "choices": [
+    {
+     "text": "The gas is highly flammable.",
+     "is_correct": false
+    },
+    {
+     "text": "Found after methane explosions in air having a low oxygen content.",
+     "is_correct": false
+    },
+    {
+     "text": "The gas is slightly toxic.",
+     "is_correct": false
+    },
+    {
+     "text": "B and C only.",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "If a mine ventilation system is badly damaged or is out completely, the distinction between intake and exhaust air on the mine map may not be valid.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": true
+    },
+    {
+     "text": "False",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Auxiliary fan tubing used to control and direct airflow to or from a mining area will be:",
+   "choices": [
+    {
+     "text": "Rigid tubing for forcing systems",
+     "is_correct": false
+    },
+    {
+     "text": "Collapsible tubing for exhaust systems",
+     "is_correct": false
+    },
+    {
+     "text": "Usually suspended from timbers or eye bolts",
+     "is_correct": true
+    },
+    {
+     "text": "All of the above",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The IR (infrared) methane sensor is not to be used for methane concentrations below:",
+   "choices": [
+    {
+     "text": "2.5% in air.",
+     "is_correct": false
+    },
+    {
+     "text": "1.0% in air.",
+     "is_correct": false
+    },
+    {
+     "text": "5.0% in air.",
+     "is_correct": true
+    },
+    {
+     "text": "0.5% in air.",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "If a LCD sensor name is blinking, and black in color, it indicates a failed sensor.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The confidence alarm can be activated only as an audible beep.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Fully charging the MX6 lithium-ion battery pack will take approximately:",
+   "choices": [
+    {
+     "text": "3 hours",
+     "is_correct": false
+    },
+    {
+     "text": "8 hours",
+     "is_correct": true
+    },
+    {
+     "text": "2 hours",
+     "is_correct": false
+    },
+    {
+     "text": "5 hours",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Gas concentrations above a sensor’s detection limit are displayed on the LCD as:",
+   "choices": [
+    {
+     "text": "Blinking red STEL.",
+     "is_correct": false
+    },
+    {
+     "text": "Solid red HIGH.",
+     "is_correct": false
+    },
+    {
+     "text": "Solid green OR.",
+     "is_correct": false
+    },
+    {
+     "text": "Blinking red OR.",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Leather carrying cases can produce inaccurate readings with diffusion (non-aspirated) detection instruments if configured to measure which of the following gases?",
+   "choices": [
+    {
+     "text": "Oxygen",
+     "is_correct": false
+    },
+    {
+     "text": "Nitrogen Dioxide",
+     "is_correct": true
+    },
+    {
+     "text": "Carbon Dioxide",
+     "is_correct": false
+    },
+    {
+     "text": "Hydrogen Sulfide",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The oxygen sensor warning alarm provides two, unique, audible alarms - a low-level warning for low-oxygen environments and a high-level warning for enriched-oxygen environments.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "User configurable alarms include which of the following modes:",
+   "choices": [
+    {
+     "text": "Vibrate",
+     "is_correct": false
+    },
+    {
+     "text": "Audible",
+     "is_correct": false
+    },
+    {
+     "text": "Visual",
+     "is_correct": false
+    },
+    {
+     "text": "All of the above",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Oxygen deficient atmospheres may cause combustible gas readings to be:",
+   "choices": [
+    {
+     "text": "Higher than actual readings",
+     "is_correct": false
+    },
+    {
+     "text": "Unaffected",
+     "is_correct": false
+    },
+    {
+     "text": "Lower than actual readings",
+     "is_correct": true
+    },
+    {
+     "text": "Latch over range (+OR)",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "If battery life remaining is less than one hour the battery icon flashes and an audible alarm is initiated.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": true
+    },
+    {
+     "text": "False",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Sensor Menu – Zero All option will perform which of the following:",
+   "choices": [
+    {
+     "text": "CO2 sensor is zeroed first – if present.",
+     "is_correct": false
+    },
+    {
+     "text": "O2 sensor is calibrated – if present.",
+     "is_correct": false
+    },
+    {
+     "text": "All toxic gas sensors are zeroed.",
+     "is_correct": false
+    },
+    {
+     "text": "B and C are correct.",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The MX6 alkaline battery pack should adhere to which of the following guidelines:",
+   "choices": [
+    {
+     "text": "Use three alkaline cells.",
+     "is_correct": true
+    },
+    {
+     "text": "Mixing batteries from different manufacturers is acceptable.",
+     "is_correct": false
+    },
+    {
+     "text": "Battery packs can be replaced in a gassy area.",
+     "is_correct": false
+    },
+    {
+     "text": "All of the above.",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The MX6 should not be used in oxygen-enriched atmospheres.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": true
+    },
+    {
+     "text": "False",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Industrial Scientific recommends that a functional (bump) test be performed on every instrument:",
+   "choices": [
+    {
+     "text": "Once every month.",
+     "is_correct": false
+    },
+    {
+     "text": "Before each days use.",
+     "is_correct": true
+    },
+    {
+     "text": "Before use in oxygen-deficient atmospheres.",
+     "is_correct": false
+    },
+    {
+     "text": "At least weekly.",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The recommended calibration gas flow rate is:",
+   "choices": [
+    {
+     "text": "5.0 LPM",
+     "is_correct": false
+    },
+    {
+     "text": "0.75 LPM",
+     "is_correct": false
+    },
+    {
+     "text": "1.0 LPM",
+     "is_correct": false
+    },
+    {
+     "text": "0.5 LPM",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "When sampling with a motorized pump and tubing - to let the sensors adequately react to any gases present allow:",
+   "choices": [
+    {
+     "text": "One minute delay.",
+     "is_correct": false
+    },
+    {
+     "text": "Two minute delay + two minutes per foot of tubing.",
+     "is_correct": false
+    },
+    {
+     "text": "One minute delay + one minute per foot of tubing.",
+     "is_correct": false
+    },
+    {
+     "text": "Two minute delay + two seconds per foot of tubing.",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Sudden changes in atmospheric pressure may cause temporary fluctuations in the combustible gas reading.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The MX6’s four steps of operation before each days use include which of the following:",
+   "choices": [
+    {
+     "text": "Zero the instrument in fresh air.",
+     "is_correct": true
+    },
+    {
+     "text": "Clean the water barrier of contaminants.",
+     "is_correct": false
+    },
+    {
+     "text": "Calibrate the sensors.",
+     "is_correct": false
+    },
+    {
+     "text": "Both A and C are correct.",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Instrument alarms are used during calibration to confirm alarm performance.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The MX6 LCD screen may present any of the following “indicators” except:",
+   "choices": [
+    {
+     "text": "Text box windows.",
+     "is_correct": false
+    },
+    {
+     "text": "Escape button.",
+     "is_correct": true
+    },
+    {
+     "text": "Radio buttons.",
+     "is_correct": false
+    },
+    {
+     "text": "Single function buttons.",
+     "is_correct": false
+    }
+   ]
+  }
+ ]
+}

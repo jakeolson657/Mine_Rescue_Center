@@ -1,6 +1,6 @@
 # Written-test quizzes — remaining work
 
-Auto-generated. **295 quizzes are already live** on the site. This tracks the rest.
+Auto-generated. **364 quizzes are built** on the site. This tracks the rest.
 
 
 > Note: many entries below are **scanned image tests that DO contain an embedded answer key** (e.g. a letter list on the last page) — those are recoverable via OCR and are a pending work batch, not missing keys. A smaller set are genuinely blank ("use answer sheet") papers with no key anywhere in the archive.
@@ -44,8 +44,8 @@ These written tests either have no answer key in the archived PDF (answers were 
 - **2024 Fallen Heroes Mine Rescue Contest**
   - [ ] First Aid Written Test
 - **2024 Harlan County Safety Days Competition**
-  - [ ] D1 MR Written Exam
-  - [ ] D2 MR Written Exam
+  - [x] D1 MR Written Exam
+  - [x] D2 MR Written Exam
   - [ ] First Aid Written Test
 - **2024 Kentucky Mining Institute Mine Rescue Contest**
   - [x] First Aid Written Test
@@ -54,7 +54,7 @@ These written tests either have no answer key in the archived PDF (answers were 
 - **2024 Nevada Underground Mine Rescue Contest**
   - [ ] BG4 Written Test
 - **2024 Southeast Regional Mine Rescue Contest**
-  - [ ] Day 2 Written Test
+  - [x] Day 2 Written Test
 
 ### 2023
 
@@ -101,7 +101,7 @@ These written tests either have no answer key in the archived PDF (answers were 
   - [ ] Technician Team Written Test
   - [ ] Team Trainer Written Test
 - **2019 Rocky Mountain Mine Rescue Contest (Craig, Colorado)**
-  - [ ] Written Test
+  - [x] Written Test
 - **2019 Southern Regional Mine Rescue Contest**
   - [ ] First Aid Written Test
 - **2019 Virginia Governor's Cup Mine Rescue Contest**
@@ -142,7 +142,7 @@ These written tests either have no answer key in the archived PDF (answers were 
   - [ ] Technician Multi-gas Detector Written Test
 - **2014 Southern Regional Mine Rescue Contest**
   - [ ] Field Written Test
-  - [ ] First Aid Written Test
+  - [x] First Aid Written Test
 - **2014 Southwest Regional Mine Rescue Contest**
   - [ ] Field Written Test
   - [ ] Technician Dräger BG4 Written Test
@@ -182,7 +182,7 @@ These have an answer key, but the format could not be parsed into a reliable qui
 ### 2023
 
 - **2023 Colorado Regional Mine Rescue Contest**
-  - [ ] First Aid Written Test  _( key/highlight:ffff00(partial) )_
+  - [x] First Aid Written Test  _( key/highlight:ffff00(partial) )_
 - **2023 Missouri Regional Mine Rescue Contest**
   - [ ] Dräger Written Test  _( no-parse )_
 - **2023 West Virginia State Intra Agency Mine Rescue Contest**

@@ -1,0 +1,261 @@
+{
+ "source_pk": 134,
+ "title": "Test No. 1",
+ "questions": [
+  {
+   "text": "How do you protect yourself in an oxygen-deficient atmosphere?",
+   "choices": [
+    {
+     "text": "Wear an SCBA, which supplies you with oxygen",
+     "is_correct": true
+    },
+    {
+     "text": "Wear an EBA 6.5, which supplies you with oxygen",
+     "is_correct": false
+    },
+    {
+     "text": "Don your CSE SR-100",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "What is specific gravity?",
+   "choices": [
+    {
+     "text": "Specific gravity (or relative weight) of a gas is its weight in relation to an equal amount of normal air under the same temperature and pressure.",
+     "is_correct": true
+    },
+    {
+     "text": "Specific gravity (or relative weight) of methane is its weight in relation to an equal amount of normal air under the same temperature and pressure.",
+     "is_correct": false
+    },
+    {
+     "text": "Specific gravity (or relative weight) of a gas is its weight in relation to an unequal amount of normal air under the same temperature and pressure.",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A gas that is normally found near the roof or in high places in the mine is said to have a low:",
+   "choices": [
+    {
+     "text": "Level of toxicity",
+     "is_correct": false
+    },
+    {
+     "text": "Level of explosibility",
+     "is_correct": false
+    },
+    {
+     "text": "Specific gravity",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Carbon Monoxide is:",
+   "choices": [
+    {
+     "text": "A gas found in all mining operations.",
+     "is_correct": false
+    },
+    {
+     "text": "A normal constituent of air",
+     "is_correct": false
+    },
+    {
+     "text": "Detected during a mine fire or explosion.",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Gases that are neither toxic nor explosive:",
+   "choices": [
+    {
+     "text": "Are not found in mine atmospheres",
+     "is_correct": false
+    },
+    {
+     "text": "Are not dangerous.",
+     "is_correct": false
+    },
+    {
+     "text": "Can be dangerous because they can displace oxygen",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Under what conditions would a team use a smoke tube to determine air velocities?",
+   "choices": [
+    {
+     "text": "The smoke tube is used to determine the direction and velocity of slow-moving air, below 200 feet per minute",
+     "is_correct": false
+    },
+    {
+     "text": "The smoke tube is used to determine the direction and velocity of slow-moving air, below 120 feet per minute",
+     "is_correct": true
+    },
+    {
+     "text": "The smoke tube is used to determine the direction and velocity of slow-moving air, below 220 feet per minute",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Temporary stoppings/bulkheads built in a passageway should be placed at least 4 to 6 feet into the passageway in order that:",
+   "choices": [
+    {
+     "text": "Sufficient Space is available to construct a permanent stopping/bulkhead",
+     "is_correct": true
+    },
+    {
+     "text": "It will be protected from further explosions",
+     "is_correct": false
+    },
+    {
+     "text": "It will not be affected by fire if a fire should spread to that crosscut",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Air locks are used by mine rescue teams:",
+   "choices": [
+    {
+     "text": "To establish a Fresh Air Base, when opening a door or knocking out a stopping/bulkhead behind which conditions are not definitely known, before closing a barricade in bad air behind which trapped miners may be located.",
+     "is_correct": false
+    },
+    {
+     "text": "To establish a Fresh Air Base, when opening a door or knocking out a stopping/bulkhead behind which conditions are not definitely known, before opening a barricade in bad air behind which trapped miners may be located.",
+     "is_correct": true
+    },
+    {
+     "text": "When opening a door or knocking out a stopping/bulkhead behind which conditions are not definitely known, before opening a barricade in bad air behind which trapped miners may be located.",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "What is required for a fresh air base?",
+   "choices": [
+    {
+     "text": "It must be situated where it is assured of positive ventilation, supply of fresh air, and a travel way to the surface for people and equipment.",
+     "is_correct": false
+    },
+    {
+     "text": "It must have communications linking it to the fresh air base",
+     "is_correct": false
+    },
+    {
+     "text": "It must be situated where it is assured of positive ventilation, supply of fresh air, and a travel way to the surface for people and equipment, and best if the area is well rock dusted and free of oil and grease",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "What equipment is a mine rescue team required to have?",
+   "choices": [
+    {
+     "text": "In addition to the normal underground mining gear (ie, hardhat, cap lamp, safety shoes, metal ID, and perhaps a watch), the team members wear breathing apparatus, and the team must have two detecting devices (or multi-gas detector) for each gas they may encounter.",
+     "is_correct": false
+    },
+    {
+     "text": "In addition to the normal underground mining gear (ie, hardhat, cap lamp, safety shoes, metal ID, and perhaps a watch), the team members wear breathing apparatus, and the team must have two detecting devices (or multi-gas detector) for each gas they may encounter, and a communication system.",
+     "is_correct": true
+    },
+    {
+     "text": "The team members wear breathing apparatus, and the team must have two detecting devices (or multi-gas detector) for each gas they may encounter, and a communication system.",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "What factors affect a team’s rate of travel?",
+   "choices": [
+    {
+     "text": "Falls and obstructions, water, smoke, fatigue, amount/weight of equipment carried, degree of slope.",
+     "is_correct": true
+    },
+    {
+     "text": "Falls and obstructions, water, smoke, fatigue, amount/weight of equipment carried.",
+     "is_correct": false
+    },
+    {
+     "text": "Water, smoke, fatigue, amount/weight of equipment carried, degree of slope.",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Gas readings should be taken:",
+   "choices": [
+    {
+     "text": "At all intersections, at any dead end or face area, at the furthest point of travel in any entry or heading",
+     "is_correct": true
+    },
+    {
+     "text": "At all intersections or any dead end or face area",
+     "is_correct": false
+    },
+    {
+     "text": "At all intersections and the furthest point of travel in any entry or heading",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "What are the clues that would aid in the mine rescue teams in locating survivors during a mine emergency?",
+   "choices": [
+    {
+     "text": "Notes left in lunch buckets, arrows drawn on rib or rail, pounding sounds on a rail or pipe, SCSR covers or cases or discarded SCSR’s, Miners personal items left or discarded, evidence of footprints in dust",
+     "is_correct": true
+    },
+    {
+     "text": "Notes left in lunch buckets, arrows drawn on rib or rail, pounding sounds on a rail or pipe",
+     "is_correct": false
+    },
+    {
+     "text": "SCSR covers or cases or discarded SCSR’s, Miners personal items left or discarded, evidence of footprints in dust",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Foam generators are effective in controlling mine fires in that they:",
+   "choices": [
+    {
+     "text": "Limit the amount of oxygen reaching the fire area, cool the burning materials, and can be effective when set up long distances from the actual fire",
+     "is_correct": true
+    },
+    {
+     "text": "Limit the amount of carbon monoxide reaching the fire area, cool the burning materials, and can be effective when set up long distances from the actual fire",
+     "is_correct": false
+    },
+    {
+     "text": "Limit the amount of methane reaching the fire area, cool the burning materials, and can be effective when set up long distances from the actual fire",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Non-metallic tubes or pipes are inserted in temporary and permanent seals for the purpose of:",
+   "choices": [
+    {
+     "text": "Checking for smoke",
+     "is_correct": false
+    },
+    {
+     "text": "Bleeding off excess pressure from the sealed area",
+     "is_correct": false
+    },
+    {
+     "text": "Collecting air samples from the sealed area",
+     "is_correct": true
+    }
+   ]
+  }
+ ]
+}

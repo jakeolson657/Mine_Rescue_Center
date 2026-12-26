@@ -1,0 +1,1830 @@
+{
+ "source_pk": 2076,
+ "title": "2013 Preshift Questions and Answers",
+ "questions": [
+  {
+   "text": "A preshift examiner must be certified or ______ in the State in which the coal mine is located.",
+   "choices": [
+    {
+     "text": "approved",
+     "is_correct": false
+    },
+    {
+     "text": "licensed",
+     "is_correct": false
+    },
+    {
+     "text": "registered",
+     "is_correct": true
+    },
+    {
+     "text": "tested",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Preshift examinations must be conducted within ______ preceding the beginning of any ______ interval during which any person is scheduled to work or travel underground.",
+   "choices": [
+    {
+     "text": "4 hours, 12-hour",
+     "is_correct": false
+    },
+    {
+     "text": "3 hours, 12-hour",
+     "is_correct": false
+    },
+    {
+     "text": "3 hours, 8-hour",
+     "is_correct": true
+    },
+    {
+     "text": "4 hours, 8-hour",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The lower explosive limit for ______ is 5 volume percent.",
+   "choices": [
+    {
+     "text": "hydrogen",
+     "is_correct": false
+    },
+    {
+     "text": "carbon monoxide",
+     "is_correct": false
+    },
+    {
+     "text": "methane",
+     "is_correct": true
+    },
+    {
+     "text": "nitrogen",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Air being used to ventilate areas where persons work or travel shall contain at least ______ percent oxygen.",
+   "choices": [
+    {
+     "text": "20.8",
+     "is_correct": false
+    },
+    {
+     "text": "19.5",
+     "is_correct": true
+    },
+    {
+     "text": "21",
+     "is_correct": false
+    },
+    {
+     "text": "17",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Ventilation is utilized to dilute, render harmless and carry away flammable, explosive, ______, and harmful gases, dusts, smoke, and fumes.",
+   "choices": [
+    {
+     "text": "toxic",
+     "is_correct": false
+    },
+    {
+     "text": "deadly",
+     "is_correct": false
+    },
+    {
+     "text": "noxious",
+     "is_correct": true
+    },
+    {
+     "text": "pungent",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "When taking a reading with a(n) ______, a commonly used method is to traverse the airway.",
+   "choices": [
+    {
+     "text": "smoke tube",
+     "is_correct": false
+    },
+    {
+     "text": "anemometer",
+     "is_correct": true
+    },
+    {
+     "text": "pitot tube",
+     "is_correct": false
+    },
+    {
+     "text": "gas detector",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Low barometric pressures may cause methane to migrate outward from working sections into pillared areas.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "About ______ of normal air is oxygen.",
+   "choices": [
+    {
+     "text": "78 percent",
+     "is_correct": false
+    },
+    {
+     "text": "20.8 percent",
+     "is_correct": false
+    },
+    {
+     "text": "19.5 percent",
+     "is_correct": false
+    },
+    {
+     "text": "21 percent",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Where the mining height permits and the visual examination does not disclose a dangerous condition, sound and vibration tests, or other equivalent tests, shall be made where supports are to be installed.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "______ is lighter than air.",
+   "choices": [
+    {
+     "text": "Carbon Dioxide",
+     "is_correct": false
+    },
+    {
+     "text": "Oxygen",
+     "is_correct": false
+    },
+    {
+     "text": "Methane",
+     "is_correct": true
+    },
+    {
+     "text": "Nitric Oxide",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "To test for ______, use a ______ detector or chemical analysis.",
+   "choices": [
+    {
+     "text": "hydrogen, hydrogen",
+     "is_correct": false
+    },
+    {
+     "text": "nitrogen dioxide, nitrogen dioxide",
+     "is_correct": false
+    },
+    {
+     "text": "oxygen, oxygen",
+     "is_correct": false
+    },
+    {
+     "text": "methane, methane",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Low voltage up to and including 660 volts, medium voltage 661 volts to 1,200 volts; and high voltage means more than 1,200 volts.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The upper explosive limit for ______ is 15 volume percent.",
+   "choices": [
+    {
+     "text": "methane",
+     "is_correct": true
+    },
+    {
+     "text": "hydrogen",
+     "is_correct": false
+    },
+    {
+     "text": "hydrogen sulfide",
+     "is_correct": false
+    },
+    {
+     "text": "carbon monoxide",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Methane detectors should be calibrated with a known methane-air mixture at least once every ______.",
+   "choices": [
+    {
+     "text": "31 days",
+     "is_correct": true
+    },
+    {
+     "text": "30 days",
+     "is_correct": false
+    },
+    {
+     "text": "month",
+     "is_correct": false
+    },
+    {
+     "text": "week",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Each underground coal mine operator shall ensure that at least ______ in each working section on each production shift are proficient in the use of all fire suppression equipment available on such working section, and know the location of such fire suppression equipment.",
+   "choices": [
+    {
+     "text": "2 miners",
+     "is_correct": true
+    },
+    {
+     "text": "2 employees",
+     "is_correct": false
+    },
+    {
+     "text": "2 workers",
+     "is_correct": false
+    },
+    {
+     "text": "2 persons",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "______ has no taste or odor.",
+   "choices": [
+    {
+     "text": "Carbon Dioxide",
+     "is_correct": false
+    },
+    {
+     "text": "Normal Air",
+     "is_correct": false
+    },
+    {
+     "text": "Carbon Monoxide",
+     "is_correct": true
+    },
+    {
+     "text": "Acetylene",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Tests for methane concentration should be made at least ______ from the roof, face, ribs, and floor.",
+   "choices": [
+    {
+     "text": "24 inches",
+     "is_correct": false
+    },
+    {
+     "text": "18 inches",
+     "is_correct": false
+    },
+    {
+     "text": "12 inches",
+     "is_correct": true
+    },
+    {
+     "text": "6 inches",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The end of temporary roof support shall be posted with a readily visible warning, or a physical barrier shall be installed to impede travel beyond permanent support.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Roof support materials, sequence of roof support installation and spacing, are stated in the ______.",
+   "choices": [
+    {
+     "text": "mining law",
+     "is_correct": false
+    },
+    {
+     "text": "federal register",
+     "is_correct": false
+    },
+    {
+     "text": "approved roof control plan",
+     "is_correct": true
+    },
+    {
+     "text": "approved ventilation plan",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "All electric face equipment taken into or used inby the last open crosscut shall be ______.",
+   "choices": [
+    {
+     "text": "preshifted",
+     "is_correct": false
+    },
+    {
+     "text": "permissible",
+     "is_correct": true
+    },
+    {
+     "text": "rockdusted",
+     "is_correct": false
+    },
+    {
+     "text": "disconnected",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Escapeways shall be clearly marked to show the route and direction of travel to ______.",
+   "choices": [
+    {
+     "text": "fresh air",
+     "is_correct": false
+    },
+    {
+     "text": "the surface",
+     "is_correct": true
+    },
+    {
+     "text": "refuge alternatives",
+     "is_correct": false
+    },
+    {
+     "text": "the main haulageway",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "No person other than ______ may enter or remain in any underground area unless a preshift examination has been completed for the established 8-hour interval.",
+   "choices": [
+    {
+     "text": "qualified examiners",
+     "is_correct": false
+    },
+    {
+     "text": "certified examiners",
+     "is_correct": true
+    },
+    {
+     "text": "certified officials",
+     "is_correct": false
+    },
+    {
+     "text": "approved examiners",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Ventilation controls are used underground to properly distribute air to all ______ of the mine.",
+   "choices": [
+    {
+     "text": "areas",
+     "is_correct": false
+    },
+    {
+     "text": "portions",
+     "is_correct": false
+    },
+    {
+     "text": "parts",
+     "is_correct": false
+    },
+    {
+     "text": "sections",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Tests for oxygen deficiency shall be made by a qualified person with MSHA approved oxygen detectors maintained in permissible and proper operating condition.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": true
+    },
+    {
+     "text": "False",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The maximum 8 hour exposure level for carbon monoxide is ______.",
+   "choices": [
+    {
+     "text": "5 ppm",
+     "is_correct": false
+    },
+    {
+     "text": "35 ppm",
+     "is_correct": false
+    },
+    {
+     "text": "50 ppm",
+     "is_correct": true
+    },
+    {
+     "text": "80 ppm",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The minimum last open crosscut air requirements also applies to sections which are not operating but are capable of producing coal by simply ______ the equipment on the section.",
+   "choices": [
+    {
+     "text": "moving",
+     "is_correct": false
+    },
+    {
+     "text": "energizing",
+     "is_correct": true
+    },
+    {
+     "text": "starting",
+     "is_correct": false
+    },
+    {
+     "text": "examining",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Lubricating oil and grease kept underground shall be stored in fireproof, ______ metal containers.",
+   "choices": [
+    {
+     "text": "locked",
+     "is_correct": false
+    },
+    {
+     "text": "clean",
+     "is_correct": false
+    },
+    {
+     "text": "closed",
+     "is_correct": true
+    },
+    {
+     "text": "secure",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The results of the preshift examination must be recorded in a book, provided for that purpose on the surface, before any persons other than the certified persons may enter any underground areas.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": true
+    },
+    {
+     "text": "False",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "All fire suppression devices shall be visually inspected at least once ______ by a person qualified to make such inspections.",
+   "choices": [
+    {
+     "text": "each 30 days",
+     "is_correct": false
+    },
+    {
+     "text": "each week",
+     "is_correct": true
+    },
+    {
+     "text": "each 31 days",
+     "is_correct": false
+    },
+    {
+     "text": "each 6 months",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Preshift examinations are made by persons ______ by the operator.",
+   "choices": [
+    {
+     "text": "approved",
+     "is_correct": false
+    },
+    {
+     "text": "employed",
+     "is_correct": false
+    },
+    {
+     "text": "designated",
+     "is_correct": true
+    },
+    {
+     "text": "assigned",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A bar for taking down loose material shall be available in the working place or on all face equipment except ______ equipment.",
+   "choices": [
+    {
+     "text": "haulage",
+     "is_correct": true
+    },
+    {
+     "text": "spare",
+     "is_correct": false
+    },
+    {
+     "text": "permissible",
+     "is_correct": false
+    },
+    {
+     "text": "diesel",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The operator must establish ______ of time subject to the required preshift examinations.",
+   "choices": [
+    {
+     "text": "3-hour intervals",
+     "is_correct": false
+    },
+    {
+     "text": "8-hour intervals",
+     "is_correct": true
+    },
+    {
+     "text": "6-hour intervals",
+     "is_correct": false
+    },
+    {
+     "text": "10-hour intervals",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "In exhausting face ventilation systems, a mean entry velocity of at least ______ feet per minute will reach each working face where coal is being cut mined or loaded.",
+   "choices": [
+    {
+     "text": "120",
+     "is_correct": false
+    },
+    {
+     "text": "60",
+     "is_correct": true
+    },
+    {
+     "text": "80",
+     "is_correct": false
+    },
+    {
+     "text": "100",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Test holes, spaced at intervals specified in the roof control plan, shall be drilled to a depth at least ______ above the anchorage horizon of mechanically anchored tensioned roof bolts being used.",
+   "choices": [
+    {
+     "text": "36 inches",
+     "is_correct": false
+    },
+    {
+     "text": "6 inches",
+     "is_correct": false
+    },
+    {
+     "text": "30 inches",
+     "is_correct": false
+    },
+    {
+     "text": "12 inches",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Before implementing an approved revision to a roof control plan, all persons who are affected by the revision shall be ______ in its provisions.",
+   "choices": [
+    {
+     "text": "trained",
+     "is_correct": false
+    },
+    {
+     "text": "certified",
+     "is_correct": false
+    },
+    {
+     "text": "instructed",
+     "is_correct": true
+    },
+    {
+     "text": "qualified",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A minimum quantity of ______ cubic feet per minute shall reach each working face where coal is being cut, mined, drilled for blasting, or loaded.",
+   "choices": [
+    {
+     "text": "9,000",
+     "is_correct": false
+    },
+    {
+     "text": "6,000",
+     "is_correct": false
+    },
+    {
+     "text": "3,000",
+     "is_correct": true
+    },
+    {
+     "text": "2,000",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Self-contained self-rescuers are used to protect the wearer from the effects of ______.",
+   "choices": [
+    {
+     "text": "afterdamp",
+     "is_correct": false
+    },
+    {
+     "text": "irrespirable atmosphere",
+     "is_correct": true
+    },
+    {
+     "text": "foul mine air",
+     "is_correct": false
+    },
+    {
+     "text": "noxious and toxic gases",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The quantity of air reaching the last open crosscut of each set of entries or rooms on each working section and the quantity of air reaching the intake end of a pillar line shall be at least ______ cubic feet per minute unless a greater quantity is required to be specified in the approved ventilation plan.",
+   "choices": [
+    {
+     "text": "9,000",
+     "is_correct": true
+    },
+    {
+     "text": "6,000",
+     "is_correct": false
+    },
+    {
+     "text": "3,000",
+     "is_correct": false
+    },
+    {
+     "text": "2,000",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Rock dust applications to the roof, ribs, and floor shall be maintained to within ______ of the working face, except in those areas where the dust is too wet or too high in incombustible content.",
+   "choices": [
+    {
+     "text": "100 feet",
+     "is_correct": false
+    },
+    {
+     "text": "50 feet",
+     "is_correct": false
+    },
+    {
+     "text": "40 feet",
+     "is_correct": true
+    },
+    {
+     "text": "25 feet",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The results of preshift examinations may be called out to a responsible person on the surface, or carried to the surface by the ______.",
+   "choices": [
+    {
+     "text": "section foreman",
+     "is_correct": false
+    },
+    {
+     "text": "mine foreman",
+     "is_correct": false
+    },
+    {
+     "text": "examiner",
+     "is_correct": true
+    },
+    {
+     "text": "fire boss",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Oxygen detectors shall be calibrated at the start of each week that the detectors will be used.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Chemical extinguishers shall be examined every ______ and the date of the examination shall be written on a permanent tag attached to the extinguisher.",
+   "choices": [
+    {
+     "text": "month",
+     "is_correct": false
+    },
+    {
+     "text": "2 months",
+     "is_correct": false
+    },
+    {
+     "text": "6 months",
+     "is_correct": true
+    },
+    {
+     "text": "week",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Conveyor belts used to transport persons during the oncoming shift must be examined during the ______.",
+   "choices": [
+    {
+     "text": "day",
+     "is_correct": false
+    },
+    {
+     "text": "preshift examination",
+     "is_correct": true
+    },
+    {
+     "text": "onshift examination",
+     "is_correct": false
+    },
+    {
+     "text": "shift",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "High spots where methane is likely to accumulate, over haulageways where ______ will travel must be examined during the preshift examination.",
+   "choices": [
+    {
+     "text": "miners",
+     "is_correct": false
+    },
+    {
+     "text": "employees",
+     "is_correct": false
+    },
+    {
+     "text": "equipment",
+     "is_correct": true
+    },
+    {
+     "text": "men and materials",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Any area of the mine where a hazardous condition is observed shall be posted with a ______ danger sign where anyone entering the area would pass.",
+   "choices": [
+    {
+     "text": "permanent",
+     "is_correct": false
+    },
+    {
+     "text": "physical",
+     "is_correct": false
+    },
+    {
+     "text": "visible",
+     "is_correct": false
+    },
+    {
+     "text": "conspicuous",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "______ and the examiner’s certification with date, time and initials, shall be made at seals located along intake air courses that ventilate working sections where anyone is scheduled to work during the oncoming shift.",
+   "choices": [
+    {
+     "text": "Methane tests",
+     "is_correct": true
+    },
+    {
+     "text": "Gas tests",
+     "is_correct": false
+    },
+    {
+     "text": "Air readings",
+     "is_correct": false
+    },
+    {
+     "text": "Pressure tests",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A visual examination of the roof, face and ribs shall be made immediately before any work ______ in an area and thereafter as conditions warrant.",
+   "choices": [
+    {
+     "text": "begins",
+     "is_correct": false
+    },
+    {
+     "text": "commences",
+     "is_correct": false
+    },
+    {
+     "text": "is started",
+     "is_correct": true
+    },
+    {
+     "text": "is performed",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Low barometric pressures may cause seals to leak the sealed atmosphere outward into adjacent airways.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": true
+    },
+    {
+     "text": "False",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Regulators are used in mine ventilation to regulate ______ to meet the individual needs of each air split.",
+   "choices": [
+    {
+     "text": "air velocity",
+     "is_correct": false
+    },
+    {
+     "text": "airflow",
+     "is_correct": true
+    },
+    {
+     "text": "air volume",
+     "is_correct": false
+    },
+    {
+     "text": "methane",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A sightline or other method of directional control shall be used to maintain the projected direction of mining in entries, rooms, crosscuts and pillar splits.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": true
+    },
+    {
+     "text": "False",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The operator must maintain a ______ diameter barrier around oil and gas wells, unless a lesser barrier consistent with State laws and regulations is approved.",
+   "choices": [
+    {
+     "text": "100 foot",
+     "is_correct": false
+    },
+    {
+     "text": "200 foot",
+     "is_correct": false
+    },
+    {
+     "text": "300 foot",
+     "is_correct": true
+    },
+    {
+     "text": "500 foot",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Persons underground shall use only permissible electric lamps approved by NIOSH.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "A supply of first aid equipment shall be maintained in each working section not more than ______ outby the active working face or faces.",
+   "choices": [
+    {
+     "text": "800 feet",
+     "is_correct": false
+    },
+    {
+     "text": "500 feet",
+     "is_correct": true
+    },
+    {
+     "text": "250 feet",
+     "is_correct": false
+    },
+    {
+     "text": "200 feet",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "After each time a self-rescue device is worn or carried, the device shall be removed from service by a trained person.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "If a mantrip or portal bus is used to enter or exit a mine it must have one additional, one hour SCSR, for each person who uses that transportation.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Damaged rollers or other damaged belt conveyor components, which pose a fire hazard must be immediately ______.",
+   "choices": [
+    {
+     "text": "repaired or replaced",
+     "is_correct": true
+    },
+    {
+     "text": "reported",
+     "is_correct": false
+    },
+    {
+     "text": "discarded",
+     "is_correct": false
+    },
+    {
+     "text": "taken out of service",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The mine emergency evacuation and firefighting program is required to instruct all miners in the use, care and maintenance of ______.",
+   "choices": [
+    {
+     "text": "refuge alternatives",
+     "is_correct": false
+    },
+    {
+     "text": "self-rescue devices",
+     "is_correct": true
+    },
+    {
+     "text": "self-contained breathing devices",
+     "is_correct": false
+    },
+    {
+     "text": "methane detectors",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The mine emergency evacuation and firefighting program requires a review of the ______, the escapeway system, and location of refuge alternatives.",
+   "choices": [
+    {
+     "text": "ventilation plan",
+     "is_correct": false
+    },
+    {
+     "text": "mine map",
+     "is_correct": true
+    },
+    {
+     "text": "roof control plan",
+     "is_correct": false
+    },
+    {
+     "text": "evacuation plan",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Prior to assuming duties on a section or outby work location, a ______ shall travel both escapeways in their entirety.",
+   "choices": [
+    {
+     "text": "mine official",
+     "is_correct": false
+    },
+    {
+     "text": "foreman",
+     "is_correct": true
+    },
+    {
+     "text": "preshift examiner",
+     "is_correct": false
+    },
+    {
+     "text": "miner",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Each quarterly evacuation training and drill shall include recognizing when the SCSR is not functioning properly and demonstrating how to initiate and reinitiate the starting sequence.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": true
+    },
+    {
+     "text": "False",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "An escapeway map shall show the ______ escapeway from the working section or the miner’s work station to the surface or the exits at the bottom of the shaft or slope, refuge alternatives, and SCSR storage locations.",
+   "choices": [
+    {
+     "text": "primary",
+     "is_correct": false
+    },
+    {
+     "text": "designated",
+     "is_correct": true
+    },
+    {
+     "text": "secondary",
+     "is_correct": false
+    },
+    {
+     "text": "appropriate",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The escapeway map shall be posted or readily accessible for all miners at the following locations; in the working section, where continuous mining equipment is being installed or removed, at the refuge alternative and at a surface location of the mine where miners congregate.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": true
+    },
+    {
+     "text": "False",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "______ shall be located within 1,000 feet from the nearest working face and from the locations where mechanized mining equipment is being installed or removed.",
+   "choices": [
+    {
+     "text": "Refuge chambers",
+     "is_correct": false
+    },
+    {
+     "text": "Refuge alternatives",
+     "is_correct": true
+    },
+    {
+     "text": "First Aid stations",
+     "is_correct": false
+    },
+    {
+     "text": "Load centers",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "At all times, the site and area around the ______ shall be kept clear of machinery, materials and obstructions.",
+   "choices": [
+    {
+     "text": "first aid station",
+     "is_correct": false
+    },
+    {
+     "text": "refuge alternative",
+     "is_correct": true
+    },
+    {
+     "text": "load center",
+     "is_correct": false
+    },
+    {
+     "text": "dinner hole",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Telephones or equivalent two way communication facilities shall be located not more than ______ feet outby the last open crosscut and not more than ______ feet from the farthest point of penetration of the working places on a working section.",
+   "choices": [
+    {
+     "text": "300, 500",
+     "is_correct": false
+    },
+    {
+     "text": "250, 500",
+     "is_correct": false
+    },
+    {
+     "text": "500, 800",
+     "is_correct": true
+    },
+    {
+     "text": "200, 500",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Belt conveyors that do not transport men should have start and stop controls installed at intervals not to exceed ______.",
+   "choices": [
+    {
+     "text": "250 feet",
+     "is_correct": false
+    },
+    {
+     "text": "800 feet",
+     "is_correct": false
+    },
+    {
+     "text": "500 feet",
+     "is_correct": false
+    },
+    {
+     "text": "1,000 feet",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Track haulage roads should have a continuous clearance on one side of at least ______ from the farthest projection of normal traffic.",
+   "choices": [
+    {
+     "text": "12 inches",
+     "is_correct": false
+    },
+    {
+     "text": "18 inches",
+     "is_correct": false
+    },
+    {
+     "text": "24 inches",
+     "is_correct": true
+    },
+    {
+     "text": "36 inches",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The clearance space on all track haulage roads should be kept free of loose coal, supplies and other loose materials.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Track haulage roadways should be maintained as free as practicable from bottom irregularities, debris, and wet or muddy conditions.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Only permissible explosives, approved sheathed detonating devices, and permissible blasting units shall be used underground.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "All underground explosives magazines shall be located at least ______ from roadways and any source of electric current.",
+   "choices": [
+    {
+     "text": "40 feet",
+     "is_correct": false
+    },
+    {
+     "text": "25 feet",
+     "is_correct": true
+    },
+    {
+     "text": "50 feet",
+     "is_correct": false
+    },
+    {
+     "text": "100 feet",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The map required by ______ shall be kept up to date by temporary notations.",
+   "choices": [
+    {
+     "text": "75.1200",
+     "is_correct": true
+    },
+    {
+     "text": "75.300",
+     "is_correct": false
+    },
+    {
+     "text": "75.1400",
+     "is_correct": false
+    },
+    {
+     "text": "75.1000",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Temporary notations shall include temporary and permanent ventilation controls constructed or removed, such as seals, overcasts, undercasts, regulators, and permanent stoppings, and the direction of air currents.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Main mine fans shall be equipped with an automatic device that gives a signal when the ______.",
+   "choices": [
+    {
+     "text": "power is disrupted",
+     "is_correct": false
+    },
+    {
+     "text": "fan slows or stops",
+     "is_correct": true
+    },
+    {
+     "text": "shift ends",
+     "is_correct": false
+    },
+    {
+     "text": "MSHA inspector is on the property",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Each main mine fan shall be examined for proper operation by a ______ person ______ by the operator once each day unless a fan monitoring system is used.",
+   "choices": [
+    {
+     "text": "trained, designated",
+     "is_correct": true
+    },
+    {
+     "text": "qualified, assigned",
+     "is_correct": false
+    },
+    {
+     "text": "trained, employed",
+     "is_correct": false
+    },
+    {
+     "text": "certified, employed",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The weekly main mine fan examination is not required on any day when no one, including certified persons, goes underground. However, the main mine fan examination shall be completed prior to anyone entering the mine.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Permissible flame safety lamps may only be used as a supplementary testing device.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": true
+    },
+    {
+     "text": "False",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "When 1 percent or more methane is present in a working place or return air course, except for intrinsically safe atmospheric monitoring system (AMS), electrically powered equipment in the affected area shall be deenergized, other mechanized equipment shall be shut off.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "When ______ or more methane is present in a working place or intake air course, changes or adjustments shall be made at once to the ventilation system to reduce the concentration of methane to less than ______.",
+   "choices": [
+    {
+     "text": "2 percent, 1 percent",
+     "is_correct": false
+    },
+    {
+     "text": "1 percent, 1 percent",
+     "is_correct": true
+    },
+    {
+     "text": "5 percent, 2 percent",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "When ______ or more methane is present in a working place or intake air course, no other work shall be permitted in the affected area until the methane concentration is less than ______.",
+   "choices": [
+    {
+     "text": "1 percent, 1 percent",
+     "is_correct": true
+    },
+    {
+     "text": "2 percent, 1 percent",
+     "is_correct": false
+    },
+    {
+     "text": "5 percent, 2 percent",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "When auxiliary fans and tubing are used for face ventilation, each auxiliary fan shall be monitored or shut off when no one is present on the working section.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "When an auxiliary fan is operating, line brattice or other face ventilation control devices shall be used to maintain ventilation to the working places.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "When two or more sets of mining equipment are simultaneously engaged in cutting, mining, or loading coal or rock from working places within the same working section, each set of mining equipment shall be on a separate split of intake air.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": true
+    },
+    {
+     "text": "False",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The atmosphere in the sealed area is considered inert when the oxygen concentration is less than 10 percent or the methane concentration is less than ______ or more than 20.0 percent.",
+   "choices": [
+    {
+     "text": "2 percent",
+     "is_correct": false
+    },
+    {
+     "text": "3 percent",
+     "is_correct": true
+    },
+    {
+     "text": "1 percent",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Welding, cutting and soldering with an arc or flame are prohibited within ______ of a seal.",
+   "choices": [
+    {
+     "text": "300 feet",
+     "is_correct": false
+    },
+    {
+     "text": "250 feet",
+     "is_correct": false
+    },
+    {
+     "text": "100 feet",
+     "is_correct": false
+    },
+    {
+     "text": "150 feet",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The person conducting the preshift examination shall examine for hazardous conditions, test for oxygen and methane accumulations, and determine if the air is moving in its proper direction.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The last open crosscut is the crosscut in the line of pillars containing the permanent stoppings that separate the intake escapeway and the return escapeway.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The approved ventilation plan and any revisions shall be posted on the mine bulletin board within ______ following notification of approval.",
+   "choices": [
+    {
+     "text": "10 days",
+     "is_correct": false
+    },
+    {
+     "text": "1 week",
+     "is_correct": false
+    },
+    {
+     "text": "1 working day",
+     "is_correct": true
+    },
+    {
+     "text": "3 working day",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The mine ventilation plan shall show the location where the air quantity ventilating the working place must be greater than 9,000 cubic feet per minute when coal is being cut, mined, drilled for blasting or loaded.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The mine ventilation plan shall show the quantity of air required in the last open crosscut if greater than ______ cubic feet per minute.",
+   "choices": [
+    {
+     "text": "6,500",
+     "is_correct": false
+    },
+    {
+     "text": "9,000",
+     "is_correct": true
+    },
+    {
+     "text": "6,000",
+     "is_correct": false
+    },
+    {
+     "text": "3,000",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The mine ventilation map shall show the velocity and direction of air flow in all underground areas of the mine.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The mine ventilation map shall show the location of all escapeways and refuge alternatives.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": true
+    },
+    {
+     "text": "False",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The directional lifeline shall be equipped with one directional indicator cone securely attached to the lifeline, signifying the route of escape, placed at intervals not exceeding ______.",
+   "choices": [
+    {
+     "text": "100 feet",
+     "is_correct": true
+    },
+    {
+     "text": "200 feet",
+     "is_correct": false
+    },
+    {
+     "text": "150 feet",
+     "is_correct": false
+    },
+    {
+     "text": "250 feet",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The directional lifeline shall be equipped with two securely attached directional arrows, installed consecutively with the tapered section pointing inby, to signify an attached branch line.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Boreholes shall be drilled in each working place when the working place approaches to within ______ of any mine workings of an adjacent mine located in the same coal bed unless the mine working have been preshifted.",
+   "choices": [
+    {
+     "text": "1,000 feet",
+     "is_correct": false
+    },
+    {
+     "text": "500 feet",
+     "is_correct": false
+    },
+    {
+     "text": "250 feet",
+     "is_correct": false
+    },
+    {
+     "text": "200 feet",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Where rock dust is to be applied it shall be maintained in such quantities that the incombustible content shall be not less than ______.",
+   "choices": [
+    {
+     "text": "60 per centum",
+     "is_correct": false
+    },
+    {
+     "text": "80 per centum",
+     "is_correct": true
+    },
+    {
+     "text": "40 per centum",
+     "is_correct": false
+    },
+    {
+     "text": "65 per centum",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "All electrical connections or splices shall be mechanically and electrically suitable and efficient connectors shall be used.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Power wires and cables, except trolley wires and trolley feeder wires, and bare signal wires shall be insulated adequately and permissible.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": false
+    },
+    {
+     "text": "False",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "All underground high-voltage transmission cables shall be guarded where men regularly work or pass under them unless they are ______ or more above the floor or rail.",
+   "choices": [
+    {
+     "text": "6½ feet",
+     "is_correct": true
+    },
+    {
+     "text": "6 feet",
+     "is_correct": false
+    },
+    {
+     "text": "72 inches",
+     "is_correct": false
+    },
+    {
+     "text": "36 inches",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Circuit breakers shall be marked for identification.",
+   "choices": [
+    {
+     "text": "True",
+     "is_correct": true
+    },
+    {
+     "text": "False",
+     "is_correct": false
+    }
+   ]
+  }
+ ]
+}

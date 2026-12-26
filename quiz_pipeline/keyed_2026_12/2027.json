@@ -1,0 +1,176 @@
+{
+ "source_pk": 2027,
+ "title": "Mine Rescue Day 1 Written Test",
+ "questions": [
+  {
+   "text": "______ ______ must be present for an explosion to occur: fuel, oxygen, and heat (ignition)",
+   "choices": [
+    {
+     "text": "Three gases",
+     "is_correct": false
+    },
+    {
+     "text": "Three elements",
+     "is_correct": true
+    },
+    {
+     "text": "Three substances",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Explosions in coal mines are most often caused by ______ of methane, coal dust, or a combination of the two.",
+   "choices": [
+    {
+     "text": "Presence",
+     "is_correct": false
+    },
+    {
+     "text": "Concentrations",
+     "is_correct": false
+    },
+    {
+     "text": "Ignitions",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "______ ______ are best extinguished by nonconducting agents such as carbon dioxide and certain dry chemicals.",
+   "choices": [
+    {
+     "text": "Burning timbers",
+     "is_correct": false
+    },
+    {
+     "text": "Electrical fires",
+     "is_correct": true
+    },
+    {
+     "text": "Brush fires",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Seals in high volatile coalbeds are often placed ______ feet or more from the fire area.",
+   "choices": [
+    {
+     "text": "100",
+     "is_correct": false
+    },
+    {
+     "text": "1000",
+     "is_correct": true
+    },
+    {
+     "text": "10,000",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The lower explosive limit of hydrogen is ______ percent.",
+   "choices": [
+    {
+     "text": "0.4",
+     "is_correct": false
+    },
+    {
+     "text": "4.0",
+     "is_correct": true
+    },
+    {
+     "text": "40",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "______ air containing 10 percent carbon dioxide causes violent panting and can lead to death.",
+   "choices": [
+    {
+     "text": "Breathing",
+     "is_correct": true
+    },
+    {
+     "text": "Normal",
+     "is_correct": false
+    },
+    {
+     "text": "Recirculating",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "______ temperatures (or heat) cause gases to expand so they diffuse more quickly.",
+   "choices": [
+    {
+     "text": "Normal",
+     "is_correct": false
+    },
+    {
+     "text": "Cool",
+     "is_correct": false
+    },
+    {
+     "text": "High",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "______ are used in mine ventilation to regulate airflow to meet the individual needs of each air split.",
+   "choices": [
+    {
+     "text": "Brattices",
+     "is_correct": false
+    },
+    {
+     "text": "Airlocks",
+     "is_correct": false
+    },
+    {
+     "text": "Regulators",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "When reporting anything to the fresh air base, be sure you are clearly and correctly ______ ______.",
+   "choices": [
+    {
+     "text": "Reporting readings",
+     "is_correct": false
+    },
+    {
+     "text": "Identifying locations",
+     "is_correct": true
+    },
+    {
+     "text": "Counting off",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Coking or coke streamers, if ______, should be reported in location and size.",
+   "choices": [
+    {
+     "text": "Encountered",
+     "is_correct": true
+    },
+    {
+     "text": "Possible",
+     "is_correct": false
+    },
+    {
+     "text": "Suspected",
+     "is_correct": false
+    }
+   ]
+  }
+ ]
+}

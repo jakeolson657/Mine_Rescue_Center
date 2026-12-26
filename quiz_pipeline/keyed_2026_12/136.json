@@ -1,0 +1,261 @@
+{
+ "source_pk": 136,
+ "title": "Test No. 2",
+ "questions": [
+  {
+   "text": "What is a toxic gas?",
+   "choices": [
+    {
+     "text": "A gas that is capable of causing damage to living tissues, impairment of the central nervous system, severe illness or, in extreme cases, death when it is ingested, inhaled, or absorbed by the skin or eyes.",
+     "is_correct": true
+    },
+    {
+     "text": "A gas that is not capable of causing damage to living tissues, impairment of the central nervous system, severe illness or, in extreme cases, death when it is ingested, inhaled, or absorbed by the skin or eyes.",
+     "is_correct": false
+    },
+    {
+     "text": "A gas that is capable of causing damage to living tissues, severe illness or, in extreme cases, death when it is ingested, inhaled, or absorbed by the skin or eyes.",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "What gases can be detected by color, odor, or taste?",
+   "choices": [
+    {
+     "text": "Carbon Dioxide, Nitrogen Dioxide, Hydrogen Sulfide, Sulfur Dioxide, Propane and Butane, acetylene",
+     "is_correct": true
+    },
+    {
+     "text": "Nitrogen Dioxide, Hydrogen Sulfide, Methane",
+     "is_correct": false
+    },
+    {
+     "text": "Propane, Methane, Butane, Acetylene, Hydrogen Sulfide",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "An elevated concentration of nitrogen in mine air can be harmful because:",
+   "choices": [
+    {
+     "text": "It is highly toxic",
+     "is_correct": false
+    },
+    {
+     "text": "It is highly explosive",
+     "is_correct": false
+    },
+    {
+     "text": "It can lower the oxygen content of the air.",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Acetylene would normally be found in a mine atmosphere where:",
+   "choices": [
+    {
+     "text": "Diesel equipment is used",
+     "is_correct": false
+    },
+    {
+     "text": "Methane has burned or exploded in air with a lowered oxygen content",
+     "is_correct": true
+    },
+    {
+     "text": "Battery charging stations are located",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Oxides of nitrogen can occur in a mine atmosphere:",
+   "choices": [
+    {
+     "text": "When explosives are used",
+     "is_correct": false
+    },
+    {
+     "text": "When electrical equipment is used",
+     "is_correct": false
+    },
+    {
+     "text": "When certain explosives are used, when diesel-powered equipment is being used, when electrical equipment produces arcs or sparks",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The traverse method is used when:",
+   "choices": [
+    {
+     "text": "Taking a reading with a smoke tube",
+     "is_correct": false
+    },
+    {
+     "text": "Taking a reading with an anemometer",
+     "is_correct": true
+    },
+    {
+     "text": "Erecting a temporary stopping",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A smoke tube is a device used to:",
+   "choices": [
+    {
+     "text": "Determine oxygen content of the mine atmosphere",
+     "is_correct": false
+    },
+    {
+     "text": "Determine direction and velocity of airflow",
+     "is_correct": true
+    },
+    {
+     "text": "Detect leaks in temporary stoppings",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "What is a Fresh Air Base (FAB)?",
+   "choices": [
+    {
+     "text": "The fresh air base is the underground base of operations and starting point for rescue and recovery work into irrespirable atmosphere.",
+     "is_correct": true
+    },
+    {
+     "text": "The fresh air base is the underground base of operations and starting point for rescue and recovery work into respirable atmosphere.",
+     "is_correct": false
+    },
+    {
+     "text": "The fresh air base is the base of operations.",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The purpose of rescue team exploration is to:",
+   "choices": [
+    {
+     "text": "Determine conditions underground",
+     "is_correct": false
+    },
+    {
+     "text": "Locate clues or indications",
+     "is_correct": false
+    },
+    {
+     "text": "Locate missing miners, determine conditions underground, locate clues or indications of missing miners locations.",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The captain should mark the date and his or her initials:",
+   "choices": [
+    {
+     "text": "Each time the team stops for a rest",
+     "is_correct": false
+    },
+    {
+     "text": "On all explored areas (faces, entries, crosscuts, impassable falls, barricades, stoppings, etc.)",
+     "is_correct": true
+    },
+    {
+     "text": "Every 50 feet",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A monoammonium phosphate fire extinguisher is effective in fighting:",
+   "choices": [
+    {
+     "text": "Class A and Class B Fires",
+     "is_correct": false
+    },
+    {
+     "text": "Class A, B, C fires",
+     "is_correct": true
+    },
+    {
+     "text": "Class A, B, C, and D fires",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Probably the best material to use for sealing a mine fire is:",
+   "choices": [
+    {
+     "text": "Brattice Cloth",
+     "is_correct": false
+    },
+    {
+     "text": "Cement Blocks",
+     "is_correct": true
+    },
+    {
+     "text": "Tile or bricks",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "What are the preconditions for opening a sealed fire area:",
+   "choices": [
+    {
+     "text": "The oxygen content of the atmosphere in the sealed area should be low enough so that an explosion is impossible, there should be no carbon monoxide, indicating that the fire is out, the sealed area should have cooled enough so that the fire is not rekindled when the area is re-ventilated.",
+     "is_correct": true
+    },
+    {
+     "text": "The oxygen content of the atmosphere in the sealed area should be high enough so that an explosion is impossible, there should be no carbon monoxide, indicating that the fire is out, the sealed area should have cooled enough so that the fire is not rekindled when the area is re-ventilated.",
+     "is_correct": false
+    },
+    {
+     "text": "The oxygen content of the atmosphere in the sealed area should be low enough so that an explosion is impossible and the sealed area should have cooled enough so that the fire is not rekindled when the area is re-ventilated.",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Barefaced exploration should be attempted only when:",
+   "choices": [
+    {
+     "text": "No breathing apparatus is available",
+     "is_correct": false
+    },
+    {
+     "text": "Miners are trapped in the mine",
+     "is_correct": false
+    },
+    {
+     "text": "A backup mine rescue team with apparatus is immediately available",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Debriefings are held to:",
+   "choices": [
+    {
+     "text": "Inform news reporters of developments",
+     "is_correct": false
+    },
+    {
+     "text": "Inform family members of developments",
+     "is_correct": false
+    },
+    {
+     "text": "Review the rescue teams findings after they have returned from underground",
+     "is_correct": true
+    }
+   ]
+  }
+ ]
+}

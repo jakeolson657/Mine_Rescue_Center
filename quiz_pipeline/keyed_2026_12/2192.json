@@ -1,0 +1,356 @@
+{
+ "source_pk": 2192,
+ "title": "BG4 Bench Written Test",
+ "questions": [
+  {
+   "text": "A positive pressure leak could be caused by:",
+   "choices": [
+    {
+     "text": "Low oxygen purity",
+     "is_correct": false
+    },
+    {
+     "text": "Leakage in device components",
+     "is_correct": true
+    },
+    {
+     "text": "Faulty battery",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The Sentinel battery should be replaced:",
+   "choices": [
+    {
+     "text": "Every 3 months",
+     "is_correct": false
+    },
+    {
+     "text": "Every 6 months",
+     "is_correct": true
+    },
+    {
+     "text": "Every year",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "What is used to lubricate O-rings?",
+   "choices": [
+    {
+     "text": "Silicone grease",
+     "is_correct": false
+    },
+    {
+     "text": "Petroleum jelly",
+     "is_correct": false
+    },
+    {
+     "text": "Dow Corning 111",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The pressure relief valve opens between:",
+   "choices": [
+    {
+     "text": "+5 to +10 mbar",
+     "is_correct": false
+    },
+    {
+     "text": "+10 to +15 mbar",
+     "is_correct": false
+    },
+    {
+     "text": "+20 to +50 mm water gauge",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "During an exhalation valve test, proper function shows:",
+   "choices": [
+    {
+     "text": "+10 mbar",
+     "is_correct": false
+    },
+    {
+     "text": "-10 mbar",
+     "is_correct": true
+    },
+    {
+     "text": "+5 mbar",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "During an inhalation valve test, proper function shows:",
+   "choices": [
+    {
+     "text": "-10 mbar",
+     "is_correct": false
+    },
+    {
+     "text": "+10 mbar",
+     "is_correct": true
+    },
+    {
+     "text": "+20 mbar",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The acceptable pressure change during a positive pressure leak test is:",
+   "choices": [
+    {
+     "text": "<5 mbar/min",
+     "is_correct": false
+    },
+    {
+     "text": "<1 mbar/min",
+     "is_correct": true
+    },
+    {
+     "text": "<10 mbar/min",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Only which absorbent is approved?",
+   "choices": [
+    {
+     "text": "Soda lime 200",
+     "is_correct": false
+    },
+    {
+     "text": "Dragersorb 400",
+     "is_correct": true
+    },
+    {
+     "text": "Calcium hydroxide 100",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The BG-4 constant dosage range is:",
+   "choices": [
+    {
+     "text": "1.0–1.4 L/min",
+     "is_correct": false
+    },
+    {
+     "text": "1.5–1.9 L/min",
+     "is_correct": true
+    },
+    {
+     "text": "1.4–2.0 L/min",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A minimum of ______ is needed for a Sentinel to perform a proper high pressure leak test.",
+   "choices": [
+    {
+     "text": "2600 psi",
+     "is_correct": true
+    },
+    {
+     "text": "2800 psi",
+     "is_correct": false
+    },
+    {
+     "text": "3000 psi",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Part 7: ______ Valve",
+   "choices": [
+    {
+     "text": "Minimum",
+     "is_correct": true
+    },
+    {
+     "text": "More Air",
+     "is_correct": false
+    },
+    {
+     "text": "Demand",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/2026_southwest_bg4_bg4.png"
+  },
+  {
+   "text": "Part 10: ______ Box",
+   "choices": [
+    {
+     "text": "Sentinel",
+     "is_correct": false
+    },
+    {
+     "text": "Switch",
+     "is_correct": true
+    },
+    {
+     "text": "Master",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/2026_southwest_bg4_bg4.png"
+  },
+  {
+   "text": "Part 16: ______/refillable cartridge",
+   "choices": [
+    {
+     "text": "Dragersorb",
+     "is_correct": false
+    },
+    {
+     "text": "Scrubber",
+     "is_correct": false
+    },
+    {
+     "text": "Factory",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/2026_southwest_bg4_bg4.png"
+  },
+  {
+   "text": "Part 17: Pressure Reducer ______",
+   "choices": [
+    {
+     "text": "100",
+     "is_correct": false
+    },
+    {
+     "text": "BG4",
+     "is_correct": true
+    },
+    {
+     "text": "7000",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/2026_southwest_bg4_bg4.png"
+  },
+  {
+   "text": "Part 1: Shoulder ______ Assembly",
+   "choices": [
+    {
+     "text": "Strap",
+     "is_correct": false
+    },
+    {
+     "text": "Pad",
+     "is_correct": true
+    },
+    {
+     "text": "Fabric",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/2026_southwest_bg4_harness.png"
+  },
+  {
+   "text": "Part 4: Hose Strap ______",
+   "choices": [
+    {
+     "text": "Harness",
+     "is_correct": true
+    },
+    {
+     "text": "Clip",
+     "is_correct": false
+    },
+    {
+     "text": "Wrap",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/2026_southwest_bg4_harness.png"
+  },
+  {
+   "text": "Part 5: Adjusting Belt ______",
+   "choices": [
+    {
+     "text": "Harness",
+     "is_correct": false
+    },
+    {
+     "text": "System",
+     "is_correct": false
+    },
+    {
+     "text": "Assembly",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/2026_southwest_bg4_harness.png"
+  },
+  {
+   "text": "Part 8: ______",
+   "choices": [
+    {
+     "text": "Clasp",
+     "is_correct": false
+    },
+    {
+     "text": "Clip",
+     "is_correct": false
+    },
+    {
+     "text": "Buckle",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/2026_southwest_bg4_harness.png"
+  },
+  {
+   "text": "Part 5: ______ Hose",
+   "choices": [
+    {
+     "text": "Breathing",
+     "is_correct": false
+    },
+    {
+     "text": "Black",
+     "is_correct": false
+    },
+    {
+     "text": "Corrugated",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/2026_southwest_bg4_breathing_hose.png"
+  },
+  {
+   "text": "Part 9: ______ Cap",
+   "choices": [
+    {
+     "text": "Sealing",
+     "is_correct": true
+    },
+    {
+     "text": "Mask",
+     "is_correct": false
+    },
+    {
+     "text": "Breathing",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/2026_southwest_bg4_breathing_hose.png"
+  }
+ ]
+}

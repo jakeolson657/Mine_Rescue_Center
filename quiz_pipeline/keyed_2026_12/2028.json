@@ -1,0 +1,176 @@
+{
+ "source_pk": 2028,
+ "title": "Mine Rescue Day 2 Written Test",
+ "questions": [
+  {
+   "text": "Barefaced exploration should stop at any point where disruptions in ______ are found.",
+   "choices": [
+    {
+     "text": "Mining",
+     "is_correct": false
+    },
+    {
+     "text": "Mapping",
+     "is_correct": false
+    },
+    {
+     "text": "Ventilation",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "During exploration, teams will work according to a ______ ______.",
+   "choices": [
+    {
+     "text": "Weather forecast",
+     "is_correct": false
+    },
+    {
+     "text": "Rotation schedule",
+     "is_correct": true
+    },
+    {
+     "text": "Dayshift schedule",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A ______ ______ extinguisher is effective in fighting Class A, B, and C fires.",
+   "choices": [
+    {
+     "text": "Pressurized water",
+     "is_correct": false
+    },
+    {
+     "text": "Dry chemical",
+     "is_correct": false
+    },
+    {
+     "text": "Monoammonium phosphate",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Whenever possible, it is best to enter the mine by way of the safest ______ ______.",
+   "choices": [
+    {
+     "text": "Intake Airway",
+     "is_correct": true
+    },
+    {
+     "text": "Supply road",
+     "is_correct": false
+    },
+    {
+     "text": "Return Airway",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "______ ______ cannot travel into or through water over waist deep. (water cannot contact apparatus)",
+   "choices": [
+    {
+     "text": "Short people",
+     "is_correct": false
+    },
+    {
+     "text": "Mine personnel",
+     "is_correct": false
+    },
+    {
+     "text": "Team members",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The STEL for Carbon Monoxide is ______ ______.",
+   "choices": [
+    {
+     "text": "20 PPM",
+     "is_correct": false
+    },
+    {
+     "text": "200 PPM",
+     "is_correct": true
+    },
+    {
+     "text": "2000 PPM",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Temporary seals should include ______ for collecting air samples from within the sealed area.",
+   "choices": [
+    {
+     "text": "Instructions",
+     "is_correct": false
+    },
+    {
+     "text": "Personnel",
+     "is_correct": false
+    },
+    {
+     "text": "Provisions",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Gas layering is like smoke rollback with ______ and Hydrogen, the likely gases to form layers during a fire.",
+   "choices": [
+    {
+     "text": "Propane",
+     "is_correct": false
+    },
+    {
+     "text": "Methane",
+     "is_correct": true
+    },
+    {
+     "text": "Oxygen",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A mixture of coal dust in air ______ the explosive limit of methane.",
+   "choices": [
+    {
+     "text": "Increases",
+     "is_correct": false
+    },
+    {
+     "text": "Nullifies",
+     "is_correct": false
+    },
+    {
+     "text": "Decreases",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "All temporary seals should be well hitched in the floor roof, and ribs to improve their ______.",
+   "choices": [
+    {
+     "text": "Appearance",
+     "is_correct": false
+    },
+    {
+     "text": "Value",
+     "is_correct": false
+    },
+    {
+     "text": "Strength",
+     "is_correct": true
+    }
+   ]
+  }
+ ]
+}

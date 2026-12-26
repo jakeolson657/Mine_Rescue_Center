@@ -78,3 +78,9 @@ from the DB). Pass `--allow-drop` to override intentionally.
 Without `--load` the loader is a DRY run (rolls back; still prints the guard
 warning). The generated `needs_answers.json` / `review.json` / `report.json` /
 `produced_src_pks.json` are diagnostics and are git-ignored.
+
+## Dec 2026 keyed-test batch
+
+`build_keyed_tests_2026_12.py` writes `keyed_2026_12/<source_pk>.json` for the 20 keyed
+tests that had no quiz (2026 Southwest BG4 and 19 older ones). Load each with
+`insert_one_quiz.py`; the full loader does not produce them.

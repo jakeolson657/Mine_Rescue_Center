@@ -1,0 +1,244 @@
+{
+ "source_pk": 139,
+ "title": "Test No. 2 (2)",
+ "questions": [
+  {
+   "text": "What gas can be detected by the odor or taste of blasting powder fumes?",
+   "choices": [
+    {
+     "text": "Nitrogen dioxide",
+     "is_correct": true
+    },
+    {
+     "text": "Carbon dioxide",
+     "is_correct": false
+    },
+    {
+     "text": "Hydrogen sulfide",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "What is the explosive range of carbon monoxide?",
+   "choices": [
+    {
+     "text": "4.3% to 45.5%",
+     "is_correct": false
+    },
+    {
+     "text": "12.5% to 74.2%",
+     "is_correct": true
+    },
+    {
+     "text": "5% to 15% in at least 12.1 % oxygen",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A gas that is normally found near the roof or in high places in the mine is said to have a low:",
+   "choices": [
+    {
+     "text": "Specific gravity",
+     "is_correct": true
+    },
+    {
+     "text": "Level of toxicity",
+     "is_correct": false
+    },
+    {
+     "text": "Level of solubility",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "What is the explosive range of a gas?",
+   "choices": [
+    {
+     "text": "The explosive range of a gas is the concentrations within which a non-flammable gas can explode when there is a specific amount of oxygen present.",
+     "is_correct": false
+    },
+    {
+     "text": "The explosive range of a gas is the amount of gas that can cause damage to the central nervous system.",
+     "is_correct": false
+    },
+    {
+     "text": "The explosive range of a gas is the concentrations within which a flammable gas can explode when there is a specific amount of oxygen present.",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "What gases below are highly soluble in water?",
+   "choices": [
+    {
+     "text": "Hydrogen sulfide and hydrogen",
+     "is_correct": false
+    },
+    {
+     "text": "Hydrogen sulfide and sulfur dioxide",
+     "is_correct": true
+    },
+    {
+     "text": "Nitrogen and sulfur dioxide",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "What is the purpose or function of a stopping/bulkhead?",
+   "choices": [
+    {
+     "text": "Used to direct air through the mine by keeping intake air in one entry separate from return air in the next entry so that the intake air will not short-circuit into the return before it reaches the working faces.",
+     "is_correct": true
+    },
+    {
+     "text": "Used to channel intake air from the last open crosscut to the face.",
+     "is_correct": false
+    },
+    {
+     "text": "Used to direct air through the command center by keeping intake air in one entry separate from return air in the next entry so that the intake air will not short-circuit into the return before it reaches the working faces",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A high-velocity anemometer is used to determine air velocities from",
+   "choices": [
+    {
+     "text": "120 to 2,000 feet per minute",
+     "is_correct": false
+    },
+    {
+     "text": "2,000 to 5,000 feet per minute",
+     "is_correct": false
+    },
+    {
+     "text": "2,000 to 10,000 feet per minute",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Under what conditions would a team use a smoke tube to determine air velocities?",
+   "choices": [
+    {
+     "text": "The smoke tube is used to determine the direction and velocity of slow-moving air, below 120 feet per minute",
+     "is_correct": true
+    },
+    {
+     "text": "The smoke tube is used to determine the direction and velocity of fast-moving air, above 120 feet per minute",
+     "is_correct": false
+    },
+    {
+     "text": "The smoke tube is used to determine the direction and velocity of slow-moving air, below 250 feet per minute",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Debriefings are held to:",
+   "choices": [
+    {
+     "text": "Inform news reporters of developments",
+     "is_correct": false
+    },
+    {
+     "text": "Inform family members of developments",
+     "is_correct": false
+    },
+    {
+     "text": "Review the teams findings after they have returned from underground",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Class B fires are fires that?",
+   "choices": [
+    {
+     "text": "Involve ordinary combustible material such as wood, plastics, paper and cloth.",
+     "is_correct": false
+    },
+    {
+     "text": "Involve flammable or combustible liquids such as gasoline, diesel fuel, kerosene, and grease",
+     "is_correct": true
+    },
+    {
+     "text": "Involve combustible metals",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Why are burning conveyor belts hazardous to firefighters?",
+   "choices": [
+    {
+     "text": "Because the conveyor belt emits extremely toxic gases as it is decomposed by the fire.",
+     "is_correct": true
+    },
+    {
+     "text": "Many of the gases are more dangerous than carbon dioxide.",
+     "is_correct": false
+    },
+    {
+     "text": "The power might need to be locked and tagged",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A monoammonium phosphate extinguisher is effective in fighting what class of fires?",
+   "choices": [
+    {
+     "text": "Class K",
+     "is_correct": false
+    },
+    {
+     "text": "Class D",
+     "is_correct": false
+    },
+    {
+     "text": "Class A, B, C",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "What procedure below would a rescue team use to enter a refuge chamber or barricade behind which miners are located?",
+   "choices": [
+    {
+     "text": "Try to establish communication and if possible advance fresh air to the area.",
+     "is_correct": true
+    },
+    {
+     "text": "If it is not possible to advance fresh air to the area then note it on the map",
+     "is_correct": false
+    },
+    {
+     "text": "When opening a barricade you always have to erect an air lock",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "What is one precondition for opening a sealed fire area?",
+   "choices": [
+    {
+     "text": "There should be no carbon monoxide indicating the fire is out",
+     "is_correct": true
+    },
+    {
+     "text": "There should be no carbon dioxide indicating the fire is out",
+     "is_correct": false
+    },
+    {
+     "text": "The oxygen should be high enough so that an explosion is possible",
+     "is_correct": false
+    }
+   ]
+  }
+ ]
+}

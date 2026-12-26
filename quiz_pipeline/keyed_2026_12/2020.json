@@ -1,0 +1,261 @@
+{
+ "source_pk": 2020,
+ "title": "First Aid Written Test",
+ "questions": [
+  {
+   "text": "Proper body substance isolation (BSI) precautions ______ be taken for any ill or injured patient.",
+   "choices": [
+    {
+     "text": "will",
+     "is_correct": false
+    },
+    {
+     "text": "must",
+     "is_correct": false
+    },
+    {
+     "text": "should",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "A pocket face mask allows the rescuer to provide ventilations while minimizing direct contact with the ______ mouth and nose.",
+   "choices": [
+    {
+     "text": "person",
+     "is_correct": false
+    },
+    {
+     "text": "victims",
+     "is_correct": false
+    },
+    {
+     "text": "patient’s",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "When caring for an unresponsive patient, tilting his/her head back ______ the airway by lifting his/her tongue from the back of his/her throat.",
+   "choices": [
+    {
+     "text": "opens",
+     "is_correct": false
+    },
+    {
+     "text": "corrects",
+     "is_correct": false
+    },
+    {
+     "text": "improves",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Respiratory rate can be ______ by watching and feeling the chest and abdomen move during breathing.",
+   "choices": [
+    {
+     "text": "determined",
+     "is_correct": false
+    },
+    {
+     "text": "monitored",
+     "is_correct": false
+    },
+    {
+     "text": "assessed",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "A respiratory rate that is lower than 10 for an adult should be ______ inadequate.",
+   "choices": [
+    {
+     "text": "defined",
+     "is_correct": false
+    },
+    {
+     "text": "determined",
+     "is_correct": false
+    },
+    {
+     "text": "considered",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The steps of primary assessment include forming a general impression, assessing mental status, assessing ABCs, and ______ priority for transport.",
+   "choices": [
+    {
+     "text": "assessing",
+     "is_correct": false
+    },
+    {
+     "text": "determining",
+     "is_correct": true
+    },
+    {
+     "text": "considering",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Angina pectoris, myocardial infarction, and heart failure are all ______ causes of cardiac compromise.",
+   "choices": [
+    {
+     "text": "usual",
+     "is_correct": false
+    },
+    {
+     "text": "typical",
+     "is_correct": false
+    },
+    {
+     "text": "common",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "You have arrived on the scene of an unresponsive ______ whom you find to be pulseless and apneic, you should begin chest compressions.",
+   "choices": [
+    {
+     "text": "person",
+     "is_correct": false
+    },
+    {
+     "text": "patient",
+     "is_correct": true
+    },
+    {
+     "text": "victim",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "You are caring for a patient who has an injury characterized by an open wound, severe deformity and bleeding, your highest priority ______ be controlling bleeding.",
+   "choices": [
+    {
+     "text": "shall",
+     "is_correct": false
+    },
+    {
+     "text": "should",
+     "is_correct": true
+    },
+    {
+     "text": "must",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "You have just finished applying a splint to a patient’s leg, you should ______ circulation, sensation, and motor function.",
+   "choices": [
+    {
+     "text": "assess",
+     "is_correct": false
+    },
+    {
+     "text": "recheck",
+     "is_correct": true
+    },
+    {
+     "text": "monitor",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "An ______ management system is a tool for the command, control, and coordination of resources at the scene of a large-scale emergency involving multiple agencies.",
+   "choices": [
+    {
+     "text": "emergency",
+     "is_correct": false
+    },
+    {
+     "text": "accident",
+     "is_correct": false
+    },
+    {
+     "text": "incident",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "When more rescuers arrive on scene you should assign tasks to other rescuers and rotate compressors every 2-minutes or more frequently if needed to ______ fatigue.",
+   "choices": [
+    {
+     "text": "avoid",
+     "is_correct": true
+    },
+    {
+     "text": "prevent",
+     "is_correct": false
+    },
+    {
+     "text": "manage",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A successful resuscitation attempt ______ on high-quality resuscitation skills, good communication, and effective team dynamic.",
+   "choices": [
+    {
+     "text": "depends",
+     "is_correct": true
+    },
+    {
+     "text": "requires",
+     "is_correct": false
+    },
+    {
+     "text": "involves",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Scene assessment is an important tool for ______ whether opioids may be involved in a life-threatening emergency.",
+   "choices": [
+    {
+     "text": "identifying",
+     "is_correct": true
+    },
+    {
+     "text": "determining",
+     "is_correct": false
+    },
+    {
+     "text": "assessing",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Chest recoil is ______ as when the chest re-expands and comes back up to its normal position after a chest compression.",
+   "choices": [
+    {
+     "text": "described",
+     "is_correct": true
+    },
+    {
+     "text": "determined",
+     "is_correct": false
+    },
+    {
+     "text": "considered",
+     "is_correct": false
+    }
+   ]
+  }
+ ]
+}

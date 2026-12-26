@@ -1,0 +1,176 @@
+{
+ "source_pk": 491,
+ "title": "Field Day 2 Written Test",
+ "questions": [
+  {
+   "text": "A fresh-air base is established at the point where conditions no longer permit ______ exploration.",
+   "choices": [
+    {
+     "text": "team",
+     "is_correct": false
+    },
+    {
+     "text": "barefaced",
+     "is_correct": true
+    },
+    {
+     "text": "advanced",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Small hydrogen ______, known as hydrogen \"pops\" are fairly common in firefighting.",
+   "choices": [
+    {
+     "text": "fires",
+     "is_correct": false
+    },
+    {
+     "text": "clusters",
+     "is_correct": false
+    },
+    {
+     "text": "explosions",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The specific gravity of carbon monoxide is ______.",
+   "choices": [
+    {
+     "text": "0.9762",
+     "is_correct": false
+    },
+    {
+     "text": "0.9672",
+     "is_correct": true
+    },
+    {
+     "text": "0.2976",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Seals should be built at locations with good ______ and even roof and ribs.",
+   "choices": [
+    {
+     "text": "bottom",
+     "is_correct": false
+    },
+    {
+     "text": "conditions",
+     "is_correct": false
+    },
+    {
+     "text": "roof",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Once ______, survivors should never be left alone.",
+   "choices": [
+    {
+     "text": "seen",
+     "is_correct": false
+    },
+    {
+     "text": "rescued",
+     "is_correct": true
+    },
+    {
+     "text": "observed",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The specific gravity of carbon dioxide is ______.",
+   "choices": [
+    {
+     "text": "2.5911",
+     "is_correct": false
+    },
+    {
+     "text": "1.5291",
+     "is_correct": true
+    },
+    {
+     "text": "1.1925",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Breathing air containing 10 percent ______ ______ causes violent panting and can lead to death.",
+   "choices": [
+    {
+     "text": "carbon dioxide",
+     "is_correct": true
+    },
+    {
+     "text": "carbon monoxide",
+     "is_correct": false
+    },
+    {
+     "text": "hydrogen sulfide",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The basic principle of mine ventilation is that air always moves from high to low pressure ______.",
+   "choices": [
+    {
+     "text": "points",
+     "is_correct": false
+    },
+    {
+     "text": "regions",
+     "is_correct": true
+    },
+    {
+     "text": "bandage",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The main objective of recovery work is to put the ______ area of the mine back in operation as soon as possible.",
+   "choices": [
+    {
+     "text": "fire",
+     "is_correct": false
+    },
+    {
+     "text": "sealed",
+     "is_correct": false
+    },
+    {
+     "text": "affected",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The IDLH for ______ ______ is 20 ppm.",
+   "choices": [
+    {
+     "text": "Carbon Monoxide",
+     "is_correct": false
+    },
+    {
+     "text": "Hydrogen Sulfide",
+     "is_correct": false
+    },
+    {
+     "text": "Nitrogen Dioxide",
+     "is_correct": true
+    }
+   ]
+  }
+ ]
+}

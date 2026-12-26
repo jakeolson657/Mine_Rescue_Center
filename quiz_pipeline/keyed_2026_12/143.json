@@ -1,0 +1,281 @@
+{
+ "source_pk": 143,
+ "title": "DC Practice Test No. 1",
+ "questions": [
+  {
+   "text": "The explosive range of methane/air mixture (normally 5-15%) will change if?",
+   "choices": [
+    {
+     "text": "Certain other combustible gases are present",
+     "is_correct": false
+    },
+    {
+     "text": "Coal dust is suspended in the atmosphere",
+     "is_correct": false
+    },
+    {
+     "text": "There is less than 12.1% oxygen in the atmosphere",
+     "is_correct": false
+    },
+    {
+     "text": "All of the above",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "An elevated concentration of nitrogen in mine air can be harmful because?",
+   "choices": [
+    {
+     "text": "It can lower the oxygen content in the air",
+     "is_correct": true
+    },
+    {
+     "text": "It is highly explosive",
+     "is_correct": false
+    },
+    {
+     "text": "It is toxic",
+     "is_correct": false
+    },
+    {
+     "text": "All of the above",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Oxides of nitrogen can occur in a mine atmosphere?",
+   "choices": [
+    {
+     "text": "When certain explosives are used",
+     "is_correct": false
+    },
+    {
+     "text": "When diesel powered equipment is being used",
+     "is_correct": false
+    },
+    {
+     "text": "When electric equipment produces arcs or sparks",
+     "is_correct": false
+    },
+    {
+     "text": "All of the above",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Acetylene would normally be found in a mine atmosphere where?",
+   "choices": [
+    {
+     "text": "Diesel equipment is used",
+     "is_correct": false
+    },
+    {
+     "text": "Methane has burned or exploded in air with a lowered oxygen content",
+     "is_correct": true
+    },
+    {
+     "text": "Leakage has occurred from adjacent oil or gas wells",
+     "is_correct": false
+    },
+    {
+     "text": "Battery charging stations are located",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Two gasses that are highly soluble in water are?",
+   "choices": [
+    {
+     "text": "Methane and acetylene",
+     "is_correct": false
+    },
+    {
+     "text": "Hydrogen sulfide and hydrogen",
+     "is_correct": false
+    },
+    {
+     "text": "Nitrogen and sulfur dioxide",
+     "is_correct": false
+    },
+    {
+     "text": "Hydrogen sulfide and sulfur dioxide",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Feeder – Small ______ through which methane or other gas escapes from coal",
+   "choices": [
+    {
+     "text": "Holes",
+     "is_correct": false
+    },
+    {
+     "text": "Cracks",
+     "is_correct": true
+    },
+    {
+     "text": "Seams",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Methane ______ – Sudden emission of methane from coal seam or surrounding rock",
+   "choices": [
+    {
+     "text": "Outburst",
+     "is_correct": true
+    },
+    {
+     "text": "Explosion",
+     "is_correct": false
+    },
+    {
+     "text": "Liberation",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Area (of an airway) – Average width multiplied by average height of an airway, expressed in ______",
+   "choices": [
+    {
+     "text": "Cubic Feet",
+     "is_correct": false
+    },
+    {
+     "text": "Square Feet",
+     "is_correct": true
+    },
+    {
+     "text": "Dimension",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Smoke Tube – Instrument used for determining direction and velocity of slow moving air (Below ______ feet per minute)",
+   "choices": [
+    {
+     "text": "100",
+     "is_correct": false
+    },
+    {
+     "text": "120",
+     "is_correct": true
+    },
+    {
+     "text": "130",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Debriefing – Session held when a team returns to the surface after completing an ______ to review what they saw and did",
+   "choices": [
+    {
+     "text": "Mission",
+     "is_correct": false
+    },
+    {
+     "text": "Recovery",
+     "is_correct": false
+    },
+    {
+     "text": "Assignment",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Rock bump – Sudden, violent expulsion of coal from one or more pillars, accompanied by ______ reports and earth tremors",
+   "choices": [
+    {
+     "text": "Loud",
+     "is_correct": true
+    },
+    {
+     "text": "Quiet",
+     "is_correct": false
+    },
+    {
+     "text": "Sudden",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Class ______ Fires – Fires that involve flammable or combustible liquids such as gasoline, diesel fuel, kerosene, and grease. They are best extinguished by excluding air or by special chemicals that affect the burning process.",
+   "choices": [
+    {
+     "text": "A",
+     "is_correct": false
+    },
+    {
+     "text": "B",
+     "is_correct": true
+    },
+    {
+     "text": "C",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Refuge Chamber – An airtight, fire resistant room in a mine used as a method of refuge in emergencies by ______ unable to reach the surface",
+   "choices": [
+    {
+     "text": "Persons",
+     "is_correct": false
+    },
+    {
+     "text": "Individuals",
+     "is_correct": false
+    },
+    {
+     "text": "Miners",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Rigor mortis – The progressive stiffening of the muscles that occurs several hours after death as a result of the coagulation of the ______ protein.",
+   "choices": [
+    {
+     "text": "Blood",
+     "is_correct": false
+    },
+    {
+     "text": "Tissue",
+     "is_correct": false
+    },
+    {
+     "text": "Muscle",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Quadrant – Any of four quarters into which something is ______",
+   "choices": [
+    {
+     "text": "Halved",
+     "is_correct": false
+    },
+    {
+     "text": "Divided",
+     "is_correct": true
+    },
+    {
+     "text": "Multiplied",
+     "is_correct": false
+    }
+   ]
+  }
+ ]
+}

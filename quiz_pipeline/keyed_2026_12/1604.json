@@ -1,0 +1,346 @@
+{
+ "source_pk": 1604,
+ "title": "Written Test",
+ "questions": [
+  {
+   "text": "Rescue teams are responsible for ______ damage to the ventilation system.",
+   "choices": [
+    {
+     "text": "determining",
+     "is_correct": false
+    },
+    {
+     "text": "assessing",
+     "is_correct": true
+    },
+    {
+     "text": "correcting",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "It is the responsibility of rescue team members to have all the ______ needed to do the work.",
+   "choices": [
+    {
+     "text": "resources",
+     "is_correct": false
+    },
+    {
+     "text": "materials",
+     "is_correct": false
+    },
+    {
+     "text": "information",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The rescue team captain should regulate the team’s pace according to ______ ______.",
+   "choices": [
+    {
+     "text": "conditions encountered",
+     "is_correct": true
+    },
+    {
+     "text": "hazards encountered",
+     "is_correct": false
+    },
+    {
+     "text": "surrounding conditions",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "In situations too hazardous for teams to explore and reventilate safely, teams may be ______ to seal the area.",
+   "choices": [
+    {
+     "text": "advised",
+     "is_correct": false
+    },
+    {
+     "text": "required",
+     "is_correct": false
+    },
+    {
+     "text": "instructed",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "New mine rescue team members must have at least 20 hours of ______ on the breathing apparatus used by the team.",
+   "choices": [
+    {
+     "text": "training",
+     "is_correct": false
+    },
+    {
+     "text": "instruction",
+     "is_correct": true
+    },
+    {
+     "text": "introduction",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Before the team leaves the fresh-air base to ______ inby, the captain should take note of the time of departure.",
+   "choices": [
+    {
+     "text": "explore",
+     "is_correct": false
+    },
+    {
+     "text": "advance",
+     "is_correct": false
+    },
+    {
+     "text": "travel",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "It is ______ that the first stop for a team check be just inby the fresh-air base.",
+   "choices": [
+    {
+     "text": "required",
+     "is_correct": false
+    },
+    {
+     "text": "recommended",
+     "is_correct": true
+    },
+    {
+     "text": "suggested",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "It is recommended that ______ checks be conducted every 15 to 20 minutes.",
+   "choices": [
+    {
+     "text": "apparatus",
+     "is_correct": false
+    },
+    {
+     "text": "gas",
+     "is_correct": false
+    },
+    {
+     "text": "team",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "It is ______ that the team pace its work so that it can return to the fresh air base on time.",
+   "choices": [
+    {
+     "text": "important",
+     "is_correct": true
+    },
+    {
+     "text": "recommended",
+     "is_correct": false
+    },
+    {
+     "text": "required",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "As the team advances, the map man records what the team encounters by ______ the information on a mine map.",
+   "choices": [
+    {
+     "text": "recording",
+     "is_correct": false
+    },
+    {
+     "text": "marking",
+     "is_correct": true
+    },
+    {
+     "text": "documenting",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Firefighters ______ inert gases into areas where they are trying to remove the oxygen leg of the fire triangle.",
+   "choices": [
+    {
+     "text": "direct",
+     "is_correct": false
+    },
+    {
+     "text": "force",
+     "is_correct": true
+    },
+    {
+     "text": "inject",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The team is responsible for choosing the exact sites within ______ for building seals.",
+   "choices": [
+    {
+     "text": "entries",
+     "is_correct": false
+    },
+    {
+     "text": "crosscuts",
+     "is_correct": false
+    },
+    {
+     "text": "headings",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Class B fires involve flammable or combustible ______.",
+   "choices": [
+    {
+     "text": "liquids",
+     "is_correct": true
+    },
+    {
+     "text": "gases",
+     "is_correct": false
+    },
+    {
+     "text": "solids",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Pools of water can release water soluble gases into the air when they are ______ ______.",
+   "choices": [
+    {
+     "text": "mixed up",
+     "is_correct": false
+    },
+    {
+     "text": "walked through",
+     "is_correct": false
+    },
+    {
+     "text": "stirred up",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "High expansion foam is light and ______ and can travel long distances to a fire without breaking down.",
+   "choices": [
+    {
+     "text": "pliable",
+     "is_correct": false
+    },
+    {
+     "text": "resilient",
+     "is_correct": true
+    },
+    {
+     "text": "buoyant",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "As a team advances, it is important to stay in ______ ______ with the fresh air base/command center.",
+   "choices": [
+    {
+     "text": "constant contact",
+     "is_correct": false
+    },
+    {
+     "text": "constant communication",
+     "is_correct": false
+    },
+    {
+     "text": "close contact",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Hazardous areas should be ______ to warn other teams that may enter the area after yours.",
+   "choices": [
+    {
+     "text": "mapped",
+     "is_correct": false
+    },
+    {
+     "text": "indicated",
+     "is_correct": false
+    },
+    {
+     "text": "marked",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Team captains should ______ roof and ribs before the team members advance into the area.",
+   "choices": [
+    {
+     "text": "inspect",
+     "is_correct": true
+    },
+    {
+     "text": "examine",
+     "is_correct": false
+    },
+    {
+     "text": "test",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Hazardous areas should be marked to warn other teams that may enter the area after ______.",
+   "choices": [
+    {
+     "text": "explosions",
+     "is_correct": false
+    },
+    {
+     "text": "fires",
+     "is_correct": false
+    },
+    {
+     "text": "yours",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Elevators should be ______ before use following a disaster.",
+   "choices": [
+    {
+     "text": "examined",
+     "is_correct": false
+    },
+    {
+     "text": "tested",
+     "is_correct": true
+    },
+    {
+     "text": "inspected",
+     "is_correct": false
+    }
+   ]
+  }
+ ]
+}

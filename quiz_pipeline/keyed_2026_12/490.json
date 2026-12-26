@@ -1,0 +1,176 @@
+{
+ "source_pk": 490,
+ "title": "Field Day 1 Written Test",
+ "questions": [
+  {
+   "text": "Before a fresh-air base is ______, gas tests should be made in all dead ends and high places between the old and new fresh-air base.",
+   "choices": [
+    {
+     "text": "built",
+     "is_correct": false
+    },
+    {
+     "text": "used",
+     "is_correct": false
+    },
+    {
+     "text": "advanced",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Gas ______ must be taken in the returns near the fire area to determine if the mine atmosphere is potentially explosive.",
+   "choices": [
+    {
+     "text": "readings",
+     "is_correct": true
+    },
+    {
+     "text": "test",
+     "is_correct": false
+    },
+    {
+     "text": "checks",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The lower explosive limit for ______ is 4.0 percent.",
+   "choices": [
+    {
+     "text": "nitrogen",
+     "is_correct": false
+    },
+    {
+     "text": "hydrogen",
+     "is_correct": true
+    },
+    {
+     "text": "sulfide",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The lower explosive limit for ______ ______ is 12.5 percent.",
+   "choices": [
+    {
+     "text": "carbon dioxide",
+     "is_correct": false
+    },
+    {
+     "text": "sulfur dioxide",
+     "is_correct": false
+    },
+    {
+     "text": "carbon monoxide",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "A team is a unit made up of ______ working toward a common goal.",
+   "choices": [
+    {
+     "text": "teams",
+     "is_correct": false
+    },
+    {
+     "text": "individuals",
+     "is_correct": true
+    },
+    {
+     "text": "miners",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "______ foam is an effective sealant when used around the perimeter of a seal.",
+   "choices": [
+    {
+     "text": "Expansion",
+     "is_correct": false
+    },
+    {
+     "text": "Free",
+     "is_correct": false
+    },
+    {
+     "text": "Urethane",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Rescue Teams may encounter many ______ while fighting fires directly by hand.",
+   "choices": [
+    {
+     "text": "hazards",
+     "is_correct": true
+    },
+    {
+     "text": "hours",
+     "is_correct": false
+    },
+    {
+     "text": "burns",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Overcasts are used to permit ______ air currents to cross without the intake air short circuiting to the return.",
+   "choices": [
+    {
+     "text": "certain",
+     "is_correct": false
+    },
+    {
+     "text": "all",
+     "is_correct": false
+    },
+    {
+     "text": "two",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Before a rescue team goes ______, it will attend a briefing session.",
+   "choices": [
+    {
+     "text": "outside",
+     "is_correct": false
+    },
+    {
+     "text": "home",
+     "is_correct": false
+    },
+    {
+     "text": "underground",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Coking or ______ streamers, if encountered, should be reported in location and size.",
+   "choices": [
+    {
+     "text": "sprite",
+     "is_correct": false
+    },
+    {
+     "text": "coke",
+     "is_correct": true
+    },
+    {
+     "text": "pepsi",
+     "is_correct": false
+    }
+   ]
+  }
+ ]
+}

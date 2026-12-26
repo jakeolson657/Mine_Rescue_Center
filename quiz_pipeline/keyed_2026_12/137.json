@@ -1,0 +1,261 @@
+{
+ "source_pk": 137,
+ "title": "Test No. 1 (2)",
+ "questions": [
+  {
+   "text": "What explosive gases below may occur in a mine you may be called to work in?",
+   "choices": [
+    {
+     "text": "Carbon Monoxide, Methane, Carbon Dioxide",
+     "is_correct": false
+    },
+    {
+     "text": "Carbon Monoxide, Methane, Hydrogen Sulfide",
+     "is_correct": true
+    },
+    {
+     "text": "Carbon Dioxide, Nitrogen dioxide, sulfur dioxide",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Mine rescue teams are required by federal law to have available?",
+   "choices": [
+    {
+     "text": "Four detecting devices for each gas normally encountered in the mines the team serves.",
+     "is_correct": true
+    },
+    {
+     "text": "One detecting device for every gas listed as dangerous by the US Bureau of Mines",
+     "is_correct": false
+    },
+    {
+     "text": "One detecting device for each team member.",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A nontoxic gas can still be dangerous because it can:",
+   "choices": [
+    {
+     "text": "Increase oxygen content",
+     "is_correct": false
+    },
+    {
+     "text": "Displace oxygen, burn, explode.",
+     "is_correct": true
+    },
+    {
+     "text": "Causes pneumonia",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "How does an asphyxiating gas produce an oxygen-deficient atmosphere?:",
+   "choices": [
+    {
+     "text": "It displaces methane",
+     "is_correct": false
+    },
+    {
+     "text": "It displaces and burns",
+     "is_correct": false
+    },
+    {
+     "text": "It displaces oxygen",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Why is it important for you to know about the solubility of certain gases in water?",
+   "choices": [
+    {
+     "text": "Gases dissolved in water can be liberated in large quantities when mine rescue teams disturb the water by walking through it or by beginning pumping operations.",
+     "is_correct": true
+    },
+    {
+     "text": "Odor or taste of a gas dissolved in water can be liberated in large quantities.",
+     "is_correct": false
+    },
+    {
+     "text": "Gases in the water is liberated in small quantities when mine rescue teams disturb the water",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "What is the purpose or function of a regulator?",
+   "choices": [
+    {
+     "text": "Regulators are devices which, by their adjustment, can regulate airflow to meet the individual needs of each air split.",
+     "is_correct": true
+    },
+    {
+     "text": "Regulators are devices which, by their adjustment, can regulate airflow to meet the individual needs of the return air split only.",
+     "is_correct": false
+    },
+    {
+     "text": "Regulators are devices which, by their adjustment, can regulate airflow to meet the individual needs of each intake air split only.",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Why would a team need to be able to build temporary stoppings quickly and effectively?",
+   "choices": [
+    {
+     "text": "Re-ventilation is essential for the advancement of the command center and flushing out of dangerous gases, and in particular when miners are trapped it is very important to be able to advance the FAB quickly in order to rescue the miners.",
+     "is_correct": false
+    },
+    {
+     "text": "Re-ventilation is essential for the advancement of the working section and flushing out of dangerous gases, and in particular when miners are trapped it is very important to be able to advance the FAB quickly in order to rescue the miners.",
+     "is_correct": false
+    },
+    {
+     "text": "Re-ventilation is essential for the advancement of the FAB and flushing out of dangerous gases, and in particular when miners are trapped it is very important to be able to advance the FAB quickly in order to rescue the miners.",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "What information is usually transferred from the outgoing team to the backup team at the FAB?",
+   "choices": [
+    {
+     "text": "Scrubber readings, gas conditions, stoppings constructed.",
+     "is_correct": false
+    },
+    {
+     "text": "Markings on mine maps, damages, distance traveled, gas conditions, roof and rib conditions.",
+     "is_correct": true
+    },
+    {
+     "text": "Fan chart readings",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Why is the debriefing session important?",
+   "choices": [
+    {
+     "text": "It provides the state troopers with more detailed information",
+     "is_correct": false
+    },
+    {
+     "text": "It ensures all important findings are mentioned and instructs the team as to what they should or should not say to media representatives and others.",
+     "is_correct": true
+    },
+    {
+     "text": "Provides time check the command center map",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Seals in high volatile coal seams are often placed?",
+   "choices": [
+    {
+     "text": "100 foot from fire area",
+     "is_correct": false
+    },
+    {
+     "text": "1,000 feet or more from the fire area",
+     "is_correct": true
+    },
+    {
+     "text": "10,000 feet or more from the fire area",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Class A fires are fires that?",
+   "choices": [
+    {
+     "text": "Involve ordinary combustible material such as wood, plastics, paper and cloth.",
+     "is_correct": true
+    },
+    {
+     "text": "Involve flammable or combustible liquids",
+     "is_correct": false
+    },
+    {
+     "text": "Involve combustible metals",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "What hazards should the team consider when fighting a mine fire directly?",
+   "choices": [
+    {
+     "text": "Non-Toxic, Non-asphyxiating and explosive gases",
+     "is_correct": false
+    },
+    {
+     "text": "Electrocution, Oxygen deficiency, Non toxic gases",
+     "is_correct": false
+    },
+    {
+     "text": "Electrocution, toxic and asphyxiating gases, oxygen deficiency, explosive gases, heat, smoke, steam",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Why should all waterlines, power cables, and track leading into a sealed area be severed or removed before sealing a fire area?",
+   "choices": [
+    {
+     "text": "Ensures that the sealed area is completely isolated from the other areas of the mine and possible ignition sources.",
+     "is_correct": true
+    },
+    {
+     "text": "To use the track in other parts of the mine",
+     "is_correct": false
+    },
+    {
+     "text": "Only remove waterlines if roof conditions permit",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "What are the two methods of re-ventilating a sealed fire area?",
+   "choices": [
+    {
+     "text": "Blow and Exhausting",
+     "is_correct": false
+    },
+    {
+     "text": "Progressive ventilation and direct ventilation",
+     "is_correct": true
+    },
+    {
+     "text": "Auxiliary fan and tubing",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "What is the disadvantage of progressive ventilation?",
+   "choices": [
+    {
+     "text": "It is a slow process",
+     "is_correct": true
+    },
+    {
+     "text": "It is a quick process",
+     "is_correct": false
+    },
+    {
+     "text": "It can only be used if the mine was sealed on the surface",
+     "is_correct": false
+    }
+   ]
+  }
+ ]
+}

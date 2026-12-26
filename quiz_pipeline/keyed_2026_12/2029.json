@@ -1,0 +1,261 @@
+{
+ "source_pk": 2029,
+ "title": "First Aid Written Test",
+ "questions": [
+  {
+   "text": "The lower airway includes the following: Bronchi, alveoli, and ______.",
+   "choices": [
+    {
+     "text": "Larynx",
+     "is_correct": false
+    },
+    {
+     "text": "Pharynx",
+     "is_correct": false
+    },
+    {
+     "text": "Trachea",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The ______ are found in an area behind the abdominal wall.",
+   "choices": [
+    {
+     "text": "Pancreas",
+     "is_correct": false
+    },
+    {
+     "text": "Kidneys",
+     "is_correct": true
+    },
+    {
+     "text": "Intestines",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Before restraining a ______ patient, the Emergency Medical Responder should obtain law enforcement assistance.",
+   "choices": [
+    {
+     "text": "Combative",
+     "is_correct": true
+    },
+    {
+     "text": "Dangerous",
+     "is_correct": false
+    },
+    {
+     "text": "Suspicious",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "When assessing circulation for a responsive adult patient you should assess the ______ pulse.",
+   "choices": [
+    {
+     "text": "Brachial",
+     "is_correct": false
+    },
+    {
+     "text": "Femoral",
+     "is_correct": false
+    },
+    {
+     "text": "Radial",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "A respiratory rate that is lower than ______ for an adult should be considered inadequate.",
+   "choices": [
+    {
+     "text": "12",
+     "is_correct": false
+    },
+    {
+     "text": "8",
+     "is_correct": false
+    },
+    {
+     "text": "10",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "______ ______, myocardial infarction, and heart failure are all common causes of cardiac compromise.",
+   "choices": [
+    {
+     "text": "Angina pectoris",
+     "is_correct": true
+    },
+    {
+     "text": "Blood pressure",
+     "is_correct": false
+    },
+    {
+     "text": "Covid 19",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "______ is characterized by a narrowing of the lower airway, often associated with exercise or allergies.",
+   "choices": [
+    {
+     "text": "Pneumonia",
+     "is_correct": false
+    },
+    {
+     "text": "Bronchitis",
+     "is_correct": false
+    },
+    {
+     "text": "Asthma",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "A wound where the top layers of skin have been scraped off, commonly seen in falls, can best be described as an ______.",
+   "choices": [
+    {
+     "text": "Avulsion",
+     "is_correct": false
+    },
+    {
+     "text": "Abrasion",
+     "is_correct": true
+    },
+    {
+     "text": "Excoriation",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "When the distal pulse is absent, it is a situation where it would be appropriate to place an angulated extremity back into the ______ position.",
+   "choices": [
+    {
+     "text": "Comfortable",
+     "is_correct": false
+    },
+    {
+     "text": "Elevated",
+     "is_correct": false
+    },
+    {
+     "text": "Anatomical",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The most appropriate care for an open ______ ______ is to cover the wound with a moist, sterile dressing.",
+   "choices": [
+    {
+     "text": "Abdominal injury",
+     "is_correct": true
+    },
+    {
+     "text": "Head injury",
+     "is_correct": false
+    },
+    {
+     "text": "Burn wound",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Placing the pads on the victims ______ ______ is one of the universal steps for operating an AED.",
+   "choices": [
+    {
+     "text": "Bare abdomen",
+     "is_correct": false
+    },
+    {
+     "text": "Bare Chest",
+     "is_correct": true
+    },
+    {
+     "text": "Chest Wall",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "______ are medications used primarily for pain relief. Common examples are hydrocodone, morphine and fentanyl.",
+   "choices": [
+    {
+     "text": "Statins",
+     "is_correct": false
+    },
+    {
+     "text": "Vaccines",
+     "is_correct": false
+    },
+    {
+     "text": "Opioids",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Team dynamics during a ______ attempt include three elements, roles and responsibilities, communication, and debriefing.",
+   "choices": [
+    {
+     "text": "Bandaging",
+     "is_correct": false
+    },
+    {
+     "text": "Resuscitation",
+     "is_correct": true
+    },
+    {
+     "text": "Rescue",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Shock is a life-threatening condition that occurs when the ______ ______ can’t maintain adequate blood flow.",
+   "choices": [
+    {
+     "text": "Two lungs",
+     "is_correct": false
+    },
+    {
+     "text": "Heart chambers",
+     "is_correct": false
+    },
+    {
+     "text": "Circulatory system",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "______ ______ is when a blockage or spasm occurs in a blood vessel and severely restricts or cuts off the flow of blood and oxygen to the heart muscle.",
+   "choices": [
+    {
+     "text": "Severe shock",
+     "is_correct": false
+    },
+    {
+     "text": "Heart attack",
+     "is_correct": true
+    },
+    {
+     "text": "Low testosterone",
+     "is_correct": false
+    }
+   ]
+  }
+ ]
+}

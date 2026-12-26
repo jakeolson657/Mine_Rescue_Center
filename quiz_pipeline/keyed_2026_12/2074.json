@@ -1,0 +1,1714 @@
+{
+ "source_pk": 2074,
+ "title": "Mine Rescue Statements of Fact Practice Test",
+ "questions": [
+  {
+   "text": "Under no circumstances will the team ever ______ ventilation without orders to do so from the Command Center.",
+   "choices": [
+    {
+     "text": "change",
+     "is_correct": false
+    },
+    {
+     "text": "alter",
+     "is_correct": true
+    },
+    {
+     "text": "move",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "High temperatures (or heat) cause gases to expand, so they ______ more quickly.",
+   "choices": [
+    {
+     "text": "dissipate",
+     "is_correct": false
+    },
+    {
+     "text": "disperse",
+     "is_correct": false
+    },
+    {
+     "text": "diffuse",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The Command Center considers several factors before it orders a change in ventilation, most importantly; it has to consider how the ______ will affect ventilation into an unexplored area.",
+   "choices": [
+    {
+     "text": "Changes",
+     "is_correct": false
+    },
+    {
+     "text": "alterations",
+     "is_correct": true
+    },
+    {
+     "text": "redistribution",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A dangerous and sometimes fatal mistake that responders make is entering an unsafe or ______ scene.",
+   "choices": [
+    {
+     "text": "dangerous",
+     "is_correct": false
+    },
+    {
+     "text": "hazardous",
+     "is_correct": true
+    },
+    {
+     "text": "life threatening",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "With the airway open place your ear over the patient’s nose and mouth, and watch for chest ______.",
+   "choices": [
+    {
+     "text": "to rise",
+     "is_correct": false
+    },
+    {
+     "text": "to fall",
+     "is_correct": false
+    },
+    {
+     "text": "movement",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "If the patient is not breathing, check for a carotid pulse at the neck to ______ if blood is circulating.",
+   "choices": [
+    {
+     "text": "realize",
+     "is_correct": false
+    },
+    {
+     "text": "determine",
+     "is_correct": true
+    },
+    {
+     "text": "calculate",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "One of the first critical steps when fighting fire in a mine is to ______ water (preferably as fog) downstream (inby the fire) into the path of (as close as possible to) the oncoming flames.",
+   "choices": [
+    {
+     "text": "spray",
+     "is_correct": true
+    },
+    {
+     "text": "squirt",
+     "is_correct": false
+    },
+    {
+     "text": "foam",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Stopping smoke ______ is a must because if you cannot control the rollback you probably can’t get close enough to fight the fire effectively.",
+   "choices": [
+    {
+     "text": "feedback",
+     "is_correct": false
+    },
+    {
+     "text": "rollback",
+     "is_correct": true
+    },
+    {
+     "text": "rollover",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Gas layering is like smoke ______ with Methane and Hydrogen the likely gases to form layers during a fire.",
+   "choices": [
+    {
+     "text": "feedback",
+     "is_correct": false
+    },
+    {
+     "text": "rollback",
+     "is_correct": true
+    },
+    {
+     "text": "rollover",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The IDLH of Carbon Dioxide is ______ ppm.",
+   "choices": [
+    {
+     "text": "30,000",
+     "is_correct": false
+    },
+    {
+     "text": "20,000",
+     "is_correct": false
+    },
+    {
+     "text": "40,000",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "A smoke tube is used to show the direction and ______ of slow moving air.",
+   "choices": [
+    {
+     "text": "movement",
+     "is_correct": false
+    },
+    {
+     "text": "volume",
+     "is_correct": false
+    },
+    {
+     "text": "velocity",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "When taking a reading with an anemometer, a commonly used method is to traverse the ______.",
+   "choices": [
+    {
+     "text": "entry",
+     "is_correct": false
+    },
+    {
+     "text": "crosscut",
+     "is_correct": false
+    },
+    {
+     "text": "airway",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "An airlock consists of two doors or two stoppings with flaps or doors in them which are in close proximity to each other in the same ______.",
+   "choices": [
+    {
+     "text": "passageway",
+     "is_correct": true
+    },
+    {
+     "text": "airway",
+     "is_correct": false
+    },
+    {
+     "text": "entry",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The purpose of an airlock is to separate two different atmospheres while still ______ miners to enter and exit without mixing the atmospheres.",
+   "choices": [
+    {
+     "text": "allowing",
+     "is_correct": false
+    },
+    {
+     "text": "permitting",
+     "is_correct": true
+    },
+    {
+     "text": "letting",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Temporary stoppings built in a crosscut should be placed at least four to six feet into the crosscut in order that ______ space is available to construct a permanent stopping.",
+   "choices": [
+    {
+     "text": "enough",
+     "is_correct": false
+    },
+    {
+     "text": "sufficient",
+     "is_correct": true
+    },
+    {
+     "text": "allowable",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "“Pogo sticks” are ______ which may be used to erect temporary stoppings.",
+   "choices": [
+    {
+     "text": "items",
+     "is_correct": false
+    },
+    {
+     "text": "objects",
+     "is_correct": false
+    },
+    {
+     "text": "devices",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Oxygen is a supporter of ______.",
+   "choices": [
+    {
+     "text": "fire",
+     "is_correct": false
+    },
+    {
+     "text": "combustion",
+     "is_correct": true
+    },
+    {
+     "text": "breathing",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Temporary seals should include ______ for collecting air samples from within the sealed area.",
+   "choices": [
+    {
+     "text": "ways",
+     "is_correct": false
+    },
+    {
+     "text": "means",
+     "is_correct": false
+    },
+    {
+     "text": "provisions",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Progressive ventilation is the re-ventilation of a sealed area in ______ blocks by means of airlocks.",
+   "choices": [
+    {
+     "text": "completed",
+     "is_correct": false
+    },
+    {
+     "text": "successive",
+     "is_correct": true
+    },
+    {
+     "text": "direct",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "______ ventilation is the re-ventilation of an entire sealed area at once.",
+   "choices": [
+    {
+     "text": "direct",
+     "is_correct": true
+    },
+    {
+     "text": "progressive",
+     "is_correct": false
+    },
+    {
+     "text": "indirect",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "______ time should be allowed for a fire area to cool before it is unsealed.",
+   "choices": [
+    {
+     "text": "sufficient",
+     "is_correct": true
+    },
+    {
+     "text": "enough",
+     "is_correct": false
+    },
+    {
+     "text": "short",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Normal air has a specific ______ of one.",
+   "choices": [
+    {
+     "text": "weight",
+     "is_correct": false
+    },
+    {
+     "text": "gravity",
+     "is_correct": true
+    },
+    {
+     "text": "mass",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Besides helping you determine where to test for a gas, specific ______ also indicates how quickly the gas will diffuse and how easily it can be dispersed by ventilation.",
+   "choices": [
+    {
+     "text": "weight",
+     "is_correct": false
+    },
+    {
+     "text": "gravity",
+     "is_correct": true
+    },
+    {
+     "text": "mass",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "______ is lighter than air.",
+   "choices": [
+    {
+     "text": "methane",
+     "is_correct": true
+    },
+    {
+     "text": "oxygen",
+     "is_correct": false
+    },
+    {
+     "text": "carbon dioxide",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Carbon monoxide is ______.",
+   "choices": [
+    {
+     "text": "inert",
+     "is_correct": false
+    },
+    {
+     "text": "explosive",
+     "is_correct": true
+    },
+    {
+     "text": "non-toxic",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The ______ of concentrations within which a gas will explode is known as its “explosive range.”",
+   "choices": [
+    {
+     "text": "range",
+     "is_correct": true
+    },
+    {
+     "text": "mass",
+     "is_correct": false
+    },
+    {
+     "text": "area",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Nitrogen dioxide has a reddish-brown color in high ______",
+   "choices": [
+    {
+     "text": "amounts",
+     "is_correct": false
+    },
+    {
+     "text": "volumes",
+     "is_correct": false
+    },
+    {
+     "text": "concentrations",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Color, odor, and taste are physical properties that can help you ______ a gas, especially during barefaced exploration",
+   "choices": [
+    {
+     "text": "analyze",
+     "is_correct": false
+    },
+    {
+     "text": "capture",
+     "is_correct": false
+    },
+    {
+     "text": "identify",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Clean, ______ air at sea level is made up of 78 percent nitrogen and 21 percent oxygen",
+   "choices": [
+    {
+     "text": "normal",
+     "is_correct": false
+    },
+    {
+     "text": "dry",
+     "is_correct": true
+    },
+    {
+     "text": "pure",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Oxygen has no ______.",
+   "choices": [
+    {
+     "text": "weight",
+     "is_correct": false
+    },
+    {
+     "text": "mass",
+     "is_correct": false
+    },
+    {
+     "text": "odor",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Hydrogen sulfide has an odor ______ to rotten eggs",
+   "choices": [
+    {
+     "text": "likened",
+     "is_correct": false
+    },
+    {
+     "text": "similar",
+     "is_correct": true
+    },
+    {
+     "text": "resembling",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The explosive range of methane in air is 5 to 15 ______.",
+   "choices": [
+    {
+     "text": "percent",
+     "is_correct": false
+    },
+    {
+     "text": "percent volume",
+     "is_correct": false
+    },
+    {
+     "text": "volume percent",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "When present in high concentrations (2 percent or higher), carbon dioxide causes you to breathe deeper and ______",
+   "choices": [
+    {
+     "text": "quicker",
+     "is_correct": false
+    },
+    {
+     "text": "slower",
+     "is_correct": false
+    },
+    {
+     "text": "faster",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Carbon monoxide can be ______ by means of carbon monoxide detectors, multi-gas detectors, or by chemical analysis",
+   "choices": [
+    {
+     "text": "found",
+     "is_correct": false
+    },
+    {
+     "text": "analyzed",
+     "is_correct": false
+    },
+    {
+     "text": "detected",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The lower explosive limit of hydrogen is ______ percent",
+   "choices": [
+    {
+     "text": "4.0",
+     "is_correct": true
+    },
+    {
+     "text": "4.3",
+     "is_correct": false
+    },
+    {
+     "text": "4.5",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Hydrogen sulfide is flammable and explosive in concentrations from ______ to 45.5 percent in normal air",
+   "choices": [
+    {
+     "text": "4.5%",
+     "is_correct": false
+    },
+    {
+     "text": "4.3%",
+     "is_correct": true
+    },
+    {
+     "text": "4.0%",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Carbon dioxide is ______",
+   "choices": [
+    {
+     "text": "tasteless",
+     "is_correct": false
+    },
+    {
+     "text": "explosive",
+     "is_correct": false
+    },
+    {
+     "text": "non-explosive",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Air containing 4 to 74.2 percent hydrogen will explode even when there is as little as ______ oxygen present",
+   "choices": [
+    {
+     "text": "5%",
+     "is_correct": true
+    },
+    {
+     "text": "10%",
+     "is_correct": false
+    },
+    {
+     "text": "12.1%",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A mixture containing as little as ______ to 2 percent methane, together with coal dust, may be explosive",
+   "choices": [
+    {
+     "text": "1",
+     "is_correct": false
+    },
+    {
+     "text": "1 ½",
+     "is_correct": true
+    },
+    {
+     "text": ".5%",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Nitrogen is an asphyxiant in above normal ______",
+   "choices": [
+    {
+     "text": "concentrations",
+     "is_correct": true
+    },
+    {
+     "text": "amounts",
+     "is_correct": false
+    },
+    {
+     "text": "layers",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The IDLH of Hydrogen sulfide and Sulfur Dioxide is ______ ppm",
+   "choices": [
+    {
+     "text": "100",
+     "is_correct": true
+    },
+    {
+     "text": "200",
+     "is_correct": false
+    },
+    {
+     "text": "300",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The IDLH of Nitrogen Dioxide is ______ ppm",
+   "choices": [
+    {
+     "text": "20",
+     "is_correct": true
+    },
+    {
+     "text": "30",
+     "is_correct": false
+    },
+    {
+     "text": "50",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The affinity of carbon monoxide for hemoglobin is ______ to ______ times that of oxygen",
+   "choices": [
+    {
+     "text": "100/200",
+     "is_correct": false
+    },
+    {
+     "text": "200/300",
+     "is_correct": true
+    },
+    {
+     "text": "100/300",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Carbon Dioxide is the product of oxidation including the decay of ______",
+   "choices": [
+    {
+     "text": "coal",
+     "is_correct": false
+    },
+    {
+     "text": "pipes",
+     "is_correct": false
+    },
+    {
+     "text": "timbers",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "______ 21 percent of normal air is oxygen",
+   "choices": [
+    {
+     "text": "Almost",
+     "is_correct": false
+    },
+    {
+     "text": "Exactly",
+     "is_correct": false
+    },
+    {
+     "text": "About",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "______ is a mixture of carbon monoxide, carbon dioxide, methane, oxygen, nitrogen and hydrogen",
+   "choices": [
+    {
+     "text": "firedamp",
+     "is_correct": false
+    },
+    {
+     "text": "whitedamp",
+     "is_correct": false
+    },
+    {
+     "text": "afterdamp",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "______ is usually found after a mine fire or explosion",
+   "choices": [
+    {
+     "text": "firedamp",
+     "is_correct": false
+    },
+    {
+     "text": "afterdamp",
+     "is_correct": true
+    },
+    {
+     "text": "whitedamp",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Hydrogen can be detected with a multi-gas ______ or by chemical analysis",
+   "choices": [
+    {
+     "text": "spotter",
+     "is_correct": false
+    },
+    {
+     "text": "detector",
+     "is_correct": true
+    },
+    {
+     "text": "tube",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "In some mines, carbon dioxide is liberated from the ______ strata",
+   "choices": [
+    {
+     "text": "coal",
+     "is_correct": false
+    },
+    {
+     "text": "bottom",
+     "is_correct": false
+    },
+    {
+     "text": "rock",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "To detect oxygen deficient atmospheres teams will use an ______",
+   "choices": [
+    {
+     "text": "flame safety lamp",
+     "is_correct": false
+    },
+    {
+     "text": "multi-gas detector",
+     "is_correct": false
+    },
+    {
+     "text": "oxygen indicator",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "To ______ for methane, use a methane detector or chemical analysis.",
+   "choices": [
+    {
+     "text": "test",
+     "is_correct": true
+    },
+    {
+     "text": "analyze",
+     "is_correct": false
+    },
+    {
+     "text": "detect",
+     "is_correct": false
+    },
+    {
+     "text": "check",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Because fire ______ such large quantities of oxygen, there is a hazard of oxygen-deficient air in the mine.",
+   "choices": [
+    {
+     "text": "uses",
+     "is_correct": false
+    },
+    {
+     "text": "absorbs",
+     "is_correct": false
+    },
+    {
+     "text": "consumes",
+     "is_correct": true
+    },
+    {
+     "text": "liberates",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Nitrogen dioxide is ______ by burning and by the detonation of explosives.",
+   "choices": [
+    {
+     "text": "made",
+     "is_correct": false
+    },
+    {
+     "text": "produced",
+     "is_correct": true
+    },
+    {
+     "text": "developed",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A mixture of coal dust in air reduces the explosive ______ of methane.",
+   "choices": [
+    {
+     "text": "amount",
+     "is_correct": false
+    },
+    {
+     "text": "range",
+     "is_correct": false
+    },
+    {
+     "text": "limit",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "If the mine has had ______, the team may encounter a great deal of debris, damage to stoppings, and hazardous roof and rib conditions.",
+   "choices": [
+    {
+     "text": "an explosion",
+     "is_correct": true
+    },
+    {
+     "text": "an ignition",
+     "is_correct": false
+    },
+    {
+     "text": "a rock bump",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Mines below the water table ______ to have more methane than those above the water table.",
+   "choices": [
+    {
+     "text": "seem",
+     "is_correct": false
+    },
+    {
+     "text": "are known",
+     "is_correct": false
+    },
+    {
+     "text": "tend",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "After a fire or explosion in a mine, rescue teams are usually needed to go into the mine to assess and ______ ventilation.",
+   "choices": [
+    {
+     "text": "establish",
+     "is_correct": false
+    },
+    {
+     "text": "reestablish",
+     "is_correct": true
+    },
+    {
+     "text": "reconstruct",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "When the fresh air base is set up underground, an air lock must be built to isolate the fresh air base from the unexplored area ______ it.",
+   "choices": [
+    {
+     "text": "around",
+     "is_correct": false
+    },
+    {
+     "text": "behind",
+     "is_correct": false
+    },
+    {
+     "text": "beyond",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Any flammable gas can ______ under certain conditions.",
+   "choices": [
+    {
+     "text": "ignite",
+     "is_correct": false
+    },
+    {
+     "text": "burn",
+     "is_correct": false
+    },
+    {
+     "text": "explode",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Indirect firefighting ______ allow firefighters to remain a safe distance from the fire.",
+   "choices": [
+    {
+     "text": "actions",
+     "is_correct": false
+    },
+    {
+     "text": "training",
+     "is_correct": false
+    },
+    {
+     "text": "methods",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Temporary seals are built before permanent seals are ______ in order to seal off a fire area as quickly as possible.",
+   "choices": [
+    {
+     "text": "built",
+     "is_correct": false
+    },
+    {
+     "text": "constructed",
+     "is_correct": false
+    },
+    {
+     "text": "erected",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "In mines where head coal (roof coal) is left, a fire will spread more ______.",
+   "choices": [
+    {
+     "text": "quickly",
+     "is_correct": false
+    },
+    {
+     "text": "rapidly",
+     "is_correct": true
+    },
+    {
+     "text": "easily",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "One ______ of heat during a fire is that it tends to weaken the roof, especially where head coal is left.",
+   "choices": [
+    {
+     "text": "danger",
+     "is_correct": false
+    },
+    {
+     "text": "hazard",
+     "is_correct": true
+    },
+    {
+     "text": "disaster",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Fires can be attacked by the use of a foam generator from a distance of ______- ______ feet.",
+   "choices": [
+    {
+     "text": "500-1000",
+     "is_correct": false
+    },
+    {
+     "text": "1000-1500",
+     "is_correct": false
+    },
+    {
+     "text": "500-1500",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "It is generally recommended that teams not ______ through foam filled areas.",
+   "choices": [
+    {
+     "text": "travel",
+     "is_correct": true
+    },
+    {
+     "text": "walk",
+     "is_correct": false
+    },
+    {
+     "text": "explore",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "One method of ______ firefighting is flooding the sealed fire area with water.",
+   "choices": [
+    {
+     "text": "direct",
+     "is_correct": false
+    },
+    {
+     "text": "indirect",
+     "is_correct": true
+    },
+    {
+     "text": "safely",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Once an explosion has ______, there is always the possibility of further explosions.",
+   "choices": [
+    {
+     "text": "happened",
+     "is_correct": false
+    },
+    {
+     "text": "started",
+     "is_correct": false
+    },
+    {
+     "text": "occurred",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Mine rescue teams may find it necessary to use line brattice to sweep ______ or explosive gases from a face area.",
+   "choices": [
+    {
+     "text": "harmful",
+     "is_correct": false
+    },
+    {
+     "text": "noxious",
+     "is_correct": true
+    },
+    {
+     "text": "toxic",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Once ventilation has been re-established and fresh air advanced non-apparatus ______ can take over the rehabilitation and cleanup effort.",
+   "choices": [
+    {
+     "text": "teams",
+     "is_correct": false
+    },
+    {
+     "text": "groups",
+     "is_correct": false
+    },
+    {
+     "text": "crews",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Rescue teams are responsible for assessing ______ to the ventilation system.",
+   "choices": [
+    {
+     "text": "problems",
+     "is_correct": false
+    },
+    {
+     "text": "conditions",
+     "is_correct": false
+    },
+    {
+     "text": "damage",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Information the team relays to the fresh-air base as it ______ is known as the “progress report”.",
+   "choices": [
+    {
+     "text": "explores",
+     "is_correct": false
+    },
+    {
+     "text": "proceeds",
+     "is_correct": true
+    },
+    {
+     "text": "travels",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "It is the responsibility of rescue team members to have all the ______ needed to do the work.",
+   "choices": [
+    {
+     "text": "equipment",
+     "is_correct": false
+    },
+    {
+     "text": "supplies",
+     "is_correct": false
+    },
+    {
+     "text": "information",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "When a team ______ a body, its location and position should be marked on a mine map and on the roof or rib close to the body.",
+   "choices": [
+    {
+     "text": "finds",
+     "is_correct": false
+    },
+    {
+     "text": "discovers",
+     "is_correct": false
+    },
+    {
+     "text": "locates",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The rescue team captain should regulate the team’s ______ according to conditions encountered.",
+   "choices": [
+    {
+     "text": "pace",
+     "is_correct": true
+    },
+    {
+     "text": "work",
+     "is_correct": false
+    },
+    {
+     "text": "speed",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "When a body is ______ located, every effort should be made not to disturb any possible evidence in the area.",
+   "choices": [
+    {
+     "text": "initially",
+     "is_correct": false
+    },
+    {
+     "text": "first",
+     "is_correct": true
+    },
+    {
+     "text": "eventually",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "In situations too ______ for teams to explore and reventilate safely, teams may be instructed to seal the area.",
+   "choices": [
+    {
+     "text": "dangerous",
+     "is_correct": false
+    },
+    {
+     "text": "unsafe",
+     "is_correct": false
+    },
+    {
+     "text": "hazardous",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "New mine rescue team members must have at least 20 hours of ______ on the breathing apparatus used by the team.",
+   "choices": [
+    {
+     "text": "training",
+     "is_correct": false
+    },
+    {
+     "text": "instruction",
+     "is_correct": true
+    },
+    {
+     "text": "teaching",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Before the team leaves the fresh-air base to ______ inby, the captain should take note of the time of departure.",
+   "choices": [
+    {
+     "text": "explore",
+     "is_correct": false
+    },
+    {
+     "text": "travel",
+     "is_correct": true
+    },
+    {
+     "text": "advance",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "It is ______ that team checks be conducted every 15 to 20 minutes.",
+   "choices": [
+    {
+     "text": "required",
+     "is_correct": false
+    },
+    {
+     "text": "recommended",
+     "is_correct": true
+    },
+    {
+     "text": "mandatory",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "It is recommended that the first stop for a ______ check be just inby the fresh-air base.",
+   "choices": [
+    {
+     "text": "team",
+     "is_correct": true
+    },
+    {
+     "text": "rescue team",
+     "is_correct": false
+    },
+    {
+     "text": "mine rescue team",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "For teams using a compressed oxygen breathing apparatus, the captain usually notes each team member’s gauge reading at each rest stop and reports the lowest ______ to the fresh-air base.",
+   "choices": [
+    {
+     "text": "number",
+     "is_correct": false
+    },
+    {
+     "text": "person’s",
+     "is_correct": false
+    },
+    {
+     "text": "reading",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "“Tying in” is the process by which you systematically explore all crosscuts and adjacent areas as you ______.",
+   "choices": [
+    {
+     "text": "explore",
+     "is_correct": false
+    },
+    {
+     "text": "travel",
+     "is_correct": false
+    },
+    {
+     "text": "advance",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "As the ______ advances underground, the captain takes the lead.",
+   "choices": [
+    {
+     "text": "team",
+     "is_correct": true
+    },
+    {
+     "text": "rescue team",
+     "is_correct": false
+    },
+    {
+     "text": "mine rescue team",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "It is important that the team ______ its work so that it can return to the fresh air base on time.",
+   "choices": [
+    {
+     "text": "regulate",
+     "is_correct": false
+    },
+    {
+     "text": "pace",
+     "is_correct": true
+    },
+    {
+     "text": "control",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "As the team advances, the map man records what the team ______ by marking the information on a mine map.",
+   "choices": [
+    {
+     "text": "encounters",
+     "is_correct": true
+    },
+    {
+     "text": "locates",
+     "is_correct": false
+    },
+    {
+     "text": "discovers",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The team is responsible for choosing the exact sites within headings for ______ seals.",
+   "choices": [
+    {
+     "text": "building",
+     "is_correct": true
+    },
+    {
+     "text": "constructing",
+     "is_correct": false
+    },
+    {
+     "text": "erecting",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Smoke causes a lack of orientation which may cause a team member to lose his/her sense of ______.",
+   "choices": [
+    {
+     "text": "direction",
+     "is_correct": false
+    },
+    {
+     "text": "orientation",
+     "is_correct": false
+    },
+    {
+     "text": "balance",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Class B fires ______ flammable or combustible liquids.",
+   "choices": [
+    {
+     "text": "involve",
+     "is_correct": true
+    },
+    {
+     "text": "combine",
+     "is_correct": false
+    },
+    {
+     "text": "unite",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Class D fires ______ combustible metals.",
+   "choices": [
+    {
+     "text": "involve",
+     "is_correct": true
+    },
+    {
+     "text": "combine",
+     "is_correct": false
+    },
+    {
+     "text": "unite",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Before using a hand held ______ it must be checked for the type of fire you are fighting.",
+   "choices": [
+    {
+     "text": "fire extinguisher",
+     "is_correct": false
+    },
+    {
+     "text": "extinguisher",
+     "is_correct": true
+    },
+    {
+     "text": "ABC extinguisher",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Solubility is the ______ of a gas to be dissolved in water.",
+   "choices": [
+    {
+     "text": "method",
+     "is_correct": false
+    },
+    {
+     "text": "ability",
+     "is_correct": true
+    },
+    {
+     "text": "process",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Pools of water can release water soluble gases into the air when they are ______ up.",
+   "choices": [
+    {
+     "text": "mixed",
+     "is_correct": false
+    },
+    {
+     "text": "stirred",
+     "is_correct": true
+    },
+    {
+     "text": "shaken",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "High expansion foam is light and resilient and can travel long distances to a fire without breaking ______",
+   "choices": [
+    {
+     "text": "up",
+     "is_correct": false
+    },
+    {
+     "text": "apart",
+     "is_correct": false
+    },
+    {
+     "text": "down",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Low expansion foam is very wet and heavy and can only be used when you’re ______ enough to a fire to force the foam directly onto the fire.",
+   "choices": [
+    {
+     "text": "near",
+     "is_correct": false
+    },
+    {
+     "text": "close",
+     "is_correct": true
+    },
+    {
+     "text": "up",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Take the carotid pulse for ______ seconds.",
+   "choices": [
+    {
+     "text": "5-10",
+     "is_correct": true
+    },
+    {
+     "text": "10-15",
+     "is_correct": false
+    },
+    {
+     "text": "5-15",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Blood that is bright red and spurting may be coming from an ______",
+   "choices": [
+    {
+     "text": "artery",
+     "is_correct": true
+    },
+    {
+     "text": "vein",
+     "is_correct": false
+    },
+    {
+     "text": "capillary",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Most cases of external bleeding can be controlled by applying direct pressure to the ______ of the wound.",
+   "choices": [
+    {
+     "text": "site",
+     "is_correct": true
+    },
+    {
+     "text": "area",
+     "is_correct": false
+    },
+    {
+     "text": "location",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Two types of fire cannot be fought directly, fuel rich and spon com (spontaneous combustion), these will be extinguished ______ by remote controls.",
+   "choices": [
+    {
+     "text": "only",
+     "is_correct": true
+    },
+    {
+     "text": "always",
+     "is_correct": false
+    },
+    {
+     "text": "frequently",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Team safety must not be compromised. Although “Time is never your ______” do not be in too great a hurry and do not permit others to hurry.",
+   "choices": [
+    {
+     "text": "enemy",
+     "is_correct": false
+    },
+    {
+     "text": "ally",
+     "is_correct": false
+    },
+    {
+     "text": "friend",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "______ pressures and gases helps determine what is the danger of explosion, how soon firefighters have to move to safety, how effective are the techniques being used and is the fire under control.",
+   "choices": [
+    {
+     "text": "Checking",
+     "is_correct": false
+    },
+    {
+     "text": "Testing",
+     "is_correct": false
+    },
+    {
+     "text": "Monitoring",
+     "is_correct": true
+    }
+   ]
+  }
+ ]
+}

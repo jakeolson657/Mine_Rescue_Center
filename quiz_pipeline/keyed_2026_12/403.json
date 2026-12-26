@@ -1,0 +1,176 @@
+{
+ "source_pk": 403,
+ "title": "Day 2 Written Test",
+ "questions": [
+  {
+   "text": "Urethane foam is an effective sealant when used around the ______ of a seal.",
+   "choices": [
+    {
+     "text": "Edges",
+     "is_correct": false
+    },
+    {
+     "text": "Surface",
+     "is_correct": false
+    },
+    {
+     "text": "Perimeter",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Rescue teams may encounter many ______ while fighting fires directly by hand.",
+   "choices": [
+    {
+     "text": "Gases",
+     "is_correct": false
+    },
+    {
+     "text": "Obstacles",
+     "is_correct": false
+    },
+    {
+     "text": "Hazards",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "If a team member must return to the fresh air base because of a ______ it is standard practice among teams for the entire team to go back with that person.",
+   "choices": [
+    {
+     "text": "Malfunction",
+     "is_correct": false
+    },
+    {
+     "text": "Problem",
+     "is_correct": true
+    },
+    {
+     "text": "Failure",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A self-contained breathing apparatus is a completely portable unit that supplies oxygen or air ______ of the surrounding atmosphere.",
+   "choices": [
+    {
+     "text": "Separately",
+     "is_correct": false
+    },
+    {
+     "text": "Independently",
+     "is_correct": true
+    },
+    {
+     "text": "Individually",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The IDLH of Nitrogen Dioxide is ______ ppm.",
+   "choices": [
+    {
+     "text": "20",
+     "is_correct": true
+    },
+    {
+     "text": "25",
+     "is_correct": false
+    },
+    {
+     "text": "1200",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "When appropriate, a fire area is not un-sealed until the oxygen content is low enough to make ______ impossible and the carbon monoxide has disappeared.",
+   "choices": [
+    {
+     "text": "Fires",
+     "is_correct": false
+    },
+    {
+     "text": "Ignitions",
+     "is_correct": false
+    },
+    {
+     "text": "Explosions",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "______ force inert gases into areas where they are trying to remove the oxygen leg of the fire triangle.",
+   "choices": [
+    {
+     "text": "Firefighters",
+     "is_correct": true
+    },
+    {
+     "text": "Ventilation",
+     "is_correct": false
+    },
+    {
+     "text": "Rescuers",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Clean dry air at sea level is made up of ______ percent nitrogen and 21 percent oxygen.",
+   "choices": [
+    {
+     "text": "72",
+     "is_correct": false
+    },
+    {
+     "text": "79",
+     "is_correct": false
+    },
+    {
+     "text": "78",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "When you have located a barricade, you should try to determine whether the ______ inside are still alive and conscious.",
+   "choices": [
+    {
+     "text": "Miners",
+     "is_correct": true
+    },
+    {
+     "text": "Survivors",
+     "is_correct": false
+    },
+    {
+     "text": "People",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Carbon monoxide is a product of ______ combustion of any carbon material.",
+   "choices": [
+    {
+     "text": "Incomplete",
+     "is_correct": true
+    },
+    {
+     "text": "Complete",
+     "is_correct": false
+    },
+    {
+     "text": "Partial",
+     "is_correct": false
+    }
+   ]
+  }
+ ]
+}

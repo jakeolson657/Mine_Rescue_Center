@@ -1,0 +1,261 @@
+{
+ "source_pk": 287,
+ "title": "First Aid Written Test",
+ "questions": [
+  {
+   "text": "The lower airway includes the following, Bronchi, ______, Trachea.",
+   "choices": [
+    {
+     "text": "Esophagus",
+     "is_correct": false
+    },
+    {
+     "text": "Alveoli",
+     "is_correct": true
+    },
+    {
+     "text": "Larynx",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The central nervous system is made up of the Brain and ______.",
+   "choices": [
+    {
+     "text": "Blood vessels",
+     "is_correct": false
+    },
+    {
+     "text": "Arteries",
+     "is_correct": false
+    },
+    {
+     "text": "Spinal Cord",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Clinical death occurs when the patient’s heartbeat and ______ have stopped.",
+   "choices": [
+    {
+     "text": "Breathing",
+     "is_correct": true
+    },
+    {
+     "text": "Brain",
+     "is_correct": false
+    },
+    {
+     "text": "Vitals",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The primary muscle of respiration is the ______.",
+   "choices": [
+    {
+     "text": "Diaphragm",
+     "is_correct": true
+    },
+    {
+     "text": "Heart",
+     "is_correct": false
+    },
+    {
+     "text": "Lungs",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "______ breathing is a sign of partial airway obstruction.",
+   "choices": [
+    {
+     "text": "Erratic",
+     "is_correct": false
+    },
+    {
+     "text": "Noisy",
+     "is_correct": true
+    },
+    {
+     "text": "Gurgling",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "When assessing circulation for a responsive adult patient, you should assess the ______ ______.",
+   "choices": [
+    {
+     "text": "Carotid pulse",
+     "is_correct": false
+    },
+    {
+     "text": "Brachial pulse",
+     "is_correct": false
+    },
+    {
+     "text": "Radial pulse",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The “R” in the OPQRST pneumonic refers to ______.",
+   "choices": [
+    {
+     "text": "Reaction",
+     "is_correct": false
+    },
+    {
+     "text": "Response",
+     "is_correct": false
+    },
+    {
+     "text": "Radiate",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Carotid, and ______, are the two pulse points that are referred to as central pulses.",
+   "choices": [
+    {
+     "text": "Femoral",
+     "is_correct": true
+    },
+    {
+     "text": "Brachial",
+     "is_correct": false
+    },
+    {
+     "text": "Temporal",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The most commonly abused substance in the United States is ______.",
+   "choices": [
+    {
+     "text": "Cocaine",
+     "is_correct": false
+    },
+    {
+     "text": "Alcohol",
+     "is_correct": true
+    },
+    {
+     "text": "Tobacco",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Once a seizure has ended, the patient is said to be in the ______.",
+   "choices": [
+    {
+     "text": "Postictal State",
+     "is_correct": true
+    },
+    {
+     "text": "Epileptic State",
+     "is_correct": false
+    },
+    {
+     "text": "Prodromal State",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A patient who is experiencing an abnormally low body core temperature is said to be ______.",
+   "choices": [
+    {
+     "text": "Hypoglycemic",
+     "is_correct": false
+    },
+    {
+     "text": "Hypothermic",
+     "is_correct": true
+    },
+    {
+     "text": "Hyperthyroidism",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "______ shock is the type of shock when the body sustains a significant loss of blood.",
+   "choices": [
+    {
+     "text": "Cardiogenic",
+     "is_correct": false
+    },
+    {
+     "text": "Septic",
+     "is_correct": false
+    },
+    {
+     "text": "Hemorrhagic",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "When assessing a patient with musculoskeletal injury, it is important to check circulation, sensation, ______ ______.",
+   "choices": [
+    {
+     "text": "Blood flow",
+     "is_correct": false
+    },
+    {
+     "text": "Motor function",
+     "is_correct": true
+    },
+    {
+     "text": "Femoral Pulse",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "______, swelling, deformity are all common signs and symptoms of an extremity injury.",
+   "choices": [
+    {
+     "text": "Bruising",
+     "is_correct": false
+    },
+    {
+     "text": "Dislocation",
+     "is_correct": false
+    },
+    {
+     "text": "Pain",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Combative behavior, abnormal breathing patterns and repetitive questions are all signs of a ______ ______.",
+   "choices": [
+    {
+     "text": "Brain Injury",
+     "is_correct": true
+    },
+    {
+     "text": "Head Injury",
+     "is_correct": false
+    },
+    {
+     "text": "Neurological Injury",
+     "is_correct": false
+    }
+   ]
+  }
+ ]
+}

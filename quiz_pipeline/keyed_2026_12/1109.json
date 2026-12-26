@@ -1,0 +1,607 @@
+{
+ "source_pk": 1109,
+ "title": "First Aid Written Test",
+ "questions": [
+  {
+   "text": "A move performed by two rescuers, one lifting the patient's arms and one lifting the patient's legs is called:",
+   "choices": [
+    {
+     "text": "extremity lift",
+     "is_correct": true
+    },
+    {
+     "text": "direct ground lift",
+     "is_correct": false
+    },
+    {
+     "text": "firefighter's carry",
+     "is_correct": false
+    },
+    {
+     "text": "full body lift",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Which quadrant contains most of the stomach, the spleen, part of the small and large intestine and part of the liver?",
+   "choices": [
+    {
+     "text": "Right Upper Quadrant",
+     "is_correct": false
+    },
+    {
+     "text": "Left Upper Quadrant",
+     "is_correct": true
+    },
+    {
+     "text": "Right Lower Quadrant",
+     "is_correct": false
+    },
+    {
+     "text": "Left Lower Quadrant",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A leaf-shaped structure that covers the larynx when we swallow which prevents food and fluids from entering the trachea is called:",
+   "choices": [
+    {
+     "text": "tracheal flap",
+     "is_correct": false
+    },
+    {
+     "text": "bronchial hinge",
+     "is_correct": false
+    },
+    {
+     "text": "epiglottis",
+     "is_correct": true
+    },
+    {
+     "text": "tracheal opening",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The appropriate rate of compressions during CPR is ______ per minute.",
+   "choices": [
+    {
+     "text": "80 to 100",
+     "is_correct": false
+    },
+    {
+     "text": "at least 100",
+     "is_correct": true
+    },
+    {
+     "text": "no faster than 80",
+     "is_correct": false
+    },
+    {
+     "text": "no faster than 120",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "You witness a Miner stand up from the lunch table and collapse onto the ground. You are the first person to the Miner. What is the first thing you should do?",
+   "choices": [
+    {
+     "text": "place him/her into the recovery position",
+     "is_correct": false
+    },
+    {
+     "text": "give two slow breaths",
+     "is_correct": false
+    },
+    {
+     "text": "send someone to call 911",
+     "is_correct": false
+    },
+    {
+     "text": "check for responsiveness",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "When referring to blood pressure, ______ is the relaxing phase of the heart and ______ is the contraction phase of the heart.",
+   "choices": [
+    {
+     "text": "biostolic, systolic",
+     "is_correct": false
+    },
+    {
+     "text": "systolic, biostolic",
+     "is_correct": false
+    },
+    {
+     "text": "diastolic, systolic",
+     "is_correct": true
+    },
+    {
+     "text": "systolic, diastolic",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The term diaphoretic refers to:",
+   "choices": [
+    {
+     "text": "pupil reaction",
+     "is_correct": false
+    },
+    {
+     "text": "skin temperature",
+     "is_correct": false
+    },
+    {
+     "text": "heart rhythm",
+     "is_correct": false
+    },
+    {
+     "text": "skin moisture",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "An overview of the scene to identify any obvious or potential hazards is called the:",
+   "choices": [
+    {
+     "text": "primary assessment",
+     "is_correct": false
+    },
+    {
+     "text": "first assessment",
+     "is_correct": false
+    },
+    {
+     "text": "initial assessment",
+     "is_correct": false
+    },
+    {
+     "text": "scene size-up",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "A memory aid for the classifications of mental status, or levels of responsiveness is:",
+   "choices": [
+    {
+     "text": "GCS",
+     "is_correct": false
+    },
+    {
+     "text": "AVPU Scale",
+     "is_correct": true
+    },
+    {
+     "text": "DCAPBTLS",
+     "is_correct": false
+    },
+    {
+     "text": "OPQRST",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Pain in the chest caused by a lack of sufficient blood and oxygen to the heart muscle is:",
+   "choices": [
+    {
+     "text": "Myocardial Infarction",
+     "is_correct": false
+    },
+    {
+     "text": "Angina",
+     "is_correct": true
+    },
+    {
+     "text": "Coronary Artery Disease",
+     "is_correct": false
+    },
+    {
+     "text": "Sudden Cardiac Arrest",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Contraindications for Nitroglycerin include all of the following EXCEPT:",
+   "choices": [
+    {
+     "text": "diaphoresis present",
+     "is_correct": true
+    },
+    {
+     "text": "patient has already taken the maximum prescribed dose",
+     "is_correct": false
+    },
+    {
+     "text": "systolic blood pressure less than 100mmHg",
+     "is_correct": false
+    },
+    {
+     "text": "patient has a head injury",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "This cavity houses the urinary bladder, portions of the large intestine, and the internal reproductive organs.",
+   "choices": [
+    {
+     "text": "abdominal cavity",
+     "is_correct": false
+    },
+    {
+     "text": "pelvic cavity",
+     "is_correct": true
+    },
+    {
+     "text": "thoracic cavity",
+     "is_correct": false
+    },
+    {
+     "text": "diaphragm cavity",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Which one of the following best defines the term oxygen concentration?",
+   "choices": [
+    {
+     "text": "the amount of oxygen remaining after inhalation",
+     "is_correct": false
+    },
+    {
+     "text": "amount of oxygen remaining in one exhalation",
+     "is_correct": false
+    },
+    {
+     "text": "ratio between oxygen and carbon dioxide",
+     "is_correct": false
+    },
+    {
+     "text": "the amount of oxygen being delivered to a patient",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "You are caring for a patient with difficulty breathing. She states that she has a history of asthma. You understand asthma to be a disease of the:",
+   "choices": [
+    {
+     "text": "upper airway",
+     "is_correct": false
+    },
+    {
+     "text": "lower airway",
+     "is_correct": true
+    },
+    {
+     "text": "alveoli",
+     "is_correct": false
+    },
+    {
+     "text": "trachea",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Which medical condition listed below causes inflammation of the bronchioles and excess mucus production within the airways? It is also characterized by a productive cough.",
+   "choices": [
+    {
+     "text": "asthma",
+     "is_correct": false
+    },
+    {
+     "text": "bronchitis",
+     "is_correct": true
+    },
+    {
+     "text": "emphysema",
+     "is_correct": false
+    },
+    {
+     "text": "hyperventilation",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Which one of the following is NOT evaluated as part of the Cincinnati Prehospital Stroke Scale?",
+   "choices": [
+    {
+     "text": "abnormal speech",
+     "is_correct": false
+    },
+    {
+     "text": "facial droop",
+     "is_correct": false
+    },
+    {
+     "text": "equal circulation",
+     "is_correct": true
+    },
+    {
+     "text": "arm drift",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "One of the best techniques for dealing with a patient experiencing a behavioral emergency is to:",
+   "choices": [
+    {
+     "text": "not let the patient know what you are doing",
+     "is_correct": false
+    },
+    {
+     "text": "not believe a thing the patient says",
+     "is_correct": false
+    },
+    {
+     "text": "speak in a calm and reassuring voice",
+     "is_correct": true
+    },
+    {
+     "text": "acknowledge the \"voices\" he is hearing",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Common signs and symptoms of a reaction to a bite or sting may include any of the following EXCEPT:",
+   "choices": [
+    {
+     "text": "altered mental status",
+     "is_correct": false
+    },
+    {
+     "text": "difficulty breathing",
+     "is_correct": false
+    },
+    {
+     "text": "puncture marks on the skin",
+     "is_correct": false
+    },
+    {
+     "text": "dislocation",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Prolonged exposure to heat, which creates dry or moist skin that may feel warm or hot to touch is considered:",
+   "choices": [
+    {
+     "text": "hyperthermia",
+     "is_correct": false
+    },
+    {
+     "text": "heat exhaustion",
+     "is_correct": false
+    },
+    {
+     "text": "heat cramps",
+     "is_correct": false
+    },
+    {
+     "text": "heat stroke",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "A tourniquet should be placed under injury site only when other methods of controlling life-threatening bleeding such as direct pressure and elevation have failed.",
+   "choices": [
+    {
+     "text": "TRUE",
+     "is_correct": false
+    },
+    {
+     "text": "FALSE",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Your patient has been impaled through the right thigh by a long piece of metal bar. The ABCs are intact and there is very little external bleeding. You should:",
+   "choices": [
+    {
+     "text": "carefully remove the object",
+     "is_correct": false
+    },
+    {
+     "text": "tie both legs together",
+     "is_correct": false
+    },
+    {
+     "text": "stabilize the object with bulky dressings",
+     "is_correct": true
+    },
+    {
+     "text": "cut both ends of the bar to make it shorter",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Decompensated shock is very serious and can quickly become:",
+   "choices": [
+    {
+     "text": "irreversible",
+     "is_correct": true
+    },
+    {
+     "text": "hypoperfusion",
+     "is_correct": false
+    },
+    {
+     "text": "compensated",
+     "is_correct": false
+    },
+    {
+     "text": "anaphylaxis",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Psychogenic shock is commonly known as:",
+   "choices": [
+    {
+     "text": "hyperperfusion",
+     "is_correct": false
+    },
+    {
+     "text": "stress reaction shock",
+     "is_correct": false
+    },
+    {
+     "text": "decompensation",
+     "is_correct": false
+    },
+    {
+     "text": "fainting",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "All of the following are common signs and symptoms of an extremity injury EXCEPT:",
+   "choices": [
+    {
+     "text": "pain",
+     "is_correct": false
+    },
+    {
+     "text": "swelling",
+     "is_correct": false
+    },
+    {
+     "text": "deformity",
+     "is_correct": false
+    },
+    {
+     "text": "lengthening",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "What are the two main components of the central nervous system?",
+   "choices": [
+    {
+     "text": "peripheral and central nerves",
+     "is_correct": false
+    },
+    {
+     "text": "discs and vertebrae",
+     "is_correct": false
+    },
+    {
+     "text": "brain and spine",
+     "is_correct": true
+    },
+    {
+     "text": "spine and nerves",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A late sign of a tension pneumothorax is:",
+   "choices": [
+    {
+     "text": "increased respiratory rate",
+     "is_correct": false
+    },
+    {
+     "text": "tracheal deviation",
+     "is_correct": true
+    },
+    {
+     "text": "decrease in core body temperature",
+     "is_correct": false
+    },
+    {
+     "text": "discoloration to nostrils",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The purpose of placing an occlusive dressing over an open chest wound is to:",
+   "choices": [
+    {
+     "text": "control the bleeding",
+     "is_correct": false
+    },
+    {
+     "text": "keep chest contents from spilling out",
+     "is_correct": false
+    },
+    {
+     "text": "keep air from entering the chest cavity",
+     "is_correct": true
+    },
+    {
+     "text": "make it easier for the patient to breathe",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Triage is a process of sorting patients into categories and prioritizing their medical care and transport based on:",
+   "choices": [
+    {
+     "text": "number of injuries and medical conditions",
+     "is_correct": false
+    },
+    {
+     "text": "age, weight, and height of the patient",
+     "is_correct": false
+    },
+    {
+     "text": "proximity to the mechanism of injury",
+     "is_correct": false
+    },
+    {
+     "text": "severity of injuries and medical conditions",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The sling and swathe are generally effective for the following injuries EXCEPT:",
+   "choices": [
+    {
+     "text": "elbow",
+     "is_correct": false
+    },
+    {
+     "text": "lower arm",
+     "is_correct": false
+    },
+    {
+     "text": "wrist",
+     "is_correct": false
+    },
+    {
+     "text": "collar bone",
+     "is_correct": true
+    }
+   ]
+  }
+ ]
+}
