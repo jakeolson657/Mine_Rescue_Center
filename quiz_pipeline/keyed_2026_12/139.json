@@ -156,6 +156,23 @@
    ]
   },
   {
+   "text": "Prior to a team passing through a door or stopping/bulkhead behind which conditions are not definitely known, they should?",
+   "choices": [
+    {
+     "text": "Erect an airlock to prevent the mixing of atmospheres",
+     "is_correct": true
+    },
+    {
+     "text": "Ask FAB to send in the back up team",
+     "is_correct": false
+    },
+    {
+     "text": "Open the door and wait 10 minutes to see if the gases diffuse",
+     "is_correct": false
+    }
+   ]
+  },
+  {
    "text": "Class B fires are fires that?",
    "choices": [
     {

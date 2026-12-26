@@ -131662,7 +131662,7 @@
   "quiz": 5591,
   "text": "Class B fires are fires that?",
   "image": "",
-  "sort_order": 9
+  "sort_order": 10
  }
 },
 {
@@ -131672,7 +131672,7 @@
   "quiz": 5591,
   "text": "Why are burning conveyor belts hazardous to firefighters?",
   "image": "",
-  "sort_order": 10
+  "sort_order": 11
  }
 },
 {
@@ -131682,7 +131682,7 @@
   "quiz": 5591,
   "text": "A monoammonium phosphate extinguisher is effective in fighting what class of fires?",
   "image": "",
-  "sort_order": 11
+  "sort_order": 12
  }
 },
 {
@@ -131692,7 +131692,7 @@
   "quiz": 5591,
   "text": "What procedure below would a rescue team use to enter a refuge chamber or barricade behind which miners are located?",
   "image": "",
-  "sort_order": 12
+  "sort_order": 13
  }
 },
 {
@@ -131702,7 +131702,7 @@
   "quiz": 5591,
   "text": "What is one precondition for opening a sealed fire area?",
   "image": "",
-  "sort_order": 13
+  "sort_order": 14
  }
 },
 {
@@ -134793,6 +134793,16 @@
   "text": "Circuit breakers shall be marked for identification.",
   "image": "",
   "sort_order": 99
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268527,
+ "fields": {
+  "quiz": 5591,
+  "text": "Prior to a team passing through a door or stopping/bulkhead behind which conditions are not definitely known, they should?",
+  "image": "",
+  "sort_order": 9
  }
 },
 {
@@ -397423,6 +397433,36 @@
   "text": "False",
   "is_correct": false,
   "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862848,
+ "fields": {
+  "question": 268527,
+  "text": "Erect an airlock to prevent the mixing of atmospheres",
+  "is_correct": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862849,
+ "fields": {
+  "question": 268527,
+  "text": "Ask FAB to send in the back up team",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862850,
+ "fields": {
+  "question": 268527,
+  "text": "Open the door and wait 10 minutes to see if the gases diffuse",
+  "is_correct": false,
+  "sort_order": 2
  }
 },
 {

@@ -40,6 +40,7 @@ FIXES = {
     137: [('p-plastics', 'plastics'), ('sealed are be severed', 'sealed area be severed'),
           ('sealed fired area', 'sealed fire area'), ('Auxillary', 'Auxiliary')],
     139: [('stopping/bulkead', 'stopping/bulkhead'),
+          ('they should ?', 'they should?'),
           ('high enough to that', 'high enough so that')],
     141: [('Line brattice is use to', 'Line brattice is used to')],
 }
@@ -283,10 +284,11 @@ def practice_2021():
     for pk in (134, 136, 137, 139, 141):
         doc = fitz.open(ProblemDocument.objects.get(pk=pk).answer_key.path)
         qs = parse(marked_lines(doc, range(len(doc)), (1.0, 1.0, 0.0)))
-        if pk == 139:   # the key highlights no answer for question 10
-            gone = qs.pop(9)
-            assert gone['n'] == 10 and not any(True in t for t in gone['t'])
-        write(pk, by_mark(qs), 14 if pk == 139 else 15)
+        if pk == 139:   # the key highlights no answer for question 10; the owner confirmed (a)
+            q10 = qs[9]
+            assert q10['n'] == 10 and not any(True in t for t in q10['t'])
+            q10['t'][0] = {True}
+        write(pk, by_mark(qs), 15)
 
 
 # --- Tests whose key is inside the PDF ------------------------------------
