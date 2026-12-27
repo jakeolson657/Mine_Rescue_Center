@@ -1,0 +1,356 @@
+{
+ "source_pk": 1901,
+ "title": "ProAir Written Test",
+ "questions": [
+  {
+   "text": "The maximum temperature of the air used to dry parts should not go above ______.",
+   "choices": [
+    {
+     "text": "40 degree C (104-degree F)",
+     "is_correct": false
+    },
+    {
+     "text": "50 degree C (122-degree F)",
+     "is_correct": false
+    },
+    {
+     "text": "60 degree C (140-degree F)",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "U.S. Department of Transportation requires hydro tests on composite cylinders every ______.",
+   "choices": [
+    {
+     "text": "3 years",
+     "is_correct": false
+    },
+    {
+     "text": "5 years",
+     "is_correct": true
+    },
+    {
+     "text": "10 years",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The O-ring under the speech diaphragm should be lubricated with ______.",
+   "choices": [
+    {
+     "text": "Krytox GPL 205",
+     "is_correct": false
+    },
+    {
+     "text": "Dow Corning 111",
+     "is_correct": true
+    },
+    {
+     "text": "Silicone spray lubricant",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The BG-ProAir is approved for use at temperatures above ______.",
+   "choices": [
+    {
+     "text": "-6 degree C (21-degree F)",
+     "is_correct": true
+    },
+    {
+     "text": "0 degree C (32-degree F)",
+     "is_correct": false
+    },
+    {
+     "text": "10 degree C (50-degree F)",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A defective pressure reducer should be replaced ______.",
+   "choices": [
+    {
+     "text": "annually",
+     "is_correct": false
+    },
+    {
+     "text": "as needed",
+     "is_correct": true
+    },
+    {
+     "text": "every 5 years",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Only oxygen (medical grade or better) with greater than ______ purity is to be used to fill the BG-ProAir oxygen cylinders.",
+   "choices": [
+    {
+     "text": "95%",
+     "is_correct": false
+    },
+    {
+     "text": "98%",
+     "is_correct": false
+    },
+    {
+     "text": "99.5%",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Ice packs in the cooling system should only be used at ambient temperatures above ______.",
+   "choices": [
+    {
+     "text": "-6 degree C (21-degree F)",
+     "is_correct": false
+    },
+    {
+     "text": "0 degree C (32-degree F)",
+     "is_correct": true
+    },
+    {
+     "text": "5 degree C (41-degree F)",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Pressurized oxygen in contact with oil, grease, or other contamination can result in ______.",
+   "choices": [
+    {
+     "text": "corrosion",
+     "is_correct": false
+    },
+    {
+     "text": "leakage",
+     "is_correct": false
+    },
+    {
+     "text": "fire or explosion",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "It is safe to use the BG-ProAir for up to 4 hours with a yellow battery indicator with ______.",
+   "choices": [
+    {
+     "text": "1 bar",
+     "is_correct": true
+    },
+    {
+     "text": "2 bars",
+     "is_correct": false
+    },
+    {
+     "text": "no bars",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The battery must be replaced if a ______ battery warning is indicated.",
+   "choices": [
+    {
+     "text": "yellow",
+     "is_correct": false
+    },
+    {
+     "text": "orange",
+     "is_correct": false
+    },
+    {
+     "text": "red",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Part 1: ECU ______ Aftersales",
+   "choices": [
+    {
+     "text": "Adapter",
+     "is_correct": false
+    },
+    {
+     "text": "Connect",
+     "is_correct": true
+    },
+    {
+     "text": "Cradle",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/2026_kmi_proair_connect_ecu.png"
+  },
+  {
+   "text": "Part 2: ______ UI Module Rubber Cover",
+   "choices": [
+    {
+     "text": "Adapter",
+     "is_correct": false
+    },
+    {
+     "text": "Connect",
+     "is_correct": true
+    },
+    {
+     "text": "Cradle",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/2026_kmi_proair_connect_ecu.png"
+  },
+  {
+   "text": "Part 3: Sacrificial Screen ______",
+   "choices": [
+    {
+     "text": "Display",
+     "is_correct": true
+    },
+    {
+     "text": "Lens",
+     "is_correct": false
+    },
+    {
+     "text": "Cover",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/2026_kmi_proair_connect_ecu.png"
+  },
+  {
+   "text": "Part 5: ______ Screen LED",
+   "choices": [
+    {
+     "text": "Extra",
+     "is_correct": false
+    },
+    {
+     "text": "Sacrificial",
+     "is_correct": true
+    },
+    {
+     "text": "Spare",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/2026_kmi_proair_connect_ecu.png"
+  },
+  {
+   "text": "Part 2: Ice ______ Lid",
+   "choices": [
+    {
+     "text": "Cooling",
+     "is_correct": false
+    },
+    {
+     "text": "Cooler",
+     "is_correct": true
+    },
+    {
+     "text": "Coolant",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/2026_kmi_proair_ice_cooler.png"
+  },
+  {
+   "text": "Part 3: Ice ______ Cartridge",
+   "choices": [
+    {
+     "text": "Cooling",
+     "is_correct": false
+    },
+    {
+     "text": "Cooler",
+     "is_correct": true
+    },
+    {
+     "text": "Coolant",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/2026_kmi_proair_ice_cooler.png"
+  },
+  {
+   "text": "Part 1: Chest ______",
+   "choices": [
+    {
+     "text": "Band",
+     "is_correct": false
+    },
+    {
+     "text": "Strap",
+     "is_correct": true
+    },
+    {
+     "text": "Harness",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/2026_kmi_proair_shoulder_harness.png"
+  },
+  {
+   "text": "Part 2: ______ With Loop Head",
+   "choices": [
+    {
+     "text": "Webbing",
+     "is_correct": true
+    },
+    {
+     "text": "Mesh",
+     "is_correct": false
+    },
+    {
+     "text": "Strap",
+     "is_correct": false
+    }
+   ],
+   "image_rel": "quiz_images/2026_kmi_proair_shoulder_harness.png"
+  },
+  {
+   "text": "Part 4: Hose Loop (______)",
+   "choices": [
+    {
+     "text": "210 mm",
+     "is_correct": false
+    },
+    {
+     "text": "110 mm",
+     "is_correct": false
+    },
+    {
+     "text": "100 mm",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/2026_kmi_proair_shoulder_harness.png"
+  },
+  {
+   "text": "Part 5: Hose Loop (______)",
+   "choices": [
+    {
+     "text": "110 mm",
+     "is_correct": false
+    },
+    {
+     "text": "100 mm",
+     "is_correct": false
+    },
+    {
+     "text": "210 mm",
+     "is_correct": true
+    }
+   ],
+   "image_rel": "quiz_images/2026_kmi_proair_shoulder_harness.png"
+  }
+ ]
+}

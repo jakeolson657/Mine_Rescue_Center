@@ -81,6 +81,6 @@ warning). The generated `needs_answers.json` / `review.json` / `report.json` /
 
 ## Dec 2026 keyed-test batch
 
-`build_keyed_tests_2026_12.py` writes `keyed_2026_12/<source_pk>.json` for the 20 keyed
-tests that had no quiz (2026 Southwest BG4 and 19 older ones). Load each with
+`build_keyed_tests_2026_12.py` writes `keyed_2026_12/<source_pk>.json` for the 21 keyed
+tests that had no quiz (2026 Southwest BG4, 2026 KMI ProAir and 19 older ones; the KMI one comes from `local_2026_ingest/build_kmi_proair_test.py --quiz`). Load each with
 `insert_one_quiz.py`; the full loader does not produce them.

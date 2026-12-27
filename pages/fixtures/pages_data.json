@@ -44847,8 +44847,8 @@
  "fields": {
   "problem": 921,
   "title": "ProAir Written Test",
-  "file": "problems/2026_KMI_Written_Tests_KMI_26_Pro_Air_Written.pdf",
-  "answer_key": "",
+  "file": "problems/2026_KMI_Mine_Rescue_Contest_BG_ProAir_Written_Test.pdf",
+  "answer_key": "problems/2026_KMI_Mine_Rescue_Contest_BG_ProAir_Written_Test_Key.pdf",
   "sort_order": 30,
   "uploaded_at": "2026-08-14T00:01:36.386Z"
  }
@@ -46912,7 +46912,7 @@
   "problem": 1130,
   "title": "BG4 Bench Written Test",
   "file": "problems/2026_Southwest_Written_Tests_Carlsbad_2026_BG4_Bench_Test.pdf",
-  "answer_key": "problems/2026_Southwest_BG4_Written_Test_Key.pdf",
+  "answer_key": "problems/2026_Southwest_Regional_Mine_Rescue_Contest_BG4_Written_Test_Key.pdf",
   "sort_order": 10,
   "uploaded_at": "2026-12-18T23:54:42.175Z"
  }
@@ -52703,6 +52703,17 @@
   "source_document": 2076,
   "sort_order": 90,
   "created_at": "2026-12-26T06:03:14.471Z"
+ }
+},
+{
+ "model": "pages.quiz",
+ "pk": 5599,
+ "fields": {
+  "problem": 921,
+  "title": "ProAir Written Test",
+  "source_document": 1901,
+  "sort_order": 90,
+  "created_at": "2026-12-27T18:19:15.763Z"
  }
 },
 {
@@ -134803,6 +134814,206 @@
   "text": "Prior to a team passing through a door or stopping/bulkhead behind which conditions are not definitely known, they should?",
   "image": "",
   "sort_order": 9
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268528,
+ "fields": {
+  "quiz": 5599,
+  "text": "The maximum temperature of the air used to dry parts should not go above ______.",
+  "image": "",
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268529,
+ "fields": {
+  "quiz": 5599,
+  "text": "U.S. Department of Transportation requires hydro tests on composite cylinders every ______.",
+  "image": "",
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268530,
+ "fields": {
+  "quiz": 5599,
+  "text": "The O-ring under the speech diaphragm should be lubricated with ______.",
+  "image": "",
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268531,
+ "fields": {
+  "quiz": 5599,
+  "text": "The BG-ProAir is approved for use at temperatures above ______.",
+  "image": "",
+  "sort_order": 3
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268532,
+ "fields": {
+  "quiz": 5599,
+  "text": "A defective pressure reducer should be replaced ______.",
+  "image": "",
+  "sort_order": 4
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268533,
+ "fields": {
+  "quiz": 5599,
+  "text": "Only oxygen (medical grade or better) with greater than ______ purity is to be used to fill the BG-ProAir oxygen cylinders.",
+  "image": "",
+  "sort_order": 5
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268534,
+ "fields": {
+  "quiz": 5599,
+  "text": "Ice packs in the cooling system should only be used at ambient temperatures above ______.",
+  "image": "",
+  "sort_order": 6
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268535,
+ "fields": {
+  "quiz": 5599,
+  "text": "Pressurized oxygen in contact with oil, grease, or other contamination can result in ______.",
+  "image": "",
+  "sort_order": 7
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268536,
+ "fields": {
+  "quiz": 5599,
+  "text": "It is safe to use the BG-ProAir for up to 4 hours with a yellow battery indicator with ______.",
+  "image": "",
+  "sort_order": 8
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268537,
+ "fields": {
+  "quiz": 5599,
+  "text": "The battery must be replaced if a ______ battery warning is indicated.",
+  "image": "",
+  "sort_order": 9
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268538,
+ "fields": {
+  "quiz": 5599,
+  "text": "Part 1: ECU ______ Aftersales",
+  "image": "quiz_images/2026_kmi_proair_connect_ecu.png",
+  "sort_order": 10
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268539,
+ "fields": {
+  "quiz": 5599,
+  "text": "Part 2: ______ UI Module Rubber Cover",
+  "image": "quiz_images/2026_kmi_proair_connect_ecu.png",
+  "sort_order": 11
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268540,
+ "fields": {
+  "quiz": 5599,
+  "text": "Part 3: Sacrificial Screen ______",
+  "image": "quiz_images/2026_kmi_proair_connect_ecu.png",
+  "sort_order": 12
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268541,
+ "fields": {
+  "quiz": 5599,
+  "text": "Part 5: ______ Screen LED",
+  "image": "quiz_images/2026_kmi_proair_connect_ecu.png",
+  "sort_order": 13
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268542,
+ "fields": {
+  "quiz": 5599,
+  "text": "Part 2: Ice ______ Lid",
+  "image": "quiz_images/2026_kmi_proair_ice_cooler.png",
+  "sort_order": 14
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268543,
+ "fields": {
+  "quiz": 5599,
+  "text": "Part 3: Ice ______ Cartridge",
+  "image": "quiz_images/2026_kmi_proair_ice_cooler.png",
+  "sort_order": 15
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268544,
+ "fields": {
+  "quiz": 5599,
+  "text": "Part 1: Chest ______",
+  "image": "quiz_images/2026_kmi_proair_shoulder_harness.png",
+  "sort_order": 16
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268545,
+ "fields": {
+  "quiz": 5599,
+  "text": "Part 2: ______ With Loop Head",
+  "image": "quiz_images/2026_kmi_proair_shoulder_harness.png",
+  "sort_order": 17
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268546,
+ "fields": {
+  "quiz": 5599,
+  "text": "Part 4: Hose Loop (______)",
+  "image": "quiz_images/2026_kmi_proair_shoulder_harness.png",
+  "sort_order": 18
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268547,
+ "fields": {
+  "quiz": 5599,
+  "text": "Part 5: Hose Loop (______)",
+  "image": "quiz_images/2026_kmi_proair_shoulder_harness.png",
+  "sort_order": 19
  }
 },
 {
@@ -397462,6 +397673,606 @@
   "question": 268527,
   "text": "Open the door and wait 10 minutes to see if the gases diffuse",
   "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862851,
+ "fields": {
+  "question": 268528,
+  "text": "40 degree C (104-degree F)",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862852,
+ "fields": {
+  "question": 268528,
+  "text": "50 degree C (122-degree F)",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862853,
+ "fields": {
+  "question": 268528,
+  "text": "60 degree C (140-degree F)",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862854,
+ "fields": {
+  "question": 268529,
+  "text": "3 years",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862855,
+ "fields": {
+  "question": 268529,
+  "text": "5 years",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862856,
+ "fields": {
+  "question": 268529,
+  "text": "10 years",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862857,
+ "fields": {
+  "question": 268530,
+  "text": "Krytox GPL 205",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862858,
+ "fields": {
+  "question": 268530,
+  "text": "Dow Corning 111",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862859,
+ "fields": {
+  "question": 268530,
+  "text": "Silicone spray lubricant",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862860,
+ "fields": {
+  "question": 268531,
+  "text": "-6 degree C (21-degree F)",
+  "is_correct": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862861,
+ "fields": {
+  "question": 268531,
+  "text": "0 degree C (32-degree F)",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862862,
+ "fields": {
+  "question": 268531,
+  "text": "10 degree C (50-degree F)",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862863,
+ "fields": {
+  "question": 268532,
+  "text": "annually",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862864,
+ "fields": {
+  "question": 268532,
+  "text": "as needed",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862865,
+ "fields": {
+  "question": 268532,
+  "text": "every 5 years",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862866,
+ "fields": {
+  "question": 268533,
+  "text": "95%",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862867,
+ "fields": {
+  "question": 268533,
+  "text": "98%",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862868,
+ "fields": {
+  "question": 268533,
+  "text": "99.5%",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862869,
+ "fields": {
+  "question": 268534,
+  "text": "-6 degree C (21-degree F)",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862870,
+ "fields": {
+  "question": 268534,
+  "text": "0 degree C (32-degree F)",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862871,
+ "fields": {
+  "question": 268534,
+  "text": "5 degree C (41-degree F)",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862872,
+ "fields": {
+  "question": 268535,
+  "text": "corrosion",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862873,
+ "fields": {
+  "question": 268535,
+  "text": "leakage",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862874,
+ "fields": {
+  "question": 268535,
+  "text": "fire or explosion",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862875,
+ "fields": {
+  "question": 268536,
+  "text": "1 bar",
+  "is_correct": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862876,
+ "fields": {
+  "question": 268536,
+  "text": "2 bars",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862877,
+ "fields": {
+  "question": 268536,
+  "text": "no bars",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862878,
+ "fields": {
+  "question": 268537,
+  "text": "yellow",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862879,
+ "fields": {
+  "question": 268537,
+  "text": "orange",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862880,
+ "fields": {
+  "question": 268537,
+  "text": "red",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862881,
+ "fields": {
+  "question": 268538,
+  "text": "Adapter",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862882,
+ "fields": {
+  "question": 268538,
+  "text": "Connect",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862883,
+ "fields": {
+  "question": 268538,
+  "text": "Cradle",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862884,
+ "fields": {
+  "question": 268539,
+  "text": "Adapter",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862885,
+ "fields": {
+  "question": 268539,
+  "text": "Connect",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862886,
+ "fields": {
+  "question": 268539,
+  "text": "Cradle",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862887,
+ "fields": {
+  "question": 268540,
+  "text": "Display",
+  "is_correct": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862888,
+ "fields": {
+  "question": 268540,
+  "text": "Lens",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862889,
+ "fields": {
+  "question": 268540,
+  "text": "Cover",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862890,
+ "fields": {
+  "question": 268541,
+  "text": "Extra",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862891,
+ "fields": {
+  "question": 268541,
+  "text": "Sacrificial",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862892,
+ "fields": {
+  "question": 268541,
+  "text": "Spare",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862893,
+ "fields": {
+  "question": 268542,
+  "text": "Cooling",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862894,
+ "fields": {
+  "question": 268542,
+  "text": "Cooler",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862895,
+ "fields": {
+  "question": 268542,
+  "text": "Coolant",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862896,
+ "fields": {
+  "question": 268543,
+  "text": "Cooling",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862897,
+ "fields": {
+  "question": 268543,
+  "text": "Cooler",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862898,
+ "fields": {
+  "question": 268543,
+  "text": "Coolant",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862899,
+ "fields": {
+  "question": 268544,
+  "text": "Band",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862900,
+ "fields": {
+  "question": 268544,
+  "text": "Strap",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862901,
+ "fields": {
+  "question": 268544,
+  "text": "Harness",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862902,
+ "fields": {
+  "question": 268545,
+  "text": "Webbing",
+  "is_correct": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862903,
+ "fields": {
+  "question": 268545,
+  "text": "Mesh",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862904,
+ "fields": {
+  "question": 268545,
+  "text": "Strap",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862905,
+ "fields": {
+  "question": 268546,
+  "text": "210 mm",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862906,
+ "fields": {
+  "question": 268546,
+  "text": "110 mm",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862907,
+ "fields": {
+  "question": 268546,
+  "text": "100 mm",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862908,
+ "fields": {
+  "question": 268547,
+  "text": "110 mm",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862909,
+ "fields": {
+  "question": 268547,
+  "text": "100 mm",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862910,
+ "fields": {
+  "question": 268547,
+  "text": "210 mm",
+  "is_correct": true,
   "sort_order": 2
  }
 },
