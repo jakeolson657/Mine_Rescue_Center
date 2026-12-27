@@ -231,6 +231,17 @@ class TeamMapTests(TestCase):
         self.assertEqual(TeamListing.objects.get().status, Status.VISIBLE)
         self.assertEqual(mail.outbox, [])
 
+    def test_profile_shows_the_members_own_team(self):
+        user = self.member(state='WV')
+        self.client.force_login(user)
+        self.assertContains(self.client.get(reverse('forum:profile')), 'Add your team')
+        listing = self.listing(user, name='Blue Ridge Rescue', status=Status.PENDING)
+        for status, label in [(Status.PENDING, 'Awaiting approval'), (Status.VISIBLE, 'On the map'), (Status.HIDDEN, 'Not approved')]:
+            TeamListing.objects.filter(pk=listing.pk).update(status=status)
+            r = self.client.get(reverse('forum:profile'))
+            for text in ['Blue Ridge Rescue', listing.location, label, 'Manage your team']:
+                self.assertContains(r, text)
+
     def test_member_can_remove_their_team(self):
         self.listing(self.member())
         self.client.post(reverse('forum:remove_team_listing'))

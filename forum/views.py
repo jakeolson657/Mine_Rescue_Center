@@ -585,7 +585,7 @@ def _render_profile(request, prof, form, next_url='', email_form=None, status=20
         'welcome': request.GET.get('welcome') == '1' or not prof.is_complete,
         'threads': threads,
         'state_options': STATE_OPTIONS,
-        'has_listing': TeamListing.objects.filter(member=request.user).exists(),
+        'listing': TeamListing.objects.filter(member=request.user).first(),
     }, status=status)
 
 
