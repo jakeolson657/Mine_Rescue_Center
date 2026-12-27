@@ -121,6 +121,37 @@ class CalendarPageTests(TestCase):
         self.assertContains(response, reverse('event_ics', args=[event.pk]))
 
 
+class DateTbdEventTests(TestCase):
+    def setUp(self):
+        self.event = CalendarEvent.objects.create(
+            title='Undated Contest', location='Carlsbad, New Mexico',
+            start_date=date(2027, 6, 1), end_date=date(2027, 6, 1), date_tbd=True)
+
+    def test_stored_as_end_of_year(self):
+        self.assertEqual(self.event.start_date, date(2027, 12, 31))
+        self.assertEqual(self.event.end_date, date(2027, 12, 31))
+
+    def test_on_map_but_not_calendar(self):
+        response = self.client.get(reverse('calendar'), {'year': 2027, 'month': 12})
+        self.assertEqual(response.context['events_by_day'], {})
+        self.assertEqual(len(response.context['map_markers']), 1)
+        self.assertContains(response, 'Date TBD')
+        self.assertNotContains(response, 'Dec 31')
+
+    def test_detail_page_has_no_date_or_export(self):
+        response = self.client.get(reverse('event_detail', args=[self.event.pk]))
+        self.assertContains(response, '2027, date to be announced')
+        self.assertNotContains(response, 'Add to Calendar')
+        self.assertNotContains(response, 'December 31')
+        ics = self.client.get(reverse('event_ics', args=[self.event.pk]))
+        self.assertEqual(ics.status_code, 404)
+
+    def test_search_shows_tbd(self):
+        response = self.client.get(reverse('calendar'), {'q': 'undated'})
+        self.assertContains(response, 'Date TBD, 2027')
+        self.assertNotContains(response, 'Show in calendar')
+
+
 class CalendarMapTests(TestCase):
     def _event(self, location, title='Test Contest'):
         return CalendarEvent.objects.create(

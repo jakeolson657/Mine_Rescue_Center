@@ -7,7 +7,7 @@
                 <span class="cs-title">{{ e.title }}</span>
                 <span class="cs-meta">
                     {% if e.upcoming %}<span class="cs-upcoming">Upcoming</span>{% endif %}
-                    <span class="cs-date">{{ e.start_date|date:"M j" }}{% if e.end_date != e.start_date %} – {% if e.end_date.month != e.start_date.month or e.end_date.year != e.start_date.year %}{{ e.end_date|date:"M j" }}{% else %}{{ e.end_date|date:"j" }}{% endif %}{% endif %}, {{ e.end_date|date:"Y" }}</span>
+                    <span class="cs-date">{% if e.date_tbd %}Date TBD{% else %}{{ e.start_date|date:"M j" }}{% if e.end_date != e.start_date %} – {% if e.end_date.month != e.start_date.month or e.end_date.year != e.start_date.year %}{{ e.end_date|date:"M j" }}{% else %}{{ e.end_date|date:"j" }}{% endif %}{% endif %}{% endif %}, {{ e.end_date|date:"Y" }}</span>
                     {% if e.place %}<span class="cs-place">{{ e.place }}</span>{% endif %}
                 </span>
             </a>
@@ -23,7 +23,7 @@
             </ul>
             {% endif %}
         </div>
-        {% if not preview %}
+        {% if not preview and not e.date_tbd %}
         <a class="cs-month" href="{% url 'calendar' %}?year={{ e.start_date.year }}&month={{ e.start_date.month }}">Show in calendar</a>
         {% endif %}
     </li>

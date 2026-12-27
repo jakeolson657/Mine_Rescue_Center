@@ -13,8 +13,8 @@ admin.site.index_title = "Site Management"
 
 @admin.register(CalendarEvent)
 class CalendarEventAdmin(admin.ModelAdmin):
-    list_display = ('title', 'start_date', 'end_date', 'location')
-    list_filter = ('start_date',)
+    list_display = ('title', 'start_date', 'end_date', 'date_tbd', 'location')
+    list_filter = ('date_tbd', 'start_date')
     search_fields = ('title', 'location')
     ordering = ('-start_date',)
 

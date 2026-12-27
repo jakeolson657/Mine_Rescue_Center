@@ -865,7 +865,7 @@
                     {% for e in p.events %}
                     <li{% if e.is_surface %} class="is-surface"{% endif %}>
                         <a href="{% url 'event_detail' e.id %}">{{ e.title }}</a>
-                        <span class="mp-date">{{ e.start_date|date:"M j" }}{% if e.end_date != e.start_date %} – {% if e.end_date.month != e.start_date.month %}{{ e.end_date|date:"M j" }}{% else %}{{ e.end_date|date:"j" }}{% endif %}{% endif %}</span><span class="mp-kind">{% if e.is_surface %}Surface{% else %}Underground{% endif %}</span>
+                        <span class="mp-date">{% if e.date_tbd %}Date TBD{% else %}{{ e.start_date|date:"M j" }}{% if e.end_date != e.start_date %} – {% if e.end_date.month != e.start_date.month %}{{ e.end_date|date:"M j" }}{% else %}{{ e.end_date|date:"j" }}{% endif %}{% endif %}{% endif %}</span><span class="mp-kind">{% if e.is_surface %}Surface{% else %}Underground{% endif %}</span>
                     </li>
                     {% endfor %}
                 </ul>

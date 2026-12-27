@@ -11,6 +11,12 @@ class CalendarEvent(models.Model):
     title = models.CharField(max_length=200)
     start_date = models.DateField()
     end_date = models.DateField()
+    date_tbd = models.BooleanField(
+        'date to be decided', default=False,
+        help_text="No dates announced yet. The event shows on the map and in "
+                  "search as \"Date TBD\" but not on the calendar. Enter any date "
+                  "in the contest's year; it is stored as December 31.",
+    )
     location = models.CharField(max_length=255)
     description = models.TextField(blank=True)
     contact_info = models.TextField(blank=True)
@@ -25,7 +31,16 @@ class CalendarEvent(models.Model):
     class Meta:
         ordering = ['start_date']
 
+    def save(self, *args, **kwargs):
+        # The year is all that's known. December 31 keeps the event upcoming
+        # all year, and keeps its problems closed to the forum until it's held.
+        if self.date_tbd and self.start_date:
+            self.start_date = self.end_date = self.start_date.replace(month=12, day=31)
+        super().save(*args, **kwargs)
+
     def __str__(self):
+        if self.date_tbd:
+            return f"{self.title} - {self.start_date.year}, date TBD"
         if self.start_date == self.end_date:
             return f"{self.title} - {self.start_date}"
         return f"{self.title} - {self.start_date} to {self.end_date}"

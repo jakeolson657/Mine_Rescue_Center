@@ -6769,12 +6769,12 @@
  "model": "pages.calendarevent",
  "pk": 548,
  "fields": {
-  "title": "2027 Illinois State Mine Rescue Contest",
-  "start_date": "2027-06-23",
+  "title": "2027 Illinois State Mine Rescue and Bench Contest",
+  "start_date": "2027-06-22",
   "end_date": "2027-06-23",
-  "location": "Marion, IL",
-  "description": "Held during the Illinois Mining Institute 2027 Annual Meeting. Lock-up begins at 7:00 a.m., first team on the field at 8:00 a.m. Awards at the Pavilion (6:00 p.m., subject to change).",
-  "contact_info": "",
+  "location": "The Pavillion, 1602 Sioux Dr., Marion, IL 62959",
+  "description": "Held during the Illinois Mining Institute 2027 Annual Meeting. Mine rescue is on June 23: lock-up begins at 7:00 a.m., first team on the field at 8:00 a.m. Awards at the Pavilion (6:00 p.m., subject to change).",
+  "contact_info": "Jacob Gyore: jacob.gyore@illinois.gov",
   "resources": [
    {
     "label": "IMI Schedule of Events",
@@ -6782,7 +6782,7 @@
    }
   ],
   "created_at": "2026-12-14T22:20:54.531Z",
-  "updated_at": "2026-12-14T22:20:54.531Z"
+  "updated_at": "2026-12-27T13:00:00Z"
  }
 },
 {
@@ -7143,6 +7143,337 @@
   "resources": [],
   "created_at": "2026-12-22T20:19:02.199Z",
   "updated_at": "2026-12-22T20:19:02.199Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 573,
+ "fields": {
+  "title": "WVU Bench Bash",
+  "start_date": "2027-01-20",
+  "end_date": "2027-01-21",
+  "location": "500 Mylan Park Lane, Morgantown, WV",
+  "description": "Benching competition hosted by West Virginia University Mining Extension.",
+  "contact_info": "John Helmick: john.helmick@mail.wvu.edu",
+  "resources": [
+   {
+    "label": "Flyer",
+    "url": "https://www.msha.gov/sites/default/files/Mine%20Rescue/2027%20WVU%20Bench%20Bash%20Promo.pdf"
+   }
+  ],
+  "created_at": "2026-12-27T12:00:00Z",
+  "updated_at": "2026-12-27T12:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 574,
+ "fields": {
+  "title": "National Coal & MNM Mine Rescue, First Aid, Bench, Tech Team, and Preshift Rules Training",
+  "start_date": "2027-01-26",
+  "end_date": "2027-01-27",
+  "location": "National Mine Safety and Health Academy, Beaver, WV",
+  "description": "Held in the Academy Auditorium and online by Webex. The agenda and Webex details are in the training notice.",
+  "contact_info": "Kimberly Spencer: spencer.kimberly@dol.gov\nNatasha Cordle: cordle.natasha@dol.gov",
+  "resources": [
+   {
+    "label": "Training Notice and Agenda",
+    "url": "https://www.msha.gov/sites/default/files/Mine%20Rescue/2027/2027%20NOTIFICATION%20OF%20TRAINING%20OPPORTUNITY.pdf"
+   }
+  ],
+  "created_at": "2026-12-27T12:00:00Z",
+  "updated_at": "2026-12-27T12:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 575,
+ "fields": {
+  "title": "Western Mine Rescue Association Nevada UG Mine Rescue Contest",
+  "start_date": "2027-03-08",
+  "end_date": "2027-03-11",
+  "location": "Winnemucca Convention & Visitors Authority, 50 West Winnemucca Boulevard, Winnemucca, NV 89445",
+  "description": "",
+  "contact_info": "Angie Van Drielen: (775) 623-5071, angie@winnemucca.com\nMike Peck: (775) 385-3139, michael.peck@nevadagoldmines.com",
+  "resources": [],
+  "created_at": "2026-12-27T12:00:00Z",
+  "updated_at": "2026-12-27T12:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 576,
+ "fields": {
+  "title": "MCPA Governors Cup - NMRA Post 7 - Overmountain Mine Rescue Contest",
+  "start_date": "2027-04-12",
+  "end_date": "2027-04-15",
+  "location": "Washington County Fairgrounds, 17046 Fairground Dr., Abingdon, VA 24210",
+  "description": "",
+  "contact_info": "Sidney Crabtree: (276) 979-6339, sidney.crabtree@energy.virginia.gov\nGwen Jessee: (276) 321-6613, gpjessee@comcast.net",
+  "resources": [],
+  "created_at": "2026-12-27T12:00:00Z",
+  "updated_at": "2026-12-27T12:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 577,
+ "fields": {
+  "title": "Missouri Regional Skills Contest",
+  "start_date": "2027-04-13",
+  "end_date": "2027-04-13",
+  "location": "Farmington Convention Center, Farmington, MO",
+  "description": "",
+  "contact_info": "DeWayne Phelps: (320) 979-4701, dewayne@phelpssafety.com\nJesse Gegg: (573) 702-9584, jtgegg@mlc.com",
+  "resources": [],
+  "created_at": "2026-12-27T12:00:00Z",
+  "updated_at": "2026-12-27T12:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 578,
+ "fields": {
+  "title": "54th Annual Mine Rescue and First Aid Competition - Southern Regional",
+  "start_date": "2027-04-26",
+  "end_date": "2027-04-29",
+  "location": "New Iberia, Louisiana",
+  "description": "",
+  "contact_info": "Scott Fountain: (337) 924-3379, fountains@compassminerals.com\nScotty Segura: (337) 578-7584, seguras@compassminerals.com",
+  "resources": [],
+  "created_at": "2026-12-27T12:00:00Z",
+  "updated_at": "2026-12-27T12:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 579,
+ "fields": {
+  "title": "KMI Kentucky Mining Institute Mine Rescue Contest",
+  "start_date": "2027-05-10",
+  "end_date": "2027-05-13",
+  "location": "Central Bank Center, Lexington, KY",
+  "description": "",
+  "contact_info": "Sammy Linville (vendors): (859) 468-2914, sammylinville@yahoo.com\nPJ Amburgey: patricia.amburgey@ky.gov\nWillie Barker: willie.barker@draeger.com",
+  "resources": [],
+  "created_at": "2026-12-27T12:00:00Z",
+  "updated_at": "2026-12-27T12:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 580,
+ "fields": {
+  "title": "2027 Alabama Mine Rescue, First Aid & Benchman Competition",
+  "start_date": "2027-05-10",
+  "end_date": "2027-05-14",
+  "location": "Bevill State Community College, Sumiton, Alabama",
+  "description": "",
+  "contact_info": "Rachael Jones: rachael@alabamamining.org",
+  "resources": [],
+  "created_at": "2026-12-27T12:00:00Z",
+  "updated_at": "2026-12-27T12:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 581,
+ "fields": {
+  "title": "Northern Mine Rescue Association Competition",
+  "start_date": "2027-05-25",
+  "end_date": "2027-05-27",
+  "location": "ODNR Mine Safety Training Center, Cadiz, OH",
+  "description": "",
+  "contact_info": "Adam Rossbach: adam_rossbach@cargill.com\nJereme Stowell: Jereme_stowell@cargill.com\nTrey Gilliam: tgilliam@detroitsalt.com",
+  "resources": [],
+  "created_at": "2026-12-27T12:00:00Z",
+  "updated_at": "2026-12-27T12:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 582,
+ "fields": {
+  "title": "Western Kentucky Mine Institute Safety Days Mine Rescue Contest",
+  "start_date": "2027-05-25",
+  "end_date": "2027-05-27",
+  "location": "Hopkins County Fairgrounds, Madisonville, KY",
+  "description": "",
+  "contact_info": "Kim Humphrey: (270) 389-6792, kim.humphrey@arlp.com\nKevin Vaughn: (270) 836-3636, kevinvaughn38@yahoo.com",
+  "resources": [],
+  "created_at": "2026-12-27T12:00:00Z",
+  "updated_at": "2026-12-27T12:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 583,
+ "fields": {
+  "title": "SWMAA Mine Rescue Contest",
+  "start_date": "2027-06-08",
+  "end_date": "2027-06-10",
+  "location": "Sweetwater County Events Complex, Rock Springs, Wyoming",
+  "description": "",
+  "contact_info": "Joe Thompson: (307) 364-2591, mjoe.thompson@solvay.com\nSandy Gunyan: (307) 922-4936, sandy.gunyan@solvay.com",
+  "resources": [],
+  "created_at": "2026-12-27T12:00:00Z",
+  "updated_at": "2026-12-27T12:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 584,
+ "fields": {
+  "title": "39th Annual Indiana Mine Rescue Contest",
+  "start_date": "2027-06-09",
+  "end_date": "2027-06-10",
+  "location": "Vincennes University Gibson Center, Fort Branch, IN",
+  "description": "Preshift, bench and mine rescue contest.",
+  "contact_info": "Christine Riggleman: (812) 798-2259, christineriggleman40@gmail.com",
+  "resources": [],
+  "created_at": "2026-12-27T12:00:00Z",
+  "updated_at": "2026-12-27T12:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 585,
+ "fields": {
+  "title": "Post 6 Ohio Valley Mine Rescue Contest",
+  "start_date": "2027-06-15",
+  "end_date": "2027-06-17",
+  "location": "ODNR Mine Safety Training Center, Cadiz, OH",
+  "description": "",
+  "contact_info": "Russell Byers: (740) 491-2725, russell.byers@dnr.ohio.gov\nMichael Call: (304) 377-2305, mrc@csecorporation.com",
+  "resources": [],
+  "created_at": "2026-12-27T12:00:00Z",
+  "updated_at": "2026-12-27T12:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 586,
+ "fields": {
+  "title": "51st Annual Rocky Mountain Mine Rescue Association Contest",
+  "start_date": "2027-06-21",
+  "end_date": "2027-06-24",
+  "location": "Utah State University Eastern Campus, 451 East 400 North, Price, UT 84051",
+  "description": "",
+  "contact_info": "Justin Barrington: jbarrington@utah.gov\nDenny Erickson: denny.erickson@gentrymining.com",
+  "resources": [],
+  "created_at": "2026-12-27T12:00:00Z",
+  "updated_at": "2026-12-27T12:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 587,
+ "fields": {
+  "title": "Western Mine Rescue Association Nevada Safety Olympiad (Surface)",
+  "start_date": "2027-06-23",
+  "end_date": "2027-06-25",
+  "location": "Winnemucca Events Complex, 1000 Fairgrounds Rd, Winnemucca, NV 89445",
+  "description": "",
+  "contact_info": "Travis Petersen: (775) 635-4696, travis.petersen@nevadagoldmines.com\nJoshua Falagan: (775) 927-8098, jfalagan@nevadagoldmines.com",
+  "resources": [],
+  "created_at": "2026-12-27T12:00:00Z",
+  "updated_at": "2026-12-27T12:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 588,
+ "fields": {
+  "title": "Surface Mine First Responder Competition",
+  "start_date": "2027-07-12",
+  "end_date": "2027-07-15",
+  "location": "Alabama Fire College, Tuscaloosa, AL",
+  "description": "",
+  "contact_info": "Rachael Jones: rachel@alabamamining.org",
+  "resources": [],
+  "created_at": "2026-12-27T12:00:00Z",
+  "updated_at": "2026-12-27T12:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 589,
+ "fields": {
+  "title": "Harlan County Safety Days",
+  "start_date": "2027-07-13",
+  "end_date": "2027-07-15",
+  "location": "Cumberland Campus of S.K.C.T.C., 700 College Road, Cumberland, KY 40823",
+  "description": "",
+  "contact_info": "Suzie Williams: (606) 589-5812, tcchamber@blackbearmtn.org",
+  "resources": [],
+  "created_at": "2026-12-27T12:00:00Z",
+  "updated_at": "2026-12-27T12:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 590,
+ "fields": {
+  "title": "Colorado Regional Mine Rescue, Bench, Pre-Shift, First Aid and Technician Team Contest",
+  "start_date": "2027-08-02",
+  "end_date": "2027-08-05",
+  "location": "Embassy Suites - John Q. Hammons Conference Center, Loveland, CO",
+  "description": "",
+  "contact_info": "Brandon Neal: (303) 870-0431, brandon.neal@state.co.us",
+  "resources": [
+   {
+    "label": "Save the Date Flyer",
+    "url": "https://www.msha.gov/sites/default/files/Mine%20Rescue/2027%20Save%20the%20Date%20Flyer.pdf"
+   }
+  ],
+  "created_at": "2026-12-27T12:00:00Z",
+  "updated_at": "2026-12-27T12:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 591,
+ "fields": {
+  "title": "Fallen Heroes Mine Rescue Contest",
+  "start_date": "2027-08-16",
+  "end_date": "2027-08-19",
+  "location": "Chief Logan Conference Center, Logan, WV",
+  "description": "",
+  "contact_info": "Brent Bender: (304) 784-3405, bbender@blackhawkmining.com",
+  "resources": [],
+  "created_at": "2026-12-27T12:00:00Z",
+  "updated_at": "2026-12-27T12:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 592,
+ "fields": {
+  "title": "Missouri Regional Mine Rescue Contest",
+  "start_date": "2027-09-27",
+  "end_date": "2027-09-30",
+  "location": "Experimental Mine, Rolla, MO",
+  "description": "",
+  "contact_info": "DeWayne Phelps: (320) 979-4701, dewayne@phelpssafety.com\nJesse Gegg: (573) 702-9584, jtgegg@mlc.com",
+  "resources": [],
+  "created_at": "2026-12-27T12:00:00Z",
+  "updated_at": "2026-12-27T12:00:00Z"
+ }
+},
+{
+ "model": "pages.calendarevent",
+ "pk": 593,
+ "fields": {
+  "title": "Southwestern Regional Mine Rescue Contest",
+  "start_date": "2027-12-31",
+  "end_date": "2027-12-31",
+  "date_tbd": true,
+  "location": "Carlsbad, New Mexico",
+  "description": "",
+  "contact_info": "Michael Runner: (575) 706-2629, michael.runner@intrepidpotash.com\nMatt Ridgway: (575) 361-5029, mathew.ridgway@wipp.ws",
+  "resources": [],
+  "created_at": "2026-12-27T14:00:00Z",
+  "updated_at": "2026-12-27T14:00:00Z"
  }
 },
 {

@@ -587,6 +587,7 @@ class CalendarView(ListView):
         events = CalendarEvent.objects.filter(
             start_date__lte=last_day,
             end_date__gte=first_day,
+            date_tbd=False,
         ).order_by('start_date', '-end_date')
 
         events_by_day = {}
@@ -666,9 +667,10 @@ class EventDetailView(DetailView):
         detail_url = self.request.build_absolute_uri(
             reverse('event_detail', args=[event.pk])
         )
-        context['google_url'] = google_calendar_url(event, url=detail_url)
-        context['outlook_url'] = outlook_calendar_url(event, url=detail_url)
-        context['ics_url'] = reverse('event_ics', args=[event.pk])
+        if not event.date_tbd:
+            context['google_url'] = google_calendar_url(event, url=detail_url)
+            context['outlook_url'] = outlook_calendar_url(event, url=detail_url)
+            context['ics_url'] = reverse('event_ics', args=[event.pk])
 
         # Deep-link to this contest's posted problems, but only once some have
         # been uploaded. An event can be linked from more than one competition;
@@ -700,7 +702,7 @@ def calendar_search(request):
 def event_ics(request, pk):
     """Download a single event as an .ics file (Apple Calendar, Outlook
     desktop, Google import, and any other calendar app that reads iCalendar)."""
-    event = get_object_or_404(CalendarEvent, pk=pk)
+    event = get_object_or_404(CalendarEvent, pk=pk, date_tbd=False)
     detail_url = request.build_absolute_uri(
         reverse('event_detail', args=[event.pk])
     )
