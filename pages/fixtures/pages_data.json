@@ -45436,7 +45436,7 @@
   "problem": 921,
   "title": "Day 1 Written Test",
   "file": "problems/2026_KMI_Written_Tests_26_Kmi_Day_1_Written.pdf",
-  "answer_key": "",
+  "answer_key": "problems/2026_KMI_Mine_Rescue_Contest_Field_Day_1_Written_Test_Key.pdf",
   "sort_order": 10,
   "uploaded_at": "2026-09-04T20:52:20.120Z"
  }
@@ -45448,7 +45448,7 @@
   "problem": 921,
   "title": "Day 2 Written Test",
   "file": "problems/2026_KMI_Written_Tests_26_KMi_Day_2_Written.pdf",
-  "answer_key": "",
+  "answer_key": "problems/2026_KMI_Mine_Rescue_Contest_Field_Day_2_Written_Test_Key.pdf",
   "sort_order": 20,
   "uploaded_at": "2026-09-04T20:52:20.155Z"
  }
@@ -52714,6 +52714,28 @@
   "source_document": 1901,
   "sort_order": 90,
   "created_at": "2026-12-27T18:19:15.763Z"
+ }
+},
+{
+ "model": "pages.quiz",
+ "pk": 5600,
+ "fields": {
+  "problem": 921,
+  "title": "Day 1 Written Test",
+  "source_document": 2055,
+  "sort_order": 90,
+  "created_at": "2026-12-27T22:05:12.844Z"
+ }
+},
+{
+ "model": "pages.quiz",
+ "pk": 5601,
+ "fields": {
+  "problem": 921,
+  "title": "Day 2 Written Test",
+  "source_document": 2056,
+  "sort_order": 90,
+  "created_at": "2026-12-27T22:05:14.279Z"
  }
 },
 {
@@ -135014,6 +135036,206 @@
   "text": "Part 5: Hose Loop (______)",
   "image": "quiz_images/2026_kmi_proair_shoulder_harness.png",
   "sort_order": 19
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268548,
+ "fields": {
+  "quiz": 5600,
+  "text": "Electrical fires are \"______\" fires.",
+  "image": "",
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268549,
+ "fields": {
+  "quiz": 5600,
+  "text": "Foam is useful only in fighting Class ______ and ______ fires.",
+  "image": "",
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268550,
+ "fields": {
+  "quiz": 5600,
+  "text": "______ exploration should stop at any point where disruptions in ventilation are found.",
+  "image": "",
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268551,
+ "fields": {
+  "quiz": 5600,
+  "text": "An ______ of an ______ may be a jump in the pressure recording chart for the main fan.",
+  "image": "",
+  "sort_order": 3
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268552,
+ "fields": {
+  "quiz": 5600,
+  "text": "Any flammable ______ can ______ under certain conditions.",
+  "image": "",
+  "sort_order": 4
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268553,
+ "fields": {
+  "quiz": 5600,
+  "text": "Class ______ fires involve combustible metals.",
+  "image": "",
+  "sort_order": 5
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268554,
+ "fields": {
+  "quiz": 5600,
+  "text": "Class ______ fires involve flammable or combustible ______.",
+  "image": "",
+  "sort_order": 6
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268555,
+ "fields": {
+  "quiz": 5600,
+  "text": "Team ______ must not be compromised.",
+  "image": "",
+  "sort_order": 7
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268556,
+ "fields": {
+  "quiz": 5600,
+  "text": "Elevators should be tested before use following a ______.",
+  "image": "",
+  "sort_order": 8
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268557,
+ "fields": {
+  "quiz": 5600,
+  "text": "Once rescued, ______ should never be left alone.",
+  "image": "",
+  "sort_order": 9
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268558,
+ "fields": {
+  "quiz": 5601,
+  "text": "Gas ______ must be taken in the returns near the fire area to determine if the mine atmosphere is potentially ______.",
+  "image": "",
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268559,
+ "fields": {
+  "quiz": 5601,
+  "text": "______ fires are best extinguished by nonconducting agents such as carbon dioxide and certain dry chemicals.",
+  "image": "",
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268560,
+ "fields": {
+  "quiz": 5601,
+  "text": "The ______ explosive limit of hydrogen is 4.0 percent.",
+  "image": "",
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268561,
+ "fields": {
+  "quiz": 5601,
+  "text": "The STEL for Carbon ______ is 200 ppm.",
+  "image": "",
+  "sort_order": 3
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268562,
+ "fields": {
+  "quiz": 5601,
+  "text": "The IDLH of Carbon ______ is 40,000 ppm.",
+  "image": "",
+  "sort_order": 4
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268563,
+ "fields": {
+  "quiz": 5601,
+  "text": "______ dioxide is produced by burning and by the detonation of explosives.",
+  "image": "",
+  "sort_order": 5
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268564,
+ "fields": {
+  "quiz": 5601,
+  "text": "It is recommended that team checks be conducted every ______ to ______ minutes.",
+  "image": "",
+  "sort_order": 6
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268565,
+ "fields": {
+  "quiz": 5601,
+  "text": "______ has no taste.",
+  "image": "",
+  "sort_order": 7
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268566,
+ "fields": {
+  "quiz": 5601,
+  "text": "During ______, teams will work according to a rotation schedule.",
+  "image": "",
+  "sort_order": 8
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268567,
+ "fields": {
+  "quiz": 5601,
+  "text": "Seals in high volatile coalbeds are often placed ______ feet or more from the fire area.",
+  "image": "",
+  "sort_order": 9
  }
 },
 {
@@ -398273,6 +398495,606 @@
   "question": 268547,
   "text": "210 mm",
   "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862911,
+ "fields": {
+  "question": 268548,
+  "text": "Class A",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862912,
+ "fields": {
+  "question": 268548,
+  "text": "Class B",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862913,
+ "fields": {
+  "question": 268548,
+  "text": "Class C",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862914,
+ "fields": {
+  "question": 268549,
+  "text": "A & B",
+  "is_correct": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862915,
+ "fields": {
+  "question": 268549,
+  "text": "C & D",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862916,
+ "fields": {
+  "question": 268549,
+  "text": "C & E",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862917,
+ "fields": {
+  "question": 268550,
+  "text": "Team",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862918,
+ "fields": {
+  "question": 268550,
+  "text": "Barefaced",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862919,
+ "fields": {
+  "question": 268550,
+  "text": "All",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862920,
+ "fields": {
+  "question": 268551,
+  "text": "sign & fire",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862921,
+ "fields": {
+  "question": 268551,
+  "text": "reason & storm",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862922,
+ "fields": {
+  "question": 268551,
+  "text": "indication & explosion",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862923,
+ "fields": {
+  "question": 268552,
+  "text": "liquid & ignite",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862924,
+ "fields": {
+  "question": 268552,
+  "text": "paper & dissolve",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862925,
+ "fields": {
+  "question": 268552,
+  "text": "gas & explode",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862926,
+ "fields": {
+  "question": 268553,
+  "text": "A",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862927,
+ "fields": {
+  "question": 268553,
+  "text": "D",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862928,
+ "fields": {
+  "question": 268553,
+  "text": "C",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862929,
+ "fields": {
+  "question": 268554,
+  "text": "A & metals",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862930,
+ "fields": {
+  "question": 268554,
+  "text": "B & liquids",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862931,
+ "fields": {
+  "question": 268554,
+  "text": "C & trash",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862932,
+ "fields": {
+  "question": 268555,
+  "text": "travel",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862933,
+ "fields": {
+  "question": 268555,
+  "text": "exploration",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862934,
+ "fields": {
+  "question": 268555,
+  "text": "safety",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862935,
+ "fields": {
+  "question": 268556,
+  "text": "shift",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862936,
+ "fields": {
+  "question": 268556,
+  "text": "storm",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862937,
+ "fields": {
+  "question": 268556,
+  "text": "disaster",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862938,
+ "fields": {
+  "question": 268557,
+  "text": "Members",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862939,
+ "fields": {
+  "question": 268557,
+  "text": "survivors",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862940,
+ "fields": {
+  "question": 268557,
+  "text": "animals",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862941,
+ "fields": {
+  "question": 268558,
+  "text": "test & dangerous",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862942,
+ "fields": {
+  "question": 268558,
+  "text": "checks & good",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862943,
+ "fields": {
+  "question": 268558,
+  "text": "readings & explosive",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862944,
+ "fields": {
+  "question": 268559,
+  "text": "Mine",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862945,
+ "fields": {
+  "question": 268559,
+  "text": "Electrical",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862946,
+ "fields": {
+  "question": 268559,
+  "text": "Large",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862947,
+ "fields": {
+  "question": 268560,
+  "text": "upper",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862948,
+ "fields": {
+  "question": 268560,
+  "text": "lower",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862949,
+ "fields": {
+  "question": 268560,
+  "text": "new",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862950,
+ "fields": {
+  "question": 268561,
+  "text": "Sulfide",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862951,
+ "fields": {
+  "question": 268561,
+  "text": "Monoxide",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862952,
+ "fields": {
+  "question": 268561,
+  "text": "Dioxide",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862953,
+ "fields": {
+  "question": 268562,
+  "text": "Monoxide",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862954,
+ "fields": {
+  "question": 268562,
+  "text": "Dioxide",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862955,
+ "fields": {
+  "question": 268562,
+  "text": "Sulfide",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862956,
+ "fields": {
+  "question": 268563,
+  "text": "Carbon",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862957,
+ "fields": {
+  "question": 268563,
+  "text": "Nitrogen",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862958,
+ "fields": {
+  "question": 268563,
+  "text": "All",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862959,
+ "fields": {
+  "question": 268564,
+  "text": "10 & 20",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862960,
+ "fields": {
+  "question": 268564,
+  "text": "15 & 20",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862961,
+ "fields": {
+  "question": 268564,
+  "text": "20 & 30",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862962,
+ "fields": {
+  "question": 268565,
+  "text": "Dioxide",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862963,
+ "fields": {
+  "question": 268565,
+  "text": "Nitrogen",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862964,
+ "fields": {
+  "question": 268565,
+  "text": "Gas",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862965,
+ "fields": {
+  "question": 268566,
+  "text": "fires",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862966,
+ "fields": {
+  "question": 268566,
+  "text": "exploration",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862967,
+ "fields": {
+  "question": 268566,
+  "text": "explosions",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862968,
+ "fields": {
+  "question": 268567,
+  "text": "500",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862969,
+ "fields": {
+  "question": 268567,
+  "text": "1000",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862970,
+ "fields": {
+  "question": 268567,
+  "text": "1500",
+  "is_correct": false,
   "sort_order": 2
  }
 },

@@ -1,0 +1,176 @@
+{
+ "source_pk": 2055,
+ "title": "Day 1 Written Test",
+ "questions": [
+  {
+   "text": "Electrical fires are \"______\" fires.",
+   "choices": [
+    {
+     "text": "Class A",
+     "is_correct": false
+    },
+    {
+     "text": "Class B",
+     "is_correct": false
+    },
+    {
+     "text": "Class C",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Foam is useful only in fighting Class ______ and ______ fires.",
+   "choices": [
+    {
+     "text": "A & B",
+     "is_correct": true
+    },
+    {
+     "text": "C & D",
+     "is_correct": false
+    },
+    {
+     "text": "C & E",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "______ exploration should stop at any point where disruptions in ventilation are found.",
+   "choices": [
+    {
+     "text": "Team",
+     "is_correct": false
+    },
+    {
+     "text": "Barefaced",
+     "is_correct": true
+    },
+    {
+     "text": "All",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "An ______ of an ______ may be a jump in the pressure recording chart for the main fan.",
+   "choices": [
+    {
+     "text": "sign & fire",
+     "is_correct": false
+    },
+    {
+     "text": "reason & storm",
+     "is_correct": false
+    },
+    {
+     "text": "indication & explosion",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Any flammable ______ can ______ under certain conditions.",
+   "choices": [
+    {
+     "text": "liquid & ignite",
+     "is_correct": false
+    },
+    {
+     "text": "paper & dissolve",
+     "is_correct": false
+    },
+    {
+     "text": "gas & explode",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Class ______ fires involve combustible metals.",
+   "choices": [
+    {
+     "text": "A",
+     "is_correct": false
+    },
+    {
+     "text": "D",
+     "is_correct": true
+    },
+    {
+     "text": "C",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Class ______ fires involve flammable or combustible ______.",
+   "choices": [
+    {
+     "text": "A & metals",
+     "is_correct": false
+    },
+    {
+     "text": "B & liquids",
+     "is_correct": true
+    },
+    {
+     "text": "C & trash",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Team ______ must not be compromised.",
+   "choices": [
+    {
+     "text": "travel",
+     "is_correct": false
+    },
+    {
+     "text": "exploration",
+     "is_correct": false
+    },
+    {
+     "text": "safety",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Elevators should be tested before use following a ______.",
+   "choices": [
+    {
+     "text": "shift",
+     "is_correct": false
+    },
+    {
+     "text": "storm",
+     "is_correct": false
+    },
+    {
+     "text": "disaster",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Once rescued, ______ should never be left alone.",
+   "choices": [
+    {
+     "text": "Members",
+     "is_correct": false
+    },
+    {
+     "text": "survivors",
+     "is_correct": true
+    },
+    {
+     "text": "animals",
+     "is_correct": false
+    }
+   ]
+  }
+ ]
+}

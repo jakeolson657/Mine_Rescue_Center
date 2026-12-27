@@ -1,0 +1,176 @@
+{
+ "source_pk": 2056,
+ "title": "Day 2 Written Test",
+ "questions": [
+  {
+   "text": "Gas ______ must be taken in the returns near the fire area to determine if the mine atmosphere is potentially ______.",
+   "choices": [
+    {
+     "text": "test & dangerous",
+     "is_correct": false
+    },
+    {
+     "text": "checks & good",
+     "is_correct": false
+    },
+    {
+     "text": "readings & explosive",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "______ fires are best extinguished by nonconducting agents such as carbon dioxide and certain dry chemicals.",
+   "choices": [
+    {
+     "text": "Mine",
+     "is_correct": false
+    },
+    {
+     "text": "Electrical",
+     "is_correct": true
+    },
+    {
+     "text": "Large",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The ______ explosive limit of hydrogen is 4.0 percent.",
+   "choices": [
+    {
+     "text": "upper",
+     "is_correct": false
+    },
+    {
+     "text": "lower",
+     "is_correct": true
+    },
+    {
+     "text": "new",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The STEL for Carbon ______ is 200 ppm.",
+   "choices": [
+    {
+     "text": "Sulfide",
+     "is_correct": false
+    },
+    {
+     "text": "Monoxide",
+     "is_correct": true
+    },
+    {
+     "text": "Dioxide",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The IDLH of Carbon ______ is 40,000 ppm.",
+   "choices": [
+    {
+     "text": "Monoxide",
+     "is_correct": false
+    },
+    {
+     "text": "Dioxide",
+     "is_correct": true
+    },
+    {
+     "text": "Sulfide",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "______ dioxide is produced by burning and by the detonation of explosives.",
+   "choices": [
+    {
+     "text": "Carbon",
+     "is_correct": false
+    },
+    {
+     "text": "Nitrogen",
+     "is_correct": true
+    },
+    {
+     "text": "All",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "It is recommended that team checks be conducted every ______ to ______ minutes.",
+   "choices": [
+    {
+     "text": "10 & 20",
+     "is_correct": false
+    },
+    {
+     "text": "15 & 20",
+     "is_correct": true
+    },
+    {
+     "text": "20 & 30",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "______ has no taste.",
+   "choices": [
+    {
+     "text": "Dioxide",
+     "is_correct": false
+    },
+    {
+     "text": "Nitrogen",
+     "is_correct": true
+    },
+    {
+     "text": "Gas",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "During ______, teams will work according to a rotation schedule.",
+   "choices": [
+    {
+     "text": "fires",
+     "is_correct": false
+    },
+    {
+     "text": "exploration",
+     "is_correct": true
+    },
+    {
+     "text": "explosions",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Seals in high volatile coalbeds are often placed ______ feet or more from the fire area.",
+   "choices": [
+    {
+     "text": "500",
+     "is_correct": false
+    },
+    {
+     "text": "1000",
+     "is_correct": true
+    },
+    {
+     "text": "1500",
+     "is_correct": false
+    }
+   ]
+  }
+ ]
+}
