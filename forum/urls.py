@@ -24,6 +24,8 @@ urlpatterns = [
     path('signin/confirm/', views.moved_signin_redirect, {'name': 'signin_confirm'}),
     path('signout/', views.moved_signin_redirect, {'name': 'signout'}),
     path('profile/', views.profile, name='profile'),
+    path('profile/email/', views.change_email, name='change_email'),
+    path('profile/email/confirm/', views.change_email_confirm, name='change_email_confirm'),
     path('teams/yours/', views.team_listing, name='team_listing'),
     path('teams/yours/remove/', views.remove_team_listing, name='remove_team_listing'),
 ]

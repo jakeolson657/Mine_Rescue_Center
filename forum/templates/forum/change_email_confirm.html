@@ -1,0 +1,29 @@
+{% extends 'forum/base.html' %}
+
+{% block page_title %}Change your email{% endblock %}
+
+{% block topbar %}<div class="fm-topbar"></div>{% endblock %}
+
+{% block head %}
+<span class="eyebrow">Profile</span>
+<h1>{% if signed_out %}Sign in first{% elif expired %}Link not valid{% else %}Confirm your new email{% endif %}</h1>
+{% endblock %}
+
+{% block body %}
+<div class="fm-card" style="max-width:560px">
+    {% if signed_out %}
+        <p style="margin-bottom:18px">To finish changing your email, open this link in the browser where you're already signed in. Or sign in here with your <strong>current</strong> email, not the new one, and then open the link again.</p>
+        <a class="btn btn-red" href="{% url 'signin' %}?next={{ request.get_full_path|urlencode }}">Sign in</a>
+    {% elif expired %}
+        <p style="margin-bottom:18px">This link has expired, was already used, or is for a different account. You're signed in as <strong>{{ user.email }}</strong>.</p>
+        <a class="btn btn-red" href="{% url 'forum:profile' %}#email">Go to your profile</a>
+    {% else %}
+        <p style="margin-bottom:18px">Change your email from <strong>{{ user.email }}</strong> to <strong>{{ new_email }}</strong>? You'll use the new address to sign in from now on.</p>
+        <form method="post" action="{% url 'forum:change_email_confirm' %}">
+            {% csrf_token %}
+            <input type="hidden" name="t" value="{{ token }}">
+            <button type="submit" class="btn btn-red">Change email</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

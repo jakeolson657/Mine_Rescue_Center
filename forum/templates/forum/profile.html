@@ -7,10 +7,17 @@
 {% block head %}
 <span class="eyebrow">{% if welcome %}Welcome{% else %}Profile{% endif %}</span>
 <h1>{% if welcome %}Set up your profile{% else %}Your profile{% endif %}</h1>
-<p class="lede">{% if welcome %}Choose the name other members will see{% if not form.state_optional %} and your state{% endif %}. The rest is optional but helps people know who they're talking to.{% else %}Signed in as {{ user.email }}. Only your display name and the details below are shown in the community.{% endif %}</p>
+<p class="lede">{% if welcome %}Choose the name other members will see{% if not form.state_optional %} and your state{% endif %}. The rest is optional but helps people know who they're talking to.{% else %}Only your display name and the details below are shown in the community.{% endif %}</p>
 {% endblock %}
 
 {% block forum_css %}
+    .email-change { margin-bottom: 22px; padding-bottom: 20px; border-bottom: 1px solid var(--line-2); }
+    .email-change summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; list-style: none; cursor: pointer; }
+    .email-change summary::-webkit-details-marker { display: none; }
+    .email-label { flex-basis: 100%; font-family: var(--font-display); font-weight: 500; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--steel); margin-bottom: 5px; }
+    .email-now { font-size: 15px; overflow-wrap: anywhere; }
+    .email-link { font-size: 14.5px; color: var(--red); text-decoration: underline; }
+    .email-change form { margin-top: 18px; }
     .state-pick { position: relative; }
     .state-suggest {
         position: absolute;
@@ -42,6 +49,25 @@
 
 {% block body %}
 <div class="fm-card">
+    <details class="email-change fm-form" id="email"{% if email_form.errors %} open{% endif %}>
+        <summary>
+            <span class="email-label">Email</span>
+            <span class="email-now">{{ user.email }}</span>
+            <span class="email-link">Change</span>
+        </summary>
+        <form method="post" action="{% url 'forum:change_email' %}" novalidate>
+            {% csrf_token %}
+            <div class="fm-field">
+                <label for="{{ email_form.new_email.id_for_label }}">New email</label>
+                {{ email_form.new_email }}
+                {% if email_form.new_email.errors %}<div class="fm-errors">{{ email_form.new_email.errors }}</div>{% endif %}
+                <p class="fm-help">We'll send a link to the new address to confirm it. Company contest files open based on your email, so changing it can change which ones you can open.</p>
+            </div>
+            <div class="fm-actions">
+                <button type="submit" class="btn btn-red">Send confirmation link</button>
+            </div>
+        </form>
+    </details>
     <form class="fm-form" method="post" action="{% url 'forum:profile' %}" novalidate>
         {% csrf_token %}
         <input type="hidden" name="next" value="{{ next }}">
@@ -104,6 +130,10 @@
 {% block scripts %}
 {{ block.super }}
 <script>
+    document.getElementById('email').addEventListener('toggle', function () {
+        if (this.open) document.getElementById('{{ email_form.new_email.id_for_label }}').focus();
+    });
+
     // State type-ahead: closest matches first (an exact abbreviation, then
     // names starting with what's typed, then names containing it).
     (function () {

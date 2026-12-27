@@ -1,3 +1,4 @@
+import logging
 import math
 from collections import Counter
 from functools import wraps
@@ -21,11 +22,13 @@ from pages.models import CalendarEvent, CompetitionProblem, CompetitionRuleDocum
 
 from . import notify, signin
 from .forms import (
-    STATE_OPTIONS, EditPostForm, ProfileForm, ReplyForm, ReportForm, SignInForm, TeamListingForm, ThreadForm,
+    STATE_OPTIONS, ChangeEmailForm, EditPostForm, ProfileForm, ReplyForm, ReportForm, SignInForm, TeamListingForm, ThreadForm,
 )
 from .models import (
     AUTO_HIDE_REPORTS, Category, Post, Report, Status, Subscription, TeamListing, Thread, is_moderator, profile_for,
 )
+
+log = logging.getLogger(__name__)
 
 # Archive items a thread can be about: URL kind -> (Thread field, model,
 # category slug a new thread defaults to).
@@ -569,16 +572,76 @@ def profile(request):
             return redirect(_safe_next(request, next_url, reverse('forum:profile')))
     else:
         form = ProfileForm(instance=prof)
+    return _render_profile(request, prof, form, next_url)
+
+
+def _render_profile(request, prof, form, next_url='', email_form=None, status=200):
     threads = _thread_list(_readable_threads(request.user).filter(author=request.user)).order_by('-last_post_at')[:30]
     return render(request, 'forum/profile.html', {
         'form': form,
+        'email_form': email_form or ChangeEmailForm(user=request.user),
         'profile': prof,
         'next': next_url,
         'welcome': request.GET.get('welcome') == '1' or not prof.is_complete,
         'threads': threads,
         'state_options': STATE_OPTIONS,
         'has_listing': TeamListing.objects.filter(member=request.user).exists(),
-    })
+    }, status=status)
+
+
+@require_POST
+def change_email(request):
+    """Email a confirmation link to the new address. The account keeps its
+    current address until that link is used, since the address decides which
+    company files (and moderator tools) an account can open."""
+    user = request.user
+    if not user.is_authenticated:
+        return redirect(reverse('signin') + '?' + urlencode({'next': reverse('forum:profile')}))
+    form = ChangeEmailForm(request.POST, user=user)
+    if not form.is_valid():
+        prof = profile_for(user)
+        return _render_profile(request, prof, ProfileForm(instance=prof), email_form=form, status=400)
+    new_email = form.cleaned_data['new_email']
+    # One email a minute per account and per address.
+    throttle_keys = [f'forum-email-change:{user.pk}', 'forum-email-change:' + new_email]
+    if cache.get_many(throttle_keys):
+        messages.info(request, "A confirmation email was just sent. Give it a minute before sending another.")
+        return redirect('forum:profile')
+    try:
+        if signin.email_in_use(new_email, user):
+            notify.send_email_change_taken(new_email)
+        else:
+            notify.send_email_change_link(new_email, request.build_absolute_uri(
+                reverse('forum:change_email_confirm') + '?'
+                + urlencode({'t': signin.make_email_change_token(user, new_email)})
+            ))
+    except Exception:
+        log.exception('Email change message failed')
+        messages.error(request, "Sorry, we couldn't send the email just now. Please try again in a few minutes.")
+        return redirect('forum:profile')
+    cache.set_many(dict.fromkeys(throttle_keys, True), 60)
+    messages.success(request, f"Check {new_email} for a confirmation email. Your email won't change until you use the link in it.")
+    return redirect('forum:profile')
+
+
+def change_email_confirm(request):
+    """The link sent to the new address lands here. It only works while signed
+    in to the account, so a mistyped address can't hand it to a stranger."""
+    if not request.user.is_authenticated:
+        return render(request, 'forum/change_email_confirm.html', {'signed_out': True})
+    user = request.user
+    token = request.POST.get('t') or request.GET.get('t', '')
+    new_email = signin.read_email_change_token(token, user)
+    if new_email is None or signin.email_in_use(new_email, user):
+        return render(request, 'forum/change_email_confirm.html', {'expired': True}, status=400)
+    if request.method == 'POST':
+        old_email = user.email
+        signin.change_email(user, new_email)
+        if old_email:
+            notify.notify_email_changed(old_email, new_email)
+        messages.success(request, f"Your email is now {new_email}. Use it the next time you sign in.")
+        return redirect('forum:profile')
+    return render(request, 'forum/change_email_confirm.html', {'new_email': new_email, 'token': token})
 
 
 # ---------- team map ----------

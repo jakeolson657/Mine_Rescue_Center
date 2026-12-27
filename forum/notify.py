@@ -32,6 +32,39 @@ def send_signin_link(email, url):
     send_mail('Your Mine Rescue Center sign-in link', body, settings.DEFAULT_FROM_EMAIL, [email])
 
 
+def send_email_change_link(email, url):
+    """Goes to the new address. Raises on failure, like the sign-in link."""
+    body = (
+        "Use this link to make this the email for your Mine Rescue Center account:\n\n"
+        f"{url}\n\n"
+        "Open it in the browser where you're already signed in. The link expires "
+        "in 30 minutes. If you didn't ask for this, you can ignore this email.\n"
+    )
+    send_mail('Confirm your new Mine Rescue Center email', body, settings.DEFAULT_FROM_EMAIL, [email])
+
+
+def send_email_change_taken(email):
+    """Sent in place of the link when the address already has an account. The
+    page itself never says so, which would reveal who has one."""
+    body = (
+        "Someone asked to use this address for a different Mine Rescue Center "
+        "account, but it already has an account of its own, so nothing was changed.\n\n"
+        "If that was you, you can sign in with this address, or choose another "
+        "one for your other account. Otherwise you can ignore this email.\n"
+    )
+    send_mail('This email already has a Mine Rescue Center account', body, settings.DEFAULT_FROM_EMAIL, [email])
+
+
+def notify_email_changed(old_email, new_email):
+    """Tell the old address, in case someone else made the change."""
+    body = (
+        f"The email on your Mine Rescue Center account was changed to {new_email}. "
+        "This address no longer signs in to that account.\n\n"
+        "If you didn't make this change, contact info@minerescuecenter.com.\n"
+    )
+    _send('Your Mine Rescue Center email was changed', body, [old_email])
+
+
 def notify_moderator_pending(request, post):
     admin_url = request.build_absolute_uri(
         reverse('admin:forum_post_changelist') + '?status__exact=pending'

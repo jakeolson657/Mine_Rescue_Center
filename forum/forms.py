@@ -41,6 +41,23 @@ class SignInForm(HoneypotMixin):
     email = forms.EmailField(widget=forms.EmailInput(attrs={'placeholder': 'you@example.com', 'autofocus': True}))
 
 
+class ChangeEmailForm(forms.Form):
+    new_email = forms.EmailField(
+        max_length=254, label='New email',
+        widget=forms.EmailInput(attrs={'placeholder': 'you@example.com', 'autocomplete': 'email'}),
+    )
+
+    def __init__(self, *args, user, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+    def clean_new_email(self):
+        email = self.cleaned_data['new_email'].strip().lower()
+        if email == self.user.email.lower():
+            raise forms.ValidationError('That is already your email.')
+        return email
+
+
 class ProfileForm(forms.ModelForm):
     class Meta:
         model = ForumProfile
