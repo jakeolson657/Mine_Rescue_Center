@@ -7,6 +7,7 @@ from django.core.mail import send_mail
 from django.urls import reverse
 
 from .models import ForumProfile, Status, Subscription
+from .similar_teams import similar_teams
 
 log = logging.getLogger(__name__)
 
@@ -121,18 +122,26 @@ def notify_moderator_team(request, listing):
     admin_url = request.build_absolute_uri(
         reverse('admin:forum_teamlisting_changelist') + '?status__exact=pending'
     )
+    alike = similar_teams(listing.name, listing.company, listing.state, exclude_pk=listing.pk)
+    warning = ''
+    if alike:
+        warning = 'Check for a duplicate. Similar entries already listed or waiting:\n' + ''.join(
+            f"- {team.name}{f', {team.company}' if team.company else ''} ({team.location})\n" for team in alike
+        ) + '\n'
     body = (
-        f"{listing.member.forum_profile} asked to put a team on the community map:\n\n"
-        f"Team: {listing.name}\n"
-        f"Team type: {listing.get_team_type_display()}\n"
-        f"Company or college: {listing.company or 'None'}\n"
+        f"{listing.member.forum_profile} asked to add this to the community map:\n\n"
+        f"Mine, college or group: {listing.name}\n"
+        f"Type: {listing.get_team_type_display()}\n"
+        f"Company: {listing.company or 'None'}\n"
+        f"Teams: {listing.teams or 'Not given'}\n"
         f"Location: {listing.location}\n"
         f"Sector: {listing.get_sector_display()}\n"
-        f"Team email: {listing.contact_email or 'Not given'}\n"
-        f"Team phone: {listing.contact_phone or 'Not given'}\n\n"
+        f"Contact email: {listing.contact_email or 'Not given'}\n"
+        f"Contact phone: {listing.contact_phone or 'Not given'}\n\n"
+        f"{warning}"
         f"Review the queue: {admin_url}\n"
     )
-    _send('Team map listing awaiting approval', body, [settings.FEEDBACK_TO_EMAIL])
+    _send('Map listing awaiting approval', body, [settings.FEEDBACK_TO_EMAIL])
 
 
 def approve_team_and_notify(request, listing):
@@ -143,7 +152,7 @@ def approve_team_and_notify(request, listing):
     if listing.member.email:
         url = request.build_absolute_uri(reverse('forum:index') + '#teams')
         body = f"{listing.name} is now on the Mine Rescue Center community map:\n\n{url}\n"
-        _send('Your team is on the map', body, [listing.member.email])
+        _send(f'{listing.name} is on the map', body, [listing.member.email])
     return True
 
 

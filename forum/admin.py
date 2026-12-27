@@ -97,7 +97,7 @@ class PostAdmin(admin.ModelAdmin):
 
 @admin.register(TeamListing)
 class TeamListingAdmin(admin.ModelAdmin):
-    list_display = ['name', 'company', 'team_type', 'location', 'sector', 'contact_email', 'contact_phone', 'status', 'member', 'created_at']
+    list_display = ['name', 'company', 'teams', 'team_type', 'location', 'sector', 'contact_email', 'contact_phone', 'status', 'member', 'created_at']
     list_filter = ['status', 'team_type', 'sector', 'state']
     search_fields = ['name', 'company', 'city', 'contact_email', 'member__email']
     raw_id_fields = ['member']

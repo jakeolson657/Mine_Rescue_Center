@@ -153,23 +153,23 @@
 
 <section class="fm-teams" id="teams" aria-labelledby="fm-teams-title">
     <div>
-        <h2 id="fm-teams-title">Teams across the U.S.</h2>
-        <span class="fm-teams-kicker">{% if team_rows %}{{ team_rows|length }} team{{ team_rows|length|pluralize }} on the map{% else %}Be the first{% endif %}</span>
-        <p class="fm-teams-intro">Put your team on the map so others in mine rescue can find you. Teams are added by their own members. Click a state to see its teams up close.</p>
-        <a class="btn btn-red" href="{% url 'forum:team_listing' %}">{% if has_listing %}Manage your team{% else %}Add your team{% endif %}</a>
+        <h2 id="fm-teams-title">Mine rescue across the U.S.</h2>
+        <span class="fm-teams-kicker">{% if team_rows %}{{ team_rows|length }} on the map{% else %}Be the first{% endif %}</span>
+        <p class="fm-teams-intro">Put your mine on the map so others in mine rescue can find you. Each mine is listed once, with its teams. Colleges and volunteer groups are welcome too. Click a state to see it up close.</p>
+        <a class="btn btn-red" href="{% url 'forum:team_listing' %}">{% if has_listing %}Manage your listing{% else %}Add your mine{% endif %}</a>
     </div>
     <div class="fm-map-stage">
         <div class="fm-map-bar" id="fm-map-bar" hidden>
             <button type="button" class="fm-map-back" id="fm-map-back">&larr; All states</button>
             <span class="fm-map-status" id="fm-map-status" role="status"></span>
         </div>
-        <svg class="fm-teams-map" id="fm-teams-map" viewBox="0 0 {{ team_map_width }} {{ team_map_height }}" role="group" aria-label="Map of North America{% if team_rows %} showing mine rescue teams{% else %}. No teams have been added yet{% endif %}.">
+        <svg class="fm-teams-map" id="fm-teams-map" viewBox="0 0 {{ team_map_width }} {{ team_map_height }}" role="group" aria-label="Map of North America{% if team_rows %} showing mines with rescue teams{% else %}. Nothing has been added yet{% endif %}.">
             {% include 'forum/_north_america_paths.svg' %}
             <g class="fm-national-pins">
                 {% for m in team_markers %}
                 <g class="fm-pin {{ m.kind }}" data-marker="{{ m.number }}" data-state="{{ m.state }}" tabindex="0" role="button"
-                   aria-label="{{ m.label }}: {{ m.count }} team{{ m.count|pluralize }}. Open {{ m.state }}.">
-                    <title>{{ m.label }}: {{ m.count }} team{{ m.count|pluralize }}</title>
+                   aria-label="{{ m.label }}: {{ m.count }} listed. Open {{ m.state }}.">
+                    <title>{{ m.label }}: {{ m.count }} listed</title>
                     <circle class="halo" cx="{{ m.x }}" cy="{{ m.y }}" r="{{ m.radius|add:4 }}"/>
                     <circle class="core" cx="{{ m.x }}" cy="{{ m.y }}" r="{{ m.radius }}"/>
                     {% if m.count > 1 %}<text x="{{ m.x }}" y="{{ m.y }}" dy="0.35em">{{ m.count }}</text>{% endif %}
@@ -180,8 +180,8 @@
                 {% for t in team_towns %}
                 <g class="fm-pin fm-town {{ t.kind }}" data-town="{{ t.number }}" data-state="{{ t.state }}" data-x="{{ t.x }}" data-y="{{ t.y }}"
                    data-radius="{% if t.count > 1 %}13{% else %}9{% endif %}" tabindex="0" role="button" aria-pressed="false"
-                   aria-label="{{ t.label }}: {{ t.count }} team{{ t.count|pluralize }}">
-                    <title>{{ t.label }}: {{ t.count }} team{{ t.count|pluralize }}</title>
+                   aria-label="{{ t.label }}: {{ t.count }} listed">
+                    <title>{{ t.label }}: {{ t.count }} listed</title>
                     <circle class="halo" r="22"/>
                     <circle class="core" r="{% if t.count > 1 %}13{% else %}9{% endif %}"/>
                     {% if t.count > 1 %}<text dy="0.35em">{{ t.count }}</text>{% endif %}
@@ -198,14 +198,14 @@
             {% if has_mixed_pin %}<li><span class="dot mixed"></span>Multiple types</li>{% endif %}
         </ul>
         <div class="fm-team-directory-bar">
-            <h3 id="fm-team-heading">Teams</h3>
-            <button type="button" class="fm-team-clear" id="fm-team-clear" hidden>Show all teams</button>
+            <h3 id="fm-team-heading">Mines and groups</h3>
+            <button type="button" class="fm-team-clear" id="fm-team-clear" hidden>Show all</button>
         </div>
         <ul class="fm-team-list" id="fm-team-list">
             {% for row in team_rows %}
             <li data-town="{{ row.town }}" data-state="{{ row.state }}">
                 <span><strong>{{ row.team.name }}</strong>{% if row.team.company %} · {{ row.team.company }}{% endif %}</span>
-                <span class="fm-team-where">{{ row.team.get_team_type_display }} · {{ row.team.get_sector_display }} · {{ row.team.location }}</span>
+                <span class="fm-team-where">{{ row.team.get_team_type_display }} · {{ row.team.get_sector_display }} · {{ row.team.location }}{% if row.team.teams %} · Teams: {{ row.team.teams }}{% endif %}</span>
                 {% if user.is_authenticated and row.team.contact_email or user.is_authenticated and row.team.contact_phone %}
                 <span class="fm-team-contact">
                     {% if row.team.contact_email %}<a href="mailto:{{ row.team.contact_email }}">{{ row.team.contact_email }}</a>{% endif %}
@@ -216,7 +216,7 @@
             {% endfor %}
         </ul>
         <p class="fm-team-none" id="fm-team-none" hidden></p>
-        <p class="fm-team-fineprint">Team contact details are only visible to signed-in members.{% if not user.is_authenticated %} <a href="{% url 'signin' %}?next={% url 'forum:index' %}%23teams">Sign in</a> to see them.{% endif %}</p>
+        <p class="fm-team-fineprint">Contact details are only visible to signed-in members.{% if not user.is_authenticated %} <a href="{% url 'signin' %}?next={% url 'forum:index' %}%23teams">Sign in</a> to see them.{% endif %}</p>
     </div>
     {% endif %}
 </section>
@@ -335,11 +335,11 @@
                 pin.setAttribute('aria-pressed', on ? 'true' : 'false');
             });
             if (!heading) { return; }
-            heading.textContent = openState ? openState + ' teams' : 'Teams';
-            clear.textContent = 'Show all ' + openState + ' teams';
+            heading.textContent = openState || 'Mines and groups';
+            clear.textContent = 'Show all of ' + openState;
             clear.hidden = !openTown;
             none.hidden = shown > 0;
-            none.textContent = shown ? '' : 'No teams from ' + openState + ' are on the map yet.';
+            none.textContent = shown ? '' : 'Nothing in ' + openState + ' is on the map yet.';
         }
 
         function teamCount(state) {
@@ -358,7 +358,7 @@
             var count = teamCount(state);
             status.textContent = '';
             status.appendChild(document.createElement('strong')).textContent = state;
-            status.appendChild(document.createTextNode(' \u00b7 ' + (count ? count + (count === 1 ? ' team' : ' teams') : 'No teams yet')));
+            status.appendChild(document.createTextNode(' \u00b7 ' + (count ? count + ' listed' : 'None yet')));
             bar.hidden = false;
             placeTowns();
             updateList();

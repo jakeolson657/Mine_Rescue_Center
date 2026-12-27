@@ -10,6 +10,7 @@ from pages.geo import NORTH_AMERICA_HEIGHT, NORTH_AMERICA_WIDTH, project_north_a
 
 from . import notify
 from .models import Category, ForumProfile, Status, TeamListing, Thread
+from .similar_teams import names_alike
 from .views import _combine_crowded_pins
 
 User = get_user_model()
@@ -45,16 +46,18 @@ class TeamMapTests(TestCase):
     def test_signed_in_account_without_a_display_name_goes_straight_to_the_form(self):
         user = User.objects.create(username='new@example.com', email='new@example.com')
         self.client.force_login(user)
-        self.assertContains(self.client.get(URL), 'Add your team to the map')
+        self.assertContains(self.client.get(URL), 'Is your mine already on the map?')
         self.client.post(URL, VALID)
         self.assertEqual(TeamListing.objects.get().member, user)
         self.assertEqual(len(mail.outbox), 1)
 
     def test_form_starts_from_the_members_profile(self):
         self.member(team='Raleigh Blue', state='WV', district='coal')
-        response = self.client.get(URL)
-        self.assertContains(response, 'value="Raleigh Blue"')
-        self.assertEqual(response.context['form'].initial['state'], 'WV')
+        response = self.client.get(URL, {'state': 'WV', 'new': 1})
+        initial = response.context['form'].initial
+        self.assertEqual((initial['state'], initial['sector']), ('WV', 'coal'))
+        # A profile's team isn't the mine's name.
+        self.assertNotContains(response, 'value="Raleigh Blue"')
 
     def test_new_team_waits_for_approval(self):
         self.member()
@@ -234,12 +237,12 @@ class TeamMapTests(TestCase):
     def test_profile_shows_the_members_own_team(self):
         user = self.member(state='WV')
         self.client.force_login(user)
-        self.assertContains(self.client.get(reverse('forum:profile')), 'Add your team')
+        self.assertContains(self.client.get(reverse('forum:profile')), 'Add your mine')
         listing = self.listing(user, name='Blue Ridge Rescue', status=Status.PENDING)
         for status, label in [(Status.PENDING, 'Awaiting approval'), (Status.VISIBLE, 'On the map'), (Status.HIDDEN, 'Not approved')]:
             TeamListing.objects.filter(pk=listing.pk).update(status=status)
             r = self.client.get(reverse('forum:profile'))
-            for text in ['Blue Ridge Rescue', listing.location, label, 'Manage your team']:
+            for text in ['Blue Ridge Rescue', listing.location, label, 'Manage your listing']:
                 self.assertContains(r, text)
 
     def test_member_can_remove_their_team(self):
@@ -266,6 +269,55 @@ class TeamMapTests(TestCase):
         self.assertContains(response, 'already listed')
         self.assertEqual(TeamListing.objects.count(), 1)
 
+    def test_adding_starts_with_the_teams_already_in_the_state(self):
+        self.listing(self.member(), city='Beckley')
+        self.listing(self.member('k@example.com', 'Kay'), name='Pike Gold', state='KY')
+        self.listing(self.member('p@example.com', 'Pat'), name='Unreviewed Team', status=Status.PENDING)
+        self.member('new@example.com', 'New Member', state='WV')
+        response = self.client.get(URL)
+        self.assertContains(response, 'Raleigh Blue')
+        self.assertContains(response, "It isn't here")
+        self.assertNotContains(response, 'Pike Gold')
+        self.assertNotContains(response, 'Unreviewed Team')
+        self.assertNotContains(response, 'Submit for approval')
+        self.assertContains(self.client.get(URL, {'state': 'KY'}), 'Pike Gold')
+        self.assertContains(self.client.get(URL, {'state': 'OH'}), 'Nothing in Ohio')
+        # The form can't be opened without choosing a real state.
+        self.assertNotContains(self.client.get(URL, {'state': 'XX', 'new': 1}), 'Submit for approval')
+        self.assertContains(self.client.get(URL, {'state': 'WV', 'new': 1}), 'Submit for approval')
+
+    def test_slightly_different_name_has_to_be_confirmed(self):
+        self.listing(self.member())
+        self.member('b@example.com', 'Beta Member')
+        data = {**VALID, 'name': 'Raliegh Blue Mine Rescue Team', 'company': 'Example Coal Co.'}
+        self.assertContains(self.client.post(URL, data), 'Is yours one of these?')
+        self.assertEqual(TeamListing.objects.count(), 1)
+        self.client.post(URL, {**data, 'not_listed': 'on'})
+        self.assertEqual(TeamListing.objects.count(), 2)
+        self.assertIn('Check for a duplicate', mail.outbox[-1].body)
+
+    def test_unrelated_team_is_not_questioned(self):
+        self.listing(self.member())
+        self.member('b@example.com', 'Beta Member')
+        self.client.post(URL, {**VALID, 'name': 'Summit Gold', 'company': 'Other Mining'})
+        self.assertEqual(TeamListing.objects.count(), 2)
+        self.assertNotIn('duplicate', mail.outbox[-1].body)
+
+    def test_two_companies_can_use_the_same_team_name(self):
+        self.listing(self.member())
+        self.member('b@example.com', 'Beta Member')
+        data = {**VALID, 'company': 'Summit Resources'}
+        self.assertContains(self.client.post(URL, data), 'Is yours one of these?')
+        self.client.post(URL, {**data, 'not_listed': 'on'})
+        self.assertEqual(TeamListing.objects.count(), 2)
+
+    def test_names_alike(self):
+        for a, b, expected in [
+            ('Raleigh Blue', 'Raleigh Blue Mine Rescue Team', True), ('Raleigh', 'Raliegh', True),
+            ('Raleigh Blue', 'Raleigh Red', True), ('Blue Team', 'Gold Team', False), ('Blue Creek', 'Cedar Hill', False), ('Mine Rescue Team', 'Mine Rescue', False), ('', 'Blue', False),
+        ]:
+            self.assertEqual(names_alike(a, b), expected, (a, b))
+
     def test_links_and_bad_towns_are_rejected(self):
         self.member()
         for field, value in [('name', 'www.spam.example'), ('company', 'https://spam.example'), ('city', 'Beckley, WV'), ('city', '12345')]:
@@ -280,15 +332,39 @@ class TeamMapTests(TestCase):
 
     def test_team_type_decides_what_organization_is_required(self):
         self.member()
-        self.assertContains(self.client.post(URL, {**VALID, 'team_type': ''}), 'choose a team type')
-        self.assertContains(self.client.post(URL, {**VALID, 'company': ''}), 'team&#x27;s company.')
-        self.assertContains(self.client.post(URL, {**VALID, 'team_type': 'collegiate', 'company': ''}), 'team&#x27;s college.')
+        self.assertContains(self.client.post(URL, {**VALID, 'team_type': ''}), 'choose a type')
+        self.assertContains(self.client.post(URL, {**VALID, 'company': ''}), 'Please enter the company.')
         self.assertFalse(TeamListing.objects.exists())
 
-    def test_collegiate_team_is_saved_with_its_college(self):
+    def test_college_is_the_name_of_the_entry(self):
         self.member()
-        self.client.post(URL, {**VALID, 'team_type': 'collegiate', 'company': 'Example University'})
-        self.assertEqual(TeamListing.objects.get().company, 'Example University')
+        self.client.post(URL, {**VALID, 'team_type': 'collegiate', 'name': 'Example University', 'company': 'left behind'})
+        listing = TeamListing.objects.get()
+        self.assertEqual((listing.name, listing.company), ('Example University', ''))
+
+    def test_older_college_entry_moves_its_team_to_the_teams_box(self):
+        self.listing(self.member(), name='EU Rescue Team', company='Example University', team_type='collegiate')
+        initial = self.client.get(URL).context['form'].initial
+        self.assertEqual((initial['name'], initial['company'], initial['teams']), ('Example University', '', 'EU Rescue Team'))
+        self.member('b@example.com', 'Beta Member')
+        data = {**VALID, 'team_type': 'collegiate', 'name': 'Example University', 'not_listed': 'on'}
+        self.assertContains(self.client.post(URL, data), 'already listed')
+
+    def test_a_mine_is_listed_once_whatever_the_team(self):
+        self.listing(self.member(), name='Raleigh', teams='Blue')
+        self.member('b@example.com', 'Beta Member')
+        data = {**VALID, 'name': 'Raleigh Mine', 'teams': 'Red', 'not_listed': 'on'}
+        self.assertContains(self.client.post(URL, data), 'already listed')
+        self.assertContains(self.client.post(URL, {**data, 'name': 'Raleigh Red Team'}), 'put the team in the Teams box')
+        self.assertContains(self.client.post(URL, {**data, 'name': 'Raleigh Red', 'not_listed': ''}), 'Is yours one of these?')
+        self.assertEqual(TeamListing.objects.count(), 1)
+
+    def test_teams_show_on_the_map(self):
+        self.member()
+        self.client.post(URL, {**VALID, 'name': 'Raleigh', 'teams': ' Blue,  Red '})
+        TeamListing.objects.get().approve()
+        self.assertContains(self.index(), 'Teams: Blue, Red')
+        self.assertIn('Teams: Blue, Red', mail.outbox[0].body)
 
     def test_volunteer_team_needs_no_company_and_drops_any_left_behind(self):
         self.member()

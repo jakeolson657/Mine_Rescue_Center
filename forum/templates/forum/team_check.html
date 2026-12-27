@@ -1,0 +1,49 @@
+{% extends 'forum/base.html' %}
+
+{% block page_title %}Is your mine on the map? - Community{% endblock %}
+
+{% block crumbs %}<span class="sep">/</span><span>Map</span>{% endblock %}
+
+{% block head %}
+<h1>Is your mine already on the map?</h1>
+<p class="lede">Each mine is listed once, with all of its teams, so check for yours before adding it. The same goes for colleges and volunteer groups.</p>
+{% endblock %}
+
+{% block forum_css %}
+    .fm-team-pick { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+    .fm-team-pick .fm-field { flex: 1 1 220px; margin-bottom: 0; }
+    .fm-team-pick .btn { padding: 12px 24px; }
+    .fm-team-found { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line-2); }
+    .fm-team-found > p { margin-bottom: 16px; }
+{% endblock %}
+
+{% block body %}
+<div class="fm-card">
+    <form class="fm-form fm-team-pick" method="get" action="{% url 'forum:team_listing' %}">
+        <div class="fm-field">
+            <label for="check-state">State</label>
+            <select name="state" id="check-state" required>
+                {% for value, label in state_choices %}<option value="{{ value }}"{% if value == state %} selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn {% if state %}btn-dark{% else %}btn-red{% endif %}">Show what's listed</button>
+    </form>
+
+    {% if state %}
+    <div class="fm-team-found">
+        {% if teams %}
+        <h2 class="fm-section-title">Listed in {{ state_name }}</h2>
+        <p>If yours is here, even under a slightly different name or for a different team, you don't need to add it. To add a team to it or fix a detail, email <a href="mailto:info@minerescuecenter.com">info@minerescuecenter.com</a>.</p>
+        {% include 'forum/_team_matches.html' %}
+        <div class="fm-actions">
+            <a class="btn btn-red" href="{% url 'forum:team_listing' %}?state={{ state }}&amp;new=1">It isn't here</a>
+            <a class="note" href="{% url 'forum:index' %}#teams">It's here, back to the map</a>
+        </div>
+        {% else %}
+        <p>Nothing in {{ state_name }} is on the map yet.</p>
+        <a class="btn btn-red" href="{% url 'forum:team_listing' %}?state={{ state }}&amp;new=1">Add your mine</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -119,18 +119,18 @@
 </div>
 
 {% if not welcome %}
-    <h2 class="fm-section-title">Team map</h2>
+    <h2 class="fm-section-title">Your mine on the map</h2>
     <div class="fm-signin-cta">
         {% if listing %}
         <div class="your-team">
             <strong>{{ listing.name }}</strong>
             {% if listing.status == 'visible' %}<span class="tag green">On the map</span>{% elif listing.status == 'pending' %}<span class="tag gold">Awaiting approval</span>{% else %}<span class="tag red">Not approved</span>{% endif %}
-            <span class="your-team-details">{% if listing.company %}{{ listing.company }} · {% endif %}{{ listing.get_team_type_display }} · {{ listing.get_sector_display }} · {{ listing.location }}</span>
+            <span class="your-team-details">{% if listing.company %}{{ listing.company }} · {% endif %}{{ listing.get_team_type_display }} · {{ listing.get_sector_display }} · {{ listing.location }}{% if listing.teams %} · Teams: {{ listing.teams }}{% endif %}</span>
         </div>
         {% else %}
-        <span>Choose whether to put your team on the community map.</span>
+        <span>Choose whether to put your mine, college or group on the community map.</span>
         {% endif %}
-        <a class="btn btn-red" href="{% url 'forum:team_listing' %}">{% if listing %}Manage your team{% else %}Add your team{% endif %}</a>
+        <a class="btn btn-red" href="{% url 'forum:team_listing' %}">{% if listing %}Manage your listing{% else %}Add your mine{% endif %}</a>
     </div>
 
     <h2 class="fm-section-title">Your threads</h2>

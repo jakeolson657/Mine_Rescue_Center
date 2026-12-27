@@ -1,12 +1,12 @@
 {% extends 'forum/base.html' %}
 
-{% block page_title %}Your team on the map - Community{% endblock %}
+{% block page_title %}Your mine on the map - Community{% endblock %}
 
-{% block crumbs %}<span class="sep">/</span><span>Team map</span>{% endblock %}
+{% block crumbs %}<span class="sep">/</span><span>Map</span>{% endblock %}
 
 {% block head %}
-<h1>{% if listing %}Your team on the map{% else %}Add your team to the map{% endif %}</h1>
-<p class="lede">Help others in mine rescue find your team. The map shows the team details below, but never your display name or sign-in email.</p>
+<h1>{% if listing %}Your listing on the map{% else %}Add your mine to the map{% endif %}</h1>
+<p class="lede">List the mine once, and put its teams in the Teams box. Colleges and volunteer groups can be listed too. The map shows the details below, but never your display name or sign-in email.</p>
 {% endblock %}
 
 {% block forum_css %}
@@ -23,7 +23,7 @@
             <span>Any change you save will be reviewed before it appears.</span>
         {% elif listing.status == 'pending' %}
             <span class="tag gold">Awaiting approval</span>
-            <span>A moderator will review your team soon.</span>
+            <span>A moderator will review it soon.</span>
         {% else %}
             <span class="tag red">Not approved</span>
             <span>Contact <a href="mailto:info@minerescuecenter.com">info@minerescuecenter.com</a> with any questions.</span>
@@ -36,19 +36,24 @@
         {% csrf_token %}
         <div class="row2">
             <div class="fm-field">
-                <label for="{{ form.name.id_for_label }}">Team name</label>
+                <label for="{{ form.name.id_for_label }}" id="name-label">Mine, college or group name</label>
                 {{ form.name }}
                 {% if form.name.errors %}<div class="fm-errors">{{ form.name.errors }}</div>{% endif %}
             </div>
             <div class="fm-field">
-                <label for="{{ form.team_type.id_for_label }}">Team type</label>
+                <label for="{{ form.team_type.id_for_label }}">Type</label>
                 {{ form.team_type }}
                 {% if form.team_type.errors %}<div class="fm-errors">{{ form.team_type.errors }}</div>{% endif %}
             </div>
             <div class="fm-field" id="company-field">
-                <label for="{{ form.company.id_for_label }}" id="company-label">Company or college</label>
+                <label for="{{ form.company.id_for_label }}" id="company-label">Company</label>
                 {{ form.company }}
                 {% if form.company.errors %}<div class="fm-errors">{{ form.company.errors }}</div>{% endif %}
+            </div>
+            <div class="fm-field">
+                <label for="{{ form.teams.id_for_label }}">Teams <span class="opt">(optional)</span></label>
+                {{ form.teams }}
+                {% if form.teams.errors %}<div class="fm-errors">{{ form.teams.errors }}</div>{% endif %}
             </div>
             <div class="fm-field">
                 <label for="{{ form.sector.id_for_label }}">Coal or MNM</label>
@@ -66,26 +71,37 @@
                 {% if form.state.errors %}<div class="fm-errors">{{ form.state.errors }}</div>{% endif %}
             </div>
             <div class="fm-field">
-                <label for="{{ form.contact_email.id_for_label }}">Team email <span class="opt">(optional)</span></label>
+                <label for="{{ form.contact_email.id_for_label }}">Contact email <span class="opt">(optional)</span></label>
                 {{ form.contact_email }}
                 {% if form.contact_email.errors %}<div class="fm-errors">{{ form.contact_email.errors }}</div>{% endif %}
             </div>
             <div class="fm-field">
-                <label for="{{ form.contact_phone.id_for_label }}">Team phone <span class="opt">(optional)</span></label>
+                <label for="{{ form.contact_phone.id_for_label }}">Contact phone <span class="opt">(optional)</span></label>
                 {{ form.contact_phone }}
                 {% if form.contact_phone.errors %}<div class="fm-errors">{{ form.contact_phone.errors }}</div>{% endif %}
             </div>
         </div>
-        <p class="fm-help" style="margin:-6px 0 18px">Team email and phone are only visible to signed-in members. Use a shared team contact if you can.</p>
+        <p class="fm-help" style="margin:-6px 0 18px">Contact email and phone are only visible to signed-in members. Use a shared contact if you can.</p>
         <div class="fm-field">
             <label class="fm-check" for="{{ form.consent.id_for_label }}" style="text-transform:none;letter-spacing:0;font-family:var(--font-body);font-size:14.5px;color:var(--ink)">
                 {{ form.consent }} {{ form.consent.label }}
             </label>
             {% if form.consent.errors %}<div class="fm-errors">{{ form.consent.errors }}</div>{% endif %}
         </div>
+        {% if form.similar %}
+        <div class="fm-field fm-team-similar" id="similar-teams">
+            <h2 class="fm-section-title">Is yours one of these?</h2>
+            <p style="margin-bottom:8px">These look close to what you entered. If one is yours, it's already listed and you don't need to add it, even for a different team.</p>
+            {% include 'forum/_team_matches.html' with teams=form.similar %}
+            <label class="fm-check" for="{{ form.not_listed.id_for_label }}" style="text-transform:none;letter-spacing:0;font-family:var(--font-body);font-size:14.5px;color:var(--ink)">
+                {{ form.not_listed }} {{ form.not_listed.label }}
+            </label>
+            {% if form.not_listed.errors %}<div class="fm-errors">{{ form.not_listed.errors }}</div>{% endif %}
+        </div>
+        {% endif %}
         <div class="fm-actions">
             <button type="submit" class="btn btn-red">{% if listing %}Save changes{% else %}Submit for approval{% endif %}</button>
-            <span class="note">A moderator reviews every team before it appears.</span>
+            <span class="note">A moderator reviews every listing before it appears.</span>
         </div>
     </form>
     {% endif %}
@@ -93,7 +109,7 @@
     {% if listing %}
     <form class="fm-team-remove" method="post" action="{% url 'forum:remove_team_listing' %}">
         {% csrf_token %}
-        <button type="submit" class="fm-link-btn bad">Remove my team from the map</button>
+        <button type="submit" class="fm-link-btn bad">Remove from the map</button>
     </form>
     {% endif %}
 </div>
@@ -103,28 +119,32 @@
 {{ block.super }}
 {% if not declined %}
 <script>
-    // The company field asks for what fits the team type, and drops away for
-    // volunteer teams.
+    // The name field asks for what fits the type, and only mines have a company.
     (function () {
         var type = document.getElementById('{{ form.team_type.id_for_label }}');
-        var field = document.getElementById('company-field');
-        var label = document.getElementById('company-label');
-        var input = document.getElementById('{{ form.company.id_for_label }}');
+        var company = document.getElementById('company-field');
+        var label = document.getElementById('name-label');
+        var input = document.getElementById('{{ form.name.id_for_label }}');
         var wording = {
-            professional: ['Company', 'Your mine or company'],
-            collegiate: ['College', 'Your college or university']
+            professional: ['Mine or station name', 'Name of the mine'],
+            collegiate: ['College', 'Name of the college or university'],
+            volunteer: ['Group name', 'Name of the group']
         };
 
         function update() {
-            var words = wording[type.value] || ['Company or college', 'Your company or college'];
+            var words = wording[type.value] || ['Mine, college or group name', 'Name of the mine'];
             label.textContent = words[0];
             input.placeholder = words[1];
-            field.hidden = type.value === 'volunteer';
+            company.hidden = type.value === 'collegiate' || type.value === 'volunteer';
         }
 
         type.addEventListener('change', update);
         update();
     })();
+
+    // Bring the "is it one of these?" question into view when it's asked.
+    var similar = document.getElementById('similar-teams');
+    if (similar) similar.scrollIntoView({ block: 'center' });
 </script>
 {% endif %}
 {% endblock %}

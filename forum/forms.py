@@ -8,12 +8,14 @@ from pages.geo import STATE_CENTERS
 from pages.models import US_STATES
 
 from .models import Category, ForumProfile, Post, Status, TeamListing, Thread, is_moderator
+from .similar_teams import COLORS, names_alike, same_name, similar_teams
 
 THREADS_PER_DAY = 5
 POSTS_PER_DAY = 30
 LINK_RE = re.compile(r'https?://|www\.', re.IGNORECASE)
 # What each team type must name in the listing's company field.
-TEAM_ORGANIZATION = {'professional': 'company', 'collegiate': 'college'}
+# "Blue Team" on the end of a mine's name belongs in the Teams box.
+COLOR_TEAM_RE = re.compile(rf"\b({'|'.join(sorted(COLORS))}) team$", re.IGNORECASE)
 CITY_RE = re.compile(r"^[^\W\d_][^\W\d_ .'’-]*(?:[ .'’-]+[^\W\d_]+)*\.?$")
 
 # (name, abbreviation) for the profile form's state suggestions, A-Z.
@@ -110,29 +112,43 @@ class ProfileForm(forms.ModelForm):
 
 
 class TeamListingForm(forms.ModelForm):
+    # Entries that could be the one being added. The page lists them, and the
+    # member has to say theirs isn't one of them.
+    similar = ()
+    not_listed = forms.BooleanField(required=False, label="Mine isn't one of these.")
+
     state = forms.ChoiceField(choices=[('', 'Choose a state')] + [
         # Hawaii has no mine rescue teams and isn't drawn on the team map.
         (abbr, name) for name, abbr in STATE_OPTIONS if abbr in STATE_CENTERS and abbr != 'HI'
     ])
     consent = forms.BooleanField(
-        label="I'm part of this team. It's okay to show these team details on the public map and share the team's contact information with signed-in members.",
-        error_messages={'required': "Please confirm before adding your team to the map."},
+        label="I'm part of mine rescue here. It's okay to show these details on the public map and share the contact information with signed-in members.",
+        error_messages={'required': "Please confirm before adding this to the map."},
     )
 
     class Meta:
         model = TeamListing
-        fields = ['name', 'team_type', 'company', 'sector', 'city', 'state', 'contact_email', 'contact_phone']
+        fields = ['name', 'team_type', 'company', 'teams', 'sector', 'city', 'state', 'contact_email', 'contact_phone']
         widgets = {
-            'name': forms.TextInput(attrs={'placeholder': 'e.g. Blue Team'}),
-            'company': forms.TextInput(attrs={'placeholder': 'Your company or college'}),
-            'city': forms.TextInput(attrs={'placeholder': 'Where your team is based'}),
+            'name': forms.TextInput(attrs={'placeholder': 'Name of the mine'}),
+            'company': forms.TextInput(attrs={'placeholder': 'Company that runs the mine'}),
+            'teams': forms.TextInput(attrs={'placeholder': 'e.g. Blue, Red'}),
+            'city': forms.TextInput(attrs={'placeholder': 'Where it is'}),
             'contact_email': forms.EmailInput(attrs={'placeholder': 'team@example.com'}),
             'contact_phone': forms.TextInput(attrs={'placeholder': '(304) 555-0100', 'inputmode': 'tel'}),
         }
         error_messages = {
-            'team_type': {'required': "Please choose a team type."},
+            'team_type': {'required': "Please choose a type."},
             'contact_email': {'invalid': "Please enter a valid email address."},
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        listing = self.instance
+        if listing.team_type == 'collegiate' and listing.company:
+            # Listed when entries were named for the team: move the college to
+            # the name and the team's name to the Teams box.
+            self.initial.update(name=listing.company, company='', teams=listing.teams or listing.name)
 
     def _clean_text(self, field):
         value = ' '.join(self.cleaned_data[field].split())
@@ -143,8 +159,13 @@ class TeamListingForm(forms.ModelForm):
     def clean_name(self):
         name = self._clean_text('name')
         if len(name) < 2:
-            raise forms.ValidationError("Please enter your team's name.")
+            raise forms.ValidationError("Please enter the name.")
+        if COLOR_TEAM_RE.search(name):
+            raise forms.ValidationError("Please enter just the mine or group's name, and put the team in the Teams box.")
         return name
+
+    def clean_teams(self):
+        return self._clean_text('teams')
 
     def clean_company(self):
         return self._clean_text('company')
@@ -169,19 +190,33 @@ class TeamListingForm(forms.ModelForm):
     def clean(self):
         cleaned = super().clean()
         team_type = cleaned.get('team_type')
-        if team_type == 'volunteer':
-            # The field is hidden for volunteer teams, so ignore anything left in it.
+        if team_type in ('collegiate', 'volunteer'):
+            # The field is hidden for these, so ignore anything left in it.
             self.errors.pop('company', None)
             cleaned['company'] = ''
-        elif team_type in TEAM_ORGANIZATION and 'company' not in self.errors and len(cleaned.get('company', '')) < 2:
-            self.add_error('company', f"Please enter your team's {TEAM_ORGANIZATION[team_type]}.")
+        elif team_type == 'professional' and 'company' not in self.errors and len(cleaned.get('company', '')) < 2:
+            self.add_error('company', "Please enter the company.")
         name, state = cleaned.get('name'), cleaned.get('state')
         if name and state:
             taken = TeamListing.objects.filter(
-                name__iexact=name, state=state, status__in=[Status.PENDING, Status.VISIBLE],
+                state=state, status__in=[Status.PENDING, Status.VISIBLE],
             ).exclude(pk=self.instance.pk)
-            if taken.exists():
-                self.add_error('name', "That team is already listed in this state.")
+            taken = [
+                team for team in taken
+                if same_name(name, team.name) or team.team_type == 'collegiate' and same_name(name, team.company)
+            ]
+            company = cleaned.get('company', '')
+            # Two companies can each have a mine by the same name; that only
+            # needs the confirmation below.
+            if any(not (company and team.company) or names_alike(company, team.company) for team in taken):
+                self.add_error('name', (
+                    "This is already listed in this state, and each mine is listed once. To add a team "
+                    "or fix a detail, email info@minerescuecenter.com."
+                ))
+            elif self.instance.pk is None:
+                self.similar = similar_teams(name, company, state)
+                if self.similar and not cleaned.get('not_listed'):
+                    self.add_error('not_listed', "Please check these first.")
         return cleaned
 
 

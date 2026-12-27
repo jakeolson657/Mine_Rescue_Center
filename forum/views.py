@@ -98,7 +98,7 @@ def member_required(view):
 def account_required(view):
     """Signed in and not banned. For pages that never show the member's name."""
     return _account_gate(view, needs_display_name=False,
-                         signin_reason='You need to sign in to add your team.')
+                         signin_reason='You need to sign in to add your mine.')
 
 
 def _readable_threads(user):
@@ -648,7 +648,8 @@ def change_email_confirm(request):
 
 @account_required
 def team_listing(request):
-    """A member adds, updates, or checks on their team's place on the map."""
+    """A member adds, updates, or checks on their mine's place on the map.
+    Someone adding one first looks through the ones already in its state."""
     listing = TeamListing.objects.filter(member=request.user).first()
     declined = listing is not None and listing.status == Status.HIDDEN
     if request.method == 'POST' and not declined:
@@ -666,13 +667,23 @@ def team_listing(request):
             saved.save()
             if not was_pending:
                 notify.notify_moderator_team(request, saved)
-            messages.success(request, "Thanks! Your team will appear on the map once a moderator approves it.")
+            messages.success(request, "Thanks! It will appear on the map once a moderator approves it.")
             return redirect('forum:team_listing')
     elif listing is not None:
         form = TeamListingForm(instance=listing)
     else:
         profile = request.forum_profile
-        form = TeamListingForm(initial={'name': profile.team, 'state': profile.state, 'sector': profile.district})
+        state_choices = TeamListingForm.base_fields['state'].choices
+        asked = request.GET.get('state', profile.state)
+        state = asked if asked and asked in dict(state_choices) else ''
+        if not (state and request.GET.get('new')):
+            return render(request, 'forum/team_check.html', {
+                'state': state,
+                'state_name': STATE_NAMES.get(state, ''),
+                'state_choices': state_choices,
+                'teams': TeamListing.objects.filter(state=state, status=Status.VISIBLE).order_by('name', 'city'),
+            })
+        form = TeamListingForm(initial={'state': state, 'sector': profile.district})
     return render(request, 'forum/team_listing.html', {'form': form, 'listing': listing, 'declined': declined})
 
 
@@ -680,6 +691,6 @@ def team_listing(request):
 @account_required
 def remove_team_listing(request):
     TeamListing.objects.filter(member=request.user).delete()
-    messages.success(request, "Your team has been removed from the map.")
+    messages.success(request, "Your listing has been removed from the map.")
     return redirect(reverse('forum:index') + '#teams')
 

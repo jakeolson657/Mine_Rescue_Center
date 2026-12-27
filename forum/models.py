@@ -240,9 +240,10 @@ class Subscription(models.Model):
 
 
 class TeamListing(models.Model):
-    """A team a member chose to put on the community map. Nothing appears
-    publicly until a moderator approves it, and only the team's details are
-    shown: never the member who listed it."""
+    """A mine (or a college, or a volunteer or shared group) that a member put
+    on the community map. Each is listed once, and its Blue and Red teams are a
+    detail on that one entry. Nothing appears publicly until a moderator
+    approves it, and the member who listed it is never shown."""
 
     TEAM_TYPE_CHOICES = [
         ('professional', 'Professional'),
@@ -251,11 +252,12 @@ class TeamListing(models.Model):
     ]
 
     member = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='team_listing')
-    name = models.CharField('team name', max_length=100)
+    name = models.CharField('mine, college or group', max_length=100)
     company = models.CharField(
-        'company or college', max_length=100, blank=True,
-        help_text="A company for professional teams, a college for collegiate teams, and blank for volunteer teams.",
+        max_length=100, blank=True,
+        help_text="The company or agency that runs a mine or station. Blank for colleges and volunteer groups.",
     )
+    teams = models.CharField(max_length=100, blank=True, help_text='The teams there, such as "Blue, Red".')
     team_type = models.CharField('team type', max_length=12, choices=TEAM_TYPE_CHOICES)
     city = models.CharField('town or city', max_length=80)
     state = models.CharField(max_length=2)
