@@ -13,9 +13,9 @@ from .calendar_export import (
     build_event_ics, google_calendar_url, outlook_calendar_url,
 )
 from .models import (
-    CalendarEvent, Competition, CompetitionProblem, GeocodedLocation,
+    BenchingApparatus, CalendarEvent, Competition, CompetitionProblem, GeocodedLocation,
     PROBLEM_CATEGORIES, ProblemDocument, categorize_problem,
-    written_test_subjects,
+    rule_order, written_test_subjects,
 )
 
 
@@ -381,6 +381,33 @@ class WrittenTestSubjectTests(TestCase):
         self.assertEqual(written_test_subjects("Gas Explosive Ranges"), [])
 
 
+class RuleOrderTests(TestCase):
+    def test_rules_follow_the_event_order(self):
+        titles = [
+            "Section I: Coal Mine Rescue Rules",
+            "Section II: Metal and Nonmetal Mine Rescue Rules",
+            "Section III: First Aid Rules",
+            "Section IV: Bio 240-R Bench Rules",
+            "Section V: BG-4 Bench Rules",
+            "Section VI: BG ProAir Oxygen Dosage Bench Rules",
+            "Section VII: Preshift Rules",
+            "Section VIII: Technician Team Rules",
+            "Mine Rescue Skills Rules",
+            "First Aid Questions & Answers",
+            "Bench Questions & Answers",
+            "Technician Team Questions & Answers",
+        ]
+        self.assertEqual(sorted(reversed(titles), key=rule_order), titles)
+
+    def test_benching_section_lists_units_in_the_same_order(self):
+        units = ["BIOMARINE BioPak 240R", "Dräger PSS BG4 plus", "Dräger BG ProAir"]
+        BenchingApparatus.objects.all().delete()
+        for n, name in enumerate(reversed(units)):
+            BenchingApparatus.objects.create(name=name, sort_order=n)
+        response = self.client.get(reverse('training_resources'))
+        self.assertEqual([u.name for u in response.context['benching_apparatus']], units)
+
+
 class PastProblemsPageTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -429,19 +456,19 @@ class PastProblemsPageTests(TestCase):
         # Entered backwards: the page order must not depend on sort_order.
         contest = Competition.objects.create(name="Order Contest", year=2025)
         problems = ["Coal Day 1 Field", "Coal Day 2 Field", "MNM Day 1 Field", "First Aid",
-                    "Bench", "Team Technician", "Preshift", "Written Tests"]
+                    "Bench", "Preshift", "Team Technician", "Written Tests"]
         for n, title in enumerate(reversed(problems)):
             written = CompetitionProblem.objects.create(
                 competition=contest, title=title, sort_order=n if 'Day' not in title else 90 + problems.index(title))
             if title == "Written Tests":
                 tests = ["Coal Field Written Test", "MNM Field Written Test", "First Aid Written Test",
-                         "ProAir Written Test", "Technician Dräger BG4 Written Test",
-                         "BioPak 240R Written Test", "Technician iBrid MX6 Written Test",
-                         "Preshift Written Test", "Team Trainer Written Test"]
+                         "BioPak 240R Written Test", "Technician Dräger BG4 Written Test",
+                         "ProAir Written Test", "Preshift Written Test",
+                         "Technician iBrid MX6 Written Test", "Team Trainer Written Test"]
                 for m, test in enumerate(reversed(tests)):
                     ProblemDocument.objects.create(problem=written, title=test, file='x.pdf', sort_order=m)
             if title == "Bench":
-                for m, unit in enumerate(["BioPak 240R", "BG4", "ProAir"]):
+                for m, unit in enumerate(["ProAir", "BG4", "BioPak 240R"]):
                     ProblemDocument.objects.create(problem=written, title=unit, file='x.pdf', sort_order=m)
         response = self.client.get(reverse('past_problems'))
         listed = next(c for g in response.context['year_groups'] for c in g['competitions']
@@ -449,7 +476,7 @@ class PastProblemsPageTests(TestCase):
         self.assertEqual([p.title for p in listed], problems)
         self.assertEqual([d['title'] for d in listed[-1].docs_data], tests)
         bench = listed[problems.index("Bench")]
-        self.assertEqual([d['title'] for d in bench.docs_data], ["ProAir", "BG4", "BioPak 240R"])
+        self.assertEqual([d['title'] for d in bench.docs_data], ["BioPak 240R", "BG4", "ProAir"])
 
 
 def site_team_user(**kwargs):

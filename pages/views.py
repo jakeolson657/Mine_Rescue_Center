@@ -19,7 +19,7 @@ from functools import wraps
 from .models import (
     CalendarEvent, Competition, CompetitionProblem,
     PROBLEM_CATEGORIES, apparatus_order, categorize_problem,
-    WRITTEN_TEST_SUBJECTS, problem_order, written_test_order, written_test_subjects,
+    WRITTEN_TEST_SUBJECTS, problem_order, rule_order, written_test_order, written_test_subjects,
     InstructionGuide, CompetitionRuleDocument, PastRuleDocument, Scorecard,
     Quiz, BenchingApparatus, FirstAidResource, RopeRescueResource,
     ProblemDocument,
@@ -538,7 +538,9 @@ def about(request):
 
 
 def training_resources(request):
-    benching_apparatus = list(BenchingApparatus.objects.prefetch_related('resources'))
+    benching_apparatus = sorted(
+        BenchingApparatus.objects.prefetch_related('resources'),
+        key=lambda unit: apparatus_order(unit.name))
     for unit in benching_apparatus:
         unit.manual_resources = [r for r in unit.resources.all() if not r.is_sds]
         unit.sds_resources = [r for r in unit.resources.all() if r.is_sds]
@@ -548,9 +550,11 @@ def training_resources(request):
 
     return render(request, 'training.html', {
         'instruction_guides': InstructionGuide.objects.all(),
-        'rule_documents': CompetitionRuleDocument.objects.all(),
+        'rule_documents': sorted(
+            CompetitionRuleDocument.objects.all(), key=lambda d: rule_order(d.title)),
         'scorecards': Scorecard.objects.all(),
-        'past_rule_documents': PastRuleDocument.objects.all(),
+        'past_rule_documents': sorted(
+            PastRuleDocument.objects.all(), key=lambda d: (-d.year, rule_order(d.title))),
         'first_aid_resources': FirstAidResource.objects.all(),
         'first_aid_sof': sof_test('first-aid'),
         'rope_rescue_resources': RopeRescueResource.objects.all(),

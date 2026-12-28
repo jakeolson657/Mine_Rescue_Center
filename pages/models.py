@@ -236,7 +236,8 @@ class Competition(models.Model):
         super().save(*args, **kwargs)
 
 
-# Problem-type filters shown on the past-problems page, in display order.
+# Problem-type filters shown on the past-problems page, in display order: the
+# order of the sections in MSHA's contest rules, then written tests.
 # (slug, label) — the slug is emitted as a data attribute for the client-side
 # filter and the label is the chip text.
 PROBLEM_CATEGORIES = [
@@ -244,8 +245,8 @@ PROBLEM_CATEGORIES = [
     ('mnm', 'MNM'),
     ('first-aid', 'First Aid'),
     ('bench', 'Bench'),
-    ('team-technician', 'Team Technician'),
     ('preshift', 'Preshift'),
+    ('team-technician', 'Team Technician'),
     ('written', 'Written Test'),
 ]
 
@@ -302,8 +303,8 @@ WRITTEN_TEST_SUBJECTS = [
     ('field', 'Field'),
     ('first-aid', 'First Aid'),
     ('bench', 'Bench'),
-    ('technician', 'Technician'),
     ('preshift', 'Preshift'),
+    ('technician', 'Technician'),
     ('team-trainer', 'Team Trainer'),
 ]
 
@@ -335,15 +336,16 @@ def written_test_subjects(title):
 
 
 def apparatus_order(title):
-    """Sort key that lists bench files ProAir, BG4, BioPak 240R, then 240S. A
-    title that names no apparatus ("Post 7 Bugs") ranks with the 240R, so it
-    keeps its place beside that contest's 240R files."""
+    """Sort key that lists bench files in MSHA's section order: BioPak 240R
+    (240S right after it), BG4, ProAir. A title that names no apparatus
+    ("Post 7 Bugs") ranks with the 240R, so it keeps its place beside that
+    contest's 240R files."""
     text = (title or '').lower()
     if 'proair' in text or 'pro air' in text:
-        return 0
+        return 3
     if any(k in text for k in ('bg4', 'bg-4', 'dräger', 'drager', 'draeger')):
-        return 1
-    return 3 if '240s' in text else 2
+        return 2
+    return 1 if '240s' in text else 0
 
 
 def written_test_order(title):
@@ -356,6 +358,22 @@ def written_test_order(title):
         _SUBJECT_ORDER.index(subjects[0]) if subjects else 0,
         apparatus_order(title) if subjects == ['bench'] else 0,
         problem_order(title)[1],
+    )
+
+
+def rule_order(title):
+    """Sort key that lists contest rules like the past problems: by event, with
+    bench rules by apparatus. Skills rules follow the events and questions and
+    answers come last. Sort stably, so sort_order still decides the rest."""
+    text = (title or '').lower()
+    event, mine_type = problem_order(title)
+    if 'skills' in text:
+        event = len(_CATEGORY_ORDER)
+    return (
+        'questions' in text,
+        event,
+        apparatus_order(title) if 'bench' in text else 0,
+        mine_type,
     )
 
 
