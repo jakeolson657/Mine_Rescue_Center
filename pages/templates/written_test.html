@@ -4,30 +4,13 @@
 
 {% block extra_css %}
     {% include 'partials/quiz_styles.html' %}
-
-    /* Parts questions show their diagram: beside the choices on wide
-       screens, above them on phones (as on the parts practice pages). */
-    .quiz-head-inner, .quiz-wrap { max-width: 1180px; }
-    .quiz-figure img { max-height: max(300px, calc(100vh - 330px)); }
-
-    @media (min-width: 820px) {
-        .quiz-qblock:has(.quiz-figure:not([hidden])) {
-            display: grid;
-            grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-            grid-template-areas: "question question" "figure choices";
-            column-gap: 22px;
-            align-items: center;
-        }
-        .quiz-qblock:has(.quiz-figure:not([hidden])) .quiz-question { grid-area: question; margin-bottom: 14px; }
-        .quiz-qblock:has(.quiz-figure:not([hidden])) .quiz-figure { grid-area: figure; margin: 0; }
-        .quiz-qblock:has(.quiz-figure:not([hidden])) .quiz-choices { grid-area: choices; }
-    }
 {% endblock %}
 
 {% block content %}
+<div class="quiz-stage">
 <section class="quiz-head">
     <div class="quiz-head-inner">
-        <a class="quiz-back" href="{{ back_url }}">&larr; Back to Training Resources</a>
+        <div class="quiz-links"><a class="quiz-back" href="{{ back_url }}">&larr; Back to Training Resources</a></div>
         <h1>{{ test.name }} {% if every %}Statements of Fact{% else %}Practice Written Test{% endif %}</h1>
         <div class="comp-name">
             {% if every %}
@@ -45,8 +28,9 @@
 <div class="quiz-wrap">
     <div class="quiz-card">
         {{ quiz_data|json_script:"quiz-data" }}
-        {% include 'partials/quiz_panels.html' with quiz_data=test.statements|slice:question_count back_label='Back to Training Resources' figure_link=True %}
+        {% include 'partials/quiz_panels.html' with quiz_data=test.statements|slice:question_count back_label='Back to Training Resources' %}
     </div>
+</div>
 </div>
 {% endblock %}
 

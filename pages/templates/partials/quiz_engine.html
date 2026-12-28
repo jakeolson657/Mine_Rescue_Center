@@ -18,6 +18,7 @@
         var progressLabel = document.getElementById('quiz-progress-label');
         var progressCount = document.getElementById('quiz-progress-count');
         var progressFill = document.getElementById('quiz-progress-fill');
+        var qblock = document.getElementById('quiz-qblock');
         var questionText = document.getElementById('quiz-question-text');
         var figureEl = document.getElementById('quiz-figure');
         var figureImg = document.getElementById('quiz-figure-img');
@@ -28,7 +29,7 @@
         var jumplist = document.getElementById('quiz-jumplist');
         var retakeBtn = document.getElementById('quiz-retake-btn');
 
-        var LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+        var LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 
         function answeredCount() {
             return picked.filter(function (p) { return p !== null; }).length;
@@ -44,6 +45,10 @@
                 btn.addEventListener('click', function () { goTo(i); });
                 jumplist.appendChild(btn);
             });
+            // Keep the current number in view when the list scrolls.
+            var now = jumplist.children[current];
+            jumplist.scrollLeft = now.offsetLeft - (jumplist.clientWidth - now.offsetWidth) / 2;
+            jumplist.scrollTop = now.offsetTop - (jumplist.clientHeight - now.offsetHeight) / 2;
         }
 
         function renderQuestion() {
@@ -55,14 +60,17 @@
 
             if (q.image) {
                 figureImg.src = q.image;
-                if (figureLink) figureLink.href = q.image;
+                figureLink.href = q.image;
                 figureEl.hidden = false;
             } else {
                 figureImg.removeAttribute('src');
                 figureEl.hidden = true;
             }
+            qblock.classList.toggle('has-figure', !!q.image);
 
             choicesEl.innerHTML = '';
+            choicesEl.classList.toggle('many', q.choices.length > 4);
+            choicesEl.style.setProperty('--choice-rows', Math.ceil(q.choices.length / 2));
             q.choices.forEach(function (choice, i) {
                 var btn = document.createElement('button');
                 btn.type = 'button';
@@ -82,32 +90,20 @@
         }
 
         function goTo(i) {
-            // Swap in place — the question block is a fixed height, so nothing
-            // below moves and the question stays put on screen. No scrolling.
             current = i;
             renderQuestion();
         }
 
-        // Reserve the height of the tallest question so the block never grows or
-        // shrinks between questions. Re-run on resize since wrapping changes.
-        var qblock = document.getElementById('quiz-qblock');
-        // Reserve a floor equal to the tallest TEXT-only question, so those don't
-        // jump as you move between them. Questions with a diagram are naturally
-        // taller and simply grow past the floor (an image appearing is expected
-        // to add height), which keeps them from pushing the whole quiz off-screen.
-        function reserveQBlockHeight() {
-            var saved = current;
-            qblock.style.minHeight = '';
-            var max = 0;
-            for (var i = 0; i < questions.length; i++) {
-                if (questions[i].image) continue;
-                current = i;
-                renderQuestion();
-                if (qblock.offsetHeight > max) max = qblock.offsetHeight;
-            }
-            current = saved;
-            qblock.style.minHeight = max + 'px';
-            renderQuestion();
+        // Diagrams scale to fill their box, but small scans only up to 1.75x.
+        figureImg.addEventListener('load', function () {
+            figureImg.style.maxWidth = 'min(100%, ' + figureImg.naturalWidth * 1.75 + 'px)';
+            figureImg.style.maxHeight = 'min(100%, ' + figureImg.naturalHeight * 1.75 + 'px)';
+        });
+
+        // The page is sized to fit under the site header (see quiz_styles.html).
+        function measureHeader() {
+            var header = document.querySelector('.site-header');
+            document.documentElement.style.setProperty('--site-header-h', header.offsetHeight + 'px');
         }
 
         function showResults() {
@@ -155,7 +151,7 @@
 
             questionPanel.classList.remove('active');
             resultsPanel.classList.add('active');
-            resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function esc(s) {
@@ -182,15 +178,11 @@
             resultsPanel.classList.remove('active');
             questionPanel.classList.add('active');
             renderQuestion();
-            questionPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
-        var resizeTimer;
-        window.addEventListener('resize', function () {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(reserveQBlockHeight, 150);
-        });
-
-        reserveQBlockHeight();
+        window.addEventListener('resize', measureHeader);
+        measureHeader();
+        renderQuestion();
     })();
 </script>

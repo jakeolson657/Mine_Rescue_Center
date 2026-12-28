@@ -4,24 +4,6 @@
 
 {% block extra_css %}
     {% include 'partials/quiz_styles.html' %}
-
-    /* The diagram is the question here, so give it room: beside the choices
-       on wide screens, stacked above them on phones. */
-    .quiz-head-inner, .quiz-wrap { max-width: 1180px; }
-    .quiz-figure img { max-height: max(300px, calc(100vh - 330px)); }
-
-    @media (min-width: 820px) {
-        .quiz-qblock {
-            display: grid;
-            grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-            grid-template-areas: "question question" "figure choices";
-            column-gap: 22px;
-            align-items: center;
-        }
-        .quiz-question { grid-area: question; margin-bottom: 14px; }
-        .quiz-figure { grid-area: figure; margin: 0; }
-        .quiz-choices { grid-area: choices; }
-    }
 {% endblock %}
 
 {% block extra_head %}
@@ -30,9 +12,10 @@
 {% endblock %}
 
 {% block content %}
+<div class="quiz-stage">
 <section class="quiz-head">
     <div class="quiz-head-inner">
-        <a class="quiz-back" href="{{ back_url }}">&larr; Back to Training Resources</a>
+        <div class="quiz-links"><a class="quiz-back" href="{{ back_url }}">&larr; Back to Training Resources</a></div>
         <h1>{{ assembly.title }}</h1>
         <div class="comp-name">{{ unit.name }} &middot; Identification of Parts &middot; {{ assembly.parts|length }} parts</div>
     </div>
@@ -41,8 +24,9 @@
 <div class="quiz-wrap">
     <div class="quiz-card">
         {{ quiz_data|json_script:"quiz-data" }}
-        {% include 'partials/quiz_panels.html' with quiz_data=assembly.parts back_label='Back to Training Resources' figure_link=True %}
+        {% include 'partials/quiz_panels.html' with quiz_data=assembly.parts back_label='Back to Training Resources' %}
     </div>
+</div>
 </div>
 {% endblock %}
 

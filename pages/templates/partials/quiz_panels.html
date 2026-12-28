@@ -1,7 +1,7 @@
 {% comment %}
 Question + results panels driven by partials/quiz_engine.html. Expects
-back_url / back_label for the results page's way out. With figure_link, the
-diagram opens full size in a new tab when clicked.
+back_url / back_label for the results page's way out. The diagram opens full
+size in a new tab when clicked.
 {% endcomment %}
 <div class="quiz-panel active" id="quiz-panel-question">
     <div class="quiz-progress-row">
@@ -12,16 +12,15 @@ diagram opens full size in a new tab when clicked.
 
     <div class="quiz-qblock" id="quiz-qblock">
         <div class="quiz-question" id="quiz-question-text"></div>
-        <div class="quiz-figure" id="quiz-figure" hidden>{% if figure_link %}<a id="quiz-figure-link" target="_blank" rel="noopener" title="Open full size">{% endif %}<img id="quiz-figure-img" alt="Question diagram">{% if figure_link %}</a>{% endif %}</div>
+        <div class="quiz-figure" id="quiz-figure" hidden><a id="quiz-figure-link" target="_blank" rel="noopener" title="Open full size"><img id="quiz-figure-img" alt="Question diagram"></a></div>
         <div class="quiz-choices" id="quiz-choices"></div>
     </div>
 
     <div class="quiz-nav">
-        <button type="button" class="quiz-nav-btn prev" id="quiz-prev-btn">&larr; Previous</button>
+        <button type="button" class="quiz-nav-btn prev" id="quiz-prev-btn" aria-label="Previous question">&larr;<span class="quiz-prev-word"> Previous</span></button>
+        <div class="quiz-jumplist" id="quiz-jumplist"></div>
         <button type="button" class="quiz-nav-btn next" id="quiz-next-btn">Next &rarr;</button>
     </div>
-
-    <div class="quiz-jumplist" id="quiz-jumplist"></div>
 </div>
 
 <div class="quiz-panel" id="quiz-panel-results">

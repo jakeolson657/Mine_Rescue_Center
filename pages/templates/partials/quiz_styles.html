@@ -1,6 +1,27 @@
 {# Shared look of the interactive quizzes (written-test quizzes and parts ID practice). #}
+    /* The page is laid out to fit one screen: the heading and card together
+       fill the window below the site header (--site-header-h is measured by
+       quiz_engine.html), and a diagram takes whatever room is left over. A
+       question too long for the window just makes the page taller. */
+    .quiz-stage {
+        display: flex;
+        flex-direction: column;
+        min-height: min(calc(100vh - var(--site-header-h, 65px)), 860px);
+        min-height: min(calc(100svh - var(--site-header-h, 65px)), 860px);
+    }
+
     .quiz-head { background: var(--ink); color: var(--bg); }
-    .quiz-head-inner { max-width: 1180px; margin: 0 auto; padding: 20px 40px 18px; }
+    .quiz-head-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 10px 40px 12px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 16px;
+    }
+
+    .quiz-links { flex: 0 0 100%; display: flex; justify-content: space-between; gap: 16px; }
 
     .quiz-back {
         display: inline-flex;
@@ -13,7 +34,6 @@
         text-transform: uppercase;
         color: #c2c6cc;
         text-decoration: none;
-        margin-bottom: 10px;
     }
     .quiz-back:hover { color: var(--bg); }
 
@@ -21,22 +41,32 @@
     .quiz-head h1 {
         font-family: var(--font-display);
         font-weight: 600;
-        font-size: 26px;
-        line-height: 1.1;
+        font-size: 22px;
+        line-height: 1.15;
         letter-spacing: 0.01em;
-        margin: 0 0 5px;
     }
 
     .quiz-head .comp-name { font-size: 14px; color: #c2c6cc; }
 
-    .quiz-wrap { max-width: 1180px; margin: 0 auto; padding: 22px 40px 60px; }
+    .quiz-wrap {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 14px 40px;
+    }
 
     .quiz-card {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
         background: var(--surface);
         border: 1px solid var(--line-2);
         border-radius: 14px;
         box-shadow: 0 1px 2px rgba(43, 52, 64, 0.04);
-        padding: 22px 32px 24px;
+        padding: 14px 24px 16px;
     }
 
     /* Progress */
@@ -44,7 +74,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 10px;
+        margin-bottom: 6px;
         font-family: var(--font-mono);
         font-size: 12.5px;
         color: var(--muted);
@@ -55,7 +85,7 @@
         border-radius: 3px;
         background: var(--surface-2);
         overflow: hidden;
-        margin-bottom: 28px;
+        margin-bottom: 16px;
     }
 
     .quiz-progress-fill {
@@ -66,44 +96,66 @@
         width: 0%;
     }
 
-    /* Question + choices sit in a fixed-height block (sized by JS to the
-       tallest question) so the nav and jumplist below never shift between
-       questions. Content is centered within the reserved space. */
+    /* Question + choices fill the space between the progress bar and the
+       nav, so the nav stays put from question to question. */
     .quiz-qblock {
+        flex: 1;
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        margin-bottom: 28px;
+        margin-bottom: 14px;
     }
 
     /* Question */
     .quiz-question {
         font-family: var(--font-display);
         font-weight: 600;
-        font-size: 21px;
+        font-size: 20px;
         line-height: 1.4;
         color: var(--ink);
-        margin-bottom: 22px;
+        margin-bottom: 14px;
     }
 
+    /* The diagram is positioned inside its box, so it scales to the room
+       available instead of pushing the choices down. */
     .quiz-figure {
-        margin: 0 0 14px;
-        text-align: center;
+        position: relative;
+        flex: 1;
+        min-height: 180px;
+        margin-bottom: 12px;
         background: #fff;
         border: 1px solid var(--line-2);
         border-radius: 10px;
-        padding: 6px;
     }
     .quiz-figure[hidden] { display: none; }
-    .quiz-figure img {
-        max-width: 100%;
-        /* Keep image + choices in view without scrolling: scale with viewport. */
-        max-height: min(220px, 30vh);
-        object-fit: contain;
-        cursor: zoom-in;
+    .quiz-figure a { position: absolute; inset: 8px; display: flex; cursor: zoom-in; }
+    /* quiz_engine.html caps the size so small scans aren't blown up into a blur. */
+    .quiz-figure img { width: 100%; height: 100%; margin: auto; object-fit: contain; }
+
+    /* Diagram beside the question and its choices, wherever there's width for it. */
+    @media (min-width: 820px), (min-width: 560px) and (orientation: landscape) {
+        .quiz-qblock.has-figure {
+            display: grid;
+            grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+            grid-template-rows: auto 1fr;
+            grid-template-areas: "figure question" "figure choices";
+            column-gap: 22px;
+        }
+        .has-figure .quiz-question { grid-area: question; }
+        .has-figure .quiz-figure { grid-area: figure; margin-bottom: 0; }
+        .has-figure .quiz-choices { grid-area: choices; }
     }
 
-    .quiz-choices { display: flex; flex-direction: column; gap: 10px; }
+    .quiz-choices { display: flex; flex-direction: column; gap: 8px; }
+
+    /* Five or more choices would run off a short laptop screen as one list. */
+    @media (min-width: 820px) and (max-height: 760px) {
+        .quiz-qblock:not(.has-figure) .quiz-choices.many {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: repeat(var(--choice-rows), auto);
+            grid-auto-flow: column;
+        }
+    }
 
     .quiz-choice {
         display: flex;
@@ -117,7 +169,7 @@
         background: var(--surface-3);
         border: 1.5px solid var(--line-2);
         border-radius: 10px;
-        padding: 14px 16px;
+        padding: 10px 14px;
         cursor: pointer;
         transition: border-color 0.15s, background-color 0.15s;
     }
@@ -147,8 +199,9 @@
         font-size: 13px;
         letter-spacing: 0.05em;
         text-transform: uppercase;
-        padding: 12px 22px;
+        padding: 10px 20px;
         border-radius: 8px;
+        flex-shrink: 0;
         cursor: pointer;
         border: none;
         transition: background-color 0.2s, opacity 0.2s;
@@ -163,9 +216,21 @@
     .quiz-nav-btn.next:hover { background: var(--red-dark); }
     .quiz-nav-btn.next:disabled { opacity: 0.45; cursor: default; }
 
-    .quiz-jumplist { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 24px; }
+    /* Question numbers sit between Previous and Next. Past two rows (the
+       long Statements of Fact lists) they scroll within their own box. */
+    .quiz-jumplist {
+        position: relative;
+        flex: 1;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        max-height: 66px;
+        overflow-y: auto;
+    }
 
     .quiz-jump {
+        flex-shrink: 0;
         width: 30px; height: 30px;
         border-radius: 7px;
         border: 1.5px solid var(--line-2);
@@ -262,11 +327,34 @@
 
     .quiz-panel { display: none; }
     .quiz-panel.active { display: block; }
+    #quiz-panel-question.active { flex: 1; display: flex; flex-direction: column; }
+
+    /* Short laptop windows: tighten up so four choices always fit. */
+    @media (min-width: 681px) and (max-height: 760px) {
+        .quiz-wrap { padding-top: 10px; padding-bottom: 10px; }
+        .quiz-card { padding-top: 10px; padding-bottom: 12px; }
+        .quiz-progress-track { margin-bottom: 12px; }
+        .quiz-choices { gap: 6px; }
+        .quiz-choice { padding-top: 7px; padding-bottom: 7px; }
+    }
 
     @media (max-width: 680px) {
-        .quiz-head-inner { padding: 30px 20px 28px; }
-        .quiz-head h1 { font-size: 26px; }
-        .quiz-wrap { padding: 26px 16px 60px; }
-        .quiz-card { padding: 22px 18px 24px; }
-        .quiz-question { font-size: 18px; }
+        .quiz-head-inner { padding: 8px 16px 10px; }
+        .quiz-head h1 { font-size: 19px; }
+        .quiz-head .comp-name { font-size: 13px; }
+        .quiz-wrap { padding: 10px; }
+        .quiz-card { padding: 12px 14px; }
+        .quiz-question { font-size: 17px; margin-bottom: 10px; }
+        .quiz-choice { padding: 8px 12px; }
+
+        .quiz-progress-track { margin-bottom: 10px; }
+        .quiz-figure { min-height: 160px; margin-bottom: 8px; }
+        .quiz-choices { gap: 6px; }
+        .quiz-qblock { margin-bottom: 10px; }
+
+        /* One row: a back arrow, the numbers as a swipeable strip, Next. */
+        .quiz-nav { gap: 10px; }
+        .quiz-nav-btn { padding: 10px 14px; }
+        .quiz-prev-word { display: none; }
+        .quiz-jumplist { flex-wrap: nowrap; justify-content: flex-start; overflow: auto hidden; scrollbar-width: none; }
     }

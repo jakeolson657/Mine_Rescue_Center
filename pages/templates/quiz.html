@@ -7,12 +7,15 @@
 {% endblock %}
 
 {% block content %}
+<div class="quiz-stage">
 <section class="quiz-head">
     <div class="quiz-head-inner">
-        <a class="quiz-back" href="{{ back_url }}">&larr; Back to Past Problems</a>
+        <div class="quiz-links">
+            <a class="quiz-back" href="{{ back_url }}">&larr; Back to Past Problems</a>
+            <a class="quiz-back" href="{% url 'forum:about' 'quiz' quiz.pk %}">Discuss this test &rarr;</a>
+        </div>
         <h1>{{ quiz.title }}</h1>
         <div class="comp-name">{{ quiz.problem.competition.name }}{% if quiz.problem.competition.year %} &middot; {{ quiz.problem.competition.year }}{% endif %}</div>
-        <a class="quiz-back" href="{% url 'forum:about' 'quiz' quiz.pk %}" style="margin-top:14px">Discuss this test in the community &rarr;</a>
     </div>
 </section>
 
@@ -26,6 +29,7 @@
             <p class="no-documents">This quiz has no questions yet.</p>
         {% endif %}
     </div>
+</div>
 </div>
 {% endblock %}
 
