@@ -45863,7 +45863,7 @@
   "problem": 1022,
   "title": "First Aid Written Test",
   "file": "problems/2026_Fallen_Heroes_Written_Tests_2026_Fallen_Heroes_First_Aid_Written_Test.pdf",
-  "answer_key": "",
+  "answer_key": "problems/2026_Fallen_Heroes_Mine_Rescue_Contest_First_Aid_Written_Test_Key.pdf",
   "sort_order": 10,
   "uploaded_at": "2026-09-09T15:28:00.188Z"
  }
@@ -53067,6 +53067,17 @@
   "source_document": 2056,
   "sort_order": 90,
   "created_at": "2026-12-27T22:05:14.279Z"
+ }
+},
+{
+ "model": "pages.quiz",
+ "pk": 5602,
+ "fields": {
+  "problem": 1022,
+  "title": "First Aid Written Test",
+  "source_document": 2063,
+  "sort_order": 90,
+  "created_at": "2026-12-28T06:06:54.976Z"
  }
 },
 {
@@ -135567,6 +135578,156 @@
   "text": "Seals in high volatile coalbeds are often placed ______ feet or more from the fire area.",
   "image": "",
   "sort_order": 9
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268568,
+ "fields": {
+  "quiz": 5602,
+  "text": "______, hepatitis, and tetanus are commonly recommended immunization for health care providers.",
+  "image": "",
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268569,
+ "fields": {
+  "quiz": 5602,
+  "text": "Poor chest rise, ______ or bluish skin color or use of accessory muscles are signs of difficulty of breathing.",
+  "image": "",
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268570,
+ "fields": {
+  "quiz": 5602,
+  "text": "When assessing circulation for a responsive adult patient you should assess the ______ pulse.",
+  "image": "",
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268571,
+ "fields": {
+  "quiz": 5602,
+  "text": "Carotid and femoral are the two pulse points that are referred to as ______",
+  "image": "",
+  "sort_order": 3
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268572,
+ "fields": {
+  "quiz": 5602,
+  "text": "______ is a medical emergency that is caused by a disruption of blood flow to the brain.",
+  "image": "",
+  "sort_order": 4
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268573,
+ "fields": {
+  "quiz": 5602,
+  "text": "A wound where the top layers of skin have been scraped off, commonly seen in falls, can best be described as an ______.",
+  "image": "",
+  "sort_order": 5
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268574,
+ "fields": {
+  "quiz": 5602,
+  "text": "When the ______ is absent is a situation where it would be appropriate to place an angulated extremity back into the anatomical position.",
+  "image": "",
+  "sort_order": 6
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268575,
+ "fields": {
+  "quiz": 5602,
+  "text": "You are caring for a patient who has one leg that is shortened with the foot rotated to one side, these are likely signs of a possible dislocated ______",
+  "image": "",
+  "sort_order": 7
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268576,
+ "fields": {
+  "quiz": 5602,
+  "text": "Your patient is unresponsive, lying prone on the floor after falling off a high ladder, the appropriate care for this patient would include using the log-roll maneuver to roll the patient into the ______ position",
+  "image": "",
+  "sort_order": 8
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268577,
+ "fields": {
+  "quiz": 5602,
+  "text": "The most appropriate care for an open abdominal injury is to cover the wound with a ______, sterile dressing.",
+  "image": "",
+  "sort_order": 9
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268578,
+ "fields": {
+  "quiz": 5602,
+  "text": "You are triaging an adult patient who presents as unresponsive and breathing at a rate of ______, the patient should be triaged as immediate.",
+  "image": "",
+  "sort_order": 10
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268579,
+ "fields": {
+  "quiz": 5602,
+  "text": "When more rescuers arrive on scene you should assign tasks to other rescuers and rotate compressors every ______ or more frequently if needed to avoid fatigue.",
+  "image": "",
+  "sort_order": 11
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268580,
+ "fields": {
+  "quiz": 5602,
+  "text": "Placing the pads on the victim’s bare chest is one of the ______ steps for operating an AED.",
+  "image": "",
+  "sort_order": 12
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268581,
+ "fields": {
+  "quiz": 5602,
+  "text": "The appropriate action to demonstrate ______ communication when the Team leader assigns you a task is to repeat back to the Team Leader that task assigned to you.",
+  "image": "",
+  "sort_order": 13
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268582,
+ "fields": {
+  "quiz": 5602,
+  "text": "______ is a handheld device consisting of a face mask with a one-way valve, the rescuer places it over a victim’s nose and mouth as a barrier device when giving rescue breaths during CPR.",
+  "image": "",
+  "sort_order": 14
  }
 },
 {
@@ -399425,6 +399586,456 @@
  "fields": {
   "question": 268567,
   "text": "1500",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862971,
+ "fields": {
+  "question": 268568,
+  "text": "Pertussis",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862972,
+ "fields": {
+  "question": 268568,
+  "text": "Covid-19",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862973,
+ "fields": {
+  "question": 268568,
+  "text": "Flu",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862974,
+ "fields": {
+  "question": 268569,
+  "text": "moist",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862975,
+ "fields": {
+  "question": 268569,
+  "text": "normal",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862976,
+ "fields": {
+  "question": 268569,
+  "text": "pale",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862977,
+ "fields": {
+  "question": 268570,
+  "text": "radial",
+  "is_correct": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862978,
+ "fields": {
+  "question": 268570,
+  "text": "distal",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862979,
+ "fields": {
+  "question": 268570,
+  "text": "carotid",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862980,
+ "fields": {
+  "question": 268571,
+  "text": "radial pulses",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862981,
+ "fields": {
+  "question": 268571,
+  "text": "distal pulses",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862982,
+ "fields": {
+  "question": 268571,
+  "text": "central pulses",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862983,
+ "fields": {
+  "question": 268572,
+  "text": "Seizure",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862984,
+ "fields": {
+  "question": 268572,
+  "text": "Overdose",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862985,
+ "fields": {
+  "question": 268572,
+  "text": "Stroke",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862986,
+ "fields": {
+  "question": 268573,
+  "text": "laceration",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862987,
+ "fields": {
+  "question": 268573,
+  "text": "abrasion",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862988,
+ "fields": {
+  "question": 268573,
+  "text": "contusion",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862989,
+ "fields": {
+  "question": 268574,
+  "text": "radial pulse",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862990,
+ "fields": {
+  "question": 268574,
+  "text": "distal pulse",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862991,
+ "fields": {
+  "question": 268574,
+  "text": "central pulse",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862992,
+ "fields": {
+  "question": 268575,
+  "text": "hip",
+  "is_correct": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862993,
+ "fields": {
+  "question": 268575,
+  "text": "femur",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862994,
+ "fields": {
+  "question": 268575,
+  "text": "ankle",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862995,
+ "fields": {
+  "question": 268576,
+  "text": "normal",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862996,
+ "fields": {
+  "question": 268576,
+  "text": "prone",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862997,
+ "fields": {
+  "question": 268576,
+  "text": "supine",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862998,
+ "fields": {
+  "question": 268577,
+  "text": "dry",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 862999,
+ "fields": {
+  "question": 268577,
+  "text": "clean",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863000,
+ "fields": {
+  "question": 268577,
+  "text": "moist",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863001,
+ "fields": {
+  "question": 268578,
+  "text": "24",
+  "is_correct": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863002,
+ "fields": {
+  "question": 268578,
+  "text": "34",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863003,
+ "fields": {
+  "question": 268578,
+  "text": "44",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863004,
+ "fields": {
+  "question": 268579,
+  "text": "5-minutes",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863005,
+ "fields": {
+  "question": 268579,
+  "text": "2-minutes",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863006,
+ "fields": {
+  "question": 268579,
+  "text": "3-minutes",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863007,
+ "fields": {
+  "question": 268580,
+  "text": "universal",
+  "is_correct": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863008,
+ "fields": {
+  "question": 268580,
+  "text": "first",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863009,
+ "fields": {
+  "question": 268580,
+  "text": "main",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863010,
+ "fields": {
+  "question": 268581,
+  "text": "detailed-loop",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863011,
+ "fields": {
+  "question": 268581,
+  "text": "open-loop",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863012,
+ "fields": {
+  "question": 268581,
+  "text": "closed-loop",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863013,
+ "fields": {
+  "question": 268582,
+  "text": "Pocket mask",
+  "is_correct": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863014,
+ "fields": {
+  "question": 268582,
+  "text": "Hepa mask",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863015,
+ "fields": {
+  "question": 268582,
+  "text": "Bag mask",
   "is_correct": false,
   "sort_order": 2
  }

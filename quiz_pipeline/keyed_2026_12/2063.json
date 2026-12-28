@@ -1,0 +1,261 @@
+{
+ "source_pk": 2063,
+ "title": "First Aid Written Test",
+ "questions": [
+  {
+   "text": "______, hepatitis, and tetanus are commonly recommended immunization for health care providers.",
+   "choices": [
+    {
+     "text": "Pertussis",
+     "is_correct": false
+    },
+    {
+     "text": "Covid-19",
+     "is_correct": true
+    },
+    {
+     "text": "Flu",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Poor chest rise, ______ or bluish skin color or use of accessory muscles are signs of difficulty of breathing.",
+   "choices": [
+    {
+     "text": "moist",
+     "is_correct": false
+    },
+    {
+     "text": "normal",
+     "is_correct": false
+    },
+    {
+     "text": "pale",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "When assessing circulation for a responsive adult patient you should assess the ______ pulse.",
+   "choices": [
+    {
+     "text": "radial",
+     "is_correct": true
+    },
+    {
+     "text": "distal",
+     "is_correct": false
+    },
+    {
+     "text": "carotid",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Carotid and femoral are the two pulse points that are referred to as ______",
+   "choices": [
+    {
+     "text": "radial pulses",
+     "is_correct": false
+    },
+    {
+     "text": "distal pulses",
+     "is_correct": false
+    },
+    {
+     "text": "central pulses",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "______ is a medical emergency that is caused by a disruption of blood flow to the brain.",
+   "choices": [
+    {
+     "text": "Seizure",
+     "is_correct": false
+    },
+    {
+     "text": "Overdose",
+     "is_correct": false
+    },
+    {
+     "text": "Stroke",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "A wound where the top layers of skin have been scraped off, commonly seen in falls, can best be described as an ______.",
+   "choices": [
+    {
+     "text": "laceration",
+     "is_correct": false
+    },
+    {
+     "text": "abrasion",
+     "is_correct": true
+    },
+    {
+     "text": "contusion",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "When the ______ is absent is a situation where it would be appropriate to place an angulated extremity back into the anatomical position.",
+   "choices": [
+    {
+     "text": "radial pulse",
+     "is_correct": false
+    },
+    {
+     "text": "distal pulse",
+     "is_correct": true
+    },
+    {
+     "text": "central pulse",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "You are caring for a patient who has one leg that is shortened with the foot rotated to one side, these are likely signs of a possible dislocated ______",
+   "choices": [
+    {
+     "text": "hip",
+     "is_correct": true
+    },
+    {
+     "text": "femur",
+     "is_correct": false
+    },
+    {
+     "text": "ankle",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Your patient is unresponsive, lying prone on the floor after falling off a high ladder, the appropriate care for this patient would include using the log-roll maneuver to roll the patient into the ______ position",
+   "choices": [
+    {
+     "text": "normal",
+     "is_correct": false
+    },
+    {
+     "text": "prone",
+     "is_correct": false
+    },
+    {
+     "text": "supine",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The most appropriate care for an open abdominal injury is to cover the wound with a ______, sterile dressing.",
+   "choices": [
+    {
+     "text": "dry",
+     "is_correct": false
+    },
+    {
+     "text": "clean",
+     "is_correct": false
+    },
+    {
+     "text": "moist",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "You are triaging an adult patient who presents as unresponsive and breathing at a rate of ______, the patient should be triaged as immediate.",
+   "choices": [
+    {
+     "text": "24",
+     "is_correct": true
+    },
+    {
+     "text": "34",
+     "is_correct": false
+    },
+    {
+     "text": "44",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "When more rescuers arrive on scene you should assign tasks to other rescuers and rotate compressors every ______ or more frequently if needed to avoid fatigue.",
+   "choices": [
+    {
+     "text": "5-minutes",
+     "is_correct": false
+    },
+    {
+     "text": "2-minutes",
+     "is_correct": true
+    },
+    {
+     "text": "3-minutes",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Placing the pads on the victim’s bare chest is one of the ______ steps for operating an AED.",
+   "choices": [
+    {
+     "text": "universal",
+     "is_correct": true
+    },
+    {
+     "text": "first",
+     "is_correct": false
+    },
+    {
+     "text": "main",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The appropriate action to demonstrate ______ communication when the Team leader assigns you a task is to repeat back to the Team Leader that task assigned to you.",
+   "choices": [
+    {
+     "text": "detailed-loop",
+     "is_correct": false
+    },
+    {
+     "text": "open-loop",
+     "is_correct": false
+    },
+    {
+     "text": "closed-loop",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "______ is a handheld device consisting of a face mask with a one-way valve, the rescuer places it over a victim’s nose and mouth as a barrier device when giving rescue breaths during CPR.",
+   "choices": [
+    {
+     "text": "Pocket mask",
+     "is_correct": true
+    },
+    {
+     "text": "Hepa mask",
+     "is_correct": false
+    },
+    {
+     "text": "Bag mask",
+     "is_correct": false
+    }
+   ]
+  }
+ ]
+}
