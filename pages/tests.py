@@ -425,6 +425,32 @@ class PastProblemsPageTests(TestCase):
         self.assertContains(response, 'data-docs="docs-')
         self.assertContains(response, 'type="application/json"')
 
+    def test_events_and_written_tests_listed_in_standard_order(self):
+        # Entered backwards: the page order must not depend on sort_order.
+        contest = Competition.objects.create(name="Order Contest", year=2025)
+        problems = ["Coal Day 1 Field", "Coal Day 2 Field", "MNM Day 1 Field", "First Aid",
+                    "Bench", "Team Technician", "Preshift", "Written Tests"]
+        for n, title in enumerate(reversed(problems)):
+            written = CompetitionProblem.objects.create(
+                competition=contest, title=title, sort_order=n if 'Day' not in title else 90 + problems.index(title))
+            if title == "Written Tests":
+                tests = ["Coal Field Written Test", "MNM Field Written Test", "First Aid Written Test",
+                         "ProAir Written Test", "Technician Dräger BG4 Written Test",
+                         "BioPak 240R Written Test", "Technician iBrid MX6 Written Test",
+                         "Preshift Written Test", "Team Trainer Written Test"]
+                for m, test in enumerate(reversed(tests)):
+                    ProblemDocument.objects.create(problem=written, title=test, file='x.pdf', sort_order=m)
+            if title == "Bench":
+                for m, unit in enumerate(["BioPak 240R", "BG4", "ProAir"]):
+                    ProblemDocument.objects.create(problem=written, title=unit, file='x.pdf', sort_order=m)
+        response = self.client.get(reverse('past_problems'))
+        listed = next(c for g in response.context['year_groups'] for c in g['competitions']
+                      if c.pk == contest.pk).ordered_problems
+        self.assertEqual([p.title for p in listed], problems)
+        self.assertEqual([d['title'] for d in listed[-1].docs_data], tests)
+        bench = listed[problems.index("Bench")]
+        self.assertEqual([d['title'] for d in bench.docs_data], ["ProAir", "BG4", "BioPak 240R"])
+
 
 class PastContestsGateTests(TestCase):
     URLS = ('timbering_repository', 'ventilation_repository', 'coal_ventilation_repository')

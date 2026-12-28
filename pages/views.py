@@ -18,8 +18,8 @@ from calendar import Calendar, month_name, monthrange
 from functools import wraps
 from .models import (
     CalendarEvent, Competition, CompetitionProblem,
-    PROBLEM_CATEGORIES, categorize_problem,
-    WRITTEN_TEST_SUBJECTS, written_test_subjects,
+    PROBLEM_CATEGORIES, apparatus_order, categorize_problem,
+    WRITTEN_TEST_SUBJECTS, problem_order, written_test_order, written_test_subjects,
     InstructionGuide, CompetitionRuleDocument, PastRuleDocument, Scorecard,
     Quiz, BenchingApparatus, FirstAidResource, RopeRescueResource,
     ProblemDocument,
@@ -124,10 +124,18 @@ def past_problems(request):
         if competition.company_only:
             competition.company_label = company_label(competition)
             competition.email_hint = email_hint(competition)
-        for problem in competition.problems.all():
+        # Every contest lists its events, and its written tests, in one order.
+        competition.ordered_problems = sorted(
+            competition.problems.all(), key=lambda p: problem_order(p.title))
+        for problem in competition.ordered_problems:
             categories = categorize_problem(problem.title, competition.name)
             problem.category_csv = ' '.join(categories)
             is_written = 'written' in categories
+            documents = list(problem.documents.all())
+            if is_written:
+                documents.sort(key=lambda d: written_test_order(d.title))
+            elif 'bench' in categories:
+                documents.sort(key=lambda d: apparatus_order(d.title))
             quiz_by_doc_id = {
                 q.source_document_id: q.pk for q in problem.quizzes.all() if q.source_document_id
             }
@@ -137,7 +145,7 @@ def past_problems(request):
                     {'title': d.title, 'locked': True, 'unlock_url': unlock_url,
                      'company': competition.company_label,
                      'tests': written_test_subjects(d.title) if is_written else []}
-                    for d in problem.documents.all()
+                    for d in documents
                 ]
                 problem.docs_script_id = f'docs-{problem.pk}'
                 continue
@@ -150,7 +158,7 @@ def past_problems(request):
                     # Subjects for the "Written test" dropdown filter.
                     'tests': written_test_subjects(d.title) if is_written else [],
                 }
-                for d in problem.documents.all()
+                for d in documents
             ]
             problem.docs_script_id = f'docs-{problem.pk}'
 

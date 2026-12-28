@@ -284,16 +284,30 @@ def categorize_problem(title, competition_name=''):
     return [slug for slug in _CATEGORY_ORDER if slug in slugs]
 
 
-# Written-test subjects for the past-problems "Written test" dropdown, in
-# display order: (slug, label).
+def problem_order(title):
+    """Sort key that lists a competition's problems in PROBLEM_CATEGORIES order.
+    The event decides the place ("Coal Preshift" is a preshift problem) and coal
+    comes before MNM within it; a title naming no event ("Mine Rescue") is the
+    field problem. Sort stably, so sort_order still decides within an event."""
+    slugs = categorize_problem(title)
+    events = [s for s in slugs if s not in _TITLE_OR_COMP_KEYWORDS]
+    mine_type = 1 if 'mnm' in slugs and 'coal' not in slugs else 0
+    return (_CATEGORY_ORDER.index(events[0]) if events else 0, mine_type)
+
+
+# Written-test subjects, in display order: (slug, label). Used for the
+# past-problems "Written test" dropdown and to list each contest's tests. Same
+# order as PROBLEM_CATEGORIES, with Team Trainer at the end.
 WRITTEN_TEST_SUBJECTS = [
     ('field', 'Field'),
     ('first-aid', 'First Aid'),
-    ('team-trainer', 'Team Trainer'),
-    ('preshift', 'Preshift'),
     ('bench', 'Bench'),
     ('technician', 'Technician'),
+    ('preshift', 'Preshift'),
+    ('team-trainer', 'Team Trainer'),
 ]
+
+_SUBJECT_ORDER = [slug for slug, _ in WRITTEN_TEST_SUBJECTS]
 
 # Matched against a written-test file's title in this order; the first hit is
 # its subject, so an answer key ("First Aid Written Test Answers") lands with
@@ -318,6 +332,31 @@ def written_test_subjects(title):
         if any(k in text for k in keywords):
             return [slug]
     return []
+
+
+def apparatus_order(title):
+    """Sort key that lists bench files ProAir, BG4, BioPak 240R, then 240S. A
+    title that names no apparatus ("Post 7 Bugs") ranks with the 240R, so it
+    keeps its place beside that contest's 240R files."""
+    text = (title or '').lower()
+    if 'proair' in text or 'pro air' in text:
+        return 0
+    if any(k in text for k in ('bg4', 'bg-4', 'dräger', 'drager', 'draeger')):
+        return 1
+    return 3 if '240s' in text else 2
+
+
+def written_test_order(title):
+    """Sort key that lists written tests in WRITTEN_TEST_SUBJECTS order, coal
+    before MNM within a subject and bench tests by apparatus. A title that
+    names no subject goes with the field tests. Sort stably, so sort_order
+    still decides the rest."""
+    subjects = written_test_subjects(title)
+    return (
+        _SUBJECT_ORDER.index(subjects[0]) if subjects else 0,
+        apparatus_order(title) if subjects == ['bench'] else 0,
+        problem_order(title)[1],
+    )
 
 
 class CompetitionProblem(models.Model):
