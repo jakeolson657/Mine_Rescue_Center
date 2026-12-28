@@ -379,7 +379,7 @@ def bench_trainer_name(request):
 
 @trainer_preview
 def timbering_tutorial(request):
-    return render(request, 'timbering/tutorial.html', {'past_contests_open': not _past_contests_closed(request)})
+    return render(request, 'timbering/tutorial.html', {'past_contests_open': PAST_CONTESTS_OPEN})
 
 
 @trainer_preview
@@ -401,14 +401,11 @@ def _timbering_archive(request):
     )
 
 
-# Past-contest maps stay closed to the public until the tutorials and
-# worksheets are finished. Staff who can see the trainers (TRAINER_EMAILS) can
-# still open them. Set True to open them to everyone who can see the trainers.
+# Past-contest maps are turned off for every account, staff included, until the
+# rest of the timbering and ventilation work is finished. The pages, map data
+# and images are all kept: set this True to turn them back on (for the accounts
+# that can see the trainers).
 PAST_CONTESTS_OPEN = False
-
-
-def _past_contests_closed(request):
-    return not (PAST_CONTESTS_OPEN or request.user.is_staff)
 
 
 def _coming_soon(request, heading, anchor, tutorial, worksheet):
@@ -429,7 +426,7 @@ def _ventilation_soon(request, v):
 
 @trainer_preview
 def timbering_repository(request):
-    if _past_contests_closed(request):
+    if not PAST_CONTESTS_OPEN:
         return _timbering_soon(request)
     problems = sorted(
         _timbering_archive(request),
@@ -445,7 +442,7 @@ def timbering_repository(request):
 
 @trainer_preview
 def timbering_map(request, pk):
-    if _past_contests_closed(request):
+    if not PAST_CONTESTS_OPEN:
         return _timbering_soon(request)
     problem = get_object_or_404(_timbering_archive(request), pk=pk)
     docs = {d.pk: d for d in problem.documents.all() if d.file}
@@ -475,7 +472,7 @@ def ventilation_tutorial(request, kind='mnm'):
     return render(request, template, {
         'v': v, 'worksheet_count': len(ventilation.worksheet_problems(kind)),
         'rules_doc': CompetitionRuleDocument.objects.filter(file__contains=v['rules']).first(),
-        'past_contests_open': not _past_contests_closed(request),
+        'past_contests_open': PAST_CONTESTS_OPEN,
     })
 
 
@@ -484,7 +481,7 @@ def ventilation_worksheet(request, kind='mnm'):
     return render(request, 'ventilation/worksheet.html', {
         'v': ventilation.SETS[kind],
         'problems': ventilation.worksheet_problems(kind),
-        'past_contests_open': not _past_contests_closed(request),
+        'past_contests_open': PAST_CONTESTS_OPEN,
     })
 
 
@@ -499,7 +496,7 @@ def _ventilation_archive(request, kind='mnm'):
 
 @trainer_preview
 def ventilation_repository(request, kind='mnm'):
-    if _past_contests_closed(request):
+    if not PAST_CONTESTS_OPEN:
         return _ventilation_soon(request, ventilation.SETS[kind])
     problems = sorted(
         _ventilation_archive(request, kind),
@@ -511,7 +508,7 @@ def ventilation_repository(request, kind='mnm'):
 @trainer_preview
 def ventilation_map(request, pk, kind='mnm'):
     v = ventilation.SETS[kind]
-    if _past_contests_closed(request):
+    if not PAST_CONTESTS_OPEN:
         return _ventilation_soon(request, v)
     problem = get_object_or_404(_ventilation_archive(request, kind), pk=pk)
     docs = {d.pk: d for d in problem.documents.all() if d.file}
@@ -558,7 +555,7 @@ def training_resources(request):
         'rope_rescue_resources': RopeRescueResource.objects.all(),
         'benching_apparatus': benching_apparatus,
         'show_underground': can_see_trainers(request),
-        'past_contests_open': not _past_contests_closed(request),
+        'past_contests_open': PAST_CONTESTS_OPEN,
         'timbering_map_count': _timbering_archive(request).count(),
         'timbering_worksheet_count': len(worksheet_problems()),
         'ventilation_map_count': _ventilation_archive(request).count(),

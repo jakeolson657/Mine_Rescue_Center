@@ -429,9 +429,12 @@ class PastProblemsPageTests(TestCase):
 class PastContestsGateTests(TestCase):
     URLS = ('timbering_repository', 'ventilation_repository', 'coal_ventilation_repository')
 
-    def test_closed_to_non_staff(self):
+    def setUp(self):
+        # Even a superuser who can see the trainers.
         from django.contrib.auth.models import User
-        self.client.force_login(User.objects.create_user('tester', 'jwsh359@gmail.com'))
+        self.client.force_login(User.objects.create_superuser('admin', 'info@minerescuecenter.com'))
+
+    def test_closed_to_everyone(self):
         for name in self.URLS:
             page = self.client.get(reverse(name))
             self.assertContains(page, 'Coming soon', msg_prefix=name)
@@ -443,9 +446,8 @@ class PastContestsGateTests(TestCase):
         for name in self.URLS:
             self.assertNotContains(training, reverse(name) + '"')
 
-    def test_staff_can_still_open_them(self):
-        from django.contrib.auth.models import User
-        self.client.force_login(User.objects.create_user('staff', 'info@minerescuecenter.com', is_staff=True))
+    @mock.patch('pages.views.PAST_CONTESTS_OPEN', True)
+    def test_switch_turns_them_back_on(self):
         for name in self.URLS:
             self.assertNotContains(self.client.get(reverse(name)), 'Coming soon', msg_prefix=name)
         self.assertContains(self.client.get(reverse('training_resources')), reverse('timbering_repository') + '"')
@@ -491,9 +493,8 @@ class TrainerPreviewTests(TestCase):
 
 class TimberingTests(TestCase):
     def setUp(self):
-        # The past-contest pages are behind a staff-only gate for now.
         from django.contrib.auth.models import User
-        self.client.force_login(User.objects.create_user('staff', 'info@minerescuecenter.com', is_staff=True))
+        self.client.force_login(User.objects.create_user('tester', 'info@minerescuecenter.com'))
 
     def test_pages_load(self):
         for name in ('training_resources', 'timbering_tutorial', 'timbering_worksheet',
@@ -507,6 +508,7 @@ class TimberingTests(TestCase):
             self.assertTrue(p['solution'], p['title'])
             self.assertTrue(p['dims'], p['title'])
 
+    @mock.patch('pages.views.PAST_CONTESTS_OPEN', True)
     def test_map_only_opens_for_listed_problems(self):
         competition = Competition.objects.create(name='Test Contest', year=2026)
         problem = CompetitionProblem.objects.create(competition=competition, title='MNM Field')
@@ -525,7 +527,7 @@ class TimberingTests(TestCase):
 class VentilationTests(TestCase):
     def setUp(self):
         from django.contrib.auth.models import User
-        self.client.force_login(User.objects.create_user('staff', 'info@minerescuecenter.com', is_staff=True))
+        self.client.force_login(User.objects.create_user('tester', 'info@minerescuecenter.com'))
 
     def test_pages_load(self):
         for kind in ('', 'coal_'):
@@ -585,6 +587,7 @@ class VentilationTests(TestCase):
                 self.assertTrue(p['learn'], p['title'])
                 self.assertLessEqual(set(p['learn']), set(sections), p['title'])
 
+    @mock.patch('pages.views.PAST_CONTESTS_OPEN', True)
     def test_coal_map_uses_coal_images(self):
         competition = Competition.objects.create(name='Test Contest', year=2026)
         problem = CompetitionProblem.objects.create(competition=competition, title='Coal Field')
