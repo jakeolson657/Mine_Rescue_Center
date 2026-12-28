@@ -135,9 +135,9 @@
     @media (min-width: 820px), (min-width: 560px) and (orientation: landscape) {
         .quiz-qblock.has-figure {
             display: grid;
-            grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
             grid-template-rows: auto 1fr;
-            grid-template-areas: "figure question" "figure choices";
+            grid-template-areas: "question figure" "choices figure";
             column-gap: 22px;
         }
         .has-figure .quiz-question { grid-area: question; }
