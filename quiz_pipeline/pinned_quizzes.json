@@ -1888,5 +1888,361 @@
     ]
    }
   ]
+ },
+ {
+  "source_pk": 1787,
+  "title": "BioPak 240R Written Test",
+  "questions": [
+   {
+    "text": "MSHA approved for use with one of the following ______ batteries only: Energizer 522 and Duracell MN 1604",
+    "choices": [
+     {
+      "text": "CR-2025",
+      "is_correct": false
+     },
+     {
+      "text": "9-Volt",
+      "is_correct": true
+     },
+     {
+      "text": "12-Volt",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Moisture control sponges must be installed _______ when pre-packing the BioPak",
+    "choices": [
+     {
+      "text": "wet",
+      "is_correct": false
+     },
+     {
+      "text": "dry",
+      "is_correct": true
+     },
+     {
+      "text": "damp",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "If the ______ magnetic wiper is utilized soak both chamois surfaces of the wiper pieces with water",
+    "choices": [
+     {
+      "text": "optional",
+      "is_correct": true
+     },
+     {
+      "text": "required",
+      "is_correct": false
+     },
+     {
+      "text": "moisture",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "The BioPak breathing chamber has a Tidal Volume greater than ______ liters",
+    "choices": [
+     {
+      "text": "4",
+      "is_correct": false
+     },
+     {
+      "text": "5",
+      "is_correct": false
+     },
+     {
+      "text": "6",
+      "is_correct": true
+     }
+    ]
+   },
+   {
+    "text": "BioPak weight fully charged is ______ Pounds",
+    "choices": [
+     {
+      "text": "33",
+      "is_correct": false
+     },
+     {
+      "text": "34",
+      "is_correct": true
+     },
+     {
+      "text": "35",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "During an alarm test the LED indication should turn to a flashing red with a horn sounding when the pressure gauge reads between ________ psi",
+    "choices": [
+     {
+      "text": "550-1000",
+      "is_correct": false
+     },
+     {
+      "text": "650-1000",
+      "is_correct": true
+     },
+     {
+      "text": "750-1000",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Claustrophobia or Anxiety when wearing a SCBA ______ _______ or prevent the use of the BioPak 240 Revolution",
+    "choices": [
+     {
+      "text": "will stop",
+      "is_correct": false
+     },
+     {
+      "text": "should stop",
+      "is_correct": false
+     },
+     {
+      "text": "could limit",
+      "is_correct": true
+     }
+    ]
+   },
+   {
+    "text": "The _______ gauge is protected against sudden loss of oxygen in the event of the gauge line severing by a manual disconnect located at the gauge pass through point of the housing",
+    "choices": [
+     {
+      "text": "pressure",
+      "is_correct": true
+     },
+     {
+      "text": "exterior",
+      "is_correct": false
+     },
+     {
+      "text": "oxygen",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "A foreign gas may cause cylinder _______",
+    "choices": [
+     {
+      "text": "corrosion",
+      "is_correct": true
+     },
+     {
+      "text": "deterioration",
+      "is_correct": false
+     },
+     {
+      "text": "failure",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Always handle oxygen cylinders _______ _______ to prevent damage",
+    "choices": [
+     {
+      "text": "with care",
+      "is_correct": true
+     },
+     {
+      "text": "in containers",
+      "is_correct": false
+     },
+     {
+      "text": "as required",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Part 2: Demand ______ Tube",
+    "image_rel": "quiz_images/2026_post6_written_tests_240r_and_parts_answers_p3.png",
+    "choices": [
+     {
+      "text": "Feed",
+      "is_correct": true
+     },
+     {
+      "text": "Line",
+      "is_correct": false
+     },
+     {
+      "text": "Hose",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Part 6: ______ Add Fitting",
+    "image_rel": "quiz_images/2026_post6_written_tests_240r_and_parts_answers_p3.png",
+    "choices": [
+     {
+      "text": "Demand",
+      "is_correct": false
+     },
+     {
+      "text": "Constant",
+      "is_correct": true
+     },
+     {
+      "text": "Flow",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Part 9: ______ Add Fitting",
+    "image_rel": "quiz_images/2026_post6_written_tests_240r_and_parts_answers_p3.png",
+    "choices": [
+     {
+      "text": "Demand",
+      "is_correct": true
+     },
+     {
+      "text": "Flow",
+      "is_correct": false
+     },
+     {
+      "text": "Constant",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Part 11: Demand Valve ______",
+    "image_rel": "quiz_images/2026_post6_written_tests_240r_and_parts_answers_p3.png",
+    "choices": [
+     {
+      "text": "Bushing",
+      "is_correct": false
+     },
+     {
+      "text": "Hose",
+      "is_correct": false
+     },
+     {
+      "text": "Gasket",
+      "is_correct": true
+     }
+    ]
+   },
+   {
+    "text": "Part 14: ______ Diaphragm",
+    "image_rel": "quiz_images/2026_post6_written_tests_240r_and_parts_answers_p3.png",
+    "choices": [
+     {
+      "text": "Pliable",
+      "is_correct": false
+     },
+     {
+      "text": "Flexible",
+      "is_correct": true
+     },
+     {
+      "text": "Breathing",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Part 1: Manifold Block w/ ______ Switch",
+    "image_rel": "quiz_images/2026_post6_written_tests_240r_and_parts_answers_p4.png",
+    "choices": [
+     {
+      "text": "Pressure",
+      "is_correct": true
+     },
+     {
+      "text": "Flow",
+      "is_correct": false
+     },
+     {
+      "text": "Add",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Part 2: Constant ______ Flow Restrictor Assembly",
+    "image_rel": "quiz_images/2026_post6_written_tests_240r_and_parts_answers_p4.png",
+    "choices": [
+     {
+      "text": "Pressure",
+      "is_correct": false
+     },
+     {
+      "text": "Flow",
+      "is_correct": false
+     },
+     {
+      "text": "Add",
+      "is_correct": true
+     }
+    ]
+   },
+   {
+    "text": "Part 3: ______ Elbow Fitting",
+    "image_rel": "quiz_images/2026_post6_written_tests_240r_and_parts_answers_p4.png",
+    "choices": [
+     {
+      "text": "Angle",
+      "is_correct": false
+     },
+     {
+      "text": "Swivel",
+      "is_correct": true
+     },
+     {
+      "text": "Connection",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Part 3: Valve ______",
+    "image_rel": "quiz_images/2026_post6_written_tests_240r_and_parts_answers_p5.png",
+    "choices": [
+     {
+      "text": "Collar",
+      "is_correct": true
+     },
+     {
+      "text": "Stem",
+      "is_correct": false
+     },
+     {
+      "text": "Connector",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Part 4: ______ O-Ring",
+    "image_rel": "quiz_images/2026_post6_written_tests_240r_and_parts_answers_p5.png",
+    "choices": [
+     {
+      "text": "External",
+      "is_correct": false
+     },
+     {
+      "text": "Inner",
+      "is_correct": false
+     },
+     {
+      "text": "Interior",
+      "is_correct": true
+     }
+    ]
+   }
+  ]
  }
 ]
