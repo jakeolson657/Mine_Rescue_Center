@@ -10,7 +10,6 @@ Writes pages/static/pages/bench/bg4/3d/<model>.glb for each good part and
 Transforms are baked into the vertices and Unity's left-handed axes are mirrored into
 glTF's right-handed ones, so each file is a flat list of textured triangle meshes.
 """
-import io
 import json
 import struct
 import sys
@@ -18,7 +17,6 @@ from pathlib import Path
 
 import numpy as np
 import UnityPy
-from PIL import Image
 from UnityPy.helpers.MeshHelper import MeshHandler
 
 OUT = Path(__file__).resolve().parent.parent / 'pages' / 'static' / 'pages' / 'bench' / 'bg4' / '3d'

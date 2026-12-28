@@ -557,12 +557,6 @@ def training_resources(request):
         'benching_apparatus': benching_apparatus,
         'show_underground': can_see_trainers(request),
         'past_contests_open': PAST_CONTESTS_OPEN,
-        'timbering_map_count': _timbering_archive(request).count(),
-        'timbering_worksheet_count': len(worksheet_problems()),
-        'ventilation_map_count': _ventilation_archive(request).count(),
-        'ventilation_worksheet_count': len(ventilation.worksheet_problems()),
-        'coal_ventilation_map_count': _ventilation_archive(request, 'coal').count(),
-        'coal_ventilation_worksheet_count': len(ventilation.worksheet_problems('coal')),
     })
 
 

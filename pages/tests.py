@@ -675,7 +675,6 @@ class BenchTrainerTests(TestCase):
         self.assertEqual(self.client.get(url).status_code, 200)
 
     def test_benchman_name_saves_to_a_signed_in_account(self):
-        from django.contrib.auth import get_user_model
         from forum.models import profile_for
         url = reverse('bench_trainer_name')
         self.assertEqual(self.client.post(url, {'name': 'Pat'}).status_code, 403)

@@ -13,7 +13,6 @@ Images go to media/training/{name}/maps-hd/{doc}-{page}.webp, listed by
 pages/{name}_repository.json (media is not in git, so copy that folder to the
 server). Existing images are kept.
 """
-import io
 import json
 import os
 import sys
