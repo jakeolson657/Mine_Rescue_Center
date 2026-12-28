@@ -176,6 +176,7 @@ PRIVATE_MEDIA_ROOT = BASE_DIR / 'private_media'
 COMPANY_FILE_ACCESS_EMAILS = {
     'info@minerescuecenter.com',
     'jakeolson44557@gmail.com',
+    'jwsh359@gmail.com',
 }
 
 
