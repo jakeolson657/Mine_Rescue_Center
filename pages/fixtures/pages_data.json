@@ -45813,9 +45813,9 @@
  "pk": 2059,
  "fields": {
   "problem": 1025,
-  "title": "Day 1 Written Test",
-  "file": "problems/2026_national_Written_Tests_26_Nationals_Day_1_Written.pdf",
-  "answer_key": "",
+  "title": "Coal Day 1 Written Test",
+  "file": "problems/2026_National_Mine_Rescue_Contest_Coal_Day_1_Written_Test.pdf",
+  "answer_key": "problems/2026_National_Mine_Rescue_Contest_Coal_Day_1_Written_Test_Key.pdf",
   "sort_order": 10,
   "uploaded_at": "2026-09-04T21:12:22.287Z"
  }
@@ -45825,9 +45825,9 @@
  "pk": 2060,
  "fields": {
   "problem": 1025,
-  "title": "Day 2 Written Test",
-  "file": "problems/2026_national_Written_Tests_26_Nationals_Day_2_Written.pdf",
-  "answer_key": "",
+  "title": "Coal Day 2 Written Test",
+  "file": "problems/2026_National_Mine_Rescue_Contest_Coal_Day_2_Written_Test.pdf",
+  "answer_key": "problems/2026_National_Mine_Rescue_Contest_Coal_Day_2_Written_Test_Key.pdf",
   "sort_order": 20,
   "uploaded_at": "2026-09-04T21:12:22.297Z"
  }
@@ -53078,6 +53078,28 @@
   "source_document": 2063,
   "sort_order": 90,
   "created_at": "2026-12-28T06:06:54.976Z"
+ }
+},
+{
+ "model": "pages.quiz",
+ "pk": 5603,
+ "fields": {
+  "problem": 1025,
+  "title": "Coal Day 1 Written Test",
+  "source_document": 2059,
+  "sort_order": 90,
+  "created_at": "2026-12-28T06:18:19.430Z"
+ }
+},
+{
+ "model": "pages.quiz",
+ "pk": 5604,
+ "fields": {
+  "problem": 1025,
+  "title": "Coal Day 2 Written Test",
+  "source_document": 2060,
+  "sort_order": 90,
+  "created_at": "2026-12-28T06:18:21.113Z"
  }
 },
 {
@@ -135728,6 +135750,176 @@
   "text": "______ is a handheld device consisting of a face mask with a one-way valve, the rescuer places it over a victim’s nose and mouth as a barrier device when giving rescue breaths during CPR.",
   "image": "",
   "sort_order": 14
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268583,
+ "fields": {
+  "quiz": 5603,
+  "text": "Specific ______ is the weight of a gas compared to an equal volume of normal air under the same temperature and pressure.",
+  "image": "",
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268584,
+ "fields": {
+  "quiz": 5603,
+  "text": "In potentially explosive atmospheres, nonsparking tools, nails, and ______ should be used.",
+  "image": "",
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268585,
+ "fields": {
+  "quiz": 5603,
+  "text": "Under no circumstances should ventilation be altered without orders to do so from the ______.",
+  "image": "",
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268586,
+ "fields": {
+  "quiz": 5603,
+  "text": "Electrical fires are “______” fires.",
+  "image": "",
+  "sort_order": 3
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268587,
+ "fields": {
+  "quiz": 5603,
+  "text": "The ______ for Carbon Monoxide is 50 ppm.",
+  "image": "",
+  "sort_order": 4
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268588,
+ "fields": {
+  "quiz": 5603,
+  "text": "After a fire has been sealed, it is recommended to wait ______ hours before making the initial visit to the seals.",
+  "image": "",
+  "sort_order": 5
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268589,
+ "fields": {
+  "quiz": 5603,
+  "text": "______ foam is an effective sealant when used around the perimeter of a seal.",
+  "image": "",
+  "sort_order": 6
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268590,
+ "fields": {
+  "quiz": 5603,
+  "text": "High volatile coal burns much ______ than low or medium volatile coal.",
+  "image": "",
+  "sort_order": 7
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268591,
+ "fields": {
+  "quiz": 5603,
+  "text": "A team is a unit made up of ______ working toward a common goal.",
+  "image": "",
+  "sort_order": 8
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268592,
+ "fields": {
+  "quiz": 5603,
+  "text": "Nitrogen has no ______.",
+  "image": "",
+  "sort_order": 9
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268593,
+ "fields": {
+  "quiz": 5604,
+  "text": "Permanent seals should be well hitched in the roof, floor, and ribs to make them as ______ as possible.",
+  "image": "",
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268594,
+ "fields": {
+  "quiz": 5604,
+  "text": "The ______ priority of rescue and recovery operations is the rescue of survivors.",
+  "image": "",
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268595,
+ "fields": {
+  "quiz": 5604,
+  "text": "Breathing air containing 10 percent ______ causes violent panting and can lead to death.",
+  "image": "",
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268596,
+ "fields": {
+  "quiz": 5604,
+  "text": "Continual exposure to ______ may dull the sense of smell.",
+  "image": "",
+  "sort_order": 3
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268597,
+ "fields": {
+  "quiz": 5604,
+  "text": "Only detectors and ______ can positively identify a gas.",
+  "image": "",
+  "sort_order": 4
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268598,
+ "fields": {
+  "quiz": 5604,
+  "text": "When survivors are located, their location, identities, and condition should be reported immediately to the ______.",
+  "image": "",
+  "sort_order": 5
+ }
+},
+{
+ "model": "pages.quizquestion",
+ "pk": 268599,
+ "fields": {
+  "quiz": 5604,
+  "text": "The IDLH of Nitrogen Dioxide is ______ ppm.",
+  "image": "",
+  "sort_order": 6
  }
 },
 {
@@ -400036,6 +400228,516 @@
  "fields": {
   "question": 268582,
   "text": "Bag mask",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863016,
+ "fields": {
+  "question": 268583,
+  "text": "weight",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863017,
+ "fields": {
+  "question": 268583,
+  "text": "gravity",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863018,
+ "fields": {
+  "question": 268583,
+  "text": "mass",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863019,
+ "fields": {
+  "question": 268584,
+  "text": "spads",
+  "is_correct": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863020,
+ "fields": {
+  "question": 268584,
+  "text": "hammers",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863021,
+ "fields": {
+  "question": 268584,
+  "text": "pipe",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863022,
+ "fields": {
+  "question": 268585,
+  "text": "briefing officer",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863023,
+ "fields": {
+  "question": 268585,
+  "text": "mine manager",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863024,
+ "fields": {
+  "question": 268585,
+  "text": "command center",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863025,
+ "fields": {
+  "question": 268586,
+  "text": "Class B",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863026,
+ "fields": {
+  "question": 268586,
+  "text": "Class C",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863027,
+ "fields": {
+  "question": 268586,
+  "text": "Class A",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863028,
+ "fields": {
+  "question": 268587,
+  "text": "TWA-TLV",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863029,
+ "fields": {
+  "question": 268587,
+  "text": "TLV-TWA",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863030,
+ "fields": {
+  "question": 268587,
+  "text": "TLV-TAW",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863031,
+ "fields": {
+  "question": 268588,
+  "text": "24",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863032,
+ "fields": {
+  "question": 268588,
+  "text": "48",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863033,
+ "fields": {
+  "question": 268588,
+  "text": "72",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863034,
+ "fields": {
+  "question": 268589,
+  "text": "Urethane",
+  "is_correct": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863035,
+ "fields": {
+  "question": 268589,
+  "text": "Polyurethane",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863036,
+ "fields": {
+  "question": 268589,
+  "text": "Ventilation",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863037,
+ "fields": {
+  "question": 268590,
+  "text": "hotter",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863038,
+ "fields": {
+  "question": 268590,
+  "text": "faster",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863039,
+ "fields": {
+  "question": 268590,
+  "text": "longer",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863040,
+ "fields": {
+  "question": 268591,
+  "text": "people",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863041,
+ "fields": {
+  "question": 268591,
+  "text": "miners",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863042,
+ "fields": {
+  "question": 268591,
+  "text": "individuals",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863043,
+ "fields": {
+  "question": 268592,
+  "text": "smell",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863044,
+ "fields": {
+  "question": 268592,
+  "text": "odor",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863045,
+ "fields": {
+  "question": 268592,
+  "text": "taste",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863046,
+ "fields": {
+  "question": 268593,
+  "text": "strong",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863047,
+ "fields": {
+  "question": 268593,
+  "text": "airtight",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863048,
+ "fields": {
+  "question": 268593,
+  "text": "substantial",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863049,
+ "fields": {
+  "question": 268594,
+  "text": "primary",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863050,
+ "fields": {
+  "question": 268594,
+  "text": "first",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863051,
+ "fields": {
+  "question": 268594,
+  "text": "second",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863052,
+ "fields": {
+  "question": 268595,
+  "text": "carbon dioxide",
+  "is_correct": true,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863053,
+ "fields": {
+  "question": 268595,
+  "text": "carbon monoxide",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863054,
+ "fields": {
+  "question": 268595,
+  "text": "sulfur dioxide",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863055,
+ "fields": {
+  "question": 268596,
+  "text": "low oxygen",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863056,
+ "fields": {
+  "question": 268596,
+  "text": "carbon dioxide",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863057,
+ "fields": {
+  "question": 268596,
+  "text": "hydrogen sulfide",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863058,
+ "fields": {
+  "question": 268597,
+  "text": "laboratory analysis",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863059,
+ "fields": {
+  "question": 268597,
+  "text": "chemical analysis",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863060,
+ "fields": {
+  "question": 268597,
+  "text": "gas chromatography",
+  "is_correct": false,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863061,
+ "fields": {
+  "question": 268598,
+  "text": "briefing officer",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863062,
+ "fields": {
+  "question": 268598,
+  "text": "mine manager",
+  "is_correct": false,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863063,
+ "fields": {
+  "question": 268598,
+  "text": "command center",
+  "is_correct": true,
+  "sort_order": 2
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863064,
+ "fields": {
+  "question": 268599,
+  "text": "10",
+  "is_correct": false,
+  "sort_order": 0
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863065,
+ "fields": {
+  "question": 268599,
+  "text": "20",
+  "is_correct": true,
+  "sort_order": 1
+ }
+},
+{
+ "model": "pages.quizchoice",
+ "pk": 863066,
+ "fields": {
+  "question": 268599,
+  "text": "30",
   "is_correct": false,
   "sort_order": 2
  }

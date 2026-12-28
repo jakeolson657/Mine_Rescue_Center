@@ -1,0 +1,176 @@
+{
+ "source_pk": 2059,
+ "title": "Coal Day 1 Written Test",
+ "questions": [
+  {
+   "text": "Specific ______ is the weight of a gas compared to an equal volume of normal air under the same temperature and pressure.",
+   "choices": [
+    {
+     "text": "weight",
+     "is_correct": false
+    },
+    {
+     "text": "gravity",
+     "is_correct": true
+    },
+    {
+     "text": "mass",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "In potentially explosive atmospheres, nonsparking tools, nails, and ______ should be used.",
+   "choices": [
+    {
+     "text": "spads",
+     "is_correct": true
+    },
+    {
+     "text": "hammers",
+     "is_correct": false
+    },
+    {
+     "text": "pipe",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Under no circumstances should ventilation be altered without orders to do so from the ______.",
+   "choices": [
+    {
+     "text": "briefing officer",
+     "is_correct": false
+    },
+    {
+     "text": "mine manager",
+     "is_correct": false
+    },
+    {
+     "text": "command center",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Electrical fires are “______” fires.",
+   "choices": [
+    {
+     "text": "Class B",
+     "is_correct": false
+    },
+    {
+     "text": "Class C",
+     "is_correct": true
+    },
+    {
+     "text": "Class A",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The ______ for Carbon Monoxide is 50 ppm.",
+   "choices": [
+    {
+     "text": "TWA-TLV",
+     "is_correct": false
+    },
+    {
+     "text": "TLV-TWA",
+     "is_correct": true
+    },
+    {
+     "text": "TLV-TAW",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "After a fire has been sealed, it is recommended to wait ______ hours before making the initial visit to the seals.",
+   "choices": [
+    {
+     "text": "24",
+     "is_correct": false
+    },
+    {
+     "text": "48",
+     "is_correct": false
+    },
+    {
+     "text": "72",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "______ foam is an effective sealant when used around the perimeter of a seal.",
+   "choices": [
+    {
+     "text": "Urethane",
+     "is_correct": true
+    },
+    {
+     "text": "Polyurethane",
+     "is_correct": false
+    },
+    {
+     "text": "Ventilation",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "High volatile coal burns much ______ than low or medium volatile coal.",
+   "choices": [
+    {
+     "text": "hotter",
+     "is_correct": false
+    },
+    {
+     "text": "faster",
+     "is_correct": true
+    },
+    {
+     "text": "longer",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A team is a unit made up of ______ working toward a common goal.",
+   "choices": [
+    {
+     "text": "people",
+     "is_correct": false
+    },
+    {
+     "text": "miners",
+     "is_correct": false
+    },
+    {
+     "text": "individuals",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Nitrogen has no ______.",
+   "choices": [
+    {
+     "text": "smell",
+     "is_correct": false
+    },
+    {
+     "text": "odor",
+     "is_correct": false
+    },
+    {
+     "text": "taste",
+     "is_correct": true
+    }
+   ]
+  }
+ ]
+}

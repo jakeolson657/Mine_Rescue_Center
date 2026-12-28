@@ -1,0 +1,125 @@
+{
+ "source_pk": 2060,
+ "title": "Coal Day 2 Written Test",
+ "questions": [
+  {
+   "text": "Permanent seals should be well hitched in the roof, floor, and ribs to make them as ______ as possible.",
+   "choices": [
+    {
+     "text": "strong",
+     "is_correct": false
+    },
+    {
+     "text": "airtight",
+     "is_correct": true
+    },
+    {
+     "text": "substantial",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The ______ priority of rescue and recovery operations is the rescue of survivors.",
+   "choices": [
+    {
+     "text": "primary",
+     "is_correct": false
+    },
+    {
+     "text": "first",
+     "is_correct": false
+    },
+    {
+     "text": "second",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Breathing air containing 10 percent ______ causes violent panting and can lead to death.",
+   "choices": [
+    {
+     "text": "carbon dioxide",
+     "is_correct": true
+    },
+    {
+     "text": "carbon monoxide",
+     "is_correct": false
+    },
+    {
+     "text": "sulfur dioxide",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Continual exposure to ______ may dull the sense of smell.",
+   "choices": [
+    {
+     "text": "low oxygen",
+     "is_correct": false
+    },
+    {
+     "text": "carbon dioxide",
+     "is_correct": false
+    },
+    {
+     "text": "hydrogen sulfide",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Only detectors and ______ can positively identify a gas.",
+   "choices": [
+    {
+     "text": "laboratory analysis",
+     "is_correct": false
+    },
+    {
+     "text": "chemical analysis",
+     "is_correct": true
+    },
+    {
+     "text": "gas chromatography",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "When survivors are located, their location, identities, and condition should be reported immediately to the ______.",
+   "choices": [
+    {
+     "text": "briefing officer",
+     "is_correct": false
+    },
+    {
+     "text": "mine manager",
+     "is_correct": false
+    },
+    {
+     "text": "command center",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The IDLH of Nitrogen Dioxide is ______ ppm.",
+   "choices": [
+    {
+     "text": "10",
+     "is_correct": false
+    },
+    {
+     "text": "20",
+     "is_correct": true
+    },
+    {
+     "text": "30",
+     "is_correct": false
+    }
+   ]
+  }
+ ]
+}

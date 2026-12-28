@@ -43,8 +43,8 @@ PROBLEMS = [
         ("Field", "26 Nationals Day 2.pdf", 10),
     ]),
     ("Written Tests", 30, [
-        ("Day 1 Written Test", "26 Nationals Day 1 Written.pdf", 10),
-        ("Day 2 Written Test", "26 Nationals Day 2 Written.pdf", 20),
+        ("Coal Day 1 Written Test", "26 Nationals Day 1 Written.pdf", 10),
+        ("Coal Day 2 Written Test", "26 Nationals Day 2 Written.pdf", 20),
     ]),
 ]
 
