@@ -210,3 +210,31 @@ to push it up, re-export the fixture locally and reload it on the server:
 New media added locally must be re-uploaded (step 9). Beware: `loaddata` of the
 `pages` app overwrites those rows with the fixture's version, so pick **one**
 place (server admin **or** local) as your source of truth for content.
+
+## Backups and restoring
+
+Hetzner's own server backups are on (since 2026-12-27). They copy the whole
+server once a day (database, media, private media, `.env`, Caddy) and keep the
+last 7. They are listed on the server's **Backups** tab in the Hetzner console.
+There is no other scheduled backup. The backups belong to the server, so
+deleting the server deletes them too.
+
+**Before a risky change** to live data, make a one-off copy of the database:
+```bash
+# as mine, in /srv/mine-rescue
+./venv/bin/python -c "import sqlite3; sqlite3.connect('db.sqlite3').backup(sqlite3.connect('db_before_CHANGE.sqlite3'))"
+chmod 600 db_before_CHANGE.sqlite3
+```
+
+**To restore the whole server** from a backup: Hetzner console -> the server ->
+**Backups** -> pick a day -> restore/rebuild from it. This replaces everything
+on the server, so posts, accounts and uploads made after that backup are lost.
+If the server still runs, save a copy of the current `db.sqlite3` to another
+machine first. Afterwards:
+```bash
+# as root:
+systemctl is-active mine-rescue caddy
+# locally, to bring the code back up to date:
+bash deploy/deploy.sh
+```
+Then go through step 12 (Verify).
