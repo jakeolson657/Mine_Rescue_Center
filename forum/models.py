@@ -53,6 +53,11 @@ class ForumProfile(models.Model):
                   f"after {TRUST_AFTER_APPROVED_POSTS} approved posts.",
     )
     banned = models.BooleanField(default=False, help_text="Banned members can read but not post.")
+    site_team = models.BooleanField(
+        default=False,
+        help_text="Helps run the site: can open every company contest, and the trainers "
+                  "that aren't public yet (BG4 benching, timbering, ventilation).",
+    )
     email_on_reply = models.BooleanField(default=True, help_text="Email me when someone replies to a thread I follow.")
     newsletter = models.BooleanField(default=False, help_text="Opted in to the Mine Rescue Center newsletter.")
     bench_name = models.CharField(max_length=40, blank=True,

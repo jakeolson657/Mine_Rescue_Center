@@ -10,6 +10,8 @@ from django.core.files.base import ContentFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
+from forum.models import ForumProfile
+
 from .company_access import email_allowed, parse_domains, user_can_open
 from .models import Competition, CompetitionProblem, ProblemDocument, Quiz
 
@@ -29,12 +31,10 @@ class CompanyAccessRuleTests(TestCase):
         self.assertFalse(email_allowed('joe@acnrinc.com.evil.io', ['acnrinc.com']))
         self.assertFalse(email_allowed('', ['acnrinc.com']))
 
-    def test_site_staff_emails_always_allowed(self):
-        self.assertTrue(email_allowed('info@minerescuecenter.com', []))
-        self.assertTrue(email_allowed('JakeOlson44557@gmail.com', ['acnrinc.com']))
+    def test_no_email_is_special(self):
+        self.assertFalse(email_allowed('info@minerescuecenter.com', ['acnrinc.com']))
 
 
-@override_settings(COMPANY_FILE_ACCESS_EMAILS={'info@minerescuecenter.com'})
 class CompanyFilesTests(TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
@@ -63,6 +63,7 @@ class CompanyFilesTests(TestCase):
         self.employee = User.objects.create_user('emp', 'pat@acme.com')
         self.outsider = User.objects.create_user('out', 'sam@other.com')
         self.moderator = User.objects.create_user('mod', 'info@minerescuecenter.com')
+        ForumProfile.objects.create(user=self.moderator, site_team=True)
 
     def tearDown(self):
         self.override.disable()
@@ -186,7 +187,6 @@ class CompanyFilesTests(TestCase):
         self.assertEqual(self.client.get(url).status_code, 200)
 
 
-@override_settings(COMPANY_FILE_ACCESS_EMAILS={'info@minerescuecenter.com'})
 class CompanyNoteTests(TestCase):
     def setUp(self):
         Competition.objects.create(name='Acme Company Contest', year=2026,
@@ -210,7 +210,9 @@ class CompanyNoteTests(TestCase):
         self.assertNotIn('Bolt', note)
 
     def test_moderator_has_everything(self):
-        self.client.force_login(get_user_model().objects.create_user('m', 'info@minerescuecenter.com'))
+        user = get_user_model().objects.create_user('m', 'info@minerescuecenter.com')
+        ForumProfile.objects.create(user=user, site_team=True)
+        self.client.force_login(user)
         self.assertIn('All company contest files are open to you', self.note())
 
     def test_other_email_is_told_none_match(self):

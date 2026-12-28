@@ -2,9 +2,9 @@
 
 A competition marked ``company_only`` (a company's own internal contest) shows
 its documents only to people signed in with an email address at one of the
-competition's ``company_domains`` (subdomains count), to the addresses in
-``settings.COMPANY_FILE_ACCESS_EMAILS`` (the site's moderator and the people
-who run the site), and to superusers. Everyone else sees the titles with a
+competition's ``company_domains`` (subdomains count), to the site team
+(accounts with ``site_team`` ticked on their forum profile), and to
+superusers. Everyone else sees the titles with a
 lock.
 """
 import glob
@@ -13,6 +13,7 @@ import re
 import shutil
 
 from django.conf import settings
+from django.core.exceptions import ObjectDoesNotExist
 from django.urls import reverse
 
 from .storage import PRIVATE_PREFIX, is_private
@@ -41,10 +42,19 @@ def email_allowed(email, domains):
     email = (email or '').strip().lower()
     if '@' not in email:
         return False
-    if email in {e.lower() for e in settings.COMPANY_FILE_ACCESS_EMAILS}:
-        return True
     host = email.rsplit('@', 1)[1]
     return any(host == d or host.endswith('.' + d) for d in domains)
+
+
+def is_site_team(user):
+    """Is this one of the accounts that help run the site? The mark is on the
+    account (forum profile, set in /admin/), so changing its email keeps it."""
+    if not (user and user.is_authenticated):
+        return False
+    try:
+        return user.forum_profile.site_team
+    except ObjectDoesNotExist:  # never signed in to the forum side
+        return False
 
 
 def user_can_open(user, competition):
@@ -53,7 +63,7 @@ def user_can_open(user, competition):
         return True
     if not (user and user.is_authenticated):
         return False
-    if user.is_superuser:
+    if user.is_superuser or is_site_team(user):
         return True
     return email_allowed(user.email, parse_domains(competition.company_domains))
 

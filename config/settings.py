@@ -171,14 +171,6 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # signed-in email (pages/company_access.py).
 PRIVATE_MEDIA_ROOT = BASE_DIR / 'private_media'
 
-# Always allowed to open company-contest files, whatever the company: the
-# site's moderator and the people who run the site.
-COMPANY_FILE_ACCESS_EMAILS = {
-    'info@minerescuecenter.com',
-    'jakeolson44557@gmail.com',
-    'jwsh359@gmail.com',
-}
-
 
 # Email — used by the feedback form (pages.views.feedback). In development the
 # console backend prints messages to the runserver console, so no SMTP account

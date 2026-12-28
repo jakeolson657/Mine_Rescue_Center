@@ -452,13 +452,21 @@ class PastProblemsPageTests(TestCase):
         self.assertEqual([d['title'] for d in bench.docs_data], ["ProAir", "BG4", "BioPak 240R"])
 
 
+def site_team_user(**kwargs):
+    """An account that helps run the site (sees the unfinished trainers)."""
+    from django.contrib.auth.models import User
+    from forum.models import ForumProfile
+    user = User.objects.create_user('siteteam', 'siteteam@example.com', **kwargs)
+    ForumProfile.objects.create(user=user, site_team=True)
+    return user
+
+
 class PastContestsGateTests(TestCase):
     URLS = ('timbering_repository', 'ventilation_repository', 'coal_ventilation_repository')
 
     def setUp(self):
         # Even a superuser who can see the trainers.
-        from django.contrib.auth.models import User
-        self.client.force_login(User.objects.create_superuser('admin', 'info@minerescuecenter.com'))
+        self.client.force_login(site_team_user(is_staff=True, is_superuser=True))
 
     def test_closed_to_everyone(self):
         for name in self.URLS:
@@ -480,7 +488,7 @@ class PastContestsGateTests(TestCase):
 
 
 class TrainerPreviewTests(TestCase):
-    """Timbering, ventilation and the BG4 trainer are open to three accounts only."""
+    """Timbering, ventilation and the BG4 trainer are open to the site team only."""
     URLS = [reverse(name) for name in (
         'timbering_tutorial', 'timbering_worksheet', 'timbering_print', 'timbering_repository',
         'ventilation_tutorial', 'ventilation_worksheet', 'ventilation_repository',
@@ -507,20 +515,33 @@ class TrainerPreviewTests(TestCase):
         self._sign_in('staff@example.com', is_staff=True)
         self._assert_hidden()
 
-    def test_open_to_the_three_accounts(self):
-        for email in ('info@minerescuecenter.com', 'jakeolson44557@gmail.com', 'jwsh359@gmail.com'):
-            self._sign_in(email)
+    def test_open_to_the_site_team_whatever_their_email(self):
+        from forum import signin
+        user = site_team_user()
+        self.client.force_login(user)
+        for email in (user.email, 'brand.new@example.com'):
+            if email != user.email:
+                signin.change_email(user, email)
             for url in self.URLS:
                 self.assertEqual(self.client.get(url).status_code, 200, (email, url))
             training = self.client.get(reverse('training_resources'))
             self.assertContains(training, 'Timbering Practice')
             self.assertContains(training, 'Ventilation Practice')
 
+    def test_members_cannot_add_themselves(self):
+        from forum.models import profile_for
+        self._sign_in('other@example.com')
+        self.client.post(reverse('forum:profile'), {
+            'display_name': 'Pat', 'role': 'member', 'district': 'coal', 'state': 'WV', 'team': 'Test Mine', 'site_team': 'on'})
+        from django.contrib.auth.models import User
+        profile = profile_for(User.objects.get(email='other@example.com'))
+        self.assertEqual(profile.display_name, 'Pat')
+        self.assertFalse(profile.site_team)
+
 
 class TimberingTests(TestCase):
     def setUp(self):
-        from django.contrib.auth.models import User
-        self.client.force_login(User.objects.create_user('tester', 'info@minerescuecenter.com'))
+        self.client.force_login(site_team_user())
 
     def test_pages_load(self):
         for name in ('training_resources', 'timbering_tutorial', 'timbering_worksheet',
@@ -552,8 +573,7 @@ class TimberingTests(TestCase):
 
 class VentilationTests(TestCase):
     def setUp(self):
-        from django.contrib.auth.models import User
-        self.client.force_login(User.objects.create_user('tester', 'info@minerescuecenter.com'))
+        self.client.force_login(site_team_user())
 
     def test_pages_load(self):
         for kind in ('', 'coal_'):
@@ -627,9 +647,8 @@ class VentilationTests(TestCase):
 
 
 class BenchTrainerTests(TestCase):
-    def _sign_in_allowed(self, email='info@minerescuecenter.com'):
-        from django.contrib.auth import get_user_model
-        user = get_user_model().objects.create_user('allowed', email)
+    def _sign_in_allowed(self):
+        user = site_team_user()
         self.client.force_login(user)
         return user
 
@@ -652,7 +671,7 @@ class BenchTrainerTests(TestCase):
         self.client.force_login(get_user_model().objects.create_user('other', 'other@example.com', is_staff=True))
         self.assertEqual(self.client.get(url).status_code, 404)   # staff isn't enough
         self.client.logout()
-        self._sign_in_allowed('JakeOlson44557@Gmail.com')         # email match ignores case
+        self._sign_in_allowed()
         self.assertEqual(self.client.get(url).status_code, 200)
 
     def test_benchman_name_saves_to_a_signed_in_account(self):
@@ -660,7 +679,7 @@ class BenchTrainerTests(TestCase):
         from forum.models import profile_for
         url = reverse('bench_trainer_name')
         self.assertEqual(self.client.post(url, {'name': 'Pat'}).status_code, 403)
-        user = get_user_model().objects.create_user('pat', 'info@minerescuecenter.com')
+        user = site_team_user()
         profile = profile_for(user)
         profile.display_name = 'Pat Forum'
         profile.save()

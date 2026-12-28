@@ -25,7 +25,7 @@ from .models import (
     ProblemDocument,
 )
 from .company_access import (
-    MAP_NAME, company_label, email_hint, practice_map_url, user_can_open, visible_problems,
+    MAP_NAME, company_label, email_hint, is_site_team, practice_map_url, user_can_open, visible_problems,
 )
 from .forms import FeedbackForm, ProblemSubmissionForm
 from forum.models import Status, Thread, profile_for
@@ -322,19 +322,12 @@ def sof_practice(request, test_slug):
 
 
 # The benching trainer and the timbering and ventilation practice are still in
-# development: only these accounts can see them (their links on /training/ and
-# the pages themselves). Everyone else, staff included, gets a 404, as if they
+# development: only the site team (accounts with "site team" ticked on their
+# forum profile in /admin/) can see them, both their links on /training/ and
+# the pages themselves. Everyone else, staff included, gets a 404, as if they
 # didn't exist. To open them all to everyone, make can_see_trainers return True.
-TRAINER_EMAILS = {
-    'info@minerescuecenter.com',
-    'jakeolson44557@gmail.com',
-    'jwsh359@gmail.com',
-}
-
-
 def can_see_trainers(request):
-    user = request.user
-    return user.is_authenticated and (user.email or '').strip().lower() in TRAINER_EMAILS
+    return is_site_team(request.user)
 
 
 def trainer_preview(view):

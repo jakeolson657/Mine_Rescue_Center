@@ -17,9 +17,9 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(ForumProfile)
 class ForumProfileAdmin(admin.ModelAdmin):
-    list_display = ['display_name', 'email', 'role', 'district', 'state', 'team', 'newsletter', 'trusted', 'banned', 'created_at']
+    list_display = ['display_name', 'email', 'role', 'district', 'state', 'team', 'newsletter', 'trusted', 'banned', 'site_team', 'created_at']
     list_editable = ['trusted', 'banned']
-    list_filter = ['newsletter', 'trusted', 'banned', 'role', 'district']
+    list_filter = ['newsletter', 'trusted', 'banned', 'site_team', 'role', 'district']
     search_fields = ['display_name', 'user__email', 'team']
     raw_id_fields = ['user']
     actions = ['export_newsletter_emails']
