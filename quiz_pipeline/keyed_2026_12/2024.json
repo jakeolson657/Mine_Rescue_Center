@@ -1,0 +1,176 @@
+{
+ "source_pk": 2024,
+ "title": "Preshift Written Test",
+ "questions": [
+  {
+   "text": "At each working place examined, the person doing the preshift examination shall ______ by initials, date, and the time, that the examination was made.",
+   "choices": [
+    {
+     "text": "Confirm",
+     "is_correct": false
+    },
+    {
+     "text": "Display",
+     "is_correct": false
+    },
+    {
+     "text": "Certify",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "All electric face equipment taken into or used inby the last open crosscut shall be ______.",
+   "choices": [
+    {
+     "text": "Inspected",
+     "is_correct": false
+    },
+    {
+     "text": "Permissible",
+     "is_correct": true
+    },
+    {
+     "text": "Maintained",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Waterlines shall be equipped with firehose outlets with valves at ______ foot intervals along each belt conveyor and at tailpieces.",
+   "choices": [
+    {
+     "text": "300",
+     "is_correct": true
+    },
+    {
+     "text": "500",
+     "is_correct": false
+    },
+    {
+     "text": "1,000",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "______ ______ shall be calibrated at the start of each shift that the detectors will be used.",
+   "choices": [
+    {
+     "text": "Methane Detectors",
+     "is_correct": false
+    },
+    {
+     "text": "Oxygen Detectors",
+     "is_correct": true
+    },
+    {
+     "text": "Digital Anemometers",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The operator must maintain a ______ foot diameter barrier around oil and gas wells unless a lesser barrier consistent with state laws and regulations is approved.",
+   "choices": [
+    {
+     "text": "250",
+     "is_correct": false
+    },
+    {
+     "text": "300",
+     "is_correct": true
+    },
+    {
+     "text": "500",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Prior to assuming duties on a section or outby work location, a foreman shall travel ______ ______ in their entirety.",
+   "choices": [
+    {
+     "text": "Both Escapeways",
+     "is_correct": true
+    },
+    {
+     "text": "Every Aircourse",
+     "is_correct": false
+    },
+    {
+     "text": "The Travelway",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "At all times, the site and area around the refuge alternative shall be kept clear of ______, materials, and obstructions.",
+   "choices": [
+    {
+     "text": "Supplies",
+     "is_correct": false
+    },
+    {
+     "text": "Rock",
+     "is_correct": false
+    },
+    {
+     "text": "Machinery",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "All underground explosives magazines shall be located at least ______ feet from roadways and any source of electric current.",
+   "choices": [
+    {
+     "text": "25",
+     "is_correct": true
+    },
+    {
+     "text": "50",
+     "is_correct": false
+    },
+    {
+     "text": "75",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The air velocity in the belt entry must be at least ______ feet per minute.",
+   "choices": [
+    {
+     "text": "25",
+     "is_correct": false
+    },
+    {
+     "text": "50",
+     "is_correct": true
+    },
+    {
+     "text": "75",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The mine ventilation map shall show the location of all escapeways and ______ ______.",
+   "choices": [
+    {
+     "text": "Pump Stations",
+     "is_correct": false
+    },
+    {
+     "text": "Refuge Alternatives",
+     "is_correct": true
+    },
+    {
+     "text": "Charging Stations",
+     "is_correct": false
+    }
+   ]
+  }
+ ]
+}

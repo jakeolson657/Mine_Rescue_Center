@@ -1,6 +1,6 @@
 {
   "source_pk": 2035,
-  "title": "Day 2 Written Test",
+  "title": "MNM Day 2 Written Test",
   "questions": [
     {
       "text": "The person that would obtain and distribute all equipment, supplies, and non-sparking tools used for the operation.",
@@ -116,7 +116,7 @@
       "text": "Specific Gravity of Methane.",
       "choices": [
         {
-          "text": ".05545",
+          "text": "0.5545",
           "is_correct": true
         },
         {

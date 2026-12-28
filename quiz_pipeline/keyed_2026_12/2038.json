@@ -1,0 +1,356 @@
+{
+ "source_pk": 2038,
+ "title": "BG4 Day 2 Written Test",
+ "questions": [
+  {
+   "text": "A fully filled oxygen cylinder holds ______ liters of medical oxygen.",
+   "choices": [
+    {
+     "text": "440",
+     "is_correct": true
+    },
+    {
+     "text": "400",
+     "is_correct": false
+    },
+    {
+     "text": "5.5",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The accuracy of the ______ pressure measurement is +or- 2% of the final value.",
+   "choices": [
+    {
+     "text": "Sentinel",
+     "is_correct": true
+    },
+    {
+     "text": "Apparatus",
+     "is_correct": false
+    },
+    {
+     "text": "Sensor",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Never replace the ______ in potentially explosive areas.",
+   "choices": [
+    {
+     "text": "Battery",
+     "is_correct": true
+    },
+    {
+     "text": "Cylinder",
+     "is_correct": false
+    },
+    {
+     "text": "Tally-key",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The weight of a fully charged BG-4 apparatus is 15kg (______ lbs.).",
+   "choices": [
+    {
+     "text": "33",
+     "is_correct": true
+    },
+    {
+     "text": "30",
+     "is_correct": false
+    },
+    {
+     "text": "23",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Check the supply of oxygen gas on the Sentinel at intervals of approximately ______ minutes.",
+   "choices": [
+    {
+     "text": "15",
+     "is_correct": true
+    },
+    {
+     "text": "20",
+     "is_correct": false
+    },
+    {
+     "text": "30",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "During the constant ______ test, the breathing bag is inflated, the RZ-25 tester is set to red dosage, and the pressure relief valve is capped.",
+   "choices": [
+    {
+     "text": "Metering",
+     "is_correct": false
+    },
+    {
+     "text": "Dosage",
+     "is_correct": true
+    },
+    {
+     "text": "Flow",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "During the constant ______ test, the needle of the RZ-25 tester should automatically settle between 1.5 and 1.9 LPM.",
+   "choices": [
+    {
+     "text": "Metering",
+     "is_correct": false
+    },
+    {
+     "text": "Dosage",
+     "is_correct": true
+    },
+    {
+     "text": "Flow",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The minimum valve provides greater than ______ L/min flow.",
+   "choices": [
+    {
+     "text": "80",
+     "is_correct": true
+    },
+    {
+     "text": "58",
+     "is_correct": false
+    },
+    {
+     "text": "50",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The breathing bag has a ______-liter volume.",
+   "choices": [
+    {
+     "text": "5.5",
+     "is_correct": true
+    },
+    {
+     "text": "440",
+     "is_correct": false
+    },
+    {
+     "text": "4.4",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Insert speech diaphragm, install retainer ring and tighten with ______.",
+   "choices": [
+    {
+     "text": "Spanner",
+     "is_correct": true
+    },
+    {
+     "text": "Wrench",
+     "is_correct": false
+    },
+    {
+     "text": "Tool",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Breathing Hose Assembly: Part 1",
+   "image_rel": "quiz_images/wvu_2026_2038_p23.png",
+   "choices": [
+    {
+     "text": "Coupling",
+     "is_correct": true
+    },
+    {
+     "text": "Coupler",
+     "is_correct": false
+    },
+    {
+     "text": "Connector",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Breathing Hose Assembly: Part 2",
+   "image_rel": "quiz_images/wvu_2026_2038_p23.png",
+   "choices": [
+    {
+     "text": "Inhalation Valve Seat",
+     "is_correct": true
+    },
+    {
+     "text": "Exhalation Valve Seat",
+     "is_correct": false
+    },
+    {
+     "text": "Valve seat",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Breathing Hose Assembly: Part 3",
+   "image_rel": "quiz_images/wvu_2026_2038_p23.png",
+   "choices": [
+    {
+     "text": "Inhalation Valve Seat",
+     "is_correct": false
+    },
+    {
+     "text": "Exhalation Valve Seat",
+     "is_correct": true
+    },
+    {
+     "text": "Valve Seat",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Breathing Hose Assembly: Part 6",
+   "image_rel": "quiz_images/wvu_2026_2038_p23.png",
+   "choices": [
+    {
+     "text": "Anti Crush Ring",
+     "is_correct": false
+    },
+    {
+     "text": "Quarter Turn Connector",
+     "is_correct": false
+    },
+    {
+     "text": "Bayonet Ring",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Breathing Hose Assembly: Part 7",
+   "image_rel": "quiz_images/wvu_2026_2038_p23.png",
+   "choices": [
+    {
+     "text": "Crush Ring",
+     "is_correct": false
+    },
+    {
+     "text": "Anti-Crush Rings",
+     "is_correct": true
+    },
+    {
+     "text": "Hose Supports",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Drain/Relief/Minimum Valve Assembly: Part 2",
+   "image_rel": "quiz_images/wvu_2026_2038_p25.png",
+   "choices": [
+    {
+     "text": "Crater Seat",
+     "is_correct": false
+    },
+    {
+     "text": "Valve Housing",
+     "is_correct": false
+    },
+    {
+     "text": "Crater Housing",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Drain/Relief/Minimum Valve Assembly: Part 11",
+   "image_rel": "quiz_images/wvu_2026_2038_p25.png",
+   "choices": [
+    {
+     "text": "Reaction Ring",
+     "is_correct": false
+    },
+    {
+     "text": "Compression Fitting",
+     "is_correct": false
+    },
+    {
+     "text": "Compression Ring",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Drain/Relief/Minimum Valve Assembly: Part 14-16, 3-4",
+   "image_rel": "quiz_images/wvu_2026_2038_p25.png",
+   "choices": [
+    {
+     "text": "Drainage Valve",
+     "is_correct": true
+    },
+    {
+     "text": "Drain Valve & Filter",
+     "is_correct": false
+    },
+    {
+     "text": "Drain Valve",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Drain/Relief/Minimum Valve Assembly: Part 15-16",
+   "image_rel": "quiz_images/wvu_2026_2038_p25.png",
+   "choices": [
+    {
+     "text": "Drainage Valve",
+     "is_correct": false
+    },
+    {
+     "text": "Drain Valve & Filter",
+     "is_correct": true
+    },
+    {
+     "text": "Drain Valve",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Drain/Relief/Minimum Valve Assembly: Part 17",
+   "image_rel": "quiz_images/wvu_2026_2038_p25.png",
+   "choices": [
+    {
+     "text": "Valve Plate",
+     "is_correct": false
+    },
+    {
+     "text": "Housing",
+     "is_correct": false
+    },
+    {
+     "text": "Crater",
+     "is_correct": true
+    }
+   ]
+  }
+ ]
+}

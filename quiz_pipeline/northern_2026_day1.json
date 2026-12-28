@@ -1,6 +1,6 @@
 {
   "source_pk": 2034,
-  "title": "Day 1 Written Test",
+  "title": "MNM Day 1 Written Test",
   "questions": [
     {
       "text": "Each mine rescue station shall be provided with at least the following equipment: _____ gas detectors appropriate for each gas which may be encountered at the mines served.",
@@ -184,11 +184,11 @@
         },
         {
           "text": "Smell",
-          "is_correct": false
+          "is_correct": true
         },
         {
           "text": "Taste",
-          "is_correct": true
+          "is_correct": false
         },
         {
           "text": "Feeling",

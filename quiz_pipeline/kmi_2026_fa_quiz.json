@@ -5,8 +5,8 @@
     {
       "text": "Covid-19, ___________, and tetanus are commonly recommended immunizations for health care providers.",
       "choices": [
-        {"text": "meningitis", "is_correct": true},
-        {"text": "hepatitis", "is_correct": false},
+        {"text": "meningitis", "is_correct": false},
+        {"text": "hepatitis", "is_correct": true},
         {"text": "pertussis", "is_correct": false}
       ]
     },

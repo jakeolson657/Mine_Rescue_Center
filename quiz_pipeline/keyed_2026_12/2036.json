@@ -1,0 +1,356 @@
+{
+ "source_pk": 2036,
+ "title": "BG4 Day 1 Written Test",
+ "questions": [
+  {
+   "text": "A positive pressure leak could be caused by a ______ in or at device components.",
+   "choices": [
+    {
+     "text": "Leak",
+     "is_correct": false
+    },
+    {
+     "text": "Leaky",
+     "is_correct": false
+    },
+    {
+     "text": "Leakage",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The battery in the ______ should be replaced every 6 months.",
+   "choices": [
+    {
+     "text": "Switchbox",
+     "is_correct": false
+    },
+    {
+     "text": "Drager BG4",
+     "is_correct": false
+    },
+    {
+     "text": "Sentinel",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Dow Corning 111 is to be used to lubricate ______.",
+   "choices": [
+    {
+     "text": "Parts",
+     "is_correct": false
+    },
+    {
+     "text": "Seals",
+     "is_correct": false
+    },
+    {
+     "text": "O-Rings",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The pressure relief valve is designed to open when the pressure within the breathing circuit is between +20 and +50 millimeters (+2 mbar and +5 mbar) of pressure measured on the ______ gauge.",
+   "choices": [
+    {
+     "text": "Tester",
+     "is_correct": false
+    },
+    {
+     "text": "Measurement",
+     "is_correct": false
+    },
+    {
+     "text": "Water",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "To prepare for testing ______ zero point of the RZ-25 tester.",
+   "choices": [
+    {
+     "text": "Move",
+     "is_correct": false
+    },
+    {
+     "text": "Center",
+     "is_correct": false
+    },
+    {
+     "text": "Adjust",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Test ______ is used to connect the BG-4 apparatus to the RZ-25 tester.",
+   "choices": [
+    {
+     "text": "Plug",
+     "is_correct": false
+    },
+    {
+     "text": "Seal",
+     "is_correct": false
+    },
+    {
+     "text": "Adapter",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "A leaky exhalation or inhalation valve could be caused by a ______ valve seat or valve disc.",
+   "choices": [
+    {
+     "text": "Leaky",
+     "is_correct": false
+    },
+    {
+     "text": "Damaged",
+     "is_correct": false
+    },
+    {
+     "text": "Defective",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "During the exhalation valve test, if valve is operating properly, -10 mbar is ______ on the pressure gauge.",
+   "choices": [
+    {
+     "text": "Shown",
+     "is_correct": false
+    },
+    {
+     "text": "Measured",
+     "is_correct": false
+    },
+    {
+     "text": "Indicated",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The EPDM breathing hoses use ______ Rings.",
+   "choices": [
+    {
+     "text": "Anti Crush",
+     "is_correct": false
+    },
+    {
+     "text": "Hose",
+     "is_correct": false
+    },
+    {
+     "text": "Bayonet",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "During testing of the inhalation valve, if valve is ______ properly, +10 mbar is indicated on the pressure gauge",
+   "choices": [
+    {
+     "text": "Operating",
+     "is_correct": true
+    },
+    {
+     "text": "Opening",
+     "is_correct": false
+    },
+    {
+     "text": "Functioning",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "BG-4: Part 8",
+   "image_rel": "quiz_images/wvu_2026_2036_p20.png",
+   "choices": [
+    {
+     "text": "Drainage Valve",
+     "is_correct": false
+    },
+    {
+     "text": "Spit Valve",
+     "is_correct": false
+    },
+    {
+     "text": "Drain Valve",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "BG-4: Part 9",
+   "image_rel": "quiz_images/wvu_2026_2036_p20.png",
+   "choices": [
+    {
+     "text": "Display",
+     "is_correct": false
+    },
+    {
+     "text": "Gauge",
+     "is_correct": false
+    },
+    {
+     "text": "Sentinel",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "BG-4: Part 10",
+   "image_rel": "quiz_images/wvu_2026_2036_p20.png",
+   "choices": [
+    {
+     "text": "Pneumatics",
+     "is_correct": false
+    },
+    {
+     "text": "Transduce",
+     "is_correct": false
+    },
+    {
+     "text": "Switch box",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "BG-4: Part 12",
+   "image_rel": "quiz_images/wvu_2026_2036_p20.png",
+   "choices": [
+    {
+     "text": "Breathing Bag",
+     "is_correct": true
+    },
+    {
+     "text": "Plate",
+     "is_correct": false
+    },
+    {
+     "text": "Lever, Complete",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "BG-4: Part 17",
+   "image_rel": "quiz_images/wvu_2026_2036_p20.png",
+   "choices": [
+    {
+     "text": "Pressure Reducer",
+     "is_correct": false
+    },
+    {
+     "text": "Pressure Sensor",
+     "is_correct": false
+    },
+    {
+     "text": "Pressure Reducer BG4",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Harness Assembly: Part 1",
+   "image_rel": "quiz_images/wvu_2026_2036_p22.png",
+   "choices": [
+    {
+     "text": "Harness Assembly",
+     "is_correct": false
+    },
+    {
+     "text": "Shoulder Adjusting Strap",
+     "is_correct": false
+    },
+    {
+     "text": "Shoulder Pad Assembly",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Harness Assembly: Part 2",
+   "image_rel": "quiz_images/wvu_2026_2036_p22.png",
+   "choices": [
+    {
+     "text": "Shoulder Pad Assembly",
+     "is_correct": false
+    },
+    {
+     "text": "Adjusting Belt Assembly",
+     "is_correct": false
+    },
+    {
+     "text": "Shoulder Adjusting Strap",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Harness Assembly: Part 3",
+   "image_rel": "quiz_images/wvu_2026_2036_p22.png",
+   "choices": [
+    {
+     "text": "Hose Strap Harness",
+     "is_correct": false
+    },
+    {
+     "text": "Hose Strap",
+     "is_correct": false
+    },
+    {
+     "text": "Hose Clip",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Harness Assembly: Part 4",
+   "image_rel": "quiz_images/wvu_2026_2036_p22.png",
+   "choices": [
+    {
+     "text": "Hose Strap Harness",
+     "is_correct": true
+    },
+    {
+     "text": "Hose Strap",
+     "is_correct": false
+    },
+    {
+     "text": "Hose Clip",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Harness Assembly: Part 5",
+   "image_rel": "quiz_images/wvu_2026_2036_p22.png",
+   "choices": [
+    {
+     "text": "Waist Belt",
+     "is_correct": false
+    },
+    {
+     "text": "Belt Assembly",
+     "is_correct": false
+    },
+    {
+     "text": "Adjusting Belt Assembly",
+     "is_correct": true
+    }
+   ]
+  }
+ ]
+}

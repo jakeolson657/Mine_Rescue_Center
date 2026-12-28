@@ -1,0 +1,356 @@
+{
+ "source_pk": 2039,
+ "title": "ProAir Day 2 Written Test",
+ "questions": [
+  {
+   "text": "The battery must be replaced if a ______ battery warning is indicated.",
+   "choices": [
+    {
+     "text": "Bad",
+     "is_correct": false
+    },
+    {
+     "text": "Negative",
+     "is_correct": false
+    },
+    {
+     "text": "Red",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "A ______ bypass is the probable cause if the manual by-pass valve does not blow-off.",
+   "choices": [
+    {
+     "text": "Leaky",
+     "is_correct": false
+    },
+    {
+     "text": "Damaged",
+     "is_correct": false
+    },
+    {
+     "text": "Defective",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The ______ LED pulses to indicate that the Connect ECU is operating normally.",
+   "choices": [
+    {
+     "text": "Red",
+     "is_correct": false
+    },
+    {
+     "text": "Blue",
+     "is_correct": true
+    },
+    {
+     "text": "Green",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Bypass output is > ______ L/min.",
+   "choices": [
+    {
+     "text": "60",
+     "is_correct": false
+    },
+    {
+     "text": "70",
+     "is_correct": false
+    },
+    {
+     "text": "80",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Relief valve activation is ______ bar or (58-116 psi).",
+   "choices": [
+    {
+     "text": "2-5",
+     "is_correct": false
+    },
+    {
+     "text": "3-6",
+     "is_correct": false
+    },
+    {
+     "text": "4-8",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The oxygen cylinder burst disc ______ at 4,450 psi (307 bar).",
+   "choices": [
+    {
+     "text": "Busts",
+     "is_correct": false
+    },
+    {
+     "text": "Bursts",
+     "is_correct": false
+    },
+    {
+     "text": "Ruptures",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Refillable ______ concerns are over packing and under packing.",
+   "choices": [
+    {
+     "text": "Cannister",
+     "is_correct": false
+    },
+    {
+     "text": "Cartridge",
+     "is_correct": false
+    },
+    {
+     "text": "Absorber",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "The FPS 7000 masks allow ______% peripheral vision.",
+   "choices": [
+    {
+     "text": "90",
+     "is_correct": true
+    },
+    {
+     "text": "95",
+     "is_correct": false
+    },
+    {
+     "text": "100",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Polycarbonate or Plexiglas lenses can be used in the ______.",
+   "choices": [
+    {
+     "text": "Mask",
+     "is_correct": true
+    },
+    {
+     "text": "Facepiece",
+     "is_correct": false
+    },
+    {
+     "text": "Frame",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "A minimum of ______ psi is needed for a Connect ECU to perform a proper high pressure leak test.",
+   "choices": [
+    {
+     "text": "2100",
+     "is_correct": false
+    },
+    {
+     "text": "2175",
+     "is_correct": true
+    },
+    {
+     "text": "2250",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Breathing Connection: Part 1",
+   "image_rel": "quiz_images/wvu_2026_2039_p24.png",
+   "choices": [
+    {
+     "text": "Exhalation Disc",
+     "is_correct": false
+    },
+    {
+     "text": "Valve Control",
+     "is_correct": false
+    },
+    {
+     "text": "Valve Disc",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Breathing Connection: Part 3",
+   "image_rel": "quiz_images/wvu_2026_2039_p24.png",
+   "choices": [
+    {
+     "text": "Coupling",
+     "is_correct": false
+    },
+    {
+     "text": "Coupler",
+     "is_correct": false
+    },
+    {
+     "text": "Connector Piece",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Breathing Connection: Part 4",
+   "image_rel": "quiz_images/wvu_2026_2039_p24.png",
+   "choices": [
+    {
+     "text": "Toroidal Sealing Ring",
+     "is_correct": false
+    },
+    {
+     "text": "Sealing Ring",
+     "is_correct": false
+    },
+    {
+     "text": "O-Ring",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Breathing Connection: Part 6",
+   "image_rel": "quiz_images/wvu_2026_2039_p24.png",
+   "choices": [
+    {
+     "text": "Corrugated Hose",
+     "is_correct": false
+    },
+    {
+     "text": "Breathing Connection",
+     "is_correct": false
+    },
+    {
+     "text": "Breathing Hose",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Breathing Connection: Part 8",
+   "image_rel": "quiz_images/wvu_2026_2039_p24.png",
+   "choices": [
+    {
+     "text": "Ring",
+     "is_correct": false
+    },
+    {
+     "text": "Adapter Ring",
+     "is_correct": false
+    },
+    {
+     "text": "Split Ring",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Breathing Air Cooler, PCM: Part 3",
+   "image_rel": "quiz_images/wvu_2026_2039_p25.png",
+   "choices": [
+    {
+     "text": "Washer",
+     "is_correct": false
+    },
+    {
+     "text": "Retainer",
+     "is_correct": false
+    },
+    {
+     "text": "Retaining Washer",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Breathing Air Cooler, PCM: Part 4",
+   "image_rel": "quiz_images/wvu_2026_2039_p25.png",
+   "choices": [
+    {
+     "text": "Snap-Clip",
+     "is_correct": false
+    },
+    {
+     "text": "Clip",
+     "is_correct": false
+    },
+    {
+     "text": "Snap-Fit",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Breathing Air Cooler, PCM: Part 5",
+   "image_rel": "quiz_images/wvu_2026_2039_p25.png",
+   "choices": [
+    {
+     "text": "Attachment Pin",
+     "is_correct": false
+    },
+    {
+     "text": "Needle Clip",
+     "is_correct": false
+    },
+    {
+     "text": "Cylinder Pin",
+     "is_correct": true
+    }
+   ]
+  },
+  {
+   "text": "Breathing Air Cooler, PCM: Part 7",
+   "image_rel": "quiz_images/wvu_2026_2039_p25.png",
+   "choices": [
+    {
+     "text": "Absorber Frame",
+     "is_correct": true
+    },
+    {
+     "text": "Connector Piece",
+     "is_correct": false
+    },
+    {
+     "text": "Cannister Frame",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Breathing Air Cooler, PCM: Part 8",
+   "image_rel": "quiz_images/wvu_2026_2039_p25.png",
+   "choices": [
+    {
+     "text": "Stack Bracket",
+     "is_correct": true
+    },
+    {
+     "text": "Housing",
+     "is_correct": false
+    },
+    {
+     "text": "Frame",
+     "is_correct": false
+    }
+   ]
+  }
+ ]
+}

@@ -42,14 +42,14 @@ TESTS = [
     {
         "key": "2026 Northern Reginal day 2 MIne Rescue Test Key.docx",
         "source_pk": 2034,
-        "title": "Day 1 Written Test",
+        "title": "MNM Day 1 Written Test",
         "expect": 30,
         "out": "northern_2026_day1.json",
     },
     {
         "key": "2026 Northern Reginal Day 1 MIne Rescue Test Key.docx",
         "source_pk": 2035,
-        "title": "Day 2 Written Test",
+        "title": "MNM Day 2 Written Test",
         "expect": 30,
         "out": "northern_2026_day2.json",
     },

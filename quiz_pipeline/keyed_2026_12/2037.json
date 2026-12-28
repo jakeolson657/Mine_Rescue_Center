@@ -1,0 +1,356 @@
+{
+ "source_pk": 2037,
+ "title": "ProAir Day 1 Written Test",
+ "questions": [
+  {
+   "text": "The cylinder connector and cylinder valve must not be ______ with oil or grease",
+   "choices": [
+    {
+     "text": "Contaminated",
+     "is_correct": true
+    },
+    {
+     "text": "Compromised",
+     "is_correct": false
+    },
+    {
+     "text": "Covered",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Never replace the ______ in potentially explosive areas.",
+   "choices": [
+    {
+     "text": "Battery",
+     "is_correct": true
+    },
+    {
+     "text": "Cylinder",
+     "is_correct": false
+    },
+    {
+     "text": "Switchbox",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The weight of a fully charged BG-ProAir apparatus is 16.9kg (______ lbs.).",
+   "choices": [
+    {
+     "text": "37.3",
+     "is_correct": true
+    },
+    {
+     "text": "33",
+     "is_correct": false
+    },
+    {
+     "text": "43.7",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Check the supply of oxygen gas on the Connect ECU at intervals of approximately ______ minutes.",
+   "choices": [
+    {
+     "text": "15",
+     "is_correct": true
+    },
+    {
+     "text": "20",
+     "is_correct": false
+    },
+    {
+     "text": "25",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The minimum valve provides greater than ______ L/min flow.",
+   "choices": [
+    {
+     "text": "80",
+     "is_correct": true
+    },
+    {
+     "text": "58",
+     "is_correct": false
+    },
+    {
+     "text": "64",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The breathing bag has a ______-liter volume.",
+   "choices": [
+    {
+     "text": "5.5",
+     "is_correct": false
+    },
+    {
+     "text": "6",
+     "is_correct": true
+    },
+    {
+     "text": "6.5",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Insert speech diaphragm, install retainer ring and tighten with ______.",
+   "choices": [
+    {
+     "text": "Spanner",
+     "is_correct": true
+    },
+    {
+     "text": "Wrench",
+     "is_correct": false
+    },
+    {
+     "text": "Tool",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The belt and harness must be ______ prior to storage, to prevent growth of mold and fungus.",
+   "choices": [
+    {
+     "text": "Dried",
+     "is_correct": true
+    },
+    {
+     "text": "Cleaned",
+     "is_correct": false
+    },
+    {
+     "text": "Disinfected",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The pressure reducer, minimum valve, and oxygen hoses must be replaced every ______ years.",
+   "choices": [
+    {
+     "text": "10",
+     "is_correct": true
+    },
+    {
+     "text": "5",
+     "is_correct": false
+    },
+    {
+     "text": "6",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "The Connect ECU pressure sensor ______ pressure into digital signal.",
+   "choices": [
+    {
+     "text": "Converts",
+     "is_correct": true
+    },
+    {
+     "text": "Changes",
+     "is_correct": false
+    },
+    {
+     "text": "Transforms",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "BG-ProAir: Part 1",
+   "image_rel": "quiz_images/wvu_2026_2037_p20.png",
+   "choices": [
+    {
+     "text": "Spring Bridge",
+     "is_correct": true
+    },
+    {
+     "text": "Bridge Assembly",
+     "is_correct": false
+    },
+    {
+     "text": "Spring Housing",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "BG-ProAir: Part 3",
+   "image_rel": "quiz_images/wvu_2026_2037_p20.png",
+   "choices": [
+    {
+     "text": "Refill Absorber",
+     "is_correct": true
+    },
+    {
+     "text": "Refillable Cannister",
+     "is_correct": false
+    },
+    {
+     "text": "CO2 Absorber",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "BG-ProAir: Part 5",
+   "image_rel": "quiz_images/wvu_2026_2037_p20.png",
+   "choices": [
+    {
+     "text": "Ice Cooler",
+     "is_correct": true
+    },
+    {
+     "text": "Air Cooler",
+     "is_correct": false
+    },
+    {
+     "text": "Ice Holder",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "BG-ProAir: Part 12",
+   "image_rel": "quiz_images/wvu_2026_2037_p20.png",
+   "choices": [
+    {
+     "text": "Waist Belt",
+     "is_correct": true
+    },
+    {
+     "text": "Belt Assembly",
+     "is_correct": false
+    },
+    {
+     "text": "Waist Strap",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "BG-ProAir: Part 13",
+   "image_rel": "quiz_images/wvu_2026_2037_p20.png",
+   "choices": [
+    {
+     "text": "Shoulder Harness",
+     "is_correct": true
+    },
+    {
+     "text": "Shoulder Padding",
+     "is_correct": false
+    },
+    {
+     "text": "Shoulder Strap",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Refill Absorber: Part 3",
+   "image_rel": "quiz_images/wvu_2026_2037_p21.png",
+   "choices": [
+    {
+     "text": "Retaining Washer",
+     "is_correct": true
+    },
+    {
+     "text": "Clip",
+     "is_correct": false
+    },
+    {
+     "text": "Handle",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Refill Absorber: Part 4",
+   "image_rel": "quiz_images/wvu_2026_2037_p21.png",
+   "choices": [
+    {
+     "text": "Cylinder Pin",
+     "is_correct": true
+    },
+    {
+     "text": "Connecting Rod",
+     "is_correct": false
+    },
+    {
+     "text": "Cylinder Needle",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Refill Absorber: Part 7",
+   "image_rel": "quiz_images/wvu_2026_2037_p21.png",
+   "choices": [
+    {
+     "text": "Frame",
+     "is_correct": true
+    },
+    {
+     "text": "Housing",
+     "is_correct": false
+    },
+    {
+     "text": "Connector",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Refill Absorber: Part 8",
+   "image_rel": "quiz_images/wvu_2026_2037_p21.png",
+   "choices": [
+    {
+     "text": "Top Sieve",
+     "is_correct": true
+    },
+    {
+     "text": "Scrubber Screen",
+     "is_correct": false
+    },
+    {
+     "text": "Top Screen",
+     "is_correct": false
+    }
+   ]
+  },
+  {
+   "text": "Refill Absorber: Part 9",
+   "image_rel": "quiz_images/wvu_2026_2037_p21.png",
+   "choices": [
+    {
+     "text": "Filter Mat",
+     "is_correct": false
+    },
+    {
+     "text": "Filter Pad",
+     "is_correct": true
+    },
+    {
+     "text": "Scrubber Screen",
+     "is_correct": false
+    }
+   ]
+  }
+ ]
+}
