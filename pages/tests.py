@@ -429,7 +429,9 @@ class PastProblemsPageTests(TestCase):
 class PastContestsGateTests(TestCase):
     URLS = ('timbering_repository', 'ventilation_repository', 'coal_ventilation_repository')
 
-    def test_closed_to_the_public(self):
+    def test_closed_to_non_staff(self):
+        from django.contrib.auth.models import User
+        self.client.force_login(User.objects.create_user('tester', 'jwsh359@gmail.com'))
         for name in self.URLS:
             page = self.client.get(reverse(name))
             self.assertContains(page, 'Coming soon', msg_prefix=name)
@@ -443,17 +445,55 @@ class PastContestsGateTests(TestCase):
 
     def test_staff_can_still_open_them(self):
         from django.contrib.auth.models import User
-        self.client.force_login(User.objects.create_user('staff', is_staff=True))
+        self.client.force_login(User.objects.create_user('staff', 'info@minerescuecenter.com', is_staff=True))
         for name in self.URLS:
             self.assertNotContains(self.client.get(reverse(name)), 'Coming soon', msg_prefix=name)
         self.assertContains(self.client.get(reverse('training_resources')), reverse('timbering_repository') + '"')
+
+
+class TrainerPreviewTests(TestCase):
+    """Timbering, ventilation and the BG4 trainer are open to three accounts only."""
+    URLS = [reverse(name) for name in (
+        'timbering_tutorial', 'timbering_worksheet', 'timbering_print', 'timbering_repository',
+        'ventilation_tutorial', 'ventilation_worksheet', 'ventilation_repository',
+        'coal_ventilation_tutorial', 'coal_ventilation_worksheet', 'coal_ventilation_repository',
+    )] + [reverse(name, args=[1]) for name in ('timbering_map', 'ventilation_map', 'coal_ventilation_map')] + [
+        reverse('bench_trainer', args=['bg4'])]
+
+    def _sign_in(self, email, **kwargs):
+        from django.contrib.auth.models import User
+        self.client.force_login(User.objects.create_user(email, email, **kwargs))
+
+    def _assert_hidden(self):
+        for url in self.URLS:
+            self.assertEqual(self.client.get(url).status_code, 404, url)
+        training = self.client.get(reverse('training_resources'))
+        self.assertEqual(training.status_code, 200)
+        for text in ('Timbering Practice', 'Ventilation Practice', 'id="underground"'):
+            self.assertNotContains(training, text)
+
+    def test_hidden_from_everyone_else(self):
+        self._assert_hidden()   # signed out
+        self._sign_in('other@example.com')
+        self._assert_hidden()
+        self._sign_in('staff@example.com', is_staff=True)
+        self._assert_hidden()
+
+    def test_open_to_the_three_accounts(self):
+        for email in ('info@minerescuecenter.com', 'jakeolson44557@gmail.com', 'jwsh359@gmail.com'):
+            self._sign_in(email)
+            for url in self.URLS:
+                self.assertEqual(self.client.get(url).status_code, 200, (email, url))
+            training = self.client.get(reverse('training_resources'))
+            self.assertContains(training, 'Timbering Practice')
+            self.assertContains(training, 'Ventilation Practice')
 
 
 class TimberingTests(TestCase):
     def setUp(self):
         # The past-contest pages are behind a staff-only gate for now.
         from django.contrib.auth.models import User
-        self.client.force_login(User.objects.create_user('staff', is_staff=True))
+        self.client.force_login(User.objects.create_user('staff', 'info@minerescuecenter.com', is_staff=True))
 
     def test_pages_load(self):
         for name in ('training_resources', 'timbering_tutorial', 'timbering_worksheet',
@@ -485,7 +525,7 @@ class TimberingTests(TestCase):
 class VentilationTests(TestCase):
     def setUp(self):
         from django.contrib.auth.models import User
-        self.client.force_login(User.objects.create_user('staff', is_staff=True))
+        self.client.force_login(User.objects.create_user('staff', 'info@minerescuecenter.com', is_staff=True))
 
     def test_pages_load(self):
         for kind in ('', 'coal_'):

@@ -305,7 +305,7 @@
                 <h1>Training Resources</h1>
             </div>
         </div>
-        <p>MSHA guides and contest rules, plus underground, first aid, benching, team tech, and rope rescue resources.</p>
+        <p>MSHA guides and contest rules, plus {% if show_underground %}underground, {% endif %}first aid, benching, team tech, and rope rescue resources.</p>
     </div>
 </section>
 
@@ -475,6 +475,8 @@
         </div>
     </details>
 
+    {# Timbering and ventilation: only TRAINER_EMAILS (pages/views.py) for now. #}
+    {% if show_underground %}
     <details class="resource-section" id="underground">
         <summary>
             <span class="chev"><svg width="15" height="15"><use href="#i-chev"/></svg></span>
@@ -548,6 +550,7 @@
             </details>
         </div>
     </details>
+    {% endif %}
 
     <details class="resource-section">
         <summary>

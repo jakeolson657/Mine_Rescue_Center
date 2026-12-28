@@ -15,6 +15,7 @@ from django.views.generic import ListView, DetailView
 from django.utils import timezone
 from datetime import date, timedelta
 from calendar import Calendar, month_name, monthrange
+from functools import wraps
 from .models import (
     CalendarEvent, Competition, CompetitionProblem,
     PROBLEM_CATEGORIES, categorize_problem,
@@ -312,21 +313,34 @@ def sof_practice(request, test_slug):
     })
 
 
-# The benching trainer is still in development: only these accounts can see
-# it (its link on /training/ and the trainer page itself). Everyone else gets
-# a 404, as if it didn't exist. To open it to everyone, make
-# can_see_bench_trainer return True.
-BENCH_TRAINER_EMAILS = {'info@minerescuecenter.com', 'jakeolson44557@gmail.com'}
+# The benching trainer and the timbering and ventilation practice are still in
+# development: only these accounts can see them (their links on /training/ and
+# the pages themselves). Everyone else, staff included, gets a 404, as if they
+# didn't exist. To open them all to everyone, make can_see_trainers return True.
+TRAINER_EMAILS = {
+    'info@minerescuecenter.com',
+    'jakeolson44557@gmail.com',
+    'jwsh359@gmail.com',
+}
 
 
-def can_see_bench_trainer(request):
+def can_see_trainers(request):
     user = request.user
-    return user.is_authenticated and (user.email or '').strip().lower() in BENCH_TRAINER_EMAILS
+    return user.is_authenticated and (user.email or '').strip().lower() in TRAINER_EMAILS
 
 
+def trainer_preview(view):
+    """404 for anyone who can't see the trainers yet."""
+    @wraps(view)
+    def wrapped(request, *args, **kwargs):
+        if not can_see_trainers(request):
+            raise Http404('Not open yet')
+        return view(request, *args, **kwargs)
+    return wrapped
+
+
+@trainer_preview
 def bench_trainer(request, unit_slug):
-    if not can_see_bench_trainer(request):
-        raise Http404('No trainer for that apparatus')
     unit = trainer_unit(unit_slug)
     if unit is None:
         raise Http404('No trainer for that apparatus')
@@ -363,14 +377,17 @@ def bench_trainer_name(request):
     return JsonResponse({'name': profile.bench_name})
 
 
+@trainer_preview
 def timbering_tutorial(request):
     return render(request, 'timbering/tutorial.html', {'past_contests_open': not _past_contests_closed(request)})
 
 
+@trainer_preview
 def timbering_worksheet(request):
     return render(request, 'timbering/worksheet.html', {'problems': worksheet_problems()})
 
 
+@trainer_preview
 def timbering_print(request):
     return render(request, 'timbering/print.html', {'problems': worksheet_problems()})
 
@@ -385,8 +402,8 @@ def _timbering_archive(request):
 
 
 # Past-contest maps stay closed to the public until the tutorials and
-# worksheets are finished. Staff (signed in through /admin/) can still open
-# them. Set True to open them to everyone.
+# worksheets are finished. Staff who can see the trainers (TRAINER_EMAILS) can
+# still open them. Set True to open them to everyone who can see the trainers.
 PAST_CONTESTS_OPEN = False
 
 
@@ -410,6 +427,7 @@ def _ventilation_soon(request, v):
                         v['urls']['tutorial'], v['urls']['worksheet'])
 
 
+@trainer_preview
 def timbering_repository(request):
     if _past_contests_closed(request):
         return _timbering_soon(request)
@@ -425,6 +443,7 @@ def timbering_repository(request):
     return render(request, 'timbering/repository.html', {'problems': problems})
 
 
+@trainer_preview
 def timbering_map(request, pk):
     if _past_contests_closed(request):
         return _timbering_soon(request)
@@ -449,6 +468,7 @@ def timbering_map(request, pk):
     })
 
 
+@trainer_preview
 def ventilation_tutorial(request, kind='mnm'):
     v = ventilation.SETS[kind]
     template = 'ventilation/coal_tutorial.html' if v['coal'] else 'ventilation/tutorial.html'
@@ -459,6 +479,7 @@ def ventilation_tutorial(request, kind='mnm'):
     })
 
 
+@trainer_preview
 def ventilation_worksheet(request, kind='mnm'):
     return render(request, 'ventilation/worksheet.html', {
         'v': ventilation.SETS[kind],
@@ -476,6 +497,7 @@ def _ventilation_archive(request, kind='mnm'):
     )
 
 
+@trainer_preview
 def ventilation_repository(request, kind='mnm'):
     if _past_contests_closed(request):
         return _ventilation_soon(request, ventilation.SETS[kind])
@@ -486,6 +508,7 @@ def ventilation_repository(request, kind='mnm'):
     return render(request, 'ventilation/repository.html', {'v': ventilation.SETS[kind], 'problems': problems})
 
 
+@trainer_preview
 def ventilation_map(request, pk, kind='mnm'):
     v = ventilation.SETS[kind]
     if _past_contests_closed(request):
@@ -522,7 +545,7 @@ def training_resources(request):
         unit.manual_resources = [r for r in unit.resources.all() if not r.is_sds]
         unit.sds_resources = [r for r in unit.resources.all() if r.is_sds]
         unit.parts = unit_for_apparatus(unit.name)
-        unit.trainer = trainer_unit(unit.parts['slug']) if unit.parts and can_see_bench_trainer(request) else None
+        unit.trainer = trainer_unit(unit.parts['slug']) if unit.parts and can_see_trainers(request) else None
         unit.sof = sof_test(unit.parts['slug']) if unit.parts else None
 
     return render(request, 'training.html', {
@@ -534,6 +557,7 @@ def training_resources(request):
         'first_aid_sof': sof_test('first-aid'),
         'rope_rescue_resources': RopeRescueResource.objects.all(),
         'benching_apparatus': benching_apparatus,
+        'show_underground': can_see_trainers(request),
         'past_contests_open': not _past_contests_closed(request),
         'timbering_map_count': _timbering_archive(request).count(),
         'timbering_worksheet_count': len(worksheet_problems()),
