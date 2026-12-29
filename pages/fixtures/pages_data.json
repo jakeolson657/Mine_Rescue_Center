@@ -44062,7 +44062,7 @@
  "fields": {
   "problem": 652,
   "title": "Team Technician Written Test",
-  "file": "problems/2026_WMRA_Written_Tests_2026_WMRA_Team_Technician_Test.pdf",
+  "file": "problems/2026_WMRA_Nevada_Underground_Mine_Rescue_Contest_Team_Technician_Written_Test.pdf",
   "answer_key": "problems/2026_WMRA_Nevada_Underground_Mine_Rescue_Contest_Team_Technician_Written_Test_Key.pdf",
   "sort_order": 60,
   "uploaded_at": "2026-06-25T02:11:01.710Z"
@@ -141000,7 +141000,7 @@
  "pk": 816310,
  "fields": {
   "question": 254036,
-  "text": "60%",
+  "text": "50%",
   "is_correct": true,
   "sort_order": 1
  }
@@ -142001,7 +142001,7 @@
  "fields": {
   "question": 254063,
   "text": "0.01–0.02%",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 0
  }
 },
@@ -142011,7 +142011,7 @@
  "fields": {
   "question": 254063,
   "text": "0.04–0.05%",
-  "is_correct": true,
+  "is_correct": false,
   "sort_order": 1
  }
 },
@@ -403111,7 +403111,7 @@
  "fields": {
   "question": 268647,
   "text": "Reaction Ring",
-  "is_correct": false,
+  "is_correct": true,
   "sort_order": 0
  }
 },
@@ -403131,7 +403131,7 @@
  "fields": {
   "question": 268647,
   "text": "Compression Ring",
-  "is_correct": true,
+  "is_correct": false,
   "sort_order": 2
  }
 },

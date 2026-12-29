@@ -4444,7 +4444,7 @@
     "choices": [
      {
       "text": "Reaction Ring",
-      "is_correct": false
+      "is_correct": true
      },
      {
       "text": "Compression Fitting",
@@ -4452,7 +4452,7 @@
      },
      {
       "text": "Compression Ring",
-      "is_correct": true
+      "is_correct": false
      }
     ],
     "image_rel": "quiz_images/wvu_2026_2038_p25.png"
@@ -7285,11 +7285,11 @@
     "choices": [
      {
       "text": "0.01–0.02%",
-      "is_correct": false
+      "is_correct": true
      },
      {
       "text": "0.04–0.05%",
-      "is_correct": true
+      "is_correct": false
      },
      {
       "text": "1–2%",
@@ -7486,6 +7486,522 @@
      },
      {
       "text": "$250,000",
+      "is_correct": false
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "source_pk": 1785,
+  "title": "Team Technician Written Test",
+  "questions": [
+   {
+    "text": "A mine atmosphere contains 18% oxygen and 0.8% methane. The most immediate concern for rescuers is:",
+    "choices": [
+     {
+      "text": "Oxygen deficiency",
+      "is_correct": true
+     },
+     {
+      "text": "Methane explosion",
+      "is_correct": false
+     },
+     {
+      "text": "Carbon monoxide poisoning",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Which gas is produced in large quantities during incomplete combustion in mine fires?",
+    "choices": [
+     {
+      "text": "Carbon monoxide",
+      "is_correct": true
+     },
+     {
+      "text": "Carbon dioxide",
+      "is_correct": false
+     },
+     {
+      "text": "Nitrogen dioxide",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "A mine atmosphere containing high CO₂ with reduced oxygen is commonly referred to as:",
+    "choices": [
+     {
+      "text": "Blackdamp",
+      "is_correct": true
+     },
+     {
+      "text": "Firedamp",
+      "is_correct": false
+     },
+     {
+      "text": "Afterdamp",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Which gas has the largest explosive range in air?",
+    "choices": [
+     {
+      "text": "Methane",
+      "is_correct": false
+     },
+     {
+      "text": "Hydrogen",
+      "is_correct": true
+     },
+     {
+      "text": "Carbon monoxide",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Nitrogen dioxide (NO₂) exposure is particularly dangerous because it:",
+    "choices": [
+     {
+      "text": "Is explosive in low concentrations",
+      "is_correct": false
+     },
+     {
+      "text": "Causes delayed lung injury and pulmonary edema",
+      "is_correct": true
+     },
+     {
+      "text": "Immediately displaces oxygen in the bloodstream",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Which condition will increase the explosibility of methane in a mine atmosphere?",
+    "choices": [
+     {
+      "text": "Increased oxygen concentration",
+      "is_correct": true
+     },
+     {
+      "text": "Increased nitrogen concentration",
+      "is_correct": false
+     },
+     {
+      "text": "Increased humidity",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Which gas is heavier than air and tends to accumulate in low areas of a mine?",
+    "choices": [
+     {
+      "text": "Carbon dioxide",
+      "is_correct": true
+     },
+     {
+      "text": "Hydrogen",
+      "is_correct": false
+     },
+     {
+      "text": "Methane",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "The term afterdamp refers to:",
+    "choices": [
+     {
+      "text": "Gas remaining after an explosion",
+      "is_correct": true
+     },
+     {
+      "text": "Methane released during blasting",
+      "is_correct": false
+     },
+     {
+      "text": "Oxygen released after mine fires",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Which of the following gases is most commonly associated with blasting fumes?",
+    "choices": [
+     {
+      "text": "Nitrogen dioxide",
+      "is_correct": true
+     },
+     {
+      "text": "Hydrogen sulfide",
+      "is_correct": false
+     },
+     {
+      "text": "Helium",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "The explosive range of methane in air is approximately:",
+    "choices": [
+     {
+      "text": "5%–15%",
+      "is_correct": true
+     },
+     {
+      "text": "3%–10%",
+      "is_correct": false
+     },
+     {
+      "text": "8%–20%",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "If an entry is 18 ft wide and 7 ft high, the cross-sectional area is:",
+    "choices": [
+     {
+      "text": "126 square feet",
+      "is_correct": true
+     },
+     {
+      "text": "98 square feet",
+      "is_correct": false
+     },
+     {
+      "text": "144 square feet",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Air velocity measured at 240 ft/min in an entry with an area of 120 sq ft results in a volume of:",
+    "choices": [
+     {
+      "text": "28,800 CFM",
+      "is_correct": true
+     },
+     {
+      "text": "24,800 CFM",
+      "is_correct": false
+     },
+     {
+      "text": "36,000 CFM",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "When using an anemometer, the instrument must be held so that:",
+    "choices": [
+     {
+      "text": "Airflow enters the rear of the instrument",
+      "is_correct": true
+     },
+     {
+      "text": "Airflow enters the front of the instrument",
+      "is_correct": false
+     },
+     {
+      "text": "Airflow enters from either direction",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "The primary purpose of an overcast in a mine ventilation system is to:",
+    "choices": [
+     {
+      "text": "Allow two air currents to cross without mixing",
+      "is_correct": true
+     },
+     {
+      "text": "Seal off abandoned areas",
+      "is_correct": false
+     },
+     {
+      "text": "Increase methane dilution",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "A magnehelic gauge measures:",
+    "choices": [
+     {
+      "text": "Air velocity",
+      "is_correct": false
+     },
+     {
+      "text": "Pressure differential",
+      "is_correct": true
+     },
+     {
+      "text": "Oxygen concentration",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "When using smoke tubes to measure airflow velocity, the standard distance used in the contest is:",
+    "choices": [
+     {
+      "text": "5 feet",
+      "is_correct": false
+     },
+     {
+      "text": "10 feet",
+      "is_correct": true
+     },
+     {
+      "text": "20 feet",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Smoke tube timing in four quadrants produces the following times: 10 sec, 12 sec, 11 sec, 13 sec. The average travel time is:",
+    "choices": [
+     {
+      "text": "11 seconds",
+      "is_correct": false
+     },
+     {
+      "text": "11.5 seconds",
+      "is_correct": true
+     },
+     {
+      "text": "12 seconds",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Using the average time of 11.5 seconds for smoke to travel 10 feet, the approximate velocity is:",
+    "choices": [
+     {
+      "text": "52 ft/min",
+      "is_correct": true
+     },
+     {
+      "text": "60 ft/min",
+      "is_correct": false
+     },
+     {
+      "text": "75 ft/min",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Which ventilation control is most commonly used to direct intake air to a working face?",
+    "choices": [
+     {
+      "text": "Line brattice",
+      "is_correct": true
+     },
+     {
+      "text": "Overcast",
+      "is_correct": false
+     },
+     {
+      "text": "Seal",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Air that has passed through the working sections of a mine and is moving toward the exhaust shaft is called:",
+    "choices": [
+     {
+      "text": "Intake air",
+      "is_correct": false
+     },
+     {
+      "text": "Return air",
+      "is_correct": true
+     },
+     {
+      "text": "Neutral air",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "The MX6 iBrid is capable of monitoring how many gases simultaneously?",
+    "choices": [
+     {
+      "text": "Up to 4 gases",
+      "is_correct": false
+     },
+     {
+      "text": "Up to 6 gases",
+      "is_correct": true
+     },
+     {
+      "text": "Up to 8 gases",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "The MX6 is powered on by:",
+    "choices": [
+     {
+      "text": "Holding the center navigation button for several seconds",
+      "is_correct": true
+     },
+     {
+      "text": "Pressing both arrow keys simultaneously",
+      "is_correct": false
+     },
+     {
+      "text": "Turning the calibration knob",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Which gases are typically monitored in the technician team contest?",
+    "choices": [
+     {
+      "text": "O₂, CH₄, CO, NO₂",
+      "is_correct": true
+     },
+     {
+      "text": "O₂, H₂S, CO₂, CH₄",
+      "is_correct": false
+     },
+     {
+      "text": "CO₂, H₂, NO₂, SO₂",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "During a bump test, the sensors must reach at least what percentage of the applied gas concentration to pass?",
+    "choices": [
+     {
+      "text": "30%",
+      "is_correct": false
+     },
+     {
+      "text": "50%",
+      "is_correct": true
+     },
+     {
+      "text": "90%",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Carbon monoxide readings on the MX6 are displayed in:",
+    "choices": [
+     {
+      "text": "Percent by volume",
+      "is_correct": false
+     },
+     {
+      "text": "Parts per million",
+      "is_correct": true
+     },
+     {
+      "text": "Percent LEL",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Methane readings on the MX6 for the technician contest are reported in:",
+    "choices": [
+     {
+      "text": "Percent by volume",
+      "is_correct": true
+     },
+     {
+      "text": "Percent LEL",
+      "is_correct": false
+     },
+     {
+      "text": "Parts per million",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "During normal operation, the MX6 display shows:",
+    "choices": [
+     {
+      "text": "Only the highest gas concentration",
+      "is_correct": false
+     },
+     {
+      "text": "All installed sensors simultaneously",
+      "is_correct": true
+     },
+     {
+      "text": "Only oxygen and methane",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "If a sensor enters an alarm condition on the MX6 display:",
+    "choices": [
+     {
+      "text": "The instrument automatically shuts off",
+      "is_correct": false
+     },
+     {
+      "text": "The sensor reading is highlighted on the display",
+      "is_correct": true
+     },
+     {
+      "text": "The alarm only appears in the event log",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "Before performing a calibration on the MX6, the technician should first:",
+    "choices": [
+     {
+      "text": "Verify the battery status and sensor condition",
+      "is_correct": true
+     },
+     {
+      "text": "Reset the instrument to factory settings",
+      "is_correct": false
+     },
+     {
+      "text": "Remove all sensors",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "text": "When leaving the instrument in “ready for use” condition at the end of the contest, the MX6 must be:",
+    "choices": [
+     {
+      "text": "Turned off and stored",
+      "is_correct": false
+     },
+     {
+      "text": "Left powered on with peak readings cleared",
+      "is_correct": true
+     },
+     {
+      "text": "Left in calibration mode",
       "is_correct": false
      }
     ]

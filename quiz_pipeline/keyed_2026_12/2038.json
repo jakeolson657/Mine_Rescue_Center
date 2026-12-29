@@ -286,7 +286,7 @@
    "choices": [
     {
      "text": "Reaction Ring",
-     "is_correct": false
+     "is_correct": true
     },
     {
      "text": "Compression Fitting",
@@ -294,7 +294,7 @@
     },
     {
      "text": "Compression Ring",
-     "is_correct": true
+     "is_correct": false
     }
    ]
   },

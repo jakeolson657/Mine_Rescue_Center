@@ -5,7 +5,8 @@ on the server (copy the new PDFs and quiz images up first):
   2. Northern Day 1 / Day 2 written tests, and the Coal Day 1 / 2 field problems, become
      MNM Day 1 / 2: the field briefings are headed "2026 Northern Regional M/NM"
   3. Alabama and Rocky Mountain BG4 tests lose the answer-key pages at the end; Northern MNM Day 2
-     question 7 prints 0.5545 (MSHA 3027 p. 2-22) in place of .05545
+     question 7 prints 0.5545 (MSHA 3027 p. 2-22) in place of .05545; WMRA Team Technician question 24
+     prints 50% (MX6 manual Rev. 11 p. 36) in place of 60%
   4. quiz answers that disagree with their source, and misread choices, corrected
   5. every test in KEYS points at its key from build_written_keys_2026.py
 The quizzes for the scanned tests come from quiz_pipeline/keyed_2026_12/*.json.
@@ -30,11 +31,12 @@ KEYS = {  # ProblemDocument pk: (contest, test type)
 }
 
 P = 'problems/2026_'
-TESTS = {  # pk: (issued file, corrected file, pages kept (None = all))
+TESTS = {  # pk: (issued file, corrected file, pages kept, or (misprint, correction))
     2028: (P + 'Alabama_Written_Tests_Mine_Rescue_Written_Test_Day_2.pdf', P + 'Alabama_State_Mine_Rescue_Contest_Field_Day_2_Written_Test.pdf', 3),
     2029: (P + 'Alabama_Written_Tests_First_Aid_Written_Test.pdf', P + 'Alabama_State_Mine_Rescue_Contest_First_Aid_Written_Test.pdf', 3),
     1796: (P + 'RMMRC_Price_Utah_BG4_Written_Test.pdf', P + 'Rocky_Mountain_Mine_Rescue_Association_Contest_BG4_Written_Test.pdf', 5),
-    2035: (P + 'Northern_Written_Tests_2026_Northern_Regional_Day_2_Written_Test.pdf', P + 'Northern_MNM_Day_2_Written_Test.pdf', None),
+    2035: (P + 'Northern_Written_Tests_2026_Northern_Regional_Day_2_Written_Test.pdf', P + 'Northern_MNM_Day_2_Written_Test.pdf', ('.05545', '0.5545')),
+    1785: (P + 'WMRA_Written_Tests_2026_WMRA_Team_Technician_Test.pdf', P + 'WMRA_Nevada_Underground_Mine_Rescue_Contest_Team_Technician_Written_Test.pdf', ('60%', '50%')),
 }
 TITLES = {2034: ('Day 1 Written Test', 'MNM Day 1 Written Test'), 2035: ('Day 2 Written Test', 'MNM Day 2 Written Test')}
 FIELD = {2032: ('Coal Day 1 Field', 'MNM Day 1 Field'), 2033: ('Coal Day 2 Field', 'MNM Day 2 Field')}   # document in the problem
@@ -47,7 +49,10 @@ QUIZ = {  # pk: [(question starts with, new question text, {choice: corrected ch
     1902: [('Covid-19, ', None, {}, 'hepatitis')],                                   # First Aid SOF 1
     2034: [('You may recognize H2S', None, {}, 'Smell')],                            # MSHA 3027 p. 2-20
     2035: [('Specific Gravity of Methane', None, {'.05545': '0.5545'}, None)],       # MSHA 3027 p. 2-22
-    1786: [('Emergency Response Plans must be reviewed', None, {}, '6 months'),      # 30 USC 876(b)(2)(D)
+    1785: [('During a bump test, the sensors', None, {'60%': '50%'}, None)],          # MX6 manual Rev. 11 p. 36
+    2038: [('Drain/Relief/Minimum Valve Assembly: Part 11', None, {}, 'Reaction Ring')],   # 2026 rules strike out "Compression"
+    1786: [('Hydrogen sulfide is dangerous at', None, {}, '0.01–0.02%'),              # MNM rules p. 21: IDLH is 0.01%
+           ('Emergency Response Plans must be reviewed', None, {}, '6 months'),      # 30 USC 876(b)(2)(D)
            ('Under the MINER Act of 2006', None, {}, '$60,000')],                    # 30 USC 820(a)(2)
     1782: BENCH, 1796: BENCH,
     1784: [('The BG-ProAir is approved with', None, {'factory/clear BG ProAir LDV Bench Test Internal': 'factory/clear'}, None),
@@ -67,17 +72,20 @@ def stored_name(pk):
 def make_test(old, new, keep):
     import fitz
     doc = fitz.open(old)
-    if keep:
+    if isinstance(keep, int):
         is_key = [bool(re.search(r'KEY|STATEMENTS OF FACT NUMBERS', p.get_text())) for p in doc]
         assert is_key == [False] * keep + [True] * (len(doc) - keep), is_key
         doc.select(range(keep))
-    else:   # retype the one misplaced decimal point, in the page's own font size and position
-        page = next(p for p in doc if p.search_for('.05545'))
-        span = next(s for b in page.get_text('dict')['blocks'] for l in b.get('lines', []) for s in l['spans'] if '.05545' in s['text'])
-        page.add_redact_annot(page.search_for('.05545')[0], fill=False)
+    else:   # retype the one misprint, in the page's own font size and position
+        wrong, right = keep
+        (page,) = [p for p in doc if p.search_for(wrong)]
+        (box,) = page.search_for(wrong)
+        span = next(s for b in page.get_text('dict')['blocks'] for l in b.get('lines', []) for s in l['spans'] if wrong in s['text'])
+        before = span['text'][:span['text'].index(wrong)].strip()
+        page.add_redact_annot(box, fill=False)
         page.apply_redactions(images=0, graphics=0)
         font = 'C:/Windows/Fonts/calibri.ttf'
-        page.insert_text(span['origin'], '0.5545', fontsize=span['size'], fontfile=font, fontname='fix')
+        page.insert_text((box.x0 if before else span['origin'][0], span['origin'][1]), right, fontsize=span['size'], fontfile=font, fontname='fix')
     doc.save(new, garbage=3, deflate=True)
 
 

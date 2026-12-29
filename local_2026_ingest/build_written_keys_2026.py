@@ -4,11 +4,11 @@ fix_written_tests_2026.py --no-keys first, so the quizzes hold the corrected ans
 
 Statement of Fact answers must complete their Statement of Fact, and part names must
 be on the named diagram's parts list, or nothing is written. Tests written from the
-MSHA 3027 manual cite its pages. MX6 page numbers are the issued keys' own: there is
-no copy of that manual here to check them against.
+MSHA 3027 manual cite its pages. MX6 pages are those of the MX6 iBrid Operation Guide,
+Revision 11 (October 30, 2014); other editions are paged differently.
 
 Writes OUT/<name>.docx + .pdf and media/problems/<stored name>.pdf. Needs Word.
-Usage: python local_2026_ingest/build_written_keys_2026.py KMI_KEY.docx OUT_DIR [--check]
+Usage: python local_2026_ingest/build_written_keys_2026.py KMI_KEY.docx OUT_DIR [--check | pk ...]
 """
 import difflib, json, os, re, shutil, sys
 import fitz
@@ -63,6 +63,7 @@ PARTS = {  # (diagram, part number) for the questions after the statements; WVU 
     1784: [('BG-ProAir', x) for x in ('5', '10', '14', '16')] + [('Refill Absorber', x) for x in ('3', '6', '11-13')]
     + [('Ice Cooler, Complete', x) for x in '123'],
 }
+MX6 = 'MX6 Manual Rev. 11, p. '
 MANUAL = {  # MSHA 3027 pages; anything longer than a page number is printed as it stands
     2034: '4-13 2-5 4-6 5-11 2-25 2-22 2-22 2-21 2-21 2-20 2-19 2-17 2-16 2-16 3-5 3-5 3-10 3-21 3-16 3-22 '
           '4-7 4-12 4-12 4-17 4-26 4-31 5-10 7-3 7-4 7-7'.split(),
@@ -72,15 +73,15 @@ MANUAL = {  # MSHA 3027 pages; anything longer than a page number is printed as 
           '5-10 5-39 5-43 6-6 6-10 6-14 7-7 7-8 7-10 7-11'.split(),
     1780: '1-3 1-7 1-14 1-4 3-4 4-28 4-21 4-5 4-12 5-12 3-9 6-8 7-3 3-5 3-15 5-12 4-9 5-18 4-12 7-10 '
           '2-6 2-6 2-16 2-20 2-22 2-14 2-15 2-18 2-7 2-20'.split(),
-    1785: '2-14 2-16 2-27 2-28 2-17 2-22 2-15 2-27 2-18 2-22 3-17 3-17 3-17 3-11'.split()
-    + ['Technician Rules, p. 22', 'Technician Rules, p. 19', 'Technician Rules, p. 13', 'Technician Rules, p. 13', '3-10', '3-4',
-       'MX6 Manual, p. 3', 'Technician Rules, p. 10', 'Technician Rules, p. 8', 'MX6 Manual, p. 38', 'Technician Rules, p. 10',
-       'Technician Rules, p. 10', 'MX6 Manual, p. 17', 'MX6 Manual, p. 17', 'MX6 Manual, p. 6', 'Technician Rules, p. 9'],
+    1785: '2-14 2-16 2-27 2-28 2-17 2-22 2-15 2-27 2-18 2-22 3-17 3-17 3-17 3-54'.split()
+    + ['Technician Rules, p. 22', 'Technician Rules, p. 18', 'Technician Rules, p. 13', 'Technician Rules, p. 13', '3-10', '3-4',
+       MX6 + '17', 'Technician Rules, p. 10', 'Technician Rules, p. 8', MX6 + '36', 'Technician Rules, p. 10',
+       'Technician Rules, p. 10', 'Technician Rules, p. 10', 'Technician Rules, p. 10', 'Technician Rules, p. 8', 'Technician Rules, p. 9'],
     1786: ['2-27', '2-22', '4-25', '2-16', '6-11', '30 CFR 49.2(a)', '30 CFR 49.8(b)', 'MINER Act, Section 5',
-           '30 U.S.C. 876(b)(2)(D)', 'MINER Act, ERP review', 'First Aid SOF #44', 'First Aid SOF #42', 'First Aid SOF #93',
-           'First Aid SOF #56', 'MX6 Manual, p. 12', 'MX6 Manual, p. 18', 'MX6 Manual, p. 4', '30 CFR 49.4(c)',
-           'Metal/Nonmetal Rules, p. 20', '3-10', '2-20', '2-15', '3-16', '3-22', 'Metal/Nonmetal Rules, p. 21',
-           'MX6 Manual, p. 7', '2-20', '2-17', '2-27', '30 U.S.C. 820(a)(2)'],
+           '30 U.S.C. 876(b)(2)(D)', 'GAO-08-424, p. 44', 'First Aid SOF #44', 'First Aid SOF #42', 'First Aid Rules, p. 50',
+           'First Aid SOF #56', MX6 + '5', MX6 + '11', MX6 + '4', '30 CFR 49.4(c)',
+           'Metal/Nonmetal Rules, p. 20', '3-10', 'Metal/Nonmetal Rules, p. 21', '2-15', '3-16', '3-22', 'Metal/Nonmetal Rules, p. 21',
+           MX6 + '6', '2-20', '2-17', '2-27', '30 U.S.C. 820(a)(2)'],
 }
 
 
@@ -104,8 +105,10 @@ def diagrams(*files):
 
 
 BG4 = diagrams('section-5-bg-4-bench-rules.pdf')
-# WVU question 17: the 2026 list says "Compression Reaction Ring"; 2023-2025 said "Compression Ring", as the test does
-BG4['Drain/Relief/Minimum Valve Assembly'] += next(v for k, v in diagrams('past/2025-bg-4-bench-rules.pdf').items() if k.startswith('Drain/Relief'))
+# part 11: the 2026 rules strike out "Compression" and write in "Reaction", which get_text() runs together
+VALVES = BG4['Drain/Relief/Minimum Valve Assembly']
+assert '11compressionreactionring' in VALVES
+BG4['Drain/Relief/Minimum Valve Assembly'] = VALVES.replace('11compressionreactionring', '11reactionring')
 PROAIR = diagrams('section-6-bg-proair-oxygen-dosage-bench-rules.pdf', 'past/2025-bg-proair-bench-rules.pdf')
 PROAIR['Breathing Air Cooler, PCM'] = PROAIR.pop('Breathing air Cooler, PCM, Compl.')
 
@@ -179,15 +182,17 @@ def body(pk, title, rows):
     return ''.join(out)
 
 
-def main(template, out, check=''):
+def main(template, out, *only):
     keys = {pk: key_rows(pk) for pk in KEYS}   # everything is checked before anything is written
-    if check:
+    if only == ('--check',):
         return keys
     import win32com.client
     os.makedirs(out, exist_ok=True)
     word = win32com.client.DispatchEx('Word.Application')
     try:
         for pk, rows in keys.items():
+            if only and str(pk) not in only:
+                continue
             contest, kind = KEYS[pk]
             title = f"2026 {contest} {re.sub('^BG', 'Draeger BG', kind)} Written Test Key"
             path = os.path.abspath(os.path.join(out, f'2026 {SHORT.get(contest, contest)} {kind} Written Test Key'))
@@ -206,4 +211,4 @@ def main(template, out, check=''):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:])

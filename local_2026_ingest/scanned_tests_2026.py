@@ -107,7 +107,7 @@ WVU_PROAIR_2 = [
 TESTS = {
     2024: (WKMI_PRESHIFT, 'CBABBACABB', {}),
     2036: (WVU_BG4_1, 'CCCCCCCCCA' 'CCCACCCCAC', {'20': ('BG-4', 4), '22': ('Harness Assembly', 5)}),
-    2038: (WVU_BG4_2, 'AAAAABBAAA' 'AABCBCCABC', {'23': ('Breathing Hose Assembly', 5),
+    2038: (WVU_BG4_2, 'AAAAABBAAA' 'AABCBCAABC', {'23': ('Breathing Hose Assembly', 5),
                                                   '25': ('Drain/Relief/Minimum Valve Assembly', 6)}),
     2037: (WVU_PROAIR_1, 'AAAAABAAAA' 'AAAAAAAAAB', {'20': ('BG-ProAir', 5), '21': ('Refill Absorber', 6)}),
     2039: (WVU_PROAIR_2, 'CCBCCCCAAB' 'CCCCCCCCAA', {'24': ('Breathing Connection', 4),
